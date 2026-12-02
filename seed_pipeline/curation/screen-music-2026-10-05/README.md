@@ -13,7 +13,7 @@
 | `research-brief.md` | 조사 에이전트에게 준 지침 |
 | `build_titles.py` | 조사 원본 → `titles.jsonl`. 곡 매핑(`MAP`)은 사람이 확인한 값이다 |
 | `covers.json` | 작품 대표 그림으로 쓸 권리자 공식 YouTube 예고편·클립 28편(oEmbed 로 채널 확인). 큐 공식 클립이 없는 작품용 |
-| `probe_posters.py` · `posters.json` | 한국영상자료원 KMDb 오픈 API 로 찾은 작품 포스터. 사람이 확인한 `status: ok` 만 `build_titles.py` 가 `posterUrl`·`posterCredit` 으로 싣는다 |
+| `probe_posters.py` · `posters.json` | 한국영상자료원 KMDb 오픈 API 로 찾은 작품 포스터(기록). 2026-12-03 부터 싣지 않는다 — 기관 저작권정책이 포스터를 '사용 불가'로 둬서 TMDB 포스터로 바꿨다. 포스터가 없는 작품은 화면에서 숨는다 |
 | `scene-frames.json` | 곡이 나오는 장면 그림(`frame`)·곡 시작 시점(`startSec`)과, 조사 때 없던 공식 장면 클립(`clip`). `build_titles.py` 가 `officialClip` 의 `sceneFrame`·`startSec` 으로 싣는다 |
 | `clip-match.json` · `apply_clip_match.py` | 공식 클립이 그 장면을 그대로 담았는지(`scene`) 관련 영상인지(`related`)와 이유. 화면은 `scene` 만 곡 줄 안에서 재생한다. 2026-12-03 판정 기준은 아래 「장면 영상 기준」 |
 | `probe_thumbs.py` · `thumbs.json` | 공식 클립 영상마다 있는 가장 높은 jpg·webp 썸네일 화질. `build_titles.py` 가 `thumbJpg`·`thumbWebp` 로 싣는다 |
