@@ -1,0 +1,52 @@
+composer_id	composer	ordinal	name_ko	name_en	start_year	end_year	basis	source_url	note
+4	바흐	1	초기(아른슈타트·뮐하우젠)	Early (Arnstadt and Mühlhausen)	1685	1707	절 제목	https://en.wikipedia.org/wiki/Johann_Sebastian_Bach	위키백과 생애 절: Youth 1685–1703, Arnstadt and Mühlhausen 1703–1708
+4	바흐	2	바이마르	Weimar	1708	1716	절 제목	https://en.wikipedia.org/wiki/Johann_Sebastian_Bach	Return to Weimar 1708–1717
+4	바흐	3	쾨텐	Köthen	1717	1722	절 제목	https://en.wikipedia.org/wiki/Johann_Sebastian_Bach	Köthen 1717–1723
+4	바흐	4	라이프치히	Leipzig	1723	1750	절 제목	https://en.wikipedia.org/wiki/Johann_Sebastian_Bach	Leipzig 1723–1750
+5	몬테베르디	1	크레모나	Cremona	1567	1590	절 제목	https://en.wikipedia.org/wiki/Claudio_Monteverdi	Cremona: 1567–1591
+5	몬테베르디	2	만토바	Mantua	1591	1612	절 제목	https://en.wikipedia.org/wiki/Claudio_Monteverdi	Mantua: 1591–1613
+5	몬테베르디	3	베네치아	Venice	1613	1643	절 제목	https://en.wikipedia.org/wiki/Claudio_Monteverdi	Venice: 1613–1643
+6	헨델	1	독일·이탈리아	Germany and Italy	1685	1710	생애 전환점	https://en.wikipedia.org/wiki/George_Frideric_Handel	"From Hamburg to Italy" → "In London" 절, 1710 런던 도착
+6	헨델	2	런던 오페라	London opera	1711	1740	생애 전환점	https://en.wikipedia.org/wiki/George_Frideric_Handel	"Deidamia, his last opera ... was performed three times in 1741" — 경계 1741 은 오라토리오에 둠
+6	헨델	3	영어 오라토리오	English oratorio	1741	1759	생애 전환점	https://en.wikipedia.org/wiki/George_Frideric_Handel	"Handel gave up the opera business, while he enjoyed more success with his English oratorios"
+10	라모	1	클라브생·이론	Harpsichord and theory	1683	1732	생애 전환점	https://en.wikipedia.org/wiki/Jean-Philippe_Rameau	"almost 50 before he embarked on the operatic career"
+10	라모	2	오페라	Opera	1733	1764	생애 전환점	https://en.wikipedia.org/wiki/Jean-Philippe_Rameau	"His debut, Hippolyte et Aricie (1733)"
+14	모차르트	1	잘츠부르크	Salzburg	1756	1780	생애 전환점	https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart	"1773–1777: Employment at the Salzburg court" 등
+14	모차르트	2	빈	Vienna	1781	1791	생애 전환점	https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart	"While he was visiting Vienna in 1781 ... he was dismissed. Mozart decided to settle in Vienna"
+15	베토벤	1	초기	Early	1770	1801	시기 명시	https://en.wikipedia.org/wiki/Ludwig_van_Beethoven	His career is divided into three periods
+15	베토벤	2	중기	Middle	1802	1812	시기 명시	https://en.wikipedia.org/wiki/Ludwig_van_Beethoven	middle period (1802–1812)
+15	베토벤	3	후기	Late	1813	1827	시기 명시	https://en.wikipedia.org/wiki/Ludwig_van_Beethoven	late period (1812–1827) — 경계 해 1812 는 중기에 둠
+16	하이든	1	초기	Early	1732	1760	생애 전환점	https://en.wikipedia.org/wiki/Joseph_Haydn	"Early life"·"Struggles as a freelancer" 절
+16	하이든	2	에스테르하지	Esterházy	1761	1790	생애 전환점	https://en.wikipedia.org/wiki/Joseph_Haydn	"Haydn was quickly offered a similar job (1761) by Prince Paul Anton ... Esterházy"
+16	하이든	3	런던·만년	London and late Vienna	1791	1809	생애 전환점	https://en.wikipedia.org/wiki/Joseph_Haydn	"With the death of his patron Nikolaus Esterházy in 1790, Haydn became free to travel"; 1791 런던 도착
+21	글루크	1	개혁 이전	Before the reform	1714	1761	생애 전환점	https://en.wikipedia.org/wiki/Christoph_Willibald_Gluck	개혁 이전(메타스타지오 오페라 세리아)
+21	글루크	2	개혁 오페라	Reform operas	1762	1787	생애 전환점	https://en.wikipedia.org/wiki/Christoph_Willibald_Gluck	"On 5 October 1762, Orfeo ed Euridice was given its first performance"; "series of radical new works in the 1760s"
+28	쇼팽	1	바르샤바	Warsaw	1810	1830	생애 전환점	https://en.wikipedia.org/wiki/Frédéric_Chopin	"composed his early works in Warsaw before leaving Poland ... November 1830"
+28	쇼팽	2	파리	Paris	1831	1849	생애 전환점	https://en.wikipedia.org/wiki/Frédéric_Chopin	"at 21, he settled in Paris"
+30	리스트	1	비르투오소	Virtuoso years	1811	1847	시기 명시	https://en.wikipedia.org/wiki/Franz_Liszt	Alan Walker 전기 1권 "The Virtuoso Years, 1811–1847"(https://en.wikipedia.org/wiki/Alan_Walker_(musicologist)); "In July 1848 Liszt settled in Weimar"
+30	리스트	2	바이마르	Weimar years	1848	1860	시기 명시	https://en.wikipedia.org/wiki/Franz_Liszt	Walker 2권 "The Weimar Years, 1848–1861" — 경계 1861 은 만년에 둠
+30	리스트	3	만년	Final years	1861	1886	시기 명시	https://en.wikipedia.org/wiki/Franz_Liszt	Walker 3권 "The Final Years, 1861–1886". 위키백과 Late works 절은 만년 양식을 "from about 1869"로 적음(작풍 기준은 더 늦음)
+31	바그너	1	초기 작품	Early works	1813	1842	절 제목	https://en.wikipedia.org/wiki/Richard_Wagner	Early works (to 1842)
+31	바그너	2	낭만 오페라	Romantic operas	1843	1850	절 제목	https://en.wikipedia.org/wiki/Richard_Wagner	Romantic operas (1843–1851)
+31	바그너	3	음악극	Music dramas	1851	1883	절 제목	https://en.wikipedia.org/wiki/Richard_Wagner	Music dramas (1851–1882) — 경계 해 1851 은 음악극에 둠
+32	베르디	1	초기	Early	1813	1848	시기 명시	https://en.wikipedia.org/wiki/Giuseppe_Verdi	Periods 절(Basevi 1859 이후 통설): 초기는 La battaglia di Legnano(1849 초연)까지 — 1849 는 중기에 둠
+32	베르디	2	중기	Middle	1849	1856	시기 명시	https://en.wikipedia.org/wiki/Giuseppe_Verdi	Luisa Miller(1849) ~ La traviata(1853)·Les vêpres siciliennes(1855)
+32	베르디	3	후기	Late	1857	1872	시기 명시	https://en.wikipedia.org/wiki/Giuseppe_Verdi	Simon Boccanegra(1857) ~ Aida(1871)
+32	베르디	4	만년	Final	1873	1901	시기 명시	https://en.wikipedia.org/wiki/Giuseppe_Verdi	Requiem·Otello·Falstaff·Four Sacred Pieces
+36	로시니	1	이탈리아	Italy	1792	1823	절 제목	https://en.wikipedia.org/wiki/Gioachino_Rossini	Music 절: Early works, Italy 1813–1823
+36	로시니	2	파리	France	1824	1829	절 제목	https://en.wikipedia.org/wiki/Gioachino_Rossini	France, 1824–1829
+36	로시니	3	은퇴	Withdrawal	1830	1868	절 제목	https://en.wikipedia.org/wiki/Gioachino_Rossini	Withdrawal, 1830–1868
+49	말러	1	1기(뿔피리)	First period (Wunderhorn)	1860	1901	시기 명시	https://en.wikipedia.org/wiki/Gustav_Mahler	Deryck Cooke 등: Das klagende Lied 1880 ~ Wunderhorn 1901
+49	말러	2	중기	Middle period	1902	1907	시기 명시	https://en.wikipedia.org/wiki/Gustav_Mahler	1907 뉴욕으로 떠날 때까지 — 경계 해 1901 은 1기에 둠
+49	말러	3	후기	Late period	1908	1911	시기 명시	https://en.wikipedia.org/wiki/Gustav_Mahler	brief late period of elegiac works
+51	라흐마니노프	1	러시아	Russia	1873	1917	생애 전환점	https://en.wikipedia.org/wiki/Sergei_Rachmaninoff	"On 22 December 1917, they left Saint Petersburg"
+51	라흐마니노프	2	망명	Emigration	1918	1943	생애 전환점	https://en.wikipedia.org/wiki/Sergei_Rachmaninoff	"left Russia permanently, settling in New York in 1918"
+81	스트라빈스키	1	러시아	Russian period	1882	1919	시기 명시	https://en.wikipedia.org/wiki/Igor_Stravinsky	Russian period (1913–1920) — 불새·페트루슈카 등 앞선 발레도 이 시기로
+81	스트라빈스키	2	신고전주의	Neoclassical period	1920	1953	시기 명시	https://en.wikipedia.org/wiki/Igor_Stravinsky	neoclassical period (1920–1951), 1952–1953 은 넘어가는 해라 신고전주의에 둠
+81	스트라빈스키	3	음렬	Serial period	1954	1971	시기 명시	https://en.wikipedia.org/wiki/Igor_Stravinsky	serial period (1954–1968)
+82	쇤베르크	1	후기 낭만	Late Romanticism	1874	1907	시기 명시	https://en.wikipedia.org/wiki/Arnold_Schoenberg	Music 절 "Until 1908: Late Romanticism"
+82	쇤베르크	2	무조	Atonality	1908	1922	시기 명시	https://en.wikipedia.org/wiki/Arnold_Schoenberg	1908–1923: Atonality
+82	쇤베르크	3	12음	Twelve-tone	1923	1951	시기 명시	https://en.wikipedia.org/wiki/Arnold_Schoenberg	1923–1951: Twelve-tone and later tonal works
+84	프로코피예프	1	러시아	Russia	1891	1917	생애 전환점	https://en.wikipedia.org/wiki/Sergei_Prokofiev	"Life abroad" 절 앞까지
+84	프로코피예프	2	해외	Abroad	1918	1935	생애 전환점	https://en.wikipedia.org/wiki/Sergei_Prokofiev	"Arriving in San Francisco ... 11 August 1918"
+84	프로코피예프	3	소련	Soviet	1936	1953	생애 전환점	https://en.wikipedia.org/wiki/Sergei_Prokofiev	"in 1936, he finally returned to his homeland with his family"
