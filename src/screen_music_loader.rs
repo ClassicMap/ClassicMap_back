@@ -62,10 +62,18 @@ pub struct OfficialClip {
     /// 영상 25·50·75% 지점에서 뜬 그림이다. 사람이 확인한 클립에만 적고, 없으면 장면 그림을 두지 않는다
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub scene_frame: Option<String>,
+    /// 이 클립이 그 곡이 나오는 장면을 그대로 담았는지. `scene` 은 권리자 채널이 올린 그 장면이고
+    /// (모음 영상이면 시작 초가 그 장면을 가리킨다) 화면이 곡 줄 안에서 재생한다.
+    /// `related` 는 리뷰·비하인드·모음이거나 채널·장면을 확인하지 못해 재생하지 않는다. 모르면 빠진다
+    #[serde(rename = "match", default, skip_serializing_if = "Option::is_none")]
+    pub scene_match: Option<String>,
 }
 
 /// 장면 그림으로 쓸 수 있는 썸네일
 pub const SCENE_FRAMES: [&str; 4] = ["default", "1", "2", "3"];
+
+/// 클립이 장면과 맞는 정도
+pub const CLIP_MATCHES: [&str; 2] = ["scene", "related"];
 
 /// YouTube 썸네일 화질. 높은 것부터
 pub const THUMB_QUALITIES: [&str; 4] = ["maxresdefault", "sddefault", "hqdefault", "mqdefault"];
@@ -242,6 +250,13 @@ impl OfficialClip {
             if !SCENE_FRAMES.contains(&frame.as_str()) {
                 return Err(format!(
                     "officialClip.sceneFrame 이 썸네일 이름이 아님: {frame}"
+                ));
+            }
+        }
+        if let Some(value) = &self.scene_match {
+            if !CLIP_MATCHES.contains(&value.as_str()) {
+                return Err(format!(
+                    "officialClip.match 는 scene·related 중 하나여야 함: {value}"
                 ));
             }
         }
@@ -1168,5 +1183,20 @@ mod tests {
             None
         )
         .is_err());
+    }
+
+    #[test]
+    fn clip_match_is_scene_or_related() {
+        let clip = LINE.replace(
+            "\"spoiler\":false,",
+            r#""spoiler":false,"officialClip":{"videoId":"dQw4w9WgXcQ","startSec":0,"channel":"Netflix Korea","title":"장면","match":"scene"},"#,
+        );
+        let records = parse_records(&clip, None).expect("scene");
+        let value =
+            serde_json::to_value(records[0].cues[0].official_clip.as_ref()).expect("직렬화");
+        assert_eq!(value["match"], "scene");
+        assert!(parse_records(&clip.replace("\"scene\"", "\"related\""), None).is_ok());
+        assert!(parse_records(&clip.replace("\"scene\"", "\"trailer\""), None).is_err());
+        assert!(parse_records(&clip.replace(",\"match\":\"scene\"", ""), None).is_ok());
     }
 }

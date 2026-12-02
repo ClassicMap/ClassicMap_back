@@ -235,6 +235,14 @@ SCENE_FRAMES = json.loads(SCENES_PATH.read_text()) if SCENES_PATH.exists() else 
 POSTERS = (
     json.loads((HERE / "posters.json").read_text()) if (HERE / "posters.json").exists() else {}
 )
+# 클립이 그 장면을 그대로 담았는지(scene) 관련 영상인지(related). 사람이 채널·설명·시작 초로 판정
+# ("<slug>/<cue key>" → {"match": scene·related, "why": 이유}).
+# apply_clip_match.py 도 같은 파일을 쓴다
+CLIP_MATCH = (
+    json.loads((HERE / "clip-match.json").read_text())
+    if (HERE / "clip-match.json").exists()
+    else {}
+)
 
 
 def with_thumbs(clip: dict) -> dict:
@@ -341,6 +349,9 @@ def main() -> int:
                 clip = dict(clip, sceneFrame=scene["frame"])
             if clip and isinstance(scene.get("startSec"), int):
                 clip = dict(clip, startSec=scene["startSec"])
+            judged = CLIP_MATCH.get(f"{slug}/{key}")
+            if clip and judged:
+                clip = dict(clip, match=judged["match"])
             entry = {
                 "key": key,
                 "order": cue["order"],

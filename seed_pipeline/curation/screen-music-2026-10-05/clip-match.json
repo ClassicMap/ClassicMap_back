@@ -1,0 +1,226 @@
+{
+ "2001-a-space-odyssey/ii-an-der-schonen-blauen": {
+  "match": "related",
+  "why": "「The Moon Monolith」 클립은 클라비우스 기지 회의부터라 도나우 착륙 장면이 담겼는지 확인하지 못함"
+ },
+ "2001-a-space-odyssey/ligeti-lux-aeterna": {
+  "match": "scene",
+  "why": "워너 공식 클립"
+ },
+ "2001-a-space-odyssey/ligeti-requiem-ii-kyrie": {
+  "match": "scene",
+  "why": "워너 공식 클립, 모음·긴 영상이라 550초부터(10/6 스토리보드로 확인)"
+ },
+ "2001-a-space-odyssey/strauss-also-sprach-zarathustra-einleitung": {
+  "match": "scene",
+  "why": "워너 공식 클립"
+ },
+ "a-clockwork-orange/purcell-music-for-the-funeral-march": {
+  "match": "related",
+  "why": "YouTube 가 로그인(연령 확인)을 요구해 임베드 재생이 막힘"
+ },
+ "a-clockwork-orange/rossini-la-gazza-ladra-overture": {
+  "match": "scene",
+  "why": "스탠리 큐브릭 공식 채널(워너 배급)"
+ },
+ "amadeus/mozart-don-giovanni-act-ii-finale": {
+  "match": "scene",
+  "why": "Fandango 공식 클립 채널"
+ },
+ "amadeus/mozart-piano-concerto-no-20-ii-romance": {
+  "match": "scene",
+  "why": "워너 공식 클립"
+ },
+ "amadeus/mozart-requiem-in-d-minor-sequentia-lacrimosa": {
+  "match": "scene",
+  "why": "Fandango 공식 클립 채널"
+ },
+ "amadeus/mozart-serenade-no-10-in-iii-adagio": {
+  "match": "scene",
+  "why": "워너 공식 클립"
+ },
+ "apocalypse-now/wagner-die-walkure-act-iii-walkurenritt": {
+  "match": "scene",
+  "why": "라이언스게이트 공식 채널(설명에 발퀴레의 기행 장면이라고 적힘)"
+ },
+ "beethoven-virus/beethoven-symphony-no-9-in-iv-finale": {
+  "match": "scene",
+  "why": "MBC 공식 옛 드라마 채널"
+ },
+ "beethoven-virus/rossini-guillaume-tell-overture": {
+  "match": "scene",
+  "why": "MBC 공식 옛 드라마 채널"
+ },
+ "black-swan/tchaikovsky-swan-lake": {
+  "match": "scene",
+  "why": "Fandango 공식 클립 채널"
+ },
+ "do-you-like-brahms/schumann-kinderszenen-no-7-traumerei": {
+  "match": "scene",
+  "why": "SBS 공식"
+ },
+ "do-you-like-brahms/schumann-myrthen-widmung-arr-franz": {
+  "match": "related",
+  "why": "SBS Catch 스페셜 비하인드 영상이라 방송 장면 그대로가 아님"
+ },
+ "four-hands/bach-gottes-zeit-ist-die-i-sonatina": {
+  "match": "scene",
+  "why": "tvN 공식"
+ },
+ "four-hands/bach-herz-und-mund-und-no-10-chorale": {
+  "match": "scene",
+  "why": "tvN 공식"
+ },
+ "four-hands/rachmaninoff-piano-concerto-no-2": {
+  "match": "scene",
+  "why": "tvN 공식"
+ },
+ "four-hands/saint-danse-macabre": {
+  "match": "scene",
+  "why": "tvN 공식"
+ },
+ "keys-to-the-heart/beethoven-piano-sonata-no-14-iii-presto-agitato": {
+  "match": "related",
+  "why": "18분 모음 영상인데 곡이 나오는 시작 초를 확인하지 못함"
+ },
+ "keys-to-the-heart/brahms-hungarian-dance-no-5": {
+  "match": "scene",
+  "why": "CJ ENM 공식 디지털 채널(배급사), 모음·긴 영상이라 250초부터(10/6 스토리보드로 확인)"
+ },
+ "keys-to-the-heart/chopin-piano-concerto-no-1-iii-rondo-vivace": {
+  "match": "scene",
+  "why": "CJ ENM 공식 디지털 채널(배급사), 모음·긴 영상이라 140초부터(10/6 스토리보드로 확인)"
+ },
+ "keys-to-the-heart/tchaikovsky-piano-concerto-no-1": {
+  "match": "scene",
+  "why": "CJ ENM 공식 디지털 채널(배급사), 모음·긴 영상이라 350초부터(10/6 스토리보드로 확인)"
+ },
+ "maestra-strings-of-truth/handel-passacaglia-arr-johan-halvorsen": {
+  "match": "related",
+  "why": "10분 모음 클립인데 곡이 나오는 시작 초를 확인하지 못함"
+ },
+ "maestra-strings-of-truth/mendelssohn-violin-concerto-in-e-ii-andante": {
+  "match": "scene",
+  "why": "tvN 공식"
+ },
+ "mission-impossible-rogue-nation/puccini-turandot-act-iii-nessun": {
+  "match": "scene",
+  "why": "Fandango 공식 클립 채널"
+ },
+ "my-paparotti/puccini-tosca-e-lucevan-le": {
+  "match": "related",
+  "why": "MBC 출발! 비디오여행 소개 프로그램(영화 권리자 아님)"
+ },
+ "neon-genesis-evangelion/beethoven-symphony-no-9-in-iv-presto-allegro": {
+  "match": "scene",
+  "why": "넷플릭스 공식, 모음·긴 영상이라 34초부터(10/6 스토리보드로 확인)"
+ },
+ "platoon/barber-adagio-for-strings": {
+  "match": "scene",
+  "why": "Fandango 공식 클립 채널"
+ },
+ "secret-affair/bach-the-well-tempered-clavier-prelude": {
+  "match": "scene",
+  "why": "JTBC 공식"
+ },
+ "secret-affair/beethoven-piano-sonata-no-23-iii-allegro-ma": {
+  "match": "scene",
+  "why": "JTBC 공식"
+ },
+ "secret-affair/mozart-sonata-for-piano-four-i-allegro": {
+  "match": "scene",
+  "why": "JTBC 공식"
+ },
+ "secret-affair/rachmaninoff-rhapsody-on-a-theme": {
+  "match": "scene",
+  "why": "JTBC 공식"
+ },
+ "secret-affair/schubert-fantasie-in-f-minor": {
+  "match": "scene",
+  "why": "JTBC 공식"
+ },
+ "secret-affair/tchaikovsky-the-seasons-no-4-april": {
+  "match": "scene",
+  "why": "JTBC 공식"
+ },
+ "sky-castle/schubert-erlkonig": {
+  "match": "scene",
+  "why": "JTBC 공식"
+ },
+ "sympathy-for-lady-vengeance/vivaldi-cantata-cessate-omai-cessate-aria-ah-ch": {
+  "match": "related",
+  "why": "JTBC 방구석1열 리뷰 프로그램(영화 권리자 아님)"
+ },
+ "tar/bach-prelude-and-fugue-no-prelude": {
+  "match": "scene",
+  "why": "배급사 공식 클립"
+ },
+ "tar/mahler-symphony-no-5-in-iv-adagietto-sehr": {
+  "match": "scene",
+  "why": "배급사 공식 클립"
+ },
+ "the-cat-concerto/liszt-hungarian-rhapsody-no-2": {
+  "match": "scene",
+  "why": "워너 공식"
+ },
+ "the-kings-speech/beethoven-symphony-no-7-in-ii-allegretto": {
+  "match": "related",
+  "why": "NOW PLAYING 채널이 이 영화 권리자인지 확인하지 못함"
+ },
+ "the-kings-speech/mozart-le-nozze-di-figaro-ouverture": {
+  "match": "related",
+  "why": "NOW PLAYING 채널이 이 영화 권리자인지 확인하지 못함"
+ },
+ "the-penthouse/liszt-transcendental-etudes-no-4-mazeppa": {
+  "match": "scene",
+  "why": "SBS 공식"
+ },
+ "the-penthouse/mozart-die-zauberflote-act-ii-no": {
+  "match": "scene",
+  "why": "SBS 공식, 모음·긴 영상이라 92초부터(10/6 스토리보드로 확인)"
+ },
+ "the-penthouse/rossini-il-barbiere-di-siviglia-act-i-cavatina": {
+  "match": "scene",
+  "why": "SBS 공식"
+ },
+ "wednesday/verdi-messa-da-requiem-ii-dies-irae": {
+  "match": "scene",
+  "why": "넷플릭스 공식"
+ },
+ "whats-opera-doc/wagner-der-fliegende-hollander-overture": {
+  "match": "scene",
+  "why": "워너 공식, 모음·긴 영상이라 112초부터(10/6 스토리보드로 확인)"
+ },
+ "whats-opera-doc/wagner-die-walkure-act-iii-prelude": {
+  "match": "scene",
+  "why": "워너 음반사(WMG) 공식 영상"
+ },
+ "whats-opera-doc/wagner-rienzi-der-letzte-der-overture": {
+  "match": "scene",
+  "why": "워너 공식, 모음·긴 영상이라 124초부터(10/6 스토리보드로 확인)"
+ },
+ "whats-opera-doc/wagner-tannhauser-act-i-venusberg": {
+  "match": "scene",
+  "why": "워너 공식, 모음·긴 영상이라 66초부터(10/6 스토리보드로 확인)"
+ },
+ "whats-opera-doc/wagner-tannhauser-pilgerchor": {
+  "match": "scene",
+  "why": "워너(부메랑) 공식, 모음·긴 영상이라 40초부터(10/6 스토리보드로 확인)"
+ },
+ "your-lie-in-april/chopin-ballade-no-1-in": {
+  "match": "scene",
+  "why": "국내 방영사 애니플러스 공식, 모음·긴 영상이라 421초부터(10/6 스토리보드로 확인)"
+ },
+ "your-lie-in-april/chopin-etude-in-e-minor": {
+  "match": "scene",
+  "why": "국내 방영사 애니플러스 공식, 모음·긴 영상이라 15초부터(10/6 스토리보드로 확인)"
+ },
+ "your-lie-in-april/kreisler-liebesleid-arr-sergei-rachmaninoff": {
+  "match": "scene",
+  "why": "국내 방영사 애니플러스 공식, 모음·긴 영상이라 15초부터(10/6 스토리보드로 확인)"
+ },
+ "your-lie-in-april/saint-introduction-and-rondo-capriccioso": {
+  "match": "scene",
+  "why": "국내 방영사 애니플러스 공식, 모음·긴 영상이라 10초부터(10/6 스토리보드로 확인)"
+ }
+}

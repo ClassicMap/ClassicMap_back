@@ -57,6 +57,10 @@ pub struct OfficialClip {
     /// 그 곡이 나오는 장면을 보여 주는 썸네일(default·1·2·3). 확인한 클립에만 있다
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub scene_frame: Option<String>,
+    /// `scene` 이면 그 곡이 나오는 장면을 그대로 담은 권리자 클립이라 곡 줄 안에서 재생한다.
+    /// `related` 는 관련 영상(리뷰·비하인드·모음·확인 못 한 채널)이다. 모르면 빠진다
+    #[serde(rename = "match", default, skip_serializing_if = "Option::is_none")]
+    pub scene_match: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
