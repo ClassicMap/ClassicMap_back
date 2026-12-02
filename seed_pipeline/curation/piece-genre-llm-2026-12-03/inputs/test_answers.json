@@ -1,0 +1,1002 @@
+{
+"31933": {
+"genre": "stage",
+"formKey": "stage_other",
+"rule": "catalog:stage"
+},
+"28412": {
+"genre": "stage",
+"formKey": "stage_other",
+"rule": "catalog:masque"
+},
+"27763": {
+"genre": "stage",
+"formKey": "operetta",
+"rule": "catalog:opera"
+},
+"32099": {
+"genre": "concerto",
+"formKey": "concertante",
+"rule": "catalog:violin_orchestra"
+},
+"511": {
+"genre": "concerto",
+"formKey": "concertante",
+"rule": "catalog:concertante"
+},
+"28291": {
+"genre": "concerto",
+"formKey": "concertante",
+"rule": "catalog:concertante"
+},
+"32495": {
+"genre": "concerto",
+"formKey": "concertante",
+"rule": "catalog:concertante"
+},
+"32400": {
+"genre": "concerto",
+"formKey": "concertante",
+"rule": "catalog:concertante"
+},
+"2162": {
+"genre": "concerto",
+"formKey": "concertante",
+"rule": "catalog:concertante"
+},
+"32094": {
+"genre": "concerto",
+"formKey": "concertante",
+"rule": "catalog:violin_orchestra"
+},
+"27598": {
+"genre": "concerto",
+"formKey": "concertante",
+"rule": "catalog:concert_piece"
+},
+"32080": {
+"genre": "concerto",
+"formKey": "concertante",
+"rule": "catalog:violin_orchestra"
+},
+"32494": {
+"genre": "concerto",
+"formKey": "concertante",
+"rule": "catalog:concertante"
+},
+"31251": {
+"genre": "concerto",
+"formKey": "concertante",
+"rule": "catalog:violin_orchestra"
+},
+"27640": {
+"genre": "concerto",
+"formKey": "concertante",
+"rule": "catalog:concert_piece"
+},
+"27700": {
+"genre": "concerto",
+"formKey": "concertante",
+"rule": "catalog:concertante"
+},
+"32043": {
+"genre": "concerto",
+"formKey": "concertante",
+"rule": "catalog:violin_orchestra"
+},
+"31599": {
+"genre": "concerto",
+"formKey": "concertante",
+"rule": "catalog:concertante"
+},
+"32090": {
+"genre": "concerto",
+"formKey": "concertante",
+"rule": "catalog:violin_orchestra"
+},
+"32097": {
+"genre": "concerto",
+"formKey": "concertante",
+"rule": "catalog:violin_orchestra"
+},
+"32051": {
+"genre": "concerto",
+"formKey": "concertante",
+"rule": "catalog:violin_orchestra"
+},
+"31298": {
+"genre": "concerto",
+"formKey": "concertante",
+"rule": "catalog:violin_orchestra"
+},
+"27981": {
+"genre": "concerto",
+"formKey": "concertante",
+"rule": "catalog:piano_orchestra"
+},
+"31428": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"12004": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"31750": {
+"genre": "orchestral",
+"formKey": "incidental",
+"rule": "catalog:incidental_music"
+},
+"32479": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"31972": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"32480": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"29685": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:band"
+},
+"28624": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"12522": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"27975": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"31905": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"27974": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"32015": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"30977": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"31963": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"31514": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"31668": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"31430": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"31832": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"32781": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"28626": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"31530": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"27977": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"11959": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"31429": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"28321": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"28621": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"31902": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"31904": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"12841": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"32016": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"29671": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"32793": {
+"genre": "orchestral",
+"formKey": "orchestral_other",
+"rule": "catalog:orchestral"
+},
+"675": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:chamber"
+},
+"31365": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:chamber"
+},
+"2306": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:violin_piano"
+},
+"27855": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:cello_piano"
+},
+"32112": {
+"genre": "chamber",
+"formKey": "solo",
+"rule": "catalog:guitar"
+},
+"32129": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:violin_guitar"
+},
+"31936": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:chamber"
+},
+"32109": {
+"genre": "chamber",
+"formKey": "solo",
+"rule": "catalog:guitar"
+},
+"32150": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:chamber"
+},
+"32091": {
+"genre": "chamber",
+"formKey": "solo",
+"rule": "catalog:violin_solo"
+},
+"31253": {
+"genre": "chamber",
+"formKey": "string_quartet",
+"rule": "catalog:string_quartet"
+},
+"2443": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:chamber"
+},
+"27576": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:chamber"
+},
+"32048": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:violin_guitar"
+},
+"31291": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:violin_piano"
+},
+"32050": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:chamber"
+},
+"29678": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:chamber"
+},
+"31349": {
+"genre": "chamber",
+"formKey": "string_ensemble",
+"rule": "catalog:string_trio"
+},
+"32106": {
+"genre": "chamber",
+"formKey": "solo",
+"rule": "catalog:guitar"
+},
+"31929": {
+"genre": "chamber",
+"formKey": "string_quartet",
+"rule": "catalog:string_quartet"
+},
+"626": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:chamber"
+},
+"32111": {
+"genre": "chamber",
+"formKey": "solo",
+"rule": "catalog:guitar"
+},
+"32117": {
+"genre": "chamber",
+"formKey": "solo",
+"rule": "catalog:guitar"
+},
+"1400": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:chamber"
+},
+"31864": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:chamber"
+},
+"32084": {
+"genre": "chamber",
+"formKey": "solo",
+"rule": "catalog:violin_solo"
+},
+"32078": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:violin_guitar"
+},
+"32110": {
+"genre": "chamber",
+"formKey": "solo",
+"rule": "catalog:guitar"
+},
+"32114": {
+"genre": "chamber",
+"formKey": "solo",
+"rule": "catalog:guitar"
+},
+"29666": {
+"genre": "chamber",
+"formKey": "string_ensemble",
+"rule": "catalog:string_ensemble"
+},
+"27853": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:chamber"
+},
+"1299": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:violin_piano"
+},
+"32115": {
+"genre": "chamber",
+"formKey": "solo",
+"rule": "catalog:guitar"
+},
+"32502": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:violin_piano"
+},
+"32054": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:violin_guitar"
+},
+"32076": {
+"genre": "chamber",
+"formKey": "solo",
+"rule": "catalog:guitar"
+},
+"30733": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:violin_piano"
+},
+"2854": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:chamber"
+},
+"27988": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:chamber"
+},
+"32122": {
+"genre": "chamber",
+"formKey": "solo",
+"rule": "catalog:guitar"
+},
+"31928": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:chamber"
+},
+"32060": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:mandolin_guitar"
+},
+"31874": {
+"genre": "chamber",
+"formKey": "wind_chamber",
+"rule": "catalog:wind_ensemble"
+},
+"32120": {
+"genre": "chamber",
+"formKey": "solo",
+"rule": "catalog:guitar"
+},
+"27989": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:chamber"
+},
+"31932": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:chamber"
+},
+"518": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:chamber"
+},
+"987": {
+"genre": "chamber",
+"formKey": "chamber_other",
+"rule": "catalog:cello_piano"
+},
+"27900": {
+"genre": "vocal",
+"formKey": "sacred",
+"rule": "catalog:sacred_choral"
+},
+"29190": {
+"genre": "vocal",
+"formKey": "sacred",
+"rule": "catalog:psalm"
+},
+"12066": {
+"genre": "vocal",
+"formKey": "choral",
+"rule": "catalog:part_song"
+},
+"12435": {
+"genre": "vocal",
+"formKey": "choral",
+"rule": "catalog:part_song"
+},
+"1021": {
+"genre": "vocal",
+"formKey": "sacred",
+"rule": "catalog:sacred_vocal"
+},
+"28331": {
+"genre": "vocal",
+"formKey": "vocal_other",
+"rule": "catalog:vocal_ensemble"
+},
+"11415": {
+"genre": "vocal",
+"formKey": "vocal_other",
+"rule": "catalog:vocal_quartets"
+},
+"11922": {
+"genre": "vocal",
+"formKey": "vocal_other",
+"rule": "catalog:vocal_quartets"
+},
+"28600": {
+"genre": "vocal",
+"formKey": "sacred",
+"rule": "catalog:canticle"
+},
+"13599": {
+"genre": "vocal",
+"formKey": "sacred",
+"rule": "catalog:sacred"
+},
+"29903": {
+"genre": "vocal",
+"formKey": "choral",
+"rule": "catalog:choral"
+},
+"27657": {
+"genre": "vocal",
+"formKey": "oratorio_passion",
+"rule": "catalog:oratorio"
+},
+"29187": {
+"genre": "vocal",
+"formKey": "sacred",
+"rule": "catalog:psalm"
+},
+"27377": {
+"genre": "vocal",
+"formKey": "sacred",
+"rule": "catalog:sacred"
+},
+"27590": {
+"genre": "vocal",
+"formKey": "choral",
+"rule": "catalog:choral_orchestral"
+},
+"29687": {
+"genre": "vocal",
+"formKey": "mass_requiem",
+"rule": "catalog:mass"
+},
+"29193": {
+"genre": "vocal",
+"formKey": "sacred",
+"rule": "catalog:psalm"
+},
+"28438": {
+"genre": "vocal",
+"formKey": "cantata",
+"rule": "catalog:ode"
+},
+"31926": {
+"genre": "vocal",
+"formKey": "sacred",
+"rule": "catalog:sacred_choral"
+},
+"31883": {
+"genre": "vocal",
+"formKey": "sacred",
+"rule": "catalog:sacred_choral"
+},
+"12176": {
+"genre": "vocal",
+"formKey": "song",
+"rule": "catalog:songs"
+},
+"12192": {
+"genre": "vocal",
+"formKey": "choral",
+"rule": "catalog:part_song"
+},
+"29184": {
+"genre": "vocal",
+"formKey": "sacred",
+"rule": "catalog:psalm"
+},
+"31930": {
+"genre": "vocal",
+"formKey": "cantata",
+"rule": "catalog:cantata"
+},
+"30774": {
+"genre": "vocal",
+"formKey": "oratorio_passion",
+"rule": "catalog:oratorio"
+},
+"30824": {
+"genre": "vocal",
+"formKey": "oratorio_passion",
+"rule": "catalog:oratorio"
+},
+"26526": {
+"genre": "vocal",
+"formKey": "sacred",
+"rule": "catalog:sacred"
+},
+"13825": {
+"genre": "vocal",
+"formKey": "choral",
+"rule": "catalog:choral"
+},
+"29693": {
+"genre": "vocal",
+"formKey": "sacred",
+"rule": "catalog:sacred_vocal"
+},
+"9422": {
+"genre": "vocal",
+"formKey": "song",
+"rule": "catalog:songs"
+},
+"13554": {
+"genre": "vocal",
+"formKey": "choral",
+"rule": "catalog:part_song"
+},
+"1157": {
+"genre": "vocal",
+"formKey": "cantata",
+"rule": "catalog:cantata"
+},
+"29916": {
+"genre": "vocal",
+"formKey": "choral",
+"rule": "catalog:choral"
+},
+"27553": {
+"genre": "vocal",
+"formKey": "song",
+"rule": "catalog:songs"
+},
+"27625": {
+"genre": "vocal",
+"formKey": "song",
+"rule": "catalog:songs"
+},
+"11458": {
+"genre": "vocal",
+"formKey": "vocal_other",
+"rule": "catalog:vocal_quartets"
+},
+"31842": {
+"genre": "vocal",
+"formKey": "song",
+"rule": "catalog:songs"
+},
+"11983": {
+"genre": "vocal",
+"formKey": "sacred",
+"rule": "catalog:sacred_choral"
+},
+"13051": {
+"genre": "vocal",
+"formKey": "choral",
+"rule": "catalog:part_song"
+},
+"29915": {
+"genre": "vocal",
+"formKey": "choral",
+"rule": "catalog:choral"
+},
+"27618": {
+"genre": "vocal",
+"formKey": "oratorio_passion",
+"rule": "catalog:oratorio"
+},
+"26885": {
+"genre": "vocal",
+"formKey": "concert_aria",
+"rule": "catalog:aria"
+},
+"31922": {
+"genre": "vocal",
+"formKey": "song",
+"rule": "catalog:song"
+},
+"13559": {
+"genre": "vocal",
+"formKey": "choral",
+"rule": "catalog:part_song"
+},
+"31852": {
+"genre": "vocal",
+"formKey": "song",
+"rule": "catalog:songs"
+},
+"31935": {
+"genre": "vocal",
+"formKey": "song",
+"rule": "catalog:song"
+},
+"26892": {
+"genre": "vocal",
+"formKey": "choral",
+"rule": "catalog:choral"
+},
+"31924": {
+"genre": "vocal",
+"formKey": "sacred",
+"rule": "catalog:sacred_choral"
+},
+"28683": {
+"genre": "piano",
+"formKey": "piano_other",
+"rule": "catalog:keyboard"
+},
+"32785": {
+"genre": "piano",
+"formKey": "piano_other",
+"rule": "catalog:piano"
+},
+"29986": {
+"genre": "piano",
+"formKey": "piano_other",
+"rule": "catalog:piano"
+},
+"2661": {
+"genre": "piano",
+"formKey": "character",
+"rule": "catalog:piano_piece"
+},
+"32795": {
+"genre": "piano",
+"formKey": "piano_other",
+"rule": "catalog:piano"
+},
+"28088": {
+"genre": "piano",
+"formKey": "piano_other",
+"rule": "catalog:piano"
+},
+"31736": {
+"genre": "piano",
+"formKey": "piano_other",
+"rule": "catalog:piano"
+},
+"11727": {
+"genre": "piano",
+"formKey": "character",
+"rule": "catalog:piano_pieces"
+},
+"31590": {
+"genre": "piano",
+"formKey": "piano_other",
+"rule": "catalog:piano"
+},
+"27999": {
+"genre": "piano",
+"formKey": "piano_other",
+"rule": "catalog:piano"
+},
+"31818": {
+"genre": "piano",
+"formKey": "piano_other",
+"rule": "catalog:piano"
+},
+"28713": {
+"genre": "piano",
+"formKey": "piano_other",
+"rule": "catalog:keyboard"
+},
+"31969": {
+"genre": "piano",
+"formKey": "piano_other",
+"rule": "catalog:piano"
+},
+"28701": {
+"genre": "piano",
+"formKey": "piano_other",
+"rule": "catalog:keyboard"
+},
+"30737": {
+"genre": "piano",
+"formKey": "character",
+"rule": "catalog:piano_pieces"
+},
+"31320": {
+"genre": "piano",
+"formKey": "character",
+"rule": "catalog:piano_piece"
+},
+"31678": {
+"genre": "piano",
+"formKey": "piano_other",
+"rule": "catalog:piano"
+},
+"7588": {
+"genre": "piano",
+"formKey": "character",
+"rule": "catalog:piano_pieces"
+},
+"28240": {
+"genre": "piano",
+"formKey": "piano_other",
+"rule": "catalog:piano"
+},
+"13215": {
+"genre": "piano",
+"formKey": "character",
+"rule": "catalog:piano_pieces"
+},
+"31126": {
+"genre": "piano",
+"formKey": "piano_other",
+"rule": "catalog:piano"
+},
+"31657": {
+"genre": "piano",
+"formKey": "piano_other",
+"rule": "catalog:piano"
+},
+"31684": {
+"genre": "piano",
+"formKey": "piano_other",
+"rule": "catalog:piano"
+},
+"31207": {
+"genre": "piano",
+"formKey": "character",
+"rule": "catalog:piano_pieces"
+},
+"11444": {
+"genre": "piano",
+"formKey": "character",
+"rule": "catalog:piano_pieces"
+},
+"32426": {
+"genre": "piano",
+"formKey": "piano_other",
+"rule": "catalog:piano"
+},
+"27519": {
+"genre": "piano",
+"formKey": "character",
+"rule": "catalog:piano_pieces"
+},
+"30739": {
+"genre": "piano",
+"formKey": "character",
+"rule": "catalog:piano_pieces"
+},
+"28694": {
+"genre": "piano",
+"formKey": "piano_other",
+"rule": "catalog:keyboard"
+},
+"31125": {
+"genre": "piano",
+"formKey": "piano_other",
+"rule": "catalog:piano"
+},
+"28014": {
+"genre": "piano",
+"formKey": "character",
+"rule": "catalog:album_leaf"
+},
+"32401": {
+"genre": "piano",
+"formKey": "character",
+"rule": "catalog:piano_pieces"
+},
+"28667": {
+"genre": "piano",
+"formKey": "piano_other",
+"rule": "catalog:keyboard"
+},
+"13785": {
+"genre": "piano",
+"formKey": "piano_other",
+"rule": "catalog:piano"
+},
+"32408": {
+"genre": "piano",
+"formKey": "character",
+"rule": "catalog:piano_pieces"
+},
+"31635": {
+"genre": "piano",
+"formKey": "piano_other",
+"rule": "catalog:piano"
+},
+"31051": {
+"genre": "piano",
+"formKey": "character",
+"rule": "catalog:piano_pieces"
+},
+"31702": {
+"genre": "piano",
+"formKey": "piano_other",
+"rule": "catalog:piano"
+},
+"30740": {
+"genre": "piano",
+"formKey": "character",
+"rule": "catalog:piano_pieces"
+},
+"8226": {
+"genre": "piano",
+"formKey": "character",
+"rule": "catalog:piano_pieces"
+},
+"32404": {
+"genre": "piano",
+"formKey": "four_hands",
+"rule": "catalog:piano_four_hands"
+},
+"11845": {
+"genre": "piano",
+"formKey": "character",
+"rule": "catalog:piano_pieces"
+},
+"1527": {
+"genre": "piano",
+"formKey": "four_hands",
+"rule": "catalog:two_pianos"
+},
+"27765": {
+"genre": "piano",
+"formKey": "four_hands",
+"rule": "catalog:piano_duet"
+},
+"31058": {
+"genre": "piano",
+"formKey": "character",
+"rule": "catalog:piano_piece"
+},
+"1623": {
+"genre": "piano",
+"formKey": "piano_other",
+"rule": "catalog:piano"
+},
+"31340": {
+"genre": "piano",
+"formKey": "character",
+"rule": "catalog:piano_piece"
+},
+"2039": {
+"genre": "piano",
+"formKey": "organ",
+"rule": "catalog:organ"
+}
+}
