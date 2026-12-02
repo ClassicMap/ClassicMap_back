@@ -35,8 +35,9 @@ spec:
       restartPolicy: Never
       containers:
         - name: measure
-          # 클리퍼 Deployment 와 같은 태그. 바꾸면 analyzer_version 도 올린다(ffmpeg 이 바뀔 수 있다)
-          image: ghcr.io/classicmap/classicmap-clipper:ytdlp-20261002-audiocheck
+          # 클리퍼 Deployment 와 같은 이미지. 2026-12 부터 front 의 build-clipper-image workflow 가 매달 굽는다.
+          # 태그를 바꿀 때 ffmpeg 판이 바뀌었으면 analyzer_version 을 올릴지 본다(ytdlp-20261202 는 ffmpeg 8.0.1 로 전과 같다)
+          image: ghcr.io/classicmap/classicmap-video-clipper:ytdlp-20261202
           imagePullPolicy: IfNotPresent
           command:
             - python3
