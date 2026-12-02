@@ -43,6 +43,8 @@ CONTROL_STAGE = [2821, 2064, 2382, 8305, 9323, 8278, 18729]
 CANON = re.compile(
     r"canon|kanon|카논|돌림노래|\bround\b|음악적 농담|음악적 인사|musical joke|musikalischer", re.I
 )
+# 기악 카논을 '기타'로 남긴 까닭(편성 자유·불명) — 12/3 규칙으로 실내악 제안
+CANON_INSTRUMENTAL_KEEP = {"편성 자유", "편성 불명(가사 없는 2성 카논, 악기 미지정)"}
 LEAK = re.compile(
     r"piano|klavier|clavier|violin|violon|viola|cello|violoncel|orchest|organ|orgue|orgel|guitar|"
     r"guitare|gitarre|harp|flute|flûte|oboe|clarinet|horn|trumpet|voice|voix|stimme|choir|chorus|"
@@ -279,8 +281,18 @@ def cmd_collect(args: argparse.Namespace) -> None:
         route = "apply" if conf == "high" else ("keep" if conf == "unknown" else "review")
         flags = []
         title = d["title"] + " " + (d.get("titleEn") or "")
-        if g and (CANON.search(title) or (g == "vocal" and CANON.search(o.get("evidence") or ""))):
-            flags.append("canon")  # 성악 카논·음악적 농담은 정책 미정이라 확인표로
+        is_canon = CANON.search(title) or (g == "vocal" and CANON.search(o.get("evidence") or ""))
+        if is_canon and (g or o.get("keep") in CANON_INSTRUMENTAL_KEEP):
+            # 12/3 사용자 결정: 카논·음악적 농담은 가사가 있으면 성악, 기악곡이면 실내악.
+            # 편성이 피아노 독주·관현악으로 정해진 곡은 그 갈래를 두되 확인표에서 보이게 한다.
+            if not g:
+                o = {**o, "genre": "chamber", "formKey": "chamber_other",
+                     "evidence": f"카논 규칙(기악곡 → 실내악). {o.get('evidence') or ''}".strip()}
+                g, conf, route = "chamber", "medium", "review"
+            elif g != "vocal" and g not in ("piano", "orchestral"):
+                o = {**o, "genre": "chamber", "formKey": "chamber_other"}
+                g = "chamber"
+            flags.append("canon_rule")
         if g and d["id"] in reject:
             flags.append("rejected1117")  # 11/17 에 사람이 보고 비워 둔 곡
         if flags and route == "apply":
@@ -321,7 +333,7 @@ def cmd_migration(args: argparse.Namespace) -> None:
         for r in res:
             if r["route"] != "review":
                 continue
-            if r["flags"] and r["id"] not in dec:
+            if "rejected1117" in r["flags"] and r["id"] not in dec:
                 continue
             v = dec.get(r["id"], {"verdict": "ok"})
             if v["verdict"] == "ok":
@@ -372,6 +384,7 @@ def main() -> None:
     p.add_argument("dir")
     p.add_argument("out")
     p.add_argument("--all-review", action="store_true", help="모든 줄을 확인표로(피아졸라처럼 값을 바꾸는 줄)")
+    p.add_argument("--policy-review", action="store_true", help=argparse.SUPPRESS)
     p.add_argument("--dump-current", help="pieces.tsv: 지금 갈래를 결과에 남긴다(값을 바꾸는 줄)")
     p.set_defaults(fn=cmd_collect)
     p = sub.add_parser("migration")
