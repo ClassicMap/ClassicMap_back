@@ -1,0 +1,84 @@
+# 이미 공개된 연주의 클립을 바꿔 등록하고 발행한다(구간 끝을 고쳐 다시 자른 클립 등).
+# 새 배치는 seed-publish-job.yaml 을 쓴다. 이것은 번들의 줄만 건드린다 — 시드 실행 하나를
+# 통째로 다시 도는 build_clip_bundle 을 쓰면 바뀌지 않은 클립까지 다시 다룬다.
+#
+# 번들(clip-assets.jsonl)은 이미지에 넣지 않고 ConfigMap 으로 넘긴다. 클립은 클리퍼 캐시에
+# 이미 있어야 하고, 번들 값은 그 사이드카(<storageKey>.metadata.json)와 같아야 한다.
+#
+#   RUN=reclip-2026-12-03
+#   kubectl -n homeserver create configmap clip-assets-load-$RUN \
+#     --from-file=clip-assets.jsonl=seed_pipeline/curation/$RUN/clip-assets.jsonl
+#   # 먼저 dry-run: plannedMutations 가 jobs·assets 삽입 N, retired N 뿐인지 본다
+#   sed "s|__RUN__|$RUN|g; s|__MODE__|dry|g; s|__FLAGS__|--dry-run|g" deploy/clip-assets-load-job.yaml | kubectl apply -f -
+#   kubectl -n homeserver logs -f job/clip-assets-load-$RUN-dry
+#   # 그다음 적재·발행, 끝나면 dry-run 을 한 번 더 돌려 계획 변경 수가 0 인지 본다
+#   sed "s|__RUN__|$RUN|g; s|__MODE__|apply|g; s|__FLAGS__||g" deploy/clip-assets-load-job.yaml | kubectl apply -f -
+#
+# 끝나면 지운다(하루 뒤 스스로 지워지기도 한다).
+#   kubectl -n homeserver delete job clip-assets-load-$RUN-dry clip-assets-load-$RUN-apply
+#   kubectl -n homeserver delete configmap clip-assets-load-$RUN
+#
+# DB 자격증명은 seed-publish-job.yaml 과 같은 방식으로 부품만 받는다.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: clip-assets-load-__RUN__-__MODE__
+  namespace: homeserver
+  labels:
+    app: classicmap-clip-assets
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels:
+        app: classicmap-clip-assets
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: load
+          image: ghcr.io/classicmap/classicmap-back:latest
+          imagePullPolicy: Always
+          command:
+            - /bin/sh
+            - -c
+            - /app/load_clip_assets --bundle /work/clip-assets.jsonl --publish __FLAGS__
+          env:
+            - name: MYSQL_HOST
+              value: classicmap-mysql
+            - name: MYSQL_PORT
+              value: "3306"
+            - name: MYSQL_DATABASE
+              value: classicmap
+            - name: MYSQL_USER
+              value: root
+            - name: MYSQL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: db-credentials
+                  key: CLASSICMAP_MYSQL_ROOT_PASSWORD
+            - name: CLIP_PUBLIC_BASE_URL
+              value: https://kang1027.com/classicmap/clips
+            - name: CLIP_CACHE_DIR
+              value: /var/cache/classicmap-video-clips
+          volumeMounts:
+            - name: clip-cache
+              mountPath: /var/cache/classicmap-video-clips
+              readOnly: true
+            - name: work
+              mountPath: /work
+              readOnly: true
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              memory: 256Mi
+      volumes:
+        - name: clip-cache
+          persistentVolumeClaim:
+            claimName: clipper-cache
+            readOnly: true
+        - name: work
+          configMap:
+            name: clip-assets-load-__RUN__
