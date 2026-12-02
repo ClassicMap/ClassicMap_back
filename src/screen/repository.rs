@@ -10,6 +10,11 @@ use super::model::{
 use crate::{comparison::repository::PUBLIC_COMPARISON_CTE, db::DbPool, search::SearchText};
 
 pub const MAX_PAGE_SIZE: u32 = 50;
+
+/// 화면에 보이는 작품(`t` = screen_titles). 공개된 작품 중 TMDB 포스터를 받은 것만이다.
+/// 포스터가 없는 작품은 데이터는 그대로 두고 목록·검색·상세·곡 목록·비교 화면 띠에서 모두 뺀다
+/// (2026-12-03 사용자 결정). 포스터는 refresh_screen_images 가 매달 다시 받으므로 생기면 다시 보인다
+const VISIBLE_TITLE_SQL: &str = "t.editorial_status = 'PUBLISHED' AND t.poster_path IS NOT NULL";
 const DEFAULT_PAGE_SIZE: u32 = 24;
 
 /// 작품 대표 그림 클립. 작품에 정한 예고편이 먼저, 없으면 스포일러가 아닌 큐의 공식 클립
@@ -38,7 +43,7 @@ fn cover_columns_sql() -> String {
     )
 }
 
-/// 공개된 작품이면서 공개된 큐가 하나 이상 있는 작품만 보인다
+/// 보이는 작품(공개·포스터 있음)이면서 공개된 큐가 하나 이상 있는 작품만 보인다
 fn summary_select() -> String {
     let title_en = TITLE_EN_SQL;
     let cover_columns = cover_columns_sql();
@@ -53,7 +58,7 @@ fn summary_select() -> String {
             {cover_columns},
             {cover_channel} AS cover_channel
      FROM screen_titles t
-     WHERE t.editorial_status = 'PUBLISHED'
+     WHERE {VISIBLE_TITLE_SQL}
        AND EXISTS (SELECT 1 FROM screen_music_cues cue
                    WHERE cue.screen_title_id = t.id AND cue.editorial_status = 'PUBLISHED')"
     )
@@ -281,7 +286,7 @@ impl ScreenRepository {
                     c.piece_id, c.work_title, cue_piece.title_en AS work_title_en,
                     t.id AS title_id, t.title_ko, {TITLE_EN_SQL} AS title_en, t.kind, t.release_year
              FROM screen_music_cues c
-             JOIN screen_titles t ON t.id = c.screen_title_id AND t.editorial_status = 'PUBLISHED'
+             JOIN screen_titles t ON t.id = c.screen_title_id AND {VISIBLE_TITLE_SQL}
              LEFT JOIN composers cue_composer ON cue_composer.id = c.composer_id
              LEFT JOIN pieces cue_piece ON cue_piece.id = c.piece_id
              WHERE c.editorial_status = 'PUBLISHED'
@@ -480,7 +485,7 @@ impl ScreenRepository {
                     c.usage_kind AS `usage`,
                     {cover_columns}
              FROM screen_music_cues c
-             JOIN screen_titles t ON t.id = c.screen_title_id AND t.editorial_status = 'PUBLISHED'
+             JOIN screen_titles t ON t.id = c.screen_title_id AND {VISIBLE_TITLE_SQL}
              WHERE c.piece_id = ? AND c.editorial_status = 'PUBLISHED'
              ORDER BY t.display_order ASC, c.display_order ASC, c.id ASC"
         );
@@ -512,7 +517,7 @@ impl ScreenRepository {
                         ) AS title_rank
                  FROM screen_music_cues c
                  JOIN screen_titles t
-                   ON t.id = c.screen_title_id AND t.editorial_status = 'PUBLISHED'
+                   ON t.id = c.screen_title_id AND {VISIBLE_TITLE_SQL}
                  JOIN public_sector ON public_sector.sector_id = c.sector_id
                  JOIN performance_sectors sector
                    ON sector.id = c.sector_id AND sector.piece_id = c.piece_id

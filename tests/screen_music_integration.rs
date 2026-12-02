@@ -93,11 +93,34 @@ async fn screen_music_loads_idempotently_and_is_served() {
         .fetch_one(&pool)
         .await
         .expect("작품 id");
+    // TMDB 포스터를 받기 전에는 어디에도 보이지 않는다(데이터는 남는다)
+    assert!(ScreenRepository::find_title(&pool, title_id)
+        .await
+        .expect("포스터 없는 작품 조회")
+        .is_none());
+    assert!(ScreenRepository::list_works(&pool, None, Some(50))
+        .await
+        .expect("포스터 없는 곡 목록")
+        .items
+        .iter()
+        .all(|work| work.titles.iter().all(|title| title.title_id != title_id)));
+    assert!(ScreenRepository::find_piece_cues(&pool, piece_id)
+        .await
+        .expect("포스터 없는 띠")
+        .is_empty());
+    // refresh_screen_images 가 포스터를 받은 것처럼 적는다
+    sqlx::query("UPDATE screen_titles SET poster_path = '/poster.jpg' WHERE id = ?")
+        .bind(title_id)
+        .execute(&pool)
+        .await
+        .expect("포스터 경로");
+
     let detail = ScreenRepository::find_title(&pool, title_id)
         .await
         .expect("작품 조회")
         .expect("공개 작품");
     assert_eq!(detail.cues.len(), 2);
+    assert_eq!(detail.title.poster_path.as_deref(), Some("/poster.jpg"));
     assert_eq!(detail.cues[0].episode_label.as_deref(), Some("S1E1"));
     assert_eq!(detail.title.cover_video_id.as_deref(), Some("dQw4w9WgXcQ"));
     assert_eq!(detail.title.cover_channel.as_deref(), Some("공식"));
