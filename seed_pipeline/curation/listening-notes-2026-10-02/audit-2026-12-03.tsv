@@ -1,0 +1,789 @@
+lineId	kind	pieceId	sectorKey	group	verdict	reason
+2	pair	63	whole-work	skipped	고침	규칙1: 카사로바는 2:28 뿐 아니라 3:45(비율 0.875)에서도 0.0dB로 다시 최대라, 폰 슈타데(3:10, 0.873)와 '한가운데 vs 끝 가까이' 대비가 서지 않음
+3	performance	63	whole-work	needed	통과	
+4	performance	63	whole-work	needed	통과	들을 곳 1.5초 안쪽 이동만이라 통과로 돌림
+5	performance	63	whole-work	needed	고침	규칙1·3: 가장 여린 곳은 1:44(-39.3dB)인데 2:34에 붙였고, 2:33 골(-38.6)도 최저와 1dB 안쪽이며 2.5초 남짓 끊긴 쉼일 수 있어 '가장 작게 내려놓아요'를 낮춤
+7	pair	66	mv1-allegro	skipped	통과	
+8	performance	66	mv1-allegro	needed	통과	
+9	performance	66	mv1-allegro	needed	고침	규칙1: 센 소리 오래=shareWithin3dB 마리너 0.19 vs 조보트카 0.17, 차이 0.03 안쪽이라 '셋 중 가장' 불가 → 래틀(0.11)과만 견줌. '첫 절정' 0:38은 첫 봉우리(0:10)가 아니라 값 -1.3dB인 '거의 최대'로 바꿈
+10	performance	66	mv1-allegro	needed	통과	
+12	pair	67	mv1-opening	skipped	고침	규칙1: 들을 곳 '거의 최대' 값이 카라얀 0:19 -2.1dB, 무티 1:14 -2.2dB로 -1.5dB 기준 밖 → 카라얀은 첫 봉우리 0:20(-1.7) '첫 절정', 무티는 1:15(-0.6). 본문·제목은 '거의 최대'≈-2dB 기준으로 셋 다 맞아 통과
+13	performance	67	mv1-opening	needed	고침	규칙1·2: 첫 큰 소리(0:18)는 -3.4dB라 '첫 총주에서 거의 최대'가 안 맞고(-1.8은 0:41~42), '둘째 주제에서'는 쓴 사람이 물음으로 남긴 대목 단정 → 잰 위치로 낮춤. 들을 곳 0:36(-3.5dB)도 기준 밖 → 둘째 봉우리 0:42
+14	performance	67	mv1-opening	needed	고침	규칙1·2: '둘째 주제 뒤'는 대목 단정, '끝까지 밀고 가요'는 끝 5초가 셋 중 가장 여리고(-12.2) 1:17~1:20·1:27~1:29에 -15dB 아래로 꺼져 안 맞음 → 잰 위치·최대로 낮춤. 들을 곳 0:19(-2.1dB)도 기준 밖 → 첫 봉우리 0:20
+15	performance	67	mv1-opening	needed	고침	규칙1: 제목 '끝 20초 앞에서야 크게'는 0:32~0:46에 이미 -2.6~-3dB로 크게 올라가 안 맞음(firstWithin3dB 0:32) → 본문대로 '거의 최대'(1:14.5 -1.3dB, 끝 21초 앞)
+17	pair	68	mv4-molto-allegro	skipped	고침	규칙3·1: 카라얀 처음 2초(-44.5dB)는 앞 여분(총주 도착 0:08.5로 다른 둘보다 2초 늦고 템포는 가장 빠름), 총주에 맞춰 견주면 첫 동기 평균 카라얀 -25.3 > 뵘 -27.5 라 '셋 중 가장 여리게' 아님. 카라얀 가운데 0:51(0.0)과 끝 1:42(-0.1), 번스타인 끝 1:56(0.0)과 1:38(-0.5)·0:23(-0.8)이 1dB 안쪽이라 '가장 크게' 대비도 못 함. 센 소리 길이는 0.62 vs 0.57
+18	performance	68	mv4-molto-allegro	needed	통과	들을 곳 1.5초 안쪽 이동만이라 통과로 돌림
+19	performance	68	mv4-molto-allegro	needed	고침	규칙3·1: '셋 중 가장 여리게'는 처음 2초 앞 여분(-44.5dB) 덕, 총주에 맞춰 견주면 뵘(-27.5)이 카라얀(-25.3)보다 여림. 번스타인(-20.8)보다만 여림. 가운데 0:51(0.0)과 끝 1:42(-0.1)이 거의 같아 '가장 큰 소리를 가운데에' 대비 틀림. 가장 여린 곳 0:02 는 여분 경계라 quietest 0:03 으로 옮김
+20	performance	68	mv4-molto-allegro	needed	통과	
+22	pair	70	der-holle-rache	skipped	고침	규칙1: 들을 곳 '가장 여린 곳'이 미클로샤 1:43(-9.8dB)·그루베로바 1:47(-4.6dB)로 여린 곳이 아님. 그루베로바도 2:05 에 -15.6dB 까지 내려와 깊이가 아니라 길이(-12dB 아래 7초 vs 13초)만 달라 '조금만'→'짧게만'. 편성(목소리/관현악) 모름이라 제목 의도 동사 낮춤(규칙2)
+23	performance	70	der-holle-rache	needed	고침	규칙1·2: 들을 곳 '가장 여린 곳' 1:43 값 -9.8dB 로 여린 곳 아님(quietest 1:04), 골짜기 시작 1:45.5(앞5초 -9.4 뒤5초 -12.4) '여려지기 시작'으로. 목소리가 여려진 건지 관현악만 남은 건지 모름(evidence needed)이라 '가라앉혔다가'를 '여려졌다가'로. 길이 주장은 -10dB 아래 27.5초 vs 7.5·6.5초로 맞음
+24	performance	70	der-holle-rache	needed	고침	규칙1: '세 번'은 10등분 평균에서만 보이고 봉우리는 8개(-4dB 안), '셋 중 가장 자주'는 shareWithin3dB 0.090 vs 조수미 0.062 로 0.03 안쪽. 미클로샤(0.026, 최대 3dB 안 진입 1번 vs 8번)와만 견줌
+25	performance	70	der-holle-rache	needed	통과	rangeDb 7.2 vs 8.2 로 차이 1.0dB, 1dB 안쪽이 아니라 통과. -12dB 아래 가장 긴 구간 3초(다른 둘 7·13초)
+27	pair	71	lacrimosa	skipped	고침	규칙1: '아주 여리게 시작해 6초 만에 최대'는 시작부터 6초로 읽히나 최대는 0:42.5. 6초는 커지기 시작(0:36)부터라 그 말을 넣음
+28	performance	71	lacrimosa	skipped	통과	
+29	performance	71	lacrimosa	skipped	통과	
+30	performance	71	lacrimosa	skipped	통과	
+32	pair	72	mv2-romanze	skipped	통과	
+33	performance	72	mv2-romanze	skipped	통과	startRelDb 는 리시에츠키(-20.6)가 더 여리지만 '앞쪽 노래'는 첫 5초가 아니라 앞 넷째 tenths 로 봄: 부니아티슈빌리 -17.3~-19.5, 리시에츠키 -11.8~-15.9, 조성진 -10.9~-13.6 이라 셋 중 가장 여림. rangeDb 18.6 도 가장 넓음
+34	performance	72	mv2-romanze	skipped	통과	
+35	performance	72	mv2-romanze	skipped	고침	규칙1: 차이를 다른 둘보다 덜 벌린다는 말은 리시에츠키와 rangeDb 0.4dB 차(조성진 14.7, 리시에츠키 15.1)라 설 수 없음, 부니아티슈빌리(18.6)로만 견줌. 들을 곳 거의 최대 1:22 값 -2.0dB 라 -1.5 아래, 봉우리 1:23(-1.1dB)로 옮김
+37	pair	73	mv3-alla-turca	skipped	통과	
+38	performance	73	mv3-alla-turca	skipped	통과	
+39	performance	73	mv3-alla-turca	skipped	통과	들을 곳 1.5초 안쪽 이동만이라 통과로 돌림
+40	performance	73	mv3-alla-turca	skipped	고침	규칙1: 첫 센 대목(0:48, 0.0dB)이 가장 크다는 말은 뒤 봉우리(2:38·2:48 -0.2dB, 3:16 -0.5dB)와 1dB 안쪽이고, 5초 평균도 0:45~0:50 -0.4 와 2:45~2:50 -0.4 로 같아 설 수 없음. '가장 크게'만 '벌써 거의 최대로'로 낮춤
+42	pair	74	mv2-adagio	skipped	통과	
+43	performance	74	mv2-adagio	skipped	고침	규칙1: '혼자' 뒤쪽에서 가장 크다는 말은 설 수 없음. 프뢰스트도 뒤쪽 봉우리(1:46 -0.4dB)가 앞쪽 절정(0:41 0.0dB)과 1dB 안쪽이고 5초 평균은 뒤쪽이 더 큼(-0.9 vs -3.0). 오텐자머 자신은 봉우리 차가 0.7dB 지만 5초 평균이 뒤쪽 -1.3 vs 앞쪽 -3.9 라 '뒤쪽에서 가장 크게'는 남기고 '혼자'만 뺌
+44	performance	74	mv2-adagio	skipped	통과	
+45	performance	74	mv2-adagio	skipped	고침	규칙1: '마이어보다 6초 일찍 거의 최대'가 틀림. -1.5dB 기준으로 둘 다 0:40에 처음 닿음(6초 차는 -2dB 기준에서만 나옴). 또 앞쪽 봉우리가 0:41·0:52(-0.3dB, 사이 5초 평균 -8.1)로 둘이라 1:47 은 세 번째 → 제목 '두 번'과 들을 곳 '두 번째 절정'을 고침
+47	pair	75	mv1-fate	skipped	통과	
+48	performance	75	mv1-fate	needed	통과	
+49	performance	75	mv1-fate	needed	통과	
+50	performance	75	mv1-fate	needed	통과	들을 곳 1.5초 안쪽 이동만이라 통과로 돌림
+52	pair	75	mv4-triumph	skipped	통과	
+53	performance	75	mv4-triumph	needed	고침	규칙 3: 정명훈 클립만 앞 8초가 다른 둘에 없는 부분(alignment 클라이버·틸레만이 기준 0~7.5초를 12ms에 묶음), '혼자 여린 소리에서 출발·8초 만에'는 클립 시작점 차이. 둘째 문장은 0:08 뒤만 세도 0.115 < 0.19/0.38 로 섬
+54	performance	75	mv4-triumph	needed	고침	규칙 1: 0:50 은 봉우리 목록에서 세 번째(0:02, 0:26 -5.0dB, 0:50 -1.7dB)라 '두 번째 절정'을 '세 번째 절정'으로
+55	performance	75	mv4-triumph	needed	고침	규칙 3: 정명훈 1분 4초는 앞 여분 약 8초 포함(같은 음악 기준 약 56초), '다른 둘보다 6초 짧아요'는 클라이버(64초, 여분 없음)에게만 맞음
+57	pair	76	mv4-opening	skipped	숨김	규칙 1: 핵심 대비가 1dB 안쪽(아바도 첫 팡파르 -0.8 vs 둘째 0.0, 샤이 첫 0.0 vs 둘째 -0.2)이라 '두 번째가 큰 아바도, 첫째가 큰 샤이'가 서지 않음, 남는 건 16초 길이뿐
+58	performance	76	mv4-opening	skipped	고침	규칙 1: 두 번째 팡파르가 첫 팡파르보다 0.8dB 클 뿐(-0.8 vs 0.0)이라 '더 크게'라 할 수 없음. 끝 세기(end5s -31.4 < -25.8/-24.5, 세 클립 끝 같은 지점)는 섬
+59	performance	76	mv4-opening	skipped	고침	규칙 1: 첫 팡파르 0.0 vs 두 번째 -0.2dB 로 1dB 안쪽이라 '첫 팡파르를 가장 크게'·'첫 팡파르에 힘'이 서지 않음. 길이(105초 vs 121·130초)는 섬
+60	performance	76	mv4-opening	skipped	통과	
+62	pair	77	mv2-marcia-funebre	skipped	통과	
+63	performance	77	mv2-marcia-funebre	skipped	통과	
+64	performance	77	mv2-marcia-funebre	skipped	통과	
+65	performance	77	mv2-marcia-funebre	skipped	통과	
+67	pair	78	mv1-adagio	skipped	통과	
+68	performance	78	mv1-adagio	needed	통과	
+69	performance	78	mv1-adagio	needed	통과	
+70	performance	78	mv1-adagio	needed	통과	
+72	pair	78	mv3-presto	skipped	고침	규칙3: 폴리니 클립은 끝 대목(Adagio·마지막 화음)이 빠진 채 끝남(정렬이 리시차 6:08~6:28 20초를 폴리니 6:26 한 점에 몰아넣음, 끝 6:29~6:36 은 -9→-16 내려가는 중). '여리게 닫는'·'끝도 여리게 둬요'는 클립 끝 탓이라 뺌
+73	performance	78	mv3-presto	needed	고침	규칙3: '끝 10초도 다른 둘보다 한참 여려요'(end5s -14.8)는 폴리니 클립이 Adagio·마지막 화음 전에 끝난 탓(정렬 붕괴·끝 -9→-16 하강). 그 문장만 잰 값(5:55 -34 → 6:11 -2)으로 바꿈. 첫 문장(quietest -34.9 < -32.5 < -28.3)은 그대로
+74	performance	78	mv3-presto	needed	고침	규칙1·2: 가운데 대목 가장 깊은 값은 폴리니(-29.8 @4:05)가 키신(-26.5)보다 3.3dB 낮아 '가장 깊게' 틀림. 키신은 가장 길게 줄임(-10 아래 19초 vs 리시차 7·폴리니 5.5, -20 아래 3.5 vs 2.5·1.5). 제목 '쉼'도 근거 없는 대목 단정이라 함께 바꿈
+75	performance	78	mv3-presto	needed	통과	
+77	pair	79	mv2-adagio	skipped	통과	
+78	performance	79	mv2-adagio	needed	통과	
+79	performance	79	mv2-adagio	needed	통과	
+80	performance	79	mv2-adagio	needed	고침	규칙1: 오르내림 rangeDb 레비트 7.5 vs 아슈케나지 8.4, 차이 0.9dB로 1dB 안쪽이라 '다른 둘보다' 불가 → 윤디 리(8.8)와만 견줌
+82	pair	79	mv3-rondo	skipped	통과	
+83	performance	79	mv3-rondo	needed	통과	
+84	performance	79	mv3-rondo	needed	통과	
+85	performance	79	mv3-rondo	needed	통과	
+87	pair	80	mv1-opening	skipped	통과	
+88	performance	80	mv1-opening	skipped	통과	
+89	performance	80	mv1-opening	skipped	통과	
+90	performance	80	mv1-opening	skipped	통과	
+92	pair	81	mv1-opening	skipped	통과	
+93	performance	81	mv1-opening	skipped	통과	
+94	performance	81	mv1-opening	skipped	통과	
+95	performance	81	mv1-opening	skipped	통과	
+97	pair	82	whole-work	skipped	통과	
+98	performance	82	whole-work	skipped	통과	
+99	performance	82	whole-work	skipped	고침	규칙1: 끝 세기 end5s 리시차 -16.8, 랑랑 -16.3 로 0.5dB 차이라 랑랑보다 한층 여리다 할 수 없음, 오트(-12.4)만 남김 (참고: last10s 는 리시차 -15.4, 랑랑 -12.5 로 2.9dB 차이라 창을 바꾸면 뒤집힘)
+100	performance	82	whole-work	skipped	고침	규칙1: rangeDb 오트 9.9, 리시차 10.6 로 0.7dB 차이라 다른 둘보다 좁다 할 수 없음, 랑랑(11.5)만 남김
+102	pair	83	mv2-andante	skipped	통과	
+103	performance	83	mv2-andante	skipped	통과	
+104	performance	83	mv2-andante	skipped	통과	
+105	performance	83	mv2-andante	skipped	통과	
+107	pair	84	mv2-andante	skipped	통과	
+108	performance	84	mv2-andante	skipped	통과	
+109	performance	84	mv2-andante	skipped	통과	
+110	performance	84	mv2-andante	skipped	고침	규칙1: 큰 오르막(1:00) 앞 작은 오르내림은 세 번이 아니라 네 번(0:08·0:20·0:35·0:48 모두 -9dB 안팎, 사이 골 -13dB 아래)
+112	pair	85	mv4-finale-coda	skipped	통과	
+113	performance	85	mv4-finale-coda	skipped	통과	
+114	performance	85	mv4-finale-coda	skipped	통과	
+115	performance	85	mv4-finale-coda	skipped	통과	
+117	pair	87	und-es-ward-licht	skipped	고침	규칙3: 번스타인 영상 처음 11초는 앞 여분(-37dB에서 0:09 -57dB까지 꺼진 뒤 0:11부터 음악)이라 길이 차 31초·빛 도착 차 25초(2:08 대 2:33)가 부풀려짐, 음악 기준 빛 차이는 15초 안팎. '첫머리를 더 작게'는 음악 시작(0:11~0:16 약 -24) 대 솔티 -19.3 로 유지
+118	performance	87	und-es-ward-licht	skipped	통과	2:02 가장 여린 곳은 2:01.5 -42.6 으로 기준(-45.7+3=-42.7)에 0.1dB 모자라 애매 → 통과
+119	performance	87	und-es-ward-licht	skipped	고침	규칙2: 빛은 2:15 터짐(구간 안내), 그 직전 -35dB 안팎이고 거의 최대는 2:18·절정 2:29 라 '빛보다 10초쯤 먼저 거의 최대'는 틀림. 둘째 문장(end5s -11.9 대 -15.1·-15.5)은 유지
+120	performance	87	und-es-ward-licht	skipped	고침	규칙3: 0:00~0:11 고요는 영상 앞 여분인데 '첫머리를 가장 작게'·가장 여린 곳 0:08(-50.6)·'솔티보다 30초 넘게'의 근거로 씀. 여분 빼면 첫머리는 카라얀(-30.1)이 더 여리고 길이 차는 20초 안팎. 음악 안 가장 여린 곳은 0:30.5(-50.7)
+122	pair	88	mv3-finale	skipped	통과	
+123	performance	88	mv3-finale	skipped	통과	
+124	performance	88	mv3-finale	skipped	고침	규칙1: '혼자 한가운데에서 가장 크게'가 아님. 마샐리스도 1:36 봉우리가 -0.1dB로 자기 최대와 거의 같음 → '혼자'만 뺌
+125	performance	88	mv3-finale	skipped	통과	
+127	pair	103	whole-work	skipped	통과	
+128	performance	103	whole-work	skipped	통과	
+129	performance	103	whole-work	skipped	통과	
+130	performance	103	whole-work	skipped	고침	규칙1: '세 번 오르내림'이 곡선과 어긋남. -3dB 위 봉우리가 0:07(-1.5)·0:18(-1.0)·0:32(0.0)·0:52(-0.9) 넷이고 사이마다 -5~-8dB로 내려감 → '네 번'
+132	pair	106	no1-magnificat	skipped	통과	
+133	performance	106	no1-magnificat	skipped	통과	
+134	performance	106	no1-magnificat	skipped	통과	
+135	performance	106	no1-magnificat	skipped	고침	규칙1: 세기 차이(rangeDb) 윌런스 6.4·슈나이더 7.3로 0.9dB 차라 '슈나이더보다 작다'고 할 수 없음 → 라데만(8.5) 하나로 좁힘
+137	pair	107	mv1-allegro	skipped	통과	
+138	performance	107	mv1-allegro	skipped	통과	
+139	performance	107	mv1-allegro	skipped	통과	
+140	performance	107	mv1-allegro	skipped	통과	
+142	pair	109	mv1-allegro	skipped	통과	
+143	performance	109	mv1-allegro	skipped	통과	0:48 '커지기 시작'은 앞5초평균(−6.2, 0:45 −3.8 봉우리 포함)이 뒤(−8.1)보다 커 기계 검사에 걸리나, 0:48이 가장 여린 곳(−11.4)이고 바로 오름. 꾸준한 오름은 0:53부터라 5초 차이(넘지 않음) → 통과
+144	performance	109	mv1-allegro	skipped	고침	규칙1: 1:14는 −3dB 위 봉우리(0:08 0.0, 0:48 −2.0, 1:15 −1.2) 중 세 번째라 '두 번째 절정'이 아님. 값 −1.8dB라 '거의 최대'로 바꿈. 본문·제목·142의 '두 번 그만큼'은 0:48 −2.0이 '그만큼' 경계라 애매해 둠
+145	performance	109	mv1-allegro	skipped	통과	
+147	pair	110	mv1-allegro	skipped	통과	
+148	performance	110	mv1-allegro	skipped	통과	
+149	performance	110	mv1-allegro	skipped	통과	
+150	performance	110	mv1-allegro	skipped	통과	
+152	pair	116	der-lindenbaum	skipped	고침	규칙1: 괴르네도 바람 대목 뒤 3:44~3:48 에 -14→-4.7dB 로 다시 커져 '끝까지 조금씩 내려놓아요'가 틀림(다른 점은 피셔디스카우 -2.3 보다 덜 오른 것). 괴르네 들을 곳 3:46(-4.8dB)은 -3dB 아래 봉우리라 '마지막 절정'이 아님 → 오르기 직전 3:44 '다시 커지기 시작'
+153	performance	116	der-lindenbaum	skipped	통과	
+154	performance	116	der-lindenbaum	skipped	고침	규칙1: lengthSec 317 대 282·273 으로 괴르네와 차이가 꼭 35초라 '35초 넘게'가 아님 → 둘 다 넘는 '30초 넘게'
+155	performance	116	der-lindenbaum	skipped	고침	규칙1: 바람 대목 뒤 3:44~3:48 에 -14→-4.7dB 로 15dB 가까이 다시 커져 '피셔디스카우와 반대로 작게'·'끝까지 조금씩 내려놓아요'가 틀림. 서는 건 뒤쪽 봉우리가 -4.7dB 로 피셔디스카우 -2.3·게르하허 -2.0 보다 낮다는 것(제목은 이 값으로 통과)
+157	pair	117	whole	skipped	통과	
+158	performance	117	whole	skipped	통과	
+159	performance	117	whole	skipped	통과	
+160	performance	117	whole	skipped	고침	규칙1: shareWithin3dB 괴르네 0.062 대 피셔디스카우 0.076·터펠 0.087 로 둘 다 0.03 안쪽이라 '센 소리를 버티는 시간도 가장 짧아요'가 서지 않음(가장 긴 한 번은 괴르네 12초로 오히려 가장 김) → 그 구절만 뺌. 첫 소리(-13.4 대 -11.2·-9.7)는 섬
+162	pair	118	mv4-tema-con-variazioni	skipped	통과	
+163	performance	118	mv4-tema-con-variazioni	skipped	통과	
+164	performance	118	mv4-tema-con-variazioni	skipped	통과	
+165	performance	118	mv4-tema-con-variazioni	skipped	통과	
+167	pair	119	mv1-allegro-moderato	skipped	통과	
+168	performance	119	mv1-allegro-moderato	skipped	통과	
+169	performance	119	mv1-allegro-moderato	skipped	통과	
+170	performance	119	mv1-allegro-moderato	skipped	통과	
+172	pair	120	mv2-andante-con-moto	skipped	통과	
+173	performance	120	mv2-andante-con-moto	skipped	통과	
+174	performance	120	mv2-andante-con-moto	skipped	통과	
+175	performance	120	mv2-andante-con-moto	skipped	통과	
+177	pair	121	no3-g-flat	skipped	통과	
+178	performance	121	no3-g-flat	skipped	통과	
+179	performance	121	no3-g-flat	skipped	통과	
+180	performance	121	no3-g-flat	skipped	통과	
+182	pair	122	mv1-opening	skipped	통과	
+183	performance	122	mv1-opening	skipped	통과	peakAt 1:10·peakRatio 0.574로 무터(0.485)·벨(0.411)보다 늦음. firstWithin1dB 는 반대라 애매 → 통과
+184	performance	122	mv1-opening	skipped	통과	
+185	performance	122	mv1-opening	skipped	통과	
+187	pair	123	hochzeitsmarsch	skipped	통과	
+188	performance	123	hochzeitsmarsch	skipped	통과	
+189	performance	123	hochzeitsmarsch	skipped	고침	규칙1: 가운데 여린 대목 평균 뒤투아 -14.6 vs 오자와 -14.0(최저 -19.2 vs -18.8)로 1dB 안쪽이라 '다른 둘보다' 불가, 프레빈(-13.1)과만 1dB 넘게 차이
+190	performance	123	hochzeitsmarsch	skipped	고침	규칙2·1: '마지막 화음'은 source·alignment 근거 없는 대목 단정이고, '혼자'도 프레빈 5:06(-0.2dB)·뒤투아 4:43(0.0dB)도 끝 가까이 최대라 서지 않음 → 잰 시각(peakAt 4:58, 길이 5:04)으로 낮춤
+192	pair	124	mv1-allegro-vivace	skipped	통과	'끝도 거의 최대'는 end5s -5.3 이지만 끝 5초 앞 1:50 에 -0.8dB 까지 올라 애매 → 통과
+193	performance	124	mv1-allegro-vivace	skipped	통과	
+194	performance	124	mv1-allegro-vivace	skipped	통과	
+195	performance	124	mv1-allegro-vivace	skipped	통과	
+197	pair	126	whole-work	skipped	통과	
+198	performance	126	whole-work	skipped	통과	통과: '혼자 끝에 최대'는 서 있음. (끝−가운데) 차가 가디너 +1.1dB(9:26 0.0 vs 3:08 -1.1), 마주어 -0.5dB(9:08 vs 6:04), 번스타인 -1.1dB → 가디너와 1dB 넘게 갈림(205 와 같은 잣대)
+199	performance	126	whole-work	skipped	통과	
+200	performance	126	whole-work	skipped	통과	
+202	pair	128	whole-work	skipped	통과	
+203	performance	128	whole-work	skipped	통과	
+204	performance	128	whole-work	skipped	통과	
+205	performance	128	whole-work	skipped	고침	규칙1: '혼자'가 잰 값으로 서지 않음. (첫 대목−돌아온 대목) 차가 랑랑 +0.3dB(1:00 vs 4:44 -0.3), 트리포노프 -0.3dB(1:32 vs 4:48) → 1dB 안쪽이라 '혼자'만 뺌. 들을 곳 '두 번째 절정' 4:16 은 −3dB 위 봉우리로 세면 셋째지만 0:33·1:00 을 한 대목 봉우리로 보면 둘째라 애매 → 그대로 둠
+207	pair	129	coda	skipped	통과	통과: 루빈스타인 시작 경계는 정렬 앞부분이 0 에 몰리지 않고 정상으로 나아가 앞 여분 아님, sectorGuide 도 '처음부터 크게 들어가는지'를 받침. 조성진 두 번 가라앉힘은 곡선(1:08~1:14, 1:22~1:30)이 받치고 가라앉히다는 유지 동사
+208	performance	129	coda	needed	통과	firstWithin1dB 는 호로비츠(1:22)가 늦지만 0:46 봉우리 -1.1dB 경계 탓. 본문 기준 -2dB 로는 키신 48초, 나머지 2~18초라 '다른 넷보다 늦게'가 맞음
+209	performance	129	coda	needed	통과	통과: share 0.58 로 가장 길고, 가장 여린 곳 -38.9dB 는 조성진 -35.6 보다 3dB 넘게 깊음. silences 비어 있어 고요 근거 아님, 가라앉히다는 유지 동사
+210	performance	129	coda	needed	고침	규칙3: '끝 10초를 가장 크게'는 클립 끝 탓. 호로비츠만 마지막 화음 울림 없이 -1.2dB 평탄하게 끊기고 다른 넷은 끝에서 8~21dB 내려감 → 잰 값으로 서는 두 번의 짧은 내려감(1:02~1:05.5, 1:12.5~1:16 각 4초쯤, 0.5초 곡선 확인)으로 바꿈
+211	performance	129	coda	needed	고침	규칙1: 끝 세기 '가장 여리게'가 아님. end5s 키신 -16.1 < 조성진 -15.7(0.4dB 차) → '가장'만 뺌
+212	performance	129	coda	needed	통과	통과: 첫 5초 -1.9dB, 정렬 앞부분 정상 진행이라 시작 경계 여분 아님. 가장 여린 곳 -17.3dB 로 짐머만·조성진보다 얕음
+214	pair	129	intro-first-theme	skipped	고침	규칙1: 물러서는 곳 1:50 은 평평한 -17dB 구간 한가운데로, 내려가는 자리(1:37.5 -10→-23, 2:03.5 -17.8→-31.6)에서 12초 넘게 떨어짐. 본문 '절정 바로 앞'에 맞는 2:03 으로 옮김
+215	performance	129	intro-first-theme	needed	통과	
+216	performance	129	intro-first-theme	needed	통과	
+217	performance	129	intro-first-theme	needed	고침	규칙1: 여린 대목이 가장 긴 건 키신(tenths 2~5 0:20~1:38 모두 -20dB 아래, 약 80초)이고 조성진은 0:14~1:20 약 66초라 '다섯 중 가장 길어요'·'가장 오래' 뺌. 들을 곳 0:14 는 가장 여린 곳(0:30 -60dB 순간 끊김)이 아니라 앞 -9.5 → 뒤 -29.5 라 '여려지기 시작'으로 이름만 바꿈
+218	performance	129	intro-first-theme	needed	고침	규칙1: 물러서는 곳 1:50 은 평평한 -17dB 구간 한가운데로, 내려가는 자리(1:37.5 -10→-23, 2:03.5 -17.8→-31.6)에서 12초 넘게 떨어짐. 본문 '절정 바로 앞'에 맞는 2:03 으로 옮김. '오르막이 가장 가파름'은 10초 오름폭 28dB 로 호로비츠 23·조성진 23 보다 커서 둠
+219	performance	129	intro-first-theme	needed	통과	
+221	pair	129	second-theme	skipped	통과	
+222	performance	129	second-theme	needed	통과	
+223	performance	129	second-theme	needed	통과	0:56(0.0dB)이 짐머만의 실제 최대이고 1:32(-0.1dB)는 1dB 넘게 낮지 않아 '절정' 자리 틀렸다고 못 봄. 다른 셋 peakRatio 0.91 넘음 → 애매해 통과(228 과 같은 기준)
+224	performance	129	second-theme	needed	통과	
+225	performance	129	second-theme	needed	통과	
+227	pair	129	whole-work	skipped	고침	규칙2: '마지막 화음'은 sectorGuide·source 근거 없음(듣기 물음 '종결 화음인지 박수인지'가 가리킴). 박수는 곡선 모양으로 아님을 확인했으니 위치로만 낮춤
+228	performance	129	whole-work	needed	통과	'셋 중 가장 일찍'은 peakAt 기준 폴리니 5:24(0.64)·아슈케나지 7:58(0.90)·루빈스타인 9:09(1.00)로 섬. firstWithin1dB 는 아슈케나지 5:10 이 더 이르지만 그 봉우리는 -0.8dB 라 애매 → 통과. shareWithin3dB 0.18 대 0.07 로 '가장 오래 버텨'도 섬
+229	performance	129	whole-work	needed	고침	규칙2: '맨 끝 화음'은 근거 없음(듣기 물음이 가리킴). 9:09 는 박수 아님(9:02 짧은 쉼 뒤 7초 오름, 폴리니·아슈케나지 끝 대목과 같은 모양)이고 8:03(-1.5dB)보다 커서 위치로만 낮춤
+230	performance	129	whole-work	needed	통과	'코다'는 sectorGuide 가 곡 끝 코다를 적었고 절정 7:58 이 곡의 0.90 지점이라 둠. 첫 소리 -17.1 대 -9.3·-7.9, rangeDb 24.2 대 20.9 로 견줌 섬. 가장 여린 곳 0:24 는 최저 0:26 에서 2초
+232	pair	132	mv2-romance	skipped	통과	
+233	performance	132	mv2-romance	skipped	통과	
+234	performance	132	mv2-romance	skipped	통과	15초쯤: 츠지이와 15초, 랑랑과 18초 차이. '쯤'이라 애매해 통과
+235	performance	132	mv2-romance	skipped	통과	
+237	pair	133	whole-work	skipped	통과	
+238	performance	133	whole-work	skipped	통과	
+239	performance	133	whole-work	skipped	통과	
+240	performance	133	whole-work	skipped	고침	규칙1: 가장 일찍 거의 최대에 닿는 건 키신이 아님(−2dB 안 처음 닿음 루빈스타인 0:11 < 키신 0:22, −3dB 안 루빈스타인 0:06 < 키신 0:18) → 잰 시각으로 바꿈
+242	pair	134	im-wunderschoenen-monat-mai	skipped	통과	괴르네 0:34 첫 절 꼭대기 −3.8dB, 문턱보다 0.8dB 아래라 애매해 통과
+243	performance	134	im-wunderschoenen-monat-mai	skipped	통과	
+244	performance	134	im-wunderschoenen-monat-mai	skipped	통과	괴르네 0:34 첫 절 꼭대기 −3.8dB, 문턱보다 0.8dB 아래라 애매해 통과
+245	performance	134	im-wunderschoenen-monat-mai	skipped	고침	규칙3: 끝 세기 차이(end5s 피셔디스카우 −24.7 > 게르하허 −30.5·괴르네 −32.9)는 클립이 사그라짐 도중 잘린 탓(1:19~1:23 셋 다 −17~−20, 피셔디스카우만 −28.1에서 끝남) → 잰 값으로 바꿈(−2dB 안 처음 닿음 0:34)
+247	pair	136	mv1-allegro-affettuoso	skipped	통과	
+248	performance	136	mv1-allegro-affettuoso	skipped	고침	규칙1: '셋 중 혼자 뒤쪽에서야 거의 최대'는 틀림. 키신도 0:06 봉우리가 -1.5dB로 처음부터 거의 최대에 닿고, 폴리니도 firstWithin1dB 1:30으로 키신(1:35)과 같이 늦음
+249	performance	136	mv1-allegro-affettuoso	skipped	통과	
+250	performance	136	mv1-allegro-affettuoso	skipped	통과	
+252	pair	137	mv1-lebhaft	skipped	통과	
+253	performance	137	mv1-lebhaft	skipped	통과	
+254	performance	137	mv1-lebhaft	skipped	통과	
+255	performance	137	mv1-lebhaft	skipped	통과	
+257	pair	138	final-marche	skipped	통과	
+258	performance	138	final-marche	skipped	통과	
+259	performance	138	final-marche	skipped	통과	
+260	performance	138	final-marche	skipped	통과	
+262	pair	139	whole-work	skipped	통과	
+263	performance	139	whole-work	skipped	고침	규칙1: 끝 세기 '다른 둘만큼 여려지지 않아요'는 임윤찬과 0.5dB 차(end5s 랑랑 -26.7, 임윤찬 -27.2)라 안 섬. 키신(-29.4)으로 좁힘
+264	performance	139	whole-work	skipped	고침	규칙1: '끝도 랑랑·키신보다 여리게'는 end5s 임윤찬 -27.2 가 키신 -29.4 보다 크고 랑랑 -26.7 과 0.5dB 차라 틀림. 그 구절만 뺌
+265	performance	139	whole-work	skipped	통과	
+267	pair	140	coda	done	통과	
+268	performance	140	coda	done	통과	
+269	performance	140	coda	done	통과	
+271	pair	140	opening	skipped	고침	규칙2: '악구마다'는 악구 경계 단정이고 근거 없음(listening 물음도 이것). 시시킨 10초 거의 최대는 0:11 -2.6dB 로 기준 안이라 둠
+272	performance	140	opening	needed	고침	규칙1: '셋 중 가장 여리게 시작'은 startRelDb 키신 -14.3, 시시킨 -13.5 로 0.8dB 차라 안 섬. 랑랑(-10.7)으로 좁힘
+273	performance	140	opening	needed	고침	규칙2: '악구마다'는 악구 경계 단정이고 근거 없음(listening 물음). 절정 뒤 가장 많이 내려놓음은 end5s 랑랑 -7.5 < 키신 -5.2, 끝 여분 아님이라 둠
+274	performance	140	opening	needed	통과	
+276	pair	141	whole-work	skipped	통과	
+277	performance	141	whole-work	skipped	통과	
+278	performance	141	whole-work	skipped	통과	
+279	performance	141	whole-work	skipped	통과	
+281	pair	142	opening	skipped	통과	
+282	performance	142	opening	skipped	통과	
+283	performance	142	opening	skipped	고침	규칙1: '무티·마주어보다 먼저 키움'이 틀림. 마주어가 0:12(-9.3dB)에 먼저 키우고 카라얀은 0:30(-9.2dB). 정렬로 같은 자리에서 카라얀이 마주어(-15)·무티(-18)보다 큼
+284	performance	142	opening	skipped	통과	
+286	pair	143	whole-work	skipped	통과	
+287	performance	143	whole-work	skipped	고침	규칙1: 제목 '26초에 최대'가 잰 값과 어긋남. 26초 값 -2.9dB(0:27.5 -2.3dB)로 거의 최대일 뿐, 최대는 2:22·firstWithin1dB 1:18. 본문처럼 '거의 최대'로 고침
+288	performance	143	whole-work	skipped	통과	40초쯤: 실제 37초 차이지만 '쯤'이라 애매해 통과. share 0.21 > 0.17(0.04 차), range 16.9 가장 좁음
+289	performance	143	whole-work	skipped	통과	정렬로 보면 셋 다 같은 자리(임윤찬 5:42)에서 줄이기 시작하지만 임윤찬이 시계로 가장 먼저(5:42 대 5:50·6:11)이고 곧바로 더 깊어 '일찍부터 깊게'는 애매해 통과
+291	pair	144	whole-work	skipped	통과	예르비 firstWithin1dB 1:04(1분 만에 ±3초 안), 넬손스 2:16 -1.5dB 거의 최대 맞음. 둘 다 3:10쯤 가라앉지만 예르비 share 0.28·rangeDb 8.7 로 '끝까지 크게'는 애매해 통과
+292	performance	144	whole-work	skipped	통과	길이 323 vs 300·304(19~23초 차), peakAt 2:28(0.46) 다른 둘 4:48, end5s -9.1 가장 작음, 여린 곳 3:23≈quietest 3:22
+293	performance	144	whole-work	skipped	통과	firstWithin1dB 1:04 가장 이름, share 0.28 가장 큼, peakAt 4:48(0.96)
+294	performance	144	whole-work	skipped	통과	startRelDb -17.0 vs 메타 -16.0(1dB, 애매해 통과)·첫 tenths -12.4 가장 여림, 여린 곳 3:10=quietest, 절정 4:48=peakAt
+296	pair	145	prelude-opening	skipped	고침	규칙3: '악구 사이를 가장 깊게'는 악구 사이 고요(silences 카라얀 0:20~0:30, -55dB) 깊이라 녹음 탓일 수 있고 들을 곳도 둘 다 고요 속(0:21·0:24). 잰 악구 봉우리로 바꿈(카라얀 0:10 -17.8·0:36 -13.5 vs 얀손스 -9.4·-7.7). 들을 곳은 앞 여분(0:00~0:02 평탄) 뒤 커지기 시작 0:02 로
+297	performance	145	prelude-opening	skipped	고침	규칙1: '첫 절정' 0:32 값 -7.3dB 는 -3dB 아래라 절정으로 세지 않음(peaks 0:54 -5.7, 1:34 0.0). 본문(처음 두 악구 크게: 0:10 -9.4·0:32 -7.7 vs 카라얀 -17.8·-13.5, 솔티 -13.0·-11.0)은 맞아 둘째 악구가 커지기 시작하는 0:25(앞5초 -41.6, 뒤5초 -24.1)로 이름만 고침
+298	performance	145	prelude-opening	skipped	고침	규칙3: '악구 사이도 가장 깊게'·rangeDb 35.1·제목 '가장 깊은 침묵'은 quietest 0:22 -55.7 이 고요(0:20~0:30) 속이라 녹음 탓일 수 있음. 첫 소리(startRelDb -41.1)도 앞 여분 0:00~0:04 탓이고 소리 난 뒤엔 솔티와 비슷(0:06 -28.7 vs -27.2). 서는 건 첫 악구 봉우리(-17.8 vs 솔티 -13.0, 얀손스 -9.4)와 둘째·셋째 악구(-13.5/-11.3 vs 솔티 -11.0/-6.6, 얀손스 -7.7/-5.8). 들을 곳 가장 여린 곳 0:24 는 고요 속이라 여분 뒤 커지기 시작 0:02 로
+299	performance	145	prelude-opening	skipped	고침	규칙1: 악구 봉우리 -13.0(0:12)→-11.0(0:42)→-6.4(1:12)→-13.7(1:33)→0.0(2:04)이라 '돌아올 때마다 한 단계씩'이 네 번째에서 틀림. '세 번째 절정' 1:12 -6.4dB 는 -3dB 아래라 절정으로 세지 않음 → 여려지기 시작 1:13(앞5초 -8.3, 뒤5초 -14.3)
+301	pair	146	whole	skipped	통과	길이 차 65초(1분쯤), 데이비스 startRelDb -23.5·end5s -29.7 가장 여림, 프뤼베크 -13.0·-11.9 가장 큼. peakRatio 셋 다 0.31 이라 길이 차는 앞뒤 여분 아님
+302	performance	146	whole	skipped	통과	다른 둘보다 65·52초 길음, start/end 가장 여림(3.4dB·7.2dB 차), 커지기 시작 1:35(-10.0→-4.3)·절정 1:40=peakAt
+303	performance	146	whole	skipped	고침	규칙1: '세기 차이는 가장 작아요'는 rangeDb 프뤼베크 9.8 vs 자발리슈 10.7 로 1dB 안쪽이라 '가장' 불가, 데이비스(16.6)로만 견줌
+304	performance	146	whole	skipped	고침	규칙1: '30초쯤 일찍 키워요'는 잰 값과 어긋남. firstWithin1dB 1:24 vs 데이비스 1:39, firstWithin3dB 1:24 vs 1:38, peakAt 1:25 vs 1:40 로 모두 14~15초 차. 30초는 들을 곳 이름(1:06 vs 1:35)에서만 나오고 1:06 은 평탄(앞 -7.9, 뒤 -8.1). 들을 곳은 1:07 에서 1.5초 안쪽이라 둠
+306	pair	147	opening	skipped	통과	
+307	performance	147	opening	skipped	통과	
+308	performance	147	opening	skipped	통과	
+309	performance	147	opening	skipped	통과	
+311	pair	148	brindisi	skipped	통과	
+312	performance	148	brindisi	skipped	통과	
+313	performance	148	brindisi	skipped	고침	규칙1: '혼자' 숨 고름이 틀림 — 클라이버도 2:09~2:28 에 -14~-18dB 로 무티(2:06~2:25, -12~-19dB)만큼 깊게 물러섬(10등분 7→8: 무티 -9.5→-13.6, 클라이버 -10.7→-13.9). '혼자'만 지움
+314	performance	148	brindisi	skipped	통과	
+316	pair	149	la-donna-e-mobile	skipped	고침	규칙2: '첫 절 끝'은 sectorGuide·source 근거 없는 대목 위치 단정 → 잰 길이(베차와 0:56 -1.0dB)로 낮춤. 규칙1: 플로레스 '첫 절정' 0:59 는 -4.2dB 봉우리라 절정으로 세지 않음(첫 절정=2:15) → 본문 '맨 끝에서야 최대'에 맞춰 2:15 절정으로
+317	performance	149	la-donna-e-mobile	skipped	통과	
+318	performance	149	la-donna-e-mobile	skipped	통과	
+319	performance	149	la-donna-e-mobile	skipped	고침	규칙2: '첫 절 끝'은 sectorGuide·source 근거 없는 대목 위치 단정 → 잰 길이로 낮춤(firstWithin1dB 0:56, -1.0dB; 카우프만 0:59 -2.2dB 라 '혼자'는 둠)
+321	pair	150	marcia-trionfale	skipped	고침	규칙1: 파파노는 0:28 -24dB에서 0:48 -6.4dB로 가운데서 이미 크게 커짐. '끝 12초에야 커지기 시작'은 틀림, 잰 값(firstWithin3dB 1:32)대로 마지막 화음에서야 거의 최대로 고침
+322	performance	150	marcia-trionfale	skipped	고침	규칙1: 0:44 거의 최대(-0.4dB) 뒤 0:46~1:22 평균 -4.3dB, -3dB 안쪽 15%뿐이라 '끝까지 그 세기를 이어 가요'는 틀림. 끝(1:26 0.0dB)에서 다시 올라감
+323	performance	150	marcia-trionfale	skipped	통과	
+324	performance	150	marcia-trionfale	skipped	고침	규칙1: 0:28 -24dB에서 0:48 -6.4dB·1:01 -5.5dB로 가운데서 이미 커짐. 1:23(-7.6dB)은 '다시' 커지기 시작하는 곳이라 '에야'를 '다시'로
+326	pair	152	dies-irae	skipped	통과	
+327	performance	152	dies-irae	skipped	통과	
+328	performance	152	dies-irae	skipped	통과	
+329	performance	152	dies-irae	skipped	통과	
+331	pair	153	mv1-un-poco-sostenuto	skipped	숨김	규칙3: 아바도 클립은 끝(2:03)에서 -29dB→-4.4dB로 아직 오르는 중에 잘림. 정렬상 카라얀 절정(1:54, 0dB)이 아바도 클립 마지막 샘플(2:02.95)에 닿아, '끝은 그만큼 올리지 않아요'라는 두 연주 차이 자체가 클립 끝 잘림 탓
+332	performance	153	mv1-un-poco-sostenuto	skipped	통과	
+333	performance	153	mv1-un-poco-sostenuto	skipped	고침	규칙3: 아바도 클립은 끝 오르막 중간(2:02 -4.4dB, 정렬상 카라얀 절정 지점)에서 잘려, '끝은 첫 대목만큼 아니다'와 제목·첫 구절의 '첫 대목이 가장 크게'가 모두 그 잘림 탓. 남는 주장(셋 중 가장 여림 -32.2 < -28.8·-25.9)으로 제목을 바꾸고 '가장'을 뺌
+334	performance	153	mv1-un-poco-sostenuto	skipped	통과	
+336	pair	154	mv3-poco-allegretto	skipped	통과	
+337	performance	154	mv3-poco-allegretto	skipped	통과	
+338	performance	154	mv3-poco-allegretto	skipped	고침	규칙1: 제목 '세기를 가장 고르게'와 본문 '세기 차이는 가장 작아요'는 rangeDb 샤이 7.6 vs 아바도 8.5로 차이 0.9dB(1dB 안쪽). 제목은 '가장'을 지우고, 본문은 1.8dB 차이인 하이팅크로 상대를 좁힘
+339	performance	154	mv3-poco-allegretto	skipped	통과	
+341	pair	156	mv1-opening	skipped	통과	
+342	performance	156	mv1-opening	skipped	통과	
+343	performance	156	mv1-opening	skipped	통과	
+344	performance	156	mv1-opening	skipped	고침	규칙1: 들을 곳 '마지막 절정' 1:27은 -10.2dB로 −3dB 위 봉우리가 아님(봉우리는 0:50·1:08뿐). 본문 '한 번 더 키웠다가'가 가리키는 1:16(-14.3)→1:28(-9.9) 오름의 시작 1:17(앞 -14.7, 뒤 -12.4)로 옮겨 '다시 커지기 시작'으로 고침
+346	pair	157	mv4-wie-lieblich	skipped	통과	
+347	performance	157	mv4-wie-lieblich	skipped	통과	
+348	performance	157	mv4-wie-lieblich	skipped	통과	
+349	performance	157	mv4-wie-lieblich	skipped	고침	규칙1: −3dB 위 봉우리가 1:30(-0.9)·2:09(0.0)·2:46(-2.3)·3:44(-1.4)·4:22(-0.3)이라 2:09는 '첫 절정', 4:22는 '두 번째 절정'이 아님. 2:09는 peakAt이라 '절정', 4:22는 마지막 봉우리라 '마지막 절정'으로 이름만 고침
+351	pair	158	mv4-adagio-lamentoso	skipped	통과	
+352	performance	158	mv4-adagio-lamentoso	skipped	통과	
+353	performance	158	mv4-adagio-lamentoso	skipped	고침	규칙1: 들을 곳 '두 번째 절정' 1:12 는 −3dB 위 봉우리 0:11(-2.5)·0:40(0.0)·1:12(-0.7) 중 세 번째. 값 -0.9dB 이고 본문이 '다시 거의 최대'라 '거의 최대'로 바꿈. 본문·제목은 둠
+354	performance	158	mv4-adagio-lamentoso	skipped	통과	
+356	pair	159	mv1-opening	skipped	고침	규칙1: 들을 곳 '두 번째 절정'이 틀림. 아르헤리치 1:21 은 -3.7dB 로 -3dB 아래라 절정으로 세지 않음(값 -3.7, 앞5초 -4.5, 뒤5초 -6.6 → 여려지기 시작). 손열음 1:23 은 0:09·0:42(-2.8)·1:24(-2.1) 중 세 번째 봉우리 → 마지막 절정. 본문은 둠
+357	performance	159	mv1-opening	needed	고침	규칙1: '가장 여린 곳도 셋 중 가장 깊어요'는 quietest 아르헤리치 -21.3 대 랑랑 -20.9 로 0.4dB 차라 설 수 없음 → 손열음(-17.6)과만 견줌
+358	performance	159	mv1-opening	needed	통과	
+359	performance	159	mv1-opening	needed	고침	규칙1: 들을 곳 '두 번째 절정' 1:23 은 −3dB 위 봉우리 0:09·0:42(-2.8)·1:24(-2.1) 중 세 번째 → 마지막 절정. 본문·제목은 둠
+361	pair	160	mv1-opening	skipped	통과	
+362	performance	160	mv1-opening	skipped	통과	
+363	performance	160	mv1-opening	skipped	통과	
+364	performance	160	mv1-opening	skipped	고침	규칙1: '끝도 벨·무터보다 덜 여리게 마무리'는 end5s 얀센 -16.1 이 가장 여림(무터 -15.0, 벨 -13.0)이라 틀림. 끝 10초(last10s 얀센 -14.6 대 벨 -16.6·무터 -18.7)로 좁혀 고침. 첫 문장(0:50 뒤 최대 -7.8 대 -11.7·-11.6)은 둠
+366	pair	161	waltz-of-the-flowers	skipped	통과	
+367	performance	161	waltz-of-the-flowers	skipped	통과	
+368	performance	161	waltz-of-the-flowers	skipped	고침	규칙1: '첫 절정' 2:03 은 -4.0dB 봉우리(2:02 -3.9)라 -3dB 아래로 절정 셈에서 빠짐, 첫 셈 봉우리 4:44 는 5초 넘게 어긋남 → 2:00 '커지기 시작'(앞5초 약 -6.7 → 뒤5초 약 -5.0)으로 이름만 바꿈
+369	performance	161	waltz-of-the-flowers	skipped	고침	규칙1·3: 프레빈 첫 소리는 셋 중 가장 셈(startRelDb -15.2)이라 제목 '가장 작게 가라앉힌 도입'이 틀림, '훨씬 작게 가라앉혀요'는 1:08~1:15 고요(-46.5dB) 깊이에 기대 쉼·녹음 바닥인지 모름 → 길이(-35dB 아래 7초 가까이, 다른 둘은 1~2초)로 낮추고 의도 동사 뺌
+371	pair	162	scene-act2	skipped	통과	
+372	performance	162	scene-act2	skipped	통과	
+373	performance	162	scene-act2	skipped	통과	
+374	performance	162	scene-act2	skipped	통과	
+376	pair	163	coda	skipped	통과	
+377	performance	163	coda	skipped	통과	
+378	performance	163	coda	skipped	통과	
+379	performance	163	coda	skipped	통과	
+381	pair	165	mv3-la-campanella	skipped	통과	
+382	performance	165	mv3-la-campanella	skipped	통과	
+383	performance	165	mv3-la-campanella	skipped	고침	규칙1: 들을 곳 '첫 절정' 0:15 는 -5.5dB 로 -3dB 아래 봉우리라 절정으로 세지 않음(peaks 0:14 -5.3, 1:09 0.0). 첫 큰 대목으로 오르기 시작하는 0:11(-14.0 → 뒤 0:14 -5.5)로 옮겨 '커지기 시작'으로. 본문·제목은 맞아 둠
+384	performance	165	mv3-la-campanella	skipped	통과	
+386	pair	166	mv1-opening	skipped	통과	
+387	performance	166	mv1-opening	skipped	고침	규칙1: 들을 곳 '두 번째 절정' 1:03 은 −3dB 위 봉우리 0:02(0.0)·0:14(-1.5)·0:26(-2.8)·0:37(-2.5)·1:02(-0.2) 중 다섯째이자 마지막 → '마지막 절정'으로 이름만 고침. 본문·제목은 맞아 둠
+388	performance	166	mv1-opening	skipped	통과	
+389	performance	166	mv1-opening	skipped	통과	
+391	pair	169	whole-work	skipped	통과	
+392	performance	169	whole-work	skipped	고침	규칙1: '다른 둘보다 먼저 거의 최대'가 번스타인과 갈리지 않음. 본문 −2dB 기준으로 카라얀 1:04(-1.8)·번스타인 1:05(-1.9)로 1초 차, 서주 안 최대도 카라얀 -1.2 대 번스타인 -1.9로 1dB 안쪽. 아바도(처음 −2dB 안 2:12)와만 갈려 상대를 아바도 하나로 좁힘
+393	performance	169	whole-work	skipped	통과	
+394	performance	169	whole-work	skipped	고침	규칙1: 들을 곳 '마지막 절정' 8:48(-0.3) 뒤에 9:17(0.0)·9:25(-0.1) 봉우리가 더 있어 마지막이 아님(peaks 마지막 9:17). 본문 '맺음도 그만큼 크게'에 맞춰 9:17 로 옮김. 본문·제목은 둠
+396	pair	170	mv4-marche-au-supplice	skipped	통과	
+397	performance	170	mv4-marche-au-supplice	skipped	통과	
+398	performance	170	mv4-marche-au-supplice	skipped	통과	
+399	performance	170	mv4-marche-au-supplice	skipped	통과	
+401	pair	171	whole-work	skipped	통과	
+402	performance	171	whole-work	skipped	고침	규칙3: '끝을 래틀보다 크게'는 래틀 클립 끝 2~3초 잔향(−10~−14dB) 탓. end5s 데이비스 −5.0 > 래틀 −9.0 이지만 래틀 소리 나는 마지막 5초(4:40~4:44 약 −3.6)가 데이비스 끝 5초(약 −5.1)보다 커서 비교 구절만 뺌
+403	performance	171	whole-work	skipped	고침	규칙1: 제목 '다시 최대'인데 3:45 봉우리는 −1.8dB로 최대보다 1dB 넘게 낮음(본문·영어는 '거의 최대'라 그대로)
+404	performance	171	whole-work	skipped	고침	규칙1: '다른 둘보다 40초 가까이 짧아요'인데 차이는 래틀 36초·데이비스 41초(±2초 밖, 41초는 40 넘음). 둘 다 맞는 '35초 넘게'로
+406	pair	172	whole-work	skipped	통과	
+407	performance	172	whole-work	skipped	통과	
+408	performance	172	whole-work	skipped	고침	규칙3·2: '한 번 아주 작게 가라앉혔다가'는 6:26~6:35 고요(silences −35.1dB, 6:30 −41.2) 에 기댐. 세 연주 모두 같은 자리에 있어 쉼인지 여린 연주인지 모름 → 의도 동사만 낮춤(들을 곳은 0:21 최저도 쉼이라 그대로)
+409	performance	172	whole-work	skipped	통과	느린 노래 0:25~2:00 평균 아바도 −26.3(고요 빼도 −25.6) 대 뒤투아 −23.6·번스타인 −18.0, rangeDb 25.0 가장 큼. 가장 여린 곳 0:22 는 quietest 0:23 근처
+411	pair	175	whole-work	skipped	통과	
+412	performance	175	whole-work	skipped	통과	
+413	performance	175	whole-work	skipped	통과	
+414	performance	175	whole-work	skipped	고침	규칙1: 들을 곳 '두 번째 절정' 1:50 은 −3dB 위 봉우리 0:56(0.0)·1:19(-2.1)·1:50(-1.7) 중 세 번째 → '세 번째 절정'으로 이름만 고침. 본문·제목은 둠
+416	pair	176	mv1-opening	skipped	고침	규칙1: 오키스 들을 곳 '마지막 절정' 1:46 은 -4.5dB 봉우리라 −3dB 아래로 절정으로 세지 않음(−3dB 위 마지막 봉우리는 0:58) → 시각은 두고 '여려지기 시작'으로(앞5초 -7.0, 뒤5초 -8.1, 1:50 -10.3). 본문·제목은 둠
+417	performance	176	mv1-opening	skipped	통과	
+418	performance	176	mv1-opening	skipped	통과	
+419	performance	176	mv1-opening	skipped	통과	
+421	pair	177	mv1-opening	skipped	통과	
+422	performance	177	mv1-opening	skipped	통과	
+423	performance	177	mv1-opening	skipped	통과	
+424	performance	177	mv1-opening	skipped	고침	규칙1: 들을 곳 '두 번째 절정' 0:56 은 −3dB 위 봉우리 0:04(-1.3)·0:18(0.0)·0:44(-2.1)·0:56(-0.7) 중 마지막 → '마지막 절정'으로 이름만 고침. 본문·제목은 둠
+426	pair	178	no1-andante-molto	skipped	통과	
+427	performance	178	no1-andante-molto	skipped	고침	규칙1: '셋 중 가장 여리게'는 startRelDb 바티아슈빌리 -20.5, 얀센 -19.6 차이 0.9dB라 '가장' 불가 → 강주미(-16.7) 하나로 좁힘
+428	performance	178	no1-andante-molto	skipped	통과	
+429	performance	178	no1-andante-molto	skipped	통과	
+431	pair	179	mv1-allegretto	skipped	통과	규칙3 검토: 카퓌송 처음 5초 -30.9지만 0:12~0:20도 -28~-32로 같은 세기라 앞 여분 아닌 연주 세기로 봄
+432	performance	179	mv1-allegretto	skipped	통과	규칙3 검토: 카퓌송 처음 5초 -30.9지만 0:12~0:20도 -28~-32로 같은 세기라 앞 여분 아닌 연주 세기로 봄
+433	performance	179	mv1-allegretto	skipped	통과	
+434	performance	179	mv1-allegretto	skipped	통과	
+436	pair	181	arrangements	skipped	통과	
+437	performance	181	arrangements	skipped	통과	
+438	performance	181	arrangements	skipped	고침	규칙2: '첫 절 끝'은 sectorGuide·source에 위치 근거 없는 구조 단정(크게 오른 건 1:03부터) → 잰 시각으로 낮춤. 들을 곳 '첫 절정' 1:40은 -4.0dB 봉우리라 셈에 안 듦(첫 -3dB 위 봉우리는 2:37) → 1:01 '커지기 시작'(값 -18.3, 앞5초 -13.3 < 뒤5초 -6.6)
+439	performance	181	arrangements	skipped	통과	
+441	pair	182	mv1-opening	skipped	통과	
+442	performance	182	mv1-opening	skipped	통과	
+443	performance	182	mv1-opening	skipped	통과	
+444	performance	182	mv1-opening	skipped	통과	
+446	pair	184	whole-work	skipped	고침	규칙1·3: 가운데 세기는 폴리포니가 더 낮음(10등분 5~6칸 폴리포니 -27.9/-28.2, 몬테베르디 -27.4/-27.3), '가장 작게'는 1:50~1:54 고요에 기댐 → '가장' 뺌
+447	performance	184	whole-work	skipped	고침	규칙1·3: 가운데를 셋 중 가장 낮게 두지 않음(10등분 5~6칸 폴리포니 -27.9/-28.2 < 몬테베르디 -27.4/-27.3, 1dB 안쪽), 근거 시점 1:52 는 1:50~1:54 고요 → '가장' 뺌
+448	performance	184	whole-work	skipped	통과	
+449	performance	184	whole-work	skipped	통과	
+451	pair	185	intro-waltz1	skipped	통과	
+452	performance	185	intro-waltz1	skipped	통과	
+453	performance	185	intro-waltz1	skipped	통과	
+454	performance	185	intro-waltz1	skipped	통과	
+456	pair	186	whole-work	skipped	고침	규칙1: 클라이버 들을 곳 '첫 절정' 0:06 은 -4.6dB 봉우리(0:06.5)라 -3dB 아래로 절정 셈에서 빠짐(첫 셈 봉우리 5:28 은 5초 넘게 어긋남). 첫 총주로 오르기 시작하는 0:02(앞 -9.5 → 뒤5초 약 -6.2) '커지기 시작'으로 옮김. 본문·제목은 둠
+457	performance	186	whole-work	skipped	통과	
+458	performance	186	whole-work	skipped	고침	규칙1: '다른 둘과 달리 첫 총주부터 거의 최대'는 카라얀 첫 총주 봉우리(0:11 -2.3dB)와 오자와(0:12 -1.6dB) 차가 0.7dB 라 설 수 없음 → 클라이버(0:06 -4.6dB)로만 견줌
+459	performance	186	whole-work	skipped	통과	
+461	pair	187	whole-work	skipped	통과	
+462	performance	187	whole-work	skipped	통과	
+463	performance	187	whole-work	skipped	고침	규칙1: '혼자 뒤쪽을 앞쪽보다 크게'는 설 수 없음. 뒤 절반−앞 절반이 무티 +0.26dB(사실상 같음), 뒤 3분의 1−앞 3분의 1은 무티 +1.37 vs 카라얀 +0.56 으로 0.8dB 차라 카라얀도 뒤가 큼 → '혼자'만 뺌
+464	performance	187	whole-work	skipped	통과	
+466	pair	190	promenade-1	skipped	숨김	규칙1: 핵심 대비가 1dB 안쪽. 가운데 같은 자리 봉우리가 데이비스 0:46.5 -1.3dB vs 무티 0:45.5 -1.9dB 로 0.6dB 차라 '데이비스는 오르고 무티는 아낀다'가 서지 않고, 곡선 모양(0:44 -3.8/-3.7 → 0:50 -12.7/-12.6)도 거의 같아 남는 대비가 없음
+467	performance	190	promenade-1	skipped	통과	
+468	performance	190	promenade-1	skipped	통과	
+469	performance	190	promenade-1	skipped	통과	
+471	pair	191	whole-work	skipped	통과	
+472	performance	191	whole-work	skipped	통과	
+473	performance	191	whole-work	skipped	통과	
+474	performance	191	whole-work	skipped	통과	
+476	pair	196	mv1-opening	skipped	고침	규칙3: 뒤투아 '끝을 아주 여리게'는 클립 끝 1:59~2:01 바닥(-22.8 고정) 탓, 셋 다 같은 자리에서 끊김. 대신 마지막 오르막 1:53 -3.4dB(번스타인 1:42 -0.7)로 바꿈
+477	performance	196	mv1-opening	skipped	고침	규칙1: 0:36 뒤 같은 세기 봉우리는 0:59(-0.7)·1:20(-0.2)·1:42(-0.7) 세 번, '두 번 더'가 틀림
+478	performance	196	mv1-opening	skipped	고침	규칙3: '끝은 셋 중 가장 여리게'는 end5s 차이(-19.0 vs -16.6)가 클립 끝 바닥(1:59~2:01 -22.8 고정) 때문, 들을 곳 1:59 가장 여린 곳도 그 여분. 마지막 오르막 1:53 -3.4dB(다른 둘 -0.7·-0.8)로 바꾸고 들을 곳을 1:48 다시 커지기 시작(앞 -16 → 뒤 -7)으로
+479	performance	196	mv1-opening	skipped	고침	규칙1: 비슷한 세기 봉우리가 0:38(-0.6)·1:04(-0.4)·1:28(0.0)·1:52(-0.8) 네 번, '세 번'이 틀림(세 번째가 가장 큼은 맞음)
+481	pair	197	mv2-largo	skipped	통과	
+482	performance	197	mv2-largo	skipped	통과	
+483	performance	197	mv2-largo	skipped	통과	
+484	performance	197	mv2-largo	skipped	통과	
+486	pair	198	mv1-allegro	skipped	통과	카라얀 share3 0.25 > 얀손스 0.18, 얀손스 −2dB 안 첫 도달 0:51(0:38~0:44는 −2.1~−2.6)이라 맞음
+487	performance	198	mv1-allegro	skipped	통과	
+488	performance	198	mv1-allegro	skipped	통과	firstWithin1dB 얀손스 0:52로 가장 늦음, share3 0.18 가장 낮음(0.22·0.25)
+489	performance	198	mv1-allegro	skipped	고침	규칙1: '셋 중 가장 오래'는 share3 카라얀 0.247 vs 이설리스 0.224로 0.03 안쪽(−2dB 안 비율은 이설리스 0.177 > 카라얀 0.173) → 뫼르크(0.179)와만 견줌
+491	pair	200	mv1-allegro-ma-non-troppo	skipped	통과	
+492	performance	200	mv1-allegro-ma-non-troppo	skipped	고침	규칙2·3: 제목 '뒤에서 쉼'은 쉼(멈춤)인지 여린 연주인지 모름(1:28 −18.5dB, silences 없음) → 본문대로 '줄임'으로 낮춤
+493	performance	200	mv1-allegro-ma-non-troppo	skipped	고침	규칙1: 1:17은 두 번째가 아니라 세 번째 절정(−3dB 위 봉우리 0:29 0.0, 0:50 −1.0, 1:16 −0.7)
+494	performance	200	mv1-allegro-ma-non-troppo	skipped	통과	start −25.3 가장 여림(앞 2초 −28.8은 −30 위, 0:04~0:10도 −16~−20로 이어져 여분 아님), 절정 1:15로 0:28·0:29보다 46초 넘게 늦음
+496	pair	201	whole-work	skipped	통과	177−153=24초, 10등분 폭 림파니 9.9dB < 피르쿠슈니 16.0dB, 시작 −13.9·끝 −21.0로 피르쿠슈니가 여림
+497	performance	201	whole-work	skipped	통과	−2dB 안 첫 도달 림파니 1:57 > 바렌보임 1:43·피르쿠슈니 1:36
+498	performance	201	whole-work	skipped	통과	2:30 '가장 여린 곳'은 근처 최저 −22.5로 문턱(−26.0+3=−23.0)보다 0.5dB 위지만, 구간 최저 1:51.5 −26.0은 0.5초짜리 짧은 패임이라 애매해 통과. 끝 10초 평균도 피르쿠슈니 −18.8 < 림파니 −15.9·바렌보임 −14.1
+499	performance	201	whole-work	skipped	통과	2:23 −1.4 두 번째 큰 봉우리, 0:42 −3.0은 경계라 셈에서 애매, 끝 −18.3 > 피르쿠슈니 −21.0
+501	pair	202	mv1-la-mer	skipped	고침	규칙3: 게르기예프 '가운데 가장 작게'는 고요 1:22~1:28(-35.7dB, 최저 1:25 -42.8) 하나에 기댐. 고요 밖 가운데 골은 1:12 -31.9 로 바렌보임 1:14 -35.2·카라얀 1:18 -33.0 보다 깊지 않고, 정렬해 견준 1:00~1:20 평균도 -26.8 대 -24.6·-22.6 으로 쉼인지 여린 연주인지 모름 → '가장 작게 가라앉혔다가'를 잰 길이로 낮추고 제목 의도 동사도 낮춤. 카라얀 쪽·'늦게 올려요'(1:38 대 1:24)·들을 곳은 맞아 둠
+502	performance	202	mv1-la-mer	skipped	통과	
+503	performance	202	mv1-la-mer	skipped	고침	규칙1: 들을 곳 '두 번째 절정' 1:36 은 -7.7dB(봉우리 1:35 -6.8)로 -3dB 아래라 절정으로 세지 않음(peaks 는 0:02 하나). 그 오르막이 시작되는 1:32(-19.5, 앞5초 약 -15.5 → 뒤5초 약 -8.5)로 옮겨 '다시 커지기 시작'으로. 본문·제목은 둠
+504	performance	202	mv1-la-mer	skipped	고침	규칙3: 게르기예프 '가운데 가장 작게'는 고요 1:22~1:28(-35.7dB, 최저 1:25 -42.8) 하나에 기댐. 고요 밖 가운데 골은 1:12 -31.9 로 바렌보임 1:14 -35.2·카라얀 1:18 -33.0 보다 깊지 않고, 정렬해 견준 1:00~1:20 평균도 -26.8 대 -24.6·-22.6 으로 쉼인지 여린 연주인지 모름 → '셋 중 가장 작게 가라앉혔다가'와 제목 '가장 깊은 가운데'를 잰 길이로 낮춤. 들을 곳 '가장 여린 곳' 1:25 는 고요 속이고 전체 최저(0:24.5 -49.9)도 아니라, 고요가 시작되는 1:20(앞5초 약 -27.3 → 뒤5초 약 -37.6) '여려지기 시작'으로. 길이 12초 차(134 대 122·121)는 고요 6초를 빼도 서서 둠
+506	pair	206	no4-pie-jesu	skipped	통과	
+507	performance	206	no4-pie-jesu	skipped	통과	
+508	performance	206	no4-pie-jesu	skipped	통과	
+509	performance	206	no4-pie-jesu	skipped	통과	'마지막 절정' 2:42(-0.9) 뒤 3:02 봉우리가 -2.5dB 로 -3dB 문턱에 0.5dB 차라 애매해 통과. 본문 '두 번 더 거의 최대'(2:04 -0.3·2:42 -0.9)는 맞음
+511	pair	207	whole-work	skipped	고침	규칙1: 오르만디도 큰 대목 안(3:24 -1.9 와 4:40 -1.8 봉우리 사이)에서 4:10 -7.0 → 4:17 -24.2dB 로 한 번 줄임(전체 최저 -25.4). 줄였다 23초 뒤 절정이 오는 모양이 마리너 3:53·틸슨 토머스 3:56 골과 같음(오르만디 정렬 값은 기준 길이를 넘겨 못 믿음). 골 깊이는 마리너 -33.8 과 9.6dB 차, 틸슨 토머스 -27.8 과는 5초 평균 -21.6 대 -21.9 로 차이 없음 → '줄이지 않고'를 마리너와 견준 '덜 줄이고'로. 49초 차·마리너 쪽·들을 곳은 맞아 둠
+512	performance	207	whole-work	skipped	고침	규칙1: 길이 419.0초 대 틸슨 토머스 379.0초로 차가 꼭 40초라 '40초 넘게'가 아님(마리너와는 49초). 또 오르만디도 큰 대목 안(3:24 -1.9 와 4:40 -1.8 봉우리 사이)에서 4:10 -7.0 → 4:17 -24.2dB 로 한 번 줄임(전체 최저 -25.4). 줄였다 23초 뒤 절정이 오는 모양이 마리너 3:53·틸슨 토머스 3:56 골과 같음(오르만디 정렬 값은 기준 길이를 넘겨 못 믿음). 골 깊이는 마리너 -33.8 과 9.6dB 차, 틸슨 토머스 -27.8 과는 5초 평균 -21.6 대 -21.9 로 차이 없음 → '크게 줄이는 곳 없이'를 마리너보다 얕다는 말로 좁힘. 들을 곳은 맞아 둠
+513	performance	207	whole-work	skipped	통과	
+514	performance	207	whole-work	skipped	통과	가장 여린 곳 0:02(-26.8)는 최저 3:56 -27.8+3 기준 안이라 통과. 첫 소리 -26.9 대 -23.8·-23.6, 큰 대목 골 -27.8 대 마리너 -33.8
+516	pair	208	whole-work	skipped	고침	규칙2: '첫 선율 안에서'·'가운데 대목 끝'은 sectorGuide·source 근거 없는 대목 단정(alignment 는 시간 맞춤일 뿐) → 잰 시각(이설리스 peakAt 0:45, 요요 마 2:23/3:28)으로 낮춤
+517	performance	208	whole-work	skipped	통과	
+518	performance	208	whole-work	skipped	고침	규칙2: '첫 선율 안에서'(제목 '첫 선율에')는 근거 없는 대목 단정 → 잰 시각(peakAt 0:45)으로 낮춤. 가장 여린 시작(-11.5 vs -8.6·-8.4)은 맞아 둠
+519	performance	208	whole-work	skipped	고침	규칙2: '가운데 대목 끝'은 근거 없는 대목 단정 → 잰 위치(peakAt 2:23, 길이 3:28의 3분의 2쯤)로 낮춤. 길이 차(14·15초)는 맞음
+521	pair	209	whole-work	skipped	고침	규칙2: '첫 줄부터'는 sectorGuide·source 근거 없는 대목 단정 → 잰 시각(0:07~0:08.5 -2.0dB 안쪽)으로 낮춤. 길이 40초 차(160 vs 200)·플레밍 peakAt 2:00 은 맞음
+522	performance	209	whole-work	skipped	고침	규칙2: '첫 줄부터'(제목 포함)는 근거 없는 대목 단정 → 잰 시각(0:08 -2.0dB)으로 낮춤. 30초 넘게 짧음(소리 끝 기준 32.5초·43.5초)과 고른 봉우리(-1.9·-1.4·0.0·0.0)는 맞아 둠
+523	performance	209	whole-work	skipped	통과	
+524	performance	209	whole-work	skipped	고침	규칙1: '센 소리를 다른 둘보다 짧게'에서 shareWithin3dB 헨드릭스 0.044 vs 플레밍 0.057 은 0.03 안쪽이라 설 수 없음. 드비엘헤(0.075)와만 0.03 넘게 차이 → 상대를 드비엘헤 하나로 좁힘
+526	pair	211	aria	skipped	고침	규칙1: 베차와 들을 곳 '첫 절정' 1:11 은 -7.4dB(첫 고비 최고 -7.2)라 −3dB 아래 봉우리로 절정에 세지 않음(베차와 첫 절정은 2:58). 뒤5초평균 -10.3 < 앞 -8.2 라 '여려지기 시작'으로 이름만 바꿈. 본문은 맞아 둠
+527	performance	211	aria	skipped	통과	
+528	performance	211	aria	skipped	고침	규칙1: 들을 곳 '첫 절정' 1:11 은 -7.4dB 라 −3dB 아래 봉우리로 절정에 세지 않음(첫 절정은 2:58). 뒤5초평균 -10.3 < 앞 -8.2 라 '여려지기 시작'으로 이름만 바꿈. 본문·제목(205초 vs 186·179초)은 맞아 둠
+529	performance	211	aria	skipped	통과	
+531	pair	215	mv1-opening	skipped	통과	'솔티 첫머리 가장 크게'는 startRelDb로는 메타가 1.1dB 크나 첫 35초(tenths 1~3: 솔티 -13.2/-11.3/-12.2, 메타 -12.7/-19.5/-17.6)로는 솔티가 분명히 커서 애매→통과
+532	performance	215	mv1-opening	skipped	통과	
+533	performance	215	mv1-opening	skipped	통과	
+534	performance	215	mv1-opening	skipped	통과	531과 같음: 첫머리를 첫 35초로 읽으면 솔티가 가장 큼, 애매→통과
+536	pair	216	mv1-trauermarsch	skipped	고침	규칙1: 틸슨 토머스 0:23~0:46 중 −2dB 안쪽 9초·−3dB 안쪽 13초뿐이고 −7.7까지 꺼짐. '거의 최대를 20초 가까이 이어 가다'는 안 섬. 0:25 거의 최대→0:43 절정 간격(18초)으로 바꿈
+537	performance	216	mv1-trauermarsch	skipped	고침	규칙1: '20초 가까이 최대'·'거의 최대를 20초 가까이 이어 가다'는 −2dB 안쪽 9초·−3dB 안쪽 13초(shareWithin3dB 0.11, 카라얀 0.09와도 0.03 안쪽)라 안 섬. 0:25 거의 최대→0:43 절정 간격으로 바꿈
+538	performance	216	mv1-trauermarsch	skipped	통과	
+539	performance	216	mv1-trauermarsch	skipped	통과	
+541	pair	217	mv1-opening	skipped	통과	규칙3 확인: 하이팅크 0:00~0:07 −35.5 고요(앞 여분 의심)를 빼도 0:07~0:18 평균 −26.3으로 오자와·틸슨 토머스 0:02~0:10(−21.3·−17.6)보다 4dB 넘게 여려 '가장 여린 바탕음' 유지
+542	performance	217	mv1-opening	skipped	통과	규칙3 확인: 여분 빼고도 오자와 첫머리가 하이팅크보다 5dB 큼
+543	performance	217	mv1-opening	skipped	통과	−2dB 안쪽 첫 도달 0:36.5로 '36초 만에' 맞음
+544	performance	217	mv1-opening	skipped	고침	규칙3: 들을 곳 0:02 '가장 여린 곳'이 0:00~0:07 고요(−35.5 평탄, 앞 여분 의심) 안. 소리가 올라오기 시작하는 0:07 '첫 소리'로 옮김. 본문·제목은 여분 빼고도 셋 중 가장 여려 그대로
+546	pair	218	part1-veni-creator	skipped	통과	
+547	performance	218	part1-veni-creator	skipped	통과	
+548	performance	218	part1-veni-creator	skipped	통과	
+549	performance	218	part1-veni-creator	skipped	통과	
+551	pair	219	mv1-trinklied	skipped	통과	
+552	performance	219	mv1-trinklied	skipped	통과	
+553	performance	219	mv1-trinklied	skipped	통과	
+554	performance	219	mv1-trinklied	skipped	통과	
+556	pair	220	whole-work	skipped	통과	규칙3 확인: startRelDb -35.7 은 앞 여분(0:02~0:06) 탓이지만, 여분을 빼도 피레스 첫 소리(0:05.5~0:08 약 -26~-29)가 프레슬러(0:05~0:06.5 약 -15)보다 훨씬 여려 통과
+557	performance	220	whole-work	skipped	통과	
+558	performance	220	whole-work	skipped	통과	
+559	performance	220	whole-work	skipped	고침	규칙1·3: '가장 여린 곳' 3:20 값 -25.0dB, 앞뒤 5초 최저 -31.2 뿐. 시트 quietest 0:04(-43.6)는 앞 여분 고요(0:02~0:06)라 빼면 실제 여린 곳은 0:19(-37.1)·0:45(-36.7)·4:40(-35.9). 들을 곳을 4:40 으로 옮김(본문·제목 그대로). 첫 소리·차이 주장은 여분 빼고 확인: 첫 소리 피레스 약 -26~-29 < 조성진 약 -21~-23 < 프레슬러 약 -15(10~20초 평균 -27.0/-21.7/-13.0), 처음 7초 뺀 p95-p5 피레스 28.3 > 조성진 25.2 > 프레슬러 19.3 이라 그대로 둠
+561	pair	221	opening	skipped	통과	15초 차 맞음, 가장 여린 곳 하이팅크 -39.0·아바도 -51.0·뒤투아 -41.4, 쉼 말고 4·5번째 10등분(-14.0/-12.8 vs -22.6/-20.0)도 같은 순서
+562	performance	221	opening	skipped	통과	2분 1초·15초 맞음, 앞쪽 10등분 다른 둘보다 큼, 커지기 시작 1:35(-11.2→-6.3)·절정 1:52=peakAt
+563	performance	221	opening	skipped	통과	1분 46초 가장 짧음, 가장 여린 곳 0:33(-50.3, quietest 0:34), 절정 1:39=peakAt
+564	performance	221	opening	skipped	고침	규칙3·1: 처음 0:00~0:03(-34.6~-32.5)은 앞 여분 의심, 빼면 0:03.5~0:10 평균 뒤투아 -26.0 ≈ 아바도 -26.1 로 하이팅크(-22)보다만 여림. 들을 곳 0:02 '가장 여린 곳'은 quietest 0:35(-41.4)에서 33초 어긋나(0:02 값 -33.7) 0:35 로 옮김
+566	pair	222	mv1-opening	skipped	통과	2분·1분 37초 맞음, 커지기 시작 실제 카라얀 1:09·뒤투아 1:01(절정 1:28.5 vs 1:16)로 10초쯤 맞음, 들을 곳 둘 다 뒤 평균이 큼
+567	performance	222	mv1-opening	skipped	통과	규칙3 확인: 0:00~0:03 고요(앞 여분 의심)를 빼도 0:03.5~0:10 평균 하이팅크 -25.9 로 카라얀 -20·뒤투아 -19 보다 5dB 넘게 여려 '가장 작은 첫 소리' 유지. 들을 곳 0:02 는 quietest 0:03 에서 1초 안
+568	performance	222	mv1-opening	skipped	통과	2분 가장 김, quietest 1:08(-28.2) 바로 뒤 1:09부터 오름, 절정 1:28=peakAt
+569	performance	222	mv1-opening	skipped	통과	23초 짧음, 오르기 시작 1:01로 카라얀 1:09·하이팅크 1:12보다 이르고 절정 1:16 이 10~12초 빠름, 1:06 뒤 평균 -6.6 > 앞 -13.4
+571	pair	223	no1-doctor-gradus	skipped	통과	25초 차 맞음, 가장 여린 곳 조성진 -29.8 < 바부제 -28.2 < 티보데 -24.2, 가운데 10등분도 조성진이 가장 낮고 김
+572	performance	223	no1-doctor-gradus	skipped	통과	20초 짧음 맞음, 10등분 모양 조성진과 비슷, 가장 여린 곳 1:00(quietest 0:59)·절정 1:52=peakAt
+573	performance	223	no1-doctor-gradus	skipped	통과	rangeDb 11.8 가장 좁음, 가장 여린 곳 -24.2 가장 얕음, firstWithin1dB 1:28 가장 이르고 1:28~1:50 -4dB 안 유지
+574	performance	223	no1-doctor-gradus	skipped	고침	규칙1: 조성진 139초 − 바부제 119초 = 딱 20초라 '20초 넘게' 아님(티보데와는 25초)
+576	pair	226	mv1-cadenza	skipped	통과	통과. 판 사실은 sectorGuide('랑랑만 오시아') 근거, evidence 에 source·listening done 없음
+577	performance	226	mv1-cadenza	needed	고침	규칙1: 한꺼번에 쌓는 곳은 끝 20초가 아님(0:45 -21.2dB→0:56 -2.3dB로 11초 만에 오르고, 1:13 이후는 이미 -3dB 안쪽). '원래 판'은 판 사실은 sectorGuide('랑랑만 오시아') 근거, evidence 에 source·listening done 없음
+578	performance	226	mv1-cadenza	needed	통과	통과. '원래 판'은 sectorGuide '랑랑만 오시아'에서 미룬 것뿐이라 가장 약함, 사람이 들어 확인 권함
+579	performance	226	mv1-cadenza	needed	통과	통과. 30초 만에 최대는 0:32 -0.3dB 로 ±3초 안(0:21 -0.5dB 도 있어 애매→통과). '오시아'는 판 사실은 sectorGuide('랑랑만 오시아') 근거, evidence 에 source·listening done 없음
+581	pair	227	var18	skipped	통과	
+582	performance	227	var18	skipped	통과	
+583	performance	227	var18	skipped	통과	
+584	performance	227	var18	skipped	통과	
+586	pair	228	arrangements	skipped	고침	규칙2: '숨마다 줄고'·'악기가 바뀔 때마다'는 근거 없는 대목·편성 단정 → 잰 값으로 낮춤(관현악은 최대 1dB 안 봉우리 6번, 목소리는 4:28 한 번)
+587	performance	228	arrangements	skipped	통과	
+588	performance	228	arrangements	skipped	고침	규칙2: '한 음을 길게 끌며'는 source 없는 연주·악보 단정이라 뺌. 제목 '첼로가 길게 끄는 선'은 목소리판보다 1분 반 긴 잰 길이로 서서 그대로 둠
+589	performance	228	arrangements	skipped	고침	규칙2: '선율이 악기마다 넘어가며'는 source 없는 편성 단정이라 뺌(크게 오르기 여러 번은 봉우리 6번으로 맞음)
+591	pair	229	whole-work	skipped	통과	
+592	performance	229	whole-work	skipped	통과	
+593	performance	229	whole-work	skipped	고침	규칙1: 끝 세기 '가장 덜 여리게'는 end5s 키신 -26.3 vs 아슈케나지 -27.2로 0.9dB 차이라 '가장' 못 씀, 차이 큰 루간스키(-31.4) 하나로 좁힘
+594	performance	229	whole-work	skipped	통과	
+596	pair	230	opening	skipped	통과	
+597	performance	230	opening	skipped	통과	
+598	performance	230	opening	skipped	통과	
+599	performance	230	opening	skipped	통과	
+601	pair	231	whole-work	skipped	통과	
+602	performance	231	whole-work	skipped	통과	
+603	performance	231	whole-work	skipped	고침	규칙1: '30초쯤 길어요'는 바부제와 36초 차(±2초 넘음)라 '30초 넘게'로, '센 소리 셋 중 가장 짧게'는 shareWithin3dB 조성진 0.02 vs 바부제 0.04로 0.03 안쪽이라 차이 큰 티보데(0.07) 하나로 좁힘
+604	performance	231	whole-work	skipped	고침	규칙2: 제목 '마지막 화음'은 근거 없는 악보 대목 단정(절정 5:39 뒤 10초가 끝5초 -2.1dB로 계속 커서 그게 마지막 화음인지도 모름), 위치 말로 낮춤
+606	pair	232	whole-work	skipped	통과	
+607	performance	232	whole-work	skipped	통과	
+608	performance	232	whole-work	skipped	통과	
+609	performance	232	whole-work	skipped	고침	규칙 1: 절정 3:54 에서 가장 여린 곳 4:18 까지 24초라 '20초 만에'가 ±3초 밖
+611	pair	233	mv1-opening	skipped	통과	
+612	performance	233	mv1-opening	skipped	통과	
+613	performance	233	mv1-opening	skipped	고침	규칙 2: 0:24·0:40 두 봉우리가 모두 '첫 주제'라는 건 sectorGuide 로 서지 않음(안내는 트럼펫이 이어받으며 한 번 크게 올라간다고만 함) → 잰 길이로 낮춤
+614	performance	233	mv1-opening	skipped	통과	
+616	pair	260	whole-work	skipped	통과	
+617	performance	260	whole-work	skipped	통과	
+618	performance	260	whole-work	skipped	통과	
+619	performance	260	whole-work	skipped	고침	규칙 1: 벨 305초는 펄만 272초보다 33초, 정경화 271초보다 34초 길어 '30초'가 ±2초 밖
+621	pair	309	part1-introduction	skipped	통과	
+622	performance	309	part1-introduction	skipped	통과	
+623	performance	309	part1-introduction	skipped	고침	규칙1: '끝 20초 앞에서 한꺼번에 올려요'는 곡선과 안 맞음. 게르기예프는 1:11까지 -7~-8dB에 있다가 1:11~1:13(끝 11~13초 앞, 길이 1:24)에 -7.2→-2.6dB로 올라가고 firstWithin3dB도 1:13 → 8초 어긋남
+624	performance	309	part1-introduction	skipped	통과	
+626	pair	310	danse-infernale	skipped	통과	
+627	performance	310	danse-infernale	skipped	통과	
+628	performance	310	danse-infernale	skipped	통과	
+629	performance	310	danse-infernale	skipped	통과	
+631	pair	311	danse-russe	skipped	고침	규칙1: '앞에 둔 오자와, 끝에 둔 하이팅크' 대비가 안 섬. 오자와 앞 0:38(0.0dB)과 끝 2:24~2:26(0.0/-0.1dB)이 같고, 하이팅크 끝 2:28.5(0.0)와 앞 0:39.5(-0.8)도 1dB 안쪽. 잰 차이는 첫머리(startRelDb 오자와 -2.2, 하이팅크 -5.8)로 견줌. 들을 곳은 둘 다 peakAt 이라 둠
+632	performance	311	danse-russe	skipped	통과	
+633	performance	311	danse-russe	skipped	고침	규칙1: '끝으로 가며 더 일찍 키워요'(제목 '일찍 키움')는 2:14 와 틸슨 토머스 2:25 를 견준 것이라 안 섬. 가운데 뒤 오르막은 틸슨 토머스 2:12.5 가 하이팅크 2:14 보다 먼저, 마지막 오르막은 2:25 vs 2:25.5 로 같음. 잰 차이는 끝 직전 2:20~2:25 하이팅크 -5.8~-6.5dB, 틸슨 토머스 2:23~2:24 -15dB
+634	performance	311	danse-russe	skipped	고침	규칙1: '하이팅크보다 10초쯤 늦게 키워요'는 하이팅크 2:14(가운데 뒤 오르막)와 틸슨 토머스 2:25(마지막 오르막)를 견준 것. 같은 오르막은 틸슨 토머스 2:12.5 로 오히려 먼저고, 마지막 오르막은 둘 다 2:25~2:25.5 시작. 잰 차이는 틸슨 토머스만 2:23~2:24 에 -15dB로 한 번 더 내려감(하이팅크 같은 때 -6dB)
+636	pair	312	mv1-exaudi	skipped	통과	
+637	performance	312	mv1-exaudi	skipped	통과	
+638	performance	312	mv1-exaudi	skipped	통과	
+639	performance	312	mv1-exaudi	skipped	통과	
+641	pair	313	opening	skipped	고침	규칙3: 메타 '가장 여리게 시작'은 처음 5초 고요(0:00~0:05 -48.3dB, 앞 여분 의심) 탓. 0:06~0:10 은 메타(-31.5~-27.4)가 바렌보임(-33.1~-31.6)보다 커서 그 구절만 뺌
+642	performance	313	opening	skipped	통과	
+643	performance	313	opening	skipped	통과	
+644	performance	313	opening	skipped	고침	규칙3: '가장 여린 시작'·'첫 소리도 가장 여리게'와 0:02 가장 여린 곳은 처음 5초 고요(-48.3dB, 앞 여분 의심)에 기댐. 0:06 뒤로는 바렌보임보다 큼. 그 구절을 빼고 들을 곳을 끝 오르막(1:53 앞 -14.5 → 뒤 -11.5)으로 바꿈
+646	pair	316	mv1-sehr-langsam	skipped	통과	
+647	performance	316	mv1-sehr-langsam	skipped	통과	
+648	performance	316	mv1-sehr-langsam	skipped	고침	규칙1: 앞쪽 큰 대목을 '다른 둘보다' 아낀다지만 0:20 봉우리가 폴리니 -1.8dB, 카시올리 -2.6dB 로 0.8dB 차이(1dB 안쪽). 서킨(-0.1dB)과만 견주게 좁힘
+649	performance	316	mv1-sehr-langsam	skipped	고침	규칙1(들을 곳): -3dB 위 봉우리가 0:24(-0.1)·1:13(-1.0)·1:32(0.0) 셋이라 1:32 는 두 번째가 아닌 마지막 절정. 이름만 고침
+651	pair	317	mv4-allegro-non-troppo	skipped	통과	
+652	performance	317	mv4-allegro-non-troppo	skipped	고침	규칙1: 들을 곳 '두 번째 절정' 1:44 는 −3dB 위 봉우리 0:02(0.0)·0:17(-1.6)·0:42(-2.7)·1:45(-0.4) 중 넷째(0:02~0:17 을 한 덩어리로 봐도 셋째)라 둘째가 아님. 값 -1.2dB 라 '거의 최대'로 이름만 바꿈. 본문·제목은 둠
+653	performance	317	mv4-allegro-non-troppo	skipped	통과	'셋 중 가장 작게'는 quietest 솔티 -23.9 대 하이팅크 -22.8·넬손스 -22.1 로 1dB 넘게 차이 나 통과
+654	performance	317	mv4-allegro-non-troppo	skipped	통과	peakAt 1:40(0.82), quietest 1:44 로 '절정 5초 뒤 가장 작게'는 ±3초 안. 하이팅크·솔티 peakAt 은 0:02·0:09 라 통과
+656	pair	318	mv1-allegretto	skipped	통과	번스타인 0:06 -1.9(거의 최대 −2dB 안), 0:50 -0.1·1:31 0.0 로 두 번 같음, 노세다 start -8.2 로 가장 여리고 firstWithin1dB 0:47 이라 45초쯤 ±3초 안
+657	performance	318	mv1-allegretto	skipped	통과	start -8.2(다른 둘 -6.2·-4.4), shareWithin3dB 0.16(다른 둘 0.35·0.37), 0:24 앞 -6.6 → 뒤 -5.4 커지기 시작 맞음
+658	performance	318	mv1-allegretto	skipped	통과	137−121=16초, 일어섬 봉우리 0:44 0.0 > 1:19 -1.3
+659	performance	318	mv1-allegretto	skipped	고침	규칙1: 들을 곳 '두 번째 절정' 1:32 는 −3dB 위 봉우리 0:08(-1.0)·0:50(-0.1)·1:31(0.0) 중 세 번째. peakAt 1:31 이라 '절정'으로 이름만 바꿈. 본문·제목은 둠
+661	pair	319	whole-work	skipped	통과	샤이 start -19.6(가장 여림)·peakAt 1:24(0.39), 리턴 start -10.9·peakAt 2:20(0.65). 두 연주 다 다른 봉우리가 1dB 안쪽이지만 그 자리가 실제 최대라 통과
+662	performance	319	whole-work	skipped	통과	peakAt 2:20 은 샤이 1:24·넬손스 1:38 보다 늦음. 리턴 firstWithin1dB 는 1:18(-0.3)로 셋 중 가장 이르지만 2:20 이 실제 최대이고 다른 봉우리보다 1dB 넘게 낮지 않아 기준 맞춤상 통과. shareWithin3dB 0.315 대 넬손스 0.281(차 0.034)·샤이 0.213. 0:57 거의 최대 -2.6 은 1초 뒤 봉우리 0:58 -2.5 라 둠
+663	performance	319	whole-work	skipped	통과	'색소폰'은 구간 안내 근거. start -19.6, quietest 0:08, peakAt 1:24 맞음
+664	performance	319	whole-work	skipped	고침	규칙1: '크게 줄이는 곳 없이 고르게'가 곡선과 어긋남. 구간 안내도 '끝에서 한 번 줄었다가 다시 크게 돌아와요'이고, 실제 2:25 -1.7 에서 2:30 -13.4 로 떨어져 3:05 까지 -9~-13dB 로 37초 줄어듦(리턴 2:23~2:58 와 같은 폭). rangeDb 10.8 은 리턴 11.4 와 1dB 안쪽이라 샤이(14.8)와만 견줌. 둘째 문장(last10s -4.6 대 -5.9·-7.0)·들을 곳은 둠
+666	pair	320	mv2-allegro-molto	skipped	통과	
+667	performance	320	mv2-allegro-molto	skipped	통과	
+668	performance	320	mv2-allegro-molto	skipped	통과	
+669	performance	320	mv2-allegro-molto	skipped	통과	
+671	pair	321	mv1-allegretto	skipped	통과	
+672	performance	321	mv1-allegretto	skipped	통과	
+673	performance	321	mv1-allegretto	skipped	통과	
+674	performance	321	mv1-allegretto	skipped	통과	
+676	pair	322	dance-of-the-knights	skipped	고침	규칙1: '숨죽인 대목 39초/1분 가까이'는 외침 봉우리 간격(무티 0:10→0:49 39초, 정명훈 0:15→1:14 59초)이고, 숨죽인 대목(−20dB 아래) 실제 길이는 무티 약 20초(0:18~0:38)·아바도 약 24초(0:23~0:47)·정명훈 약 37초(0:25~1:02)라 ±3초 밖. 숫자를 봉우리 간격으로 옮겨 붙임
+677	performance	322	dance-of-the-knights	skipped	고침	규칙1: '숨죽인 대목은 39초'는 외침 봉우리 간격(0:10→0:49)이고, 숨죽인 대목(−20dB 아래) 실제 길이는 무티 약 20초(0:18~0:38)·아바도 약 24초(0:23~0:47)·정명훈 약 37초(0:25~1:02)라 ±3초 밖. 숫자를 봉우리 간격으로 옮겨 붙임
+678	performance	322	dance-of-the-knights	skipped	통과	
+679	performance	322	dance-of-the-knights	skipped	고침	규칙1: '숨죽인 대목을 1분 가까이, 다른 둘은 40초 안팎'은 외침 봉우리 간격(정명훈 0:15→1:14 59초, 무티 39초, 아바도 0:14→0:56 42초)이고, 숨죽인 대목(−20dB 아래) 실제 길이는 무티 약 20초(0:18~0:38)·아바도 약 24초(0:23~0:47)·정명훈 약 37초(0:25~1:02)라 ±3초 밖. 숫자를 봉우리 간격으로 옮겨 붙임
+681	pair	323	mv1-allegro	skipped	통과	
+682	performance	323	mv1-allegro	skipped	통과	
+683	performance	323	mv1-allegro	skipped	통과	
+684	performance	323	mv1-allegro	skipped	통과	
+686	pair	325	mv1-opening	skipped	통과	규칙 3 확인: 아슈케나지 앞 고요(0:00~0:12)는 정렬이 0부터 매끄럽고 곡선이 오르내려 여분 아님, 앞 18초 빼도 둘째 10분위 -33.1 대 -27.0·-20.0으로 가장 여림
+687	performance	325	mv1-opening	skipped	통과	
+688	performance	325	mv1-opening	skipped	통과	규칙 3 확인: 앞 18초 빼도 도입이 가장 여리고(둘째 10분위 -33.1 대 -27.0), 세기 폭도 앞 18초 빼고 재도 아르헤리치보다 3dB 넘게 큼(max-min 33.5 대 30.1)
+689	performance	325	mv1-opening	skipped	통과	
+691	pair	326	mv3-precipitato	skipped	통과	
+692	performance	326	mv3-precipitato	skipped	통과	
+693	performance	326	mv3-precipitato	skipped	통과	
+694	performance	326	mv3-precipitato	skipped	통과	
+696	pair	327	mv2-giuoco-delle-coppie	skipped	통과	
+697	performance	327	mv2-giuoco-delle-coppie	skipped	통과	
+698	performance	327	mv2-giuoco-delle-coppie	skipped	고침	규칙1: '첫머리를 가장 작게'가 틀림(startRelDb 카라얀 -21.7 이 번스타인 -21.0 보다 여림, 차이 1dB 안쪽) → 두다멜(-17.2) 하나와 견주게 좁히고 제목도 '가장 작은 첫머리' 대신 끝 세기(end5s -6.5, 셋 중 가장 여림)로
+699	performance	327	mv2-giuoco-delle-coppie	skipped	통과	
+701	pair	328	mv3-adagio	skipped	통과	
+702	performance	328	mv3-adagio	skipped	통과	
+703	performance	328	mv3-adagio	skipped	통과	
+704	performance	328	mv3-adagio	skipped	통과	
+706	pair	329	introduction	skipped	통과	
+707	performance	329	introduction	skipped	고침	규칙1: '다른 둘보다 먼저 가장 큰 소리'가 솔티와는 맞지 않음(firstWithin1dB 둘 다 0:44, 솔티 0:44 봉우리 -0.4dB 로 1dB 안쪽이라 그 자리도 가장 큰 소리) → 뒤투아(1:00) 하나와 견주게 좁히고 제목 '먼저 오는 절정'도 곡선이 받치는 가운데 세기(tenths 5~7 -1.5/-0.6/-0.9)로
+708	performance	329	introduction	skipped	통과	
+709	performance	329	introduction	skipped	통과	
+711	pair	332	opening	skipped	고침	규칙1: 들을 곳 '첫 절정'이 번스타인 0:44 -6.4dB·티보데 0:38 -10.5dB로 −3dB 아래라 절정으로 세지 않음(두 연주 봉우리는 1:16·1:18 하나씩). 번스타인 0:44 는 뒤5초 -9.2 < 앞 -8.3 이라 '여려지기 시작'으로 이름만, 티보데는 본문 '끝에서 한 번에 올려요'에 맞춰 1:12(앞5초 약 -18.5 → 뒤5초 약 -9.5) '커지기 시작'으로. 본문·제목은 둠
+712	performance	332	opening	skipped	통과	
+713	performance	332	opening	skipped	고침	규칙1: 들을 곳 '첫 절정' 0:44 는 -6.4dB로 −3dB 아래 봉우리라 절정으로 세지 않음(봉우리는 1:16 하나). 뒤5초 -9.2 < 앞 -8.3 이라 '여려지기 시작'으로 이름만 바꿈. 본문·제목은 둠
+714	performance	332	opening	skipped	통과	통과(규칙3 확인): 티보데 첫 0:00~0:05 는 정렬상 다른 둘의 0:00~0:04 트릴 대목과 맞물려 앞 여분 아님(0:05.5 -37.3dB 는 한 점, 3초 넘는 고요 아님). 트릴 높이도 오라일리보다 1dB 넘게 여림(정렬 구간 평균 약 -29.9 대 -28.3). 늦은 절정 1:18(peakRatio 0.856)도 클립 여분 탓 아님
+716	pair	334	opening	skipped	고침	규칙1: '메타는 처음부터 크게 들어가'는 첫 5초 startRelDb 메타 -13.5 대 번스타인 -14.3(1dB 안쪽)이라 안 섬, 첫 15초도 -6.3dB 아래. 잰 차이는 17초 만에 거의 최대(firstWithin1dB 0:17 대 1:00) → 그 구절만 바꿈. 제목·들을 곳은 둠
+717	performance	334	opening	skipped	통과	
+718	performance	334	opening	skipped	고침	규칙1: '한 단계씩 올라가요'가 봉우리 값과 어긋남. 첫 봉우리 0:19 -1.8dB 보다 둘째 0:40 -2.9dB 가 1dB 넘게 낮고(뒤로 0:54 -1.2, 1:02 0.0), 19초 만에 이미 거의 최대라 단계적 오름이 아님 → 그 구절만 뺌. 들을 곳·제목·둘째 문장은 둠
+719	performance	334	opening	skipped	고침	규칙1: '처음부터 크게 밀고 가'는 startRelDb -13.5 로 번스타인 -14.3·샤이 -13.6 과 1dB 안쪽이고 첫 15초도 -6.3dB 아래라 안 섬 → 그 구절만 뺌. '40초 넘게 일찍'(0:17 대 1:00)·오래 끎(0.25 대 0.17·0.05)·제목·들을 곳은 맞아 둠
+721	pair	335	mv1-opening	skipped	통과	
+722	performance	335	mv1-opening	skipped	통과	
+723	performance	335	mv1-opening	skipped	통과	
+724	performance	335	mv1-opening	skipped	통과	
+726	pair	337	prologue	skipped	통과	
+727	performance	337	prologue	skipped	통과	
+728	performance	337	prologue	skipped	고침	규칙1: '다른 둘과 달리 절정 뒤 곧바로' 틀림. 세 연주 모두 절정 4~5초 뒤 크게 떨어짐(데이비스 1:58→2:03 -26.4, 틸슨 토머스 1:50→1:54 -29.4, 번스타인 1:58→2:02 -25.6). '다른 둘과 달리'만 뺌
+729	performance	337	prologue	skipped	통과	
+731	pair	338	whole	skipped	통과	
+732	performance	338	whole	skipped	통과	
+733	performance	338	whole	skipped	통과	
+734	performance	338	whole	skipped	고침	규칙1: '다른 둘보다 30초 가까이 짧아요'에서 네제 세갱과 차이는 26초(273-247)라 ±2초 밖. 두다멜과는 29초. 둘 다 넘는 '25초 넘게'로 바꿈
+736	pair	349	no2-fortune-plango	skipped	통과	
+737	performance	349	no2-fortune-plango	skipped	고침	규칙1: '혼자 첫 절 끝에서 절정'은 1dB 안쪽 차이에 기댐. 래틀 셋째 절 끝 2:34 -0.3dB로 첫 절(0:49 0.0)과 거의 같고, 러바인도 첫 절 끝 0:44 -0.7dB. '혼자'만 뺌
+738	performance	349	no2-fortune-plango	skipped	통과	
+739	performance	349	no2-fortune-plango	skipped	통과	
+741	pair	350	whole-movement	skipped	통과	
+742	performance	350	whole-movement	skipped	통과	통과: '셋 중 가장 깊게'는 quietest 차이 0.8dB 지만 rangeDb 27.1 대 25.2·여린 대목 tenths 2~4dB 더 깊음
+743	performance	350	whole-movement	skipped	통과	통과(애매): 차이 19초·17초, '20초 가까이'라 허용
+744	performance	350	whole-movement	skipped	통과	
+746	pair	356	theme-tutti	skipped	통과	
+747	performance	356	theme-tutti	skipped	고침	규칙1: 끝 세기 프레빈 end5s -0.7 대 오르만디 -1.3 으로 1dB 안쪽이라 '셋 중 가장' 못 씀 → '가장'만 뺌
+748	performance	356	theme-tutti	skipped	고침	규칙3: 슬래트킨 끝 여림(end5s -29.7)은 1:53까지 -3dB 안쪽이다가 뚝 끊긴 뒤라 총주 뒤 클립 여분(정렬상 슬래트킨 1:43~2:00 이 프레빈 끝 6초에 몰림) → '혼자 여리게 내려놓아요' 빼고 절정 시점 비교(1:40 vs 프레빈 1:46)로 바꿈
+749	performance	356	theme-tutti	skipped	통과	
+751	pair	358	mv1-requiem-aeternam	skipped	통과	
+752	performance	358	mv1-requiem-aeternam	skipped	통과	
+753	performance	358	mv1-requiem-aeternam	skipped	고침	규칙1: 래틀 첫 소리 startRelDb -21.7 은 여린 시작이고 다른 둘(-24.0·-26.9)보다 덜 여릴 뿐이라 '다른 둘과 달리 첫 소리부터 크게'는 틀림 → 상대 비교로 낮춤. '센 소리도 가장 오래'는 share 래틀 0.059 대 얀손스 0.033(0.03 안쪽)이라 노세다(0.022) 하나로 좁힘
+754	performance	358	mv1-requiem-aeternam	skipped	통과	
+756	pair	359	canto-primo	skipped	통과	
+757	performance	359	canto-primo	skipped	통과	
+758	performance	359	canto-primo	skipped	통과	
+759	performance	359	canto-primo	skipped	통과	
+761	pair	360	mv1-liturgie-de-cristal	skipped	고침	규칙 2: 샤함 '뒤로 갈수록 조금씩 키워요'는 곡선이 뒷받침 안 함(0:15~1:05 평균 -15.9, 1:05~1:55 -16.0, 끝 10분의 1 -19.2로 첫머리만큼 여림). 첫 10초 사이 -22→-16 한 단계 오른 것만 잰 값
+762	performance	360	mv1-liturgie-de-cristal	skipped	통과	
+763	performance	360	mv1-liturgie-de-cristal	skipped	고침	규칙 1: '앞뒤 세기도 가장 고르게'는 rangeDb 프뢰스트 7.2 vs 크라카워 7.7(0.5dB 차, 1dB 안쪽)이라 '가장' 못 씀. 첫 소리 '가장 크고'(-7.5 vs -13.9)는 그대로
+764	performance	360	mv1-liturgie-de-cristal	skipped	고침	규칙 2: '뒤로 갈수록 조금씩 키워 가요'는 곡선이 뒷받침 안 함(0:15~1:05 평균 -15.9, 1:05~1:55 -16.0, 절정 뒤 끝은 -19.2). 첫 10초쯤 -22→-16 한 단계 오른 뒤 절정 전까지 평평
+766	pair	362	mv1-introduction	skipped	통과	
+767	performance	362	mv1-introduction	skipped	통과	
+768	performance	362	mv1-introduction	skipped	통과	
+769	performance	362	mv1-introduction	skipped	통과	
+771	pair	365	mv1-andante	skipped	통과	
+772	performance	365	mv1-andante	skipped	통과	
+773	performance	365	mv1-andante	skipped	통과	
+774	performance	365	mv1-andante	skipped	통과	
+776	pair	366	mv1-allegretto-gioviale	skipped	통과	
+777	performance	366	mv1-allegretto-gioviale	skipped	통과	
+778	performance	366	mv1-allegretto-gioviale	skipped	통과	
+779	performance	366	mv1-allegretto-gioviale	skipped	통과	
+781	pair	367	mv1-ruhig-schreitend	skipped	통과	
+782	performance	367	mv1-ruhig-schreitend	skipped	고침	규칙1: 센 소리 '가장 짧게'는 shareWithin3dB 불레즈 0.02 vs 도흐나니 0.03 으로 차이 0.03 안쪽이라 '가장'을 지움
+783	performance	367	mv1-ruhig-schreitend	skipped	통과	
+784	performance	367	mv1-ruhig-schreitend	skipped	통과	
+786	pair	368	mv1-heftig-bewegt	skipped	통과	
+787	performance	368	mv1-heftig-bewegt	skipped	통과	
+788	performance	368	mv1-heftig-bewegt	skipped	통과	
+789	performance	368	mv1-heftig-bewegt	skipped	통과	
+791	pair	371	mv1-prelude	skipped	통과	
+792	performance	371	mv1-prelude	skipped	고침	규칙1: 센 소리 시간이 셋 중 가장 짧다고 했으나 share 리턴 0.054·틸슨 토머스 0.066 차이 0.03 안쪽, 오자와 0.090 과는 차이 남 → 상대 하나로 좁힘
+793	performance	371	mv1-prelude	skipped	통과	
+794	performance	371	mv1-prelude	skipped	통과	
+796	pair	372	mv1-emerson	skipped	통과	
+797	performance	372	mv1-emerson	skipped	고침	규칙1: 가장 큰 소리를 혼자 가운데에 둔다고 했으나 아멜린 0:45(-0.5dB)·뎅크 0:44(-0.7dB)도 최대와 1dB 안쪽이라 '혼자'가 서지 않음 → '혼자'만 뺌
+798	performance	372	mv1-emerson	skipped	통과	
+799	performance	372	mv1-emerson	skipped	통과	
+801	pair	373	mv1-st-gaudens	skipped	통과	두 사람 사이 비교라 0.03 기준 밖, 틸슨 토머스 -3dB 안 15초 대 마주어 5초, 마주어 6:04 뒤 6:09 까지 -26dB
+802	performance	373	mv1-st-gaudens	skipped	고침	규칙1: '다른 둘보다 오래 버텨요'는 shareWithin3dB 틸슨 토머스 0.029 vs 0.011·0.010 으로 차이 0.03 안쪽이라 '다른 둘보다'를 지움(초로는 15초 대 5초지만 기준은 비율). 첫 소리 셋 중 가장 작게는 startRelDb -32.0 vs -24.2·-23.9 로 둠(처음 2초가 낮은 탓이 크나 고요·여분 아닌 점점 커지는 첫 소리)
+803	performance	373	mv1-st-gaudens	skipped	고침	규칙1: '다른 둘과 달리' 가운데 한 번 올라온다고 했지만 틸슨 토머스(3:08 -14.3dB)·마주어(2:48 -17.4dB)도 같은 자리에서 올라옴(슬래트킨 2:54 -14.2dB). '다른 둘과 달리'를 지움
+804	performance	373	mv1-st-gaudens	skipped	고침	규칙1: '다른 둘보다 30초쯤 짧아요'는 틸슨 토머스와 30초, 슬래트킨과 38초 차이라 ±2초를 벗어남. 두 차이 모두 넘는 '20초 넘게'로 바꿈
+806	pair	374	arrangements	skipped	통과	0:57 거의 최대(-2.8dB)는 1.5초 안 0:58 -2.0dB, 트럼펫 여린 시작은 13초 동안 -26dB 안팎인 실제 소리(여분 아님)
+807	performance	374	arrangements	skipped	통과	가장 짧음 3:06, 센 소리 가장 오래 0.54 vs 0.42
+808	performance	374	arrangements	skipped	통과	여린 시작 -25.9 vs -23.4(2.5dB 차), 차이 가장 큼 18.7, 끝 -1.4
+809	performance	374	arrangements	skipped	통과	395초는 요요 마 186초의 두 배 넘음, 거의 최대 1:48(-1.9dB)
+811	pair	375	arrangements	skipped	통과	'1분쯤 더 길게'는 67초 차로 sectorGuide '1분쯤 길어요'와 같음, 거의 최대 한 번(3:54 는 -3.0dB)
+812	performance	375	arrangements	skipped	고침	규칙2: '첼로가 여리게 열고 관현악과 함께'(제목 '관현악과 한가운데서')는 누가 열고 무엇이 크게 만드는지 source 없는 편성 단정 → 악기 주어를 빼고 잰 위치(peakAt 1:38, 길이 3:43의 한가운데)만 남김
+813	performance	375	arrangements	skipped	통과	일찍 거의 최대 firstWithin1dB 0:59 vs 1:30·2:02, 0:56 들을 곳은 1.5초 안 0:57 -2.0dB, 2:10 은 1:41~2:24 물러선 자리 안
+814	performance	375	arrangements	skipped	통과	'1분쯤 길어요'는 64·67초 차로 sectorGuide '1분쯤 길어요'와 같음, 센 소리 0.05 vs 0.12·0.13, 거의 최대 2:02 가장 늦음
+816	pair	376	arrangements	skipped	통과	
+817	performance	376	arrangements	skipped	통과	
+818	performance	376	arrangements	skipped	통과	
+819	performance	376	arrangements	skipped	통과	
+821	pair	377	arrangements-verano	skipped	통과	
+822	performance	377	arrangements-verano	skipped	통과	
+823	performance	377	arrangements-verano	skipped	통과	
+824	performance	377	arrangements-verano	skipped	통과	
+826	pair	378	whole-work	skipped	통과	
+827	performance	378	whole-work	skipped	고침	규칙1: 끝 세기 end5s 셰프스 -13.6, 로제 -13.0으로 로제가 오히려 0.6dB 커서 '다른 둘보다 덜 여리게'가 서지 않음 → 2dB 차이 나는 부니아티슈빌리(-15.6) 하나로 좁힘
+828	performance	378	whole-work	skipped	통과	
+829	performance	378	whole-work	skipped	통과	
+831	pair	380	whole-work	skipped	통과	
+832	performance	380	whole-work	skipped	통과	
+833	performance	380	whole-work	skipped	통과	
+834	performance	380	whole-work	skipped	고침	규칙 1: 티보데가 처음 -2dB 안쪽에 닿는 건 34.5초(firstWithin3dB 0:34, firstWithin1dB 0:35)라 '30초 만에'는 ±3초를 벗어남
+836	pair	381	whole-work	skipped	통과	
+837	performance	381	whole-work	skipped	통과	
+838	performance	381	whole-work	skipped	통과	
+839	performance	381	whole-work	skipped	통과	
+841	pair	383	mv1-allegro-con-fermezza	skipped	통과	
+842	performance	383	mv1-allegro-con-fermezza	skipped	통과	
+843	performance	383	mv1-allegro-con-fermezza	skipped	통과	
+844	performance	383	mv1-allegro-con-fermezza	skipped	통과	
+846	pair	384	mv1-waltz	skipped	통과	
+847	performance	384	mv1-waltz	skipped	통과	경계 통과: 반올림 전 shareWithin3dB 예르비 0.075 vs 블랙 0.109, 차이 0.034로 0.03 넘음
+848	performance	384	mv1-waltz	skipped	통과	
+849	performance	384	mv1-waltz	skipped	고침	규칙1: '혼자' 틀림 — 체크나보리안도 마지막 화음(4:04, -0.4dB)이 자기 최대와 1dB 안쪽이라 블랙만의 특징이 아님
+851	pair	434	mv3-rondo	skipped	통과	
+852	performance	434	mv3-rondo	skipped	고침	규칙1: '가운데 1분' 길이 틀림 — 낮은 곳은 2:00~2:20 약 20초(5초 평균 -10.5~-13.0), 1:40~1:55 는 -6~-7dB로 오히려 큼
+853	performance	434	mv3-rondo	skipped	통과	경계 통과: −2dB 기준 첫 거의 최대는 골드샤이더 2:05.5로 가장 늦음(회그너 1:08, 터크웰 1:18). firstWithin1dB 로는 회그너가 늦어 애매
+854	performance	434	mv3-rondo	skipped	통과	
+856	pair	435	mv1-allegro	skipped	통과	
+857	performance	435	mv1-allegro	skipped	통과	
+858	performance	435	mv1-allegro	skipped	통과	
+859	performance	435	mv1-allegro	skipped	통과	
+861	pair	436	whole-work	skipped	통과	
+862	performance	436	whole-work	skipped	통과	
+863	performance	436	whole-work	skipped	통과	
+864	performance	436	whole-work	skipped	통과	
+866	pair	437	mv1-opening	skipped	통과	
+867	performance	437	mv1-opening	skipped	고침	규칙1: 들을 곳 '첫 절정' 0:16 은 -9.6dB 로 −3dB 아래라 절정으로 세지 않음(−3dB 위 봉우리는 0:43 하나). 뒤5초 -14.8 < 앞 -11.4 라 '여려지기 시작'으로 이름만 바꿈. 본문(첫 고비 최고 카라얀 -9.5 대 뵘 -7.7·번스타인 -6.8)·제목은 둠
+868	performance	437	mv1-opening	skipped	고침	규칙1: 들을 곳 '두 번째 절정' 0:52 는 절정 0:44 뒤 고원(-1.5dB)일 뿐, 두 번째 봉우리는 1:35(-1.4)로 5초 넘게 어긋남. 값 -1.5dB 이고 본문 '몇 초 더 크게 끌어요'에 맞춰 '거의 최대'로 이름만 바꿈. 본문·제목은 둠
+869	performance	437	mv1-opening	skipped	통과	
+871	pair	438	mv2-allegretto	skipped	통과	
+872	performance	438	mv2-allegretto	skipped	통과	
+873	performance	438	mv2-allegretto	skipped	통과	
+874	performance	438	mv2-allegretto	skipped	통과	
+876	pair	439	mv1-allegro	skipped	통과	
+877	performance	439	mv1-allegro	skipped	통과	
+878	performance	439	mv1-allegro	skipped	통과	
+879	performance	439	mv1-allegro	skipped	통과	
+881	pair	440	mv3-allegro-ma-non-troppo	skipped	통과	
+882	performance	440	mv3-allegro-ma-non-troppo	skipped	통과	
+883	performance	440	mv3-allegro-ma-non-troppo	skipped	통과	
+884	performance	440	mv3-allegro-ma-non-troppo	skipped	통과	
+886	pair	441	mv3-andante-cantabile	skipped	고침	규칙1: '1분도 안 돼 거의 최대'로 프레빈과 가른 대목은 같은 자리 0:54~0:55 에서 바렌보임 -2.0dB 대 프레빈 -2.3dB 로 0.3dB 차라 가를 수 없고, 들을 곳 0:54(-2.4dB)는 프레빈 같은 자리보다 낮음. 잰 차이는 firstWithin1dB 1:22 대 1:44(22초) → 그 구절과 바렌보임 들을 곳(1:22, -0.3dB)만 바꿈. 제목·프레빈 쪽은 둠
+887	performance	441	mv3-andante-cantabile	skipped	통과	0:55 봉우리 -2.0dB 로 본문 '거의 최대' −2dB 경계 안, 한 연주 안 주장이라 애매 → 통과. 가장 여린 곳 1:36 -15.3 은 quietest 1:55 -15.5 와 0.2dB 차
+888	performance	441	mv3-andante-cantabile	skipped	통과	
+889	performance	441	mv3-andante-cantabile	skipped	통과	
+891	pair	444	whole-work	skipped	통과	
+892	performance	444	whole-work	skipped	통과	
+893	performance	444	whole-work	skipped	통과	
+894	performance	444	whole-work	skipped	통과	
+896	pair	445	whole-work	skipped	통과	
+897	performance	445	whole-work	skipped	통과	
+898	performance	445	whole-work	skipped	통과	
+899	performance	445	whole-work	skipped	통과	
+901	pair	447	whole-work	skipped	통과	
+902	performance	447	whole-work	skipped	통과	
+903	performance	447	whole-work	skipped	통과	
+904	performance	447	whole-work	skipped	통과	
+906	pair	448	mv1-allegro-brillante	skipped	통과	
+907	performance	448	mv1-allegro-brillante	skipped	고침	규칙1: '다른 둘보다 덜 가라앉히고'인데 rangeDb 프레슬러 13.0·피레스 13.3 으로 1dB 안쪽, 아르헤리치(14.7)와만 차이 남
+908	performance	448	mv1-allegro-brillante	skipped	통과	
+909	performance	448	mv1-allegro-brillante	skipped	통과	
+911	pair	449	mv1-molto-allegro-agitato	skipped	통과	
+912	performance	449	mv1-molto-allegro-agitato	skipped	통과	
+913	performance	449	mv1-molto-allegro-agitato	skipped	통과	
+914	performance	449	mv1-molto-allegro-agitato	skipped	통과	
+916	pair	450	mv1-allegro-maestoso	skipped	통과	
+917	performance	450	mv1-allegro-maestoso	skipped	고침	규칙1: '다른 둘보다 오래'인데 shareWithin3dB 아르헤리치 0.27·오트 0.24 로 0.03 안쪽이고 초로는 오트(약 25초)가 아르헤리치(약 25초)보다 짧지 않음, 티보데(0.18)와만 차이 남
+918	performance	450	mv1-allegro-maestoso	skipped	통과	
+919	performance	450	mv1-allegro-maestoso	skipped	통과	
+921	pair	452	mv1-allegro-non-troppo	skipped	통과	9초 짧음(117 vs 126) 맞음, 프레빈 -2dB 안쪽 첫 도달 0:55.5, 카라얀 절정 뒤 3dB 안 26.5초 vs 프레빈 13초·end5s -2.5 vs -4.9, 들을 곳 -1.8·-1.7
+922	performance	452	mv1-allegro-non-troppo	skipped	통과	절정 뒤 3dB 안 시간 카라얀 26.5초 > 아바도 18·프레빈 13초로 '셋 중 가장 오래' 맞음, 들을 곳 1:06 -1.8·1:14=peakAt
+923	performance	452	mv1-allegro-non-troppo	skipped	고침	규칙1: '10초 넘게 먼저'는 -2dB 첫 도달 프레빈 0:55.5 vs 카라얀 1:05.5(정확히 10초)·아바도 1:07.5 라 '넘게'가 서지 않음 → '10초쯤'. 문턱을 바꿔도 서지 않음(-2.5dB 면 아바도 0:32 와 1초 차, -1.5dB 면 프레빈이 가장 늦음)
+924	performance	452	mv1-allegro-non-troppo	skipped	통과	-2dB 첫 도달 아바도 1:07.5 로 셋 중 가장 늦음(카라얀 1:05.5), 절정 1:18 까지 10.5초, 들을 곳 -1.8·peakAt
+926	pair	453	mv2-andante-cantabile	skipped	통과	28초 차(132-104) 맞음, 게르기예프 0:34 -1.3, 하이팅크 가장 여린 곳 0:56 -28.9 뒤 3dB 안은 1:40~1:49 한 번뿐, 들을 곳 -1.3·-0.3
+927	performance	453	mv2-andante-cantabile	skipped	통과	2분 12초 가장 김, 0:55 은 quietest 0:56(-28.9) 1초 안, 절정 1:42=peakAt, -3dB 안 구간 1:40~1:49 한 번
+928	performance	453	mv2-andante-cantabile	skipped	통과	28초 짧음 맞음, 0:34 -1.3 뒤 0:45 -21.7 로 내려갔다 1:26 peakAt 으로 다시 올라감
+929	performance	453	mv2-andante-cantabile	skipped	통과	startRelDb -18.2 로 다른 둘(-15.0·-13.2)보다 3dB 넘게 여림, 1:16 -16.1 로 물러섰다 1:38 peakAt, end5s -3.2 vs -8.3·-9.5
+931	pair	454	mv1-pezzo-in-forma-di-sonatina	skipped	통과	길이 1분 38초·2분 26초 맞음, 같은 대목은 sectorGuide 근거, 마리너 0:36 -1.5·0:50 -1.3 다시 셈, 번스타인은 봉우리 0:43(-3.6)·1:06(-3.3) 뒤 1:10 부터 줄곧 -5dB 아래(1분은 어림수라 애매→통과), 들을 곳 둘 다 peakAt
+932	performance	454	mv1-pezzo-in-forma-di-sonatina	skipped	통과	가장 짧음, peakAt 0:05, 봉우리 0:36·0:50, 1:34 는 quietest 1:33(-22.8) 옆
+933	performance	454	mv1-pezzo-in-forma-di-sonatina	skipped	통과	25초 차(146-121) 맞음, end5s -26.9 로 다른 둘(-23.3·-20.7)보다 여림·끝 고요 없음, peakAt 0:13, 1:54 는 quietest 1:52(-31.9) 2초 안
+934	performance	454	mv1-pezzo-in-forma-di-sonatina	skipped	통과	48초 차(146-98) 맞음, 센 소리는 앞쪽(봉우리 0:18·0:43 -3.6·1:06 -3.3)이고 1:10 부터 줄곧 -5dB 아래(1분은 어림수라 애매→통과), peakAt 0:18, 2:20 은 quietest 2:19 옆
+936	pair	455	whole-work	skipped	통과	
+937	performance	455	whole-work	skipped	통과	
+938	performance	455	whole-work	skipped	고침	규칙1: 들을 곳 '두 번째 절정' 3:34 앞에 -3dB 위 봉우리가 둘(0:52 0.0, 3:07 -0.8)이라 3:36(-0.1) 봉우리는 세 번째이자 마지막 → 이름만 '마지막 절정'으로. 본문·제목은 둠
+939	performance	455	whole-work	skipped	통과	
+941	pair	456	whole-work	skipped	통과	
+942	performance	456	whole-work	skipped	통과	
+943	performance	456	whole-work	skipped	통과	
+944	performance	456	whole-work	skipped	통과	
+946	pair	457	opening-cadenza	skipped	고침	규칙3: 아카르도 '가장 깊게 가라앉혀요'는 1:03 의 1초짜리 -60dB(디지털 무음, 편집 틈 의심)에 기댐. 그 앞뒤는 -18~-33 으로 정경화 멈춤(-31.6, 4초 가까이)보다 깊다고 할 수 없음 → '가장 깊게'만 뺌
+947	performance	457	opening-cadenza	skipped	통과	
+948	performance	457	opening-cadenza	skipped	통과	
+949	performance	457	opening-cadenza	skipped	고침	규칙3: '다른 둘보다 깊게 가라앉혀요'는 1:03 의 1초짜리 -60dB(디지털 무음, 편집 틈 의심) 때문. 멈춤 앞뒤 값(-18.5, -32.9)은 정경화(0:54 -31.6)보다 깊지 않음 → 잰 값인 절정(0:55)에서 멈춤(1:03)까지 8초로 바꿈. 제목·들을 곳은 둠
+951	pair	458	mv2-andante	skipped	통과	
+952	performance	458	mv2-andante	skipped	통과	
+953	performance	458	mv2-andante	skipped	통과	
+954	performance	458	mv2-andante	skipped	통과	
+956	pair	461	whole-work	skipped	통과	
+957	performance	461	whole-work	skipped	통과	
+958	performance	461	whole-work	skipped	고침	규칙1·3: '레비트보다 30초쯤 빨리 마쳐요'는 어느 값으로도 안 맞음. 클립 길이 차는 10초(105 대 115)이고, 올라프손 끝 1:28~1:45 고요(여분)를 빼면 소리가 끝나는 곳은 올라프손 1:27 대 레비트 1:52~1:53 이라 25초쯤
+959	performance	461	whole-work	skipped	고침	규칙2: '마지막 종지 바로 앞'·제목 '끝 종지'는 sectorGuide·evidence 근거 없는 악보 대목 단정. 절정 1:46(0.0dB)은 클립 끝 1:55 앞 9초, 소리 끝 1:53 앞 7초라 '끝 10초 안쪽'으로 낮춤
+961	pair	462	whole-work	skipped	고침	규칙3: 안스네스 '아주 여리게 시작'은 처음 4초 앞 여분(곡선 -27.0 평평, 정렬상 기준 0~4초가 허프 0~0.3초에 대응) 탓. 첫 소리 뒤 3초 평균은 안스네스 약 -8.1 대 허프 -3.6 이라 허프보다 한 단계 여린 것만 남김. 11초 차(80 대 69, 여분 빼도 약 9~10초)는 둠
+962	performance	462	whole-work	skipped	고침	규칙3: '셋 중 가장 여리게 시작'과 제목 '여리게 열고'는 처음 4초 앞 여분(-27.0 평평) 덕. 각 첫 소리부터 5초 평균은 허프 약 -3.5, 안스네스 -6.6, 길렐스 -10.4 라 길렐스가 가장 여림. 허프보다 여린 것만 남기고 제목은 센 소리 길이(share 0.25>0.20>0.15, 여분 빼도 같은 순서)로 바꿈
+963	performance	462	whole-work	skipped	고침	규칙3: '길렐스보다 16초 짧아요'는 클립 길이 차(85-69)인데 길렐스 앞 여분 약 1.8초와 끝 고요 1:19~1:26 이 섞임. 정렬로 소리 구간만 견주면 허프 약 65초 대 길렐스 약 76초로 11초쯤이라 '10초 넘게'로 좁힘
+964	performance	462	whole-work	skipped	통과	여분을 빼도 길렐스 소리 구간(약 1.8~78.5초)이 안스네스(약 4~78초)보다 조금 길어 '다른 둘보다 길어요'는 애매해 통과. 절정 앞 두 번 물러섬(0:27 -11.0, 0:35 -18.7)·들을 곳 맞음
+966	pair	463	whole-work	skipped	통과	
+967	performance	463	whole-work	skipped	통과	
+968	performance	463	whole-work	skipped	통과	
+969	performance	463	whole-work	skipped	통과	
+971	pair	464	no7-traumerei	skipped	통과	
+972	performance	464	no7-traumerei	needed	통과	
+973	performance	464	no7-traumerei	needed	통과	
+974	performance	464	no7-traumerei	needed	통과	
+976	pair	464	whole-work	skipped	고침	규칙3: '아르헤리치는 끝까지 세게, 안스네스는 끝을 가장 여리게'는 클립 끝 여분 차이일 뿐. 떨어지기 직전 마지막 소리 세기는 셋이 거의 같고(안스네스 0:30 -6.4, 호로비츠 0:29.5 -6.7, 아르헤리치 0:24.5 -6.1), end5s 차이(-17.1 대 -3.7)는 클립이 잦아듦을 얼마나 담았나(안스네스 약 3초, 아르헤리치 없음)에서 옴. 빠르기 차이(정렬상 5~6초, 길이 8초)는 실제라 숨기지 않고 끝 세기 대신 센 소리 지속(share 0.32 대 0.21, 여분 빼도 0.23)으로 바꾸고 안스네스 들을 곳(0:32 -25dB 여분)을 절정 0:14로
+977	performance	464	whole-work	needed	통과	
+978	performance	464	whole-work	needed	고침	규칙3: '끝은 셋 중 가장 여리게'와 가장 여린 곳 0:32(-25dB)는 클립 끝 여분에 기댐(quietest 는 0:30 -8.0). 떨어지기 직전 마지막 소리는 셋이 거의 같고(안스네스 -6.4, 호로비츠 -6.7, 아르헤리치 -6.1) end5s -17.1 은 약 3초 담긴 잦아듦 때문. 그 구절을 잰 값(0:25.5 -0.4dB, 0:14 0.0dB와 거의 같음)으로 바꾸고 제목·들을 곳도 맞춤
+979	performance	464	whole-work	needed	고침	규칙3: '끝도 거의 여려지지 않아요'는 클립 경계 탓. 떨어지기 직전 마지막 소리는 셋이 거의 같고(아르헤리치 0:24.5 -6.1, 안스네스 -6.4, 호로비츠 -6.7) 아르헤리치 클립엔 다른 둘의 2~3초 잦아듦이 없어 end5s -3.7 이 높게 나옴. 그 구절만 뺌. 길이 6~8초·센 소리 지속(share 0.32 대 0.22·0.21)은 둠
+981	pair	465	whole-work	skipped	통과	
+982	performance	465	whole-work	skipped	통과	
+983	performance	465	whole-work	skipped	통과	
+984	performance	465	whole-work	skipped	통과	
