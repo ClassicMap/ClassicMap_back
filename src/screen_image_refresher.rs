@@ -1,10 +1,11 @@
-//! 영화 속 클래식 포스터·스틸 경로 갱신.
+//! 영화 속 클래식 포스터 경로 갱신.
 //!
-//! TMDB 이미지 API 에서 작품의 포스터·대표 스틸·스틸 후보 파일 경로를 받아 `screen_titles` 에 적는다.
+//! TMDB 이미지 API 에서 작품 포스터 파일 경로를 받아 `screen_titles.poster_path` 에 적는다.
 //! 이미지 파일은 받지 않고 경로만 둔다(앱이 image.tmdb.org 에서 바로 그린다).
 //! TMDB 약관상 받은 정보를 6개월 넘게 두지 않으므로 오래된 작품부터 다시 받는다(CronJob 으로 매달).
 //! 이 값은 시드 데이터가 아니라 TMDB 응답을 잠깐 들고 있는 것이라 스냅샷을 남기지 않는다.
-//! 관리자가 고른 큐 스틸(`screen_music_cues.still_path`)은 건드리지 않는다.
+//! 화면은 포스터만 쓴다(2026-12-03 개편). 예전에 받던 대표 스틸·스틸 후보(`backdrop_path`·`still_paths`)는
+//! 받지 않고 비운다. 관리자가 고른 큐 스틸(`screen_music_cues.still_path`)은 건드리지 않는다.
 
 use serde::{Deserialize, Serialize};
 use std::{fmt, time::Duration};
@@ -12,8 +13,10 @@ use std::{fmt, time::Duration};
 use crate::db::DbPool;
 
 const TMDB_API: &str = "https://api.themoviedb.org/3";
-const MAX_STILL_CANDIDATES: usize = 16;
-const MAX_EPISODE_STILLS: usize = 6;
+/// 한국어 포스터를 먼저 고른다
+const PREFERRED_LANGUAGE: &str = "ko";
+/// 한국어·원어 다음으로 고를 언어
+const FALLBACK_LANGUAGE: &str = "en";
 
 /// TMDB v4 읽기 토큰. Authorization 헤더로만 보낸다.
 /// v3 API 키는 주소 쿼리에 붙어 오류 문구·보고서에 섞일 수 있어 받지 않는다
@@ -50,18 +53,12 @@ struct TmdbImage {
 struct TmdbImages {
     #[serde(default)]
     posters: Vec<TmdbImage>,
-    #[serde(default)]
-    backdrops: Vec<TmdbImage>,
-    #[serde(default)]
-    stills: Vec<TmdbImage>,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ImageSelection {
-    pub poster_path: Option<String>,
-    pub backdrop_path: Option<String>,
-    pub still_paths: Vec<String>,
+/// 작품 상세에서 원어만 읽는다
+#[derive(Debug, Clone, Default, Deserialize)]
+struct TmdbDetails {
+    original_language: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -70,7 +67,9 @@ pub struct RefreshedTitle {
     pub slug: String,
     pub changed: bool,
     pub poster: bool,
-    pub still_count: usize,
+    /// 고른 포스터의 언어(ko·원어·en). 글자 없는 포스터면 null
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub poster_language: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -146,65 +145,51 @@ fn language_is(image: &TmdbImage, language: Option<&str>) -> bool {
     image.iso_639_1.as_deref().filter(|code| !code.is_empty()) == language
 }
 
-/// 포스터는 한국어 → 영어 → 글자 없는 것 → 아무거나. 대표 스틸은 글자 없는 것 → 아무거나.
-/// 스틸 후보는 글자 없는 배경 그림을 먼저 두고 회차 스틸을 뒤에 붙인다
-pub(crate) fn select_images(title: &TmdbImagesForSelection) -> ImageSelection {
-    let posters = ranked(&title.images.posters);
-    let poster_path = [Some("ko"), Some("en"), None]
-        .iter()
-        .find_map(|language| posters.iter().find(|image| language_is(image, *language)))
-        .or_else(|| posters.first())
-        .map(|image| image.file_path.clone());
-
-    let backdrops = ranked(&title.images.backdrops);
-    let textless = backdrops
-        .iter()
-        .filter(|image| language_is(image, None))
-        .copied()
-        .collect::<Vec<_>>();
-    let backdrop_path = textless
-        .first()
-        .or_else(|| backdrops.first())
-        .map(|image| image.file_path.clone());
-
-    let mut still_paths = Vec::new();
-    let mut push = |path: &str| {
-        if !still_paths.iter().any(|existing: &String| existing == path) {
-            still_paths.push(path.to_string());
-        }
-    };
-    for image in textless.iter().take(MAX_STILL_CANDIDATES) {
-        push(&image.file_path);
-    }
-    for episode in &title.episode_stills {
-        for image in ranked(episode).into_iter().take(MAX_EPISODE_STILLS) {
-            push(&image.file_path);
-        }
-    }
-
-    ImageSelection {
-        poster_path,
-        backdrop_path,
-        still_paths,
-    }
+/// 원어 코드. TMDB 는 모를 때 "xx" 를 준다
+fn known_language(language: Option<&str>) -> Option<&str> {
+    language
+        .map(str::trim)
+        .filter(|code| code.len() == 2 && *code != "xx")
 }
 
-pub(crate) struct TmdbImagesForSelection {
-    images: TmdbImages,
-    episode_stills: Vec<Vec<TmdbImage>>,
+/// 포스터를 고를 언어 순서: 한국어 → 원어 → 영어. 같은 언어가 겹치면 한 번만
+fn poster_languages(original_language: Option<&str>) -> Vec<&str> {
+    let mut languages = vec![PREFERRED_LANGUAGE];
+    for language in [known_language(original_language), Some(FALLBACK_LANGUAGE)]
+        .into_iter()
+        .flatten()
+    {
+        if !languages.contains(&language) {
+            languages.push(language);
+        }
+    }
+    languages
 }
 
-/// "S1E3" · "E24" 를 (시즌, 회) 로. "여러 회" 같은 글은 None
-pub fn parse_episode(label: &str) -> Option<(u32, u32)> {
-    let label = label.trim();
-    let (season, episode) = match label.strip_prefix('S') {
-        Some(rest) => {
-            let (season, episode) = rest.split_once('E')?;
-            (season.parse().ok()?, episode.parse().ok()?)
-        }
-        None => (1, label.strip_prefix('E')?.parse().ok()?),
-    };
-    (season > 0 && episode > 0).then_some((season, episode))
+/// 이미지 API 에 보낼 언어 목록. 글자 없는 포스터(null)도 받는다
+fn image_language_query(original_language: Option<&str>) -> String {
+    let mut languages = poster_languages(original_language);
+    languages.push("null");
+    languages.join(",")
+}
+
+/// 포스터는 한국어 → 원어 → 영어 → 글자 없는 것 → 아무거나. 언어마다 표가 많은 것부터
+fn select_poster<'a>(
+    posters: &'a [TmdbImage],
+    original_language: Option<&str>,
+) -> Option<&'a TmdbImage> {
+    let posters = ranked(posters);
+    poster_languages(original_language)
+        .into_iter()
+        .map(Some)
+        .chain([None])
+        .find_map(|language| {
+            posters
+                .iter()
+                .find(|image| language_is(image, language))
+                .copied()
+        })
+        .or_else(|| posters.first().copied())
 }
 
 #[derive(Debug, sqlx::FromRow)]
@@ -216,6 +201,13 @@ struct TitleTarget {
     poster_path: Option<String>,
     backdrop_path: Option<String>,
     still_paths: Option<String>,
+}
+
+/// 한 작품에서 고른 포스터
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct PosterChoice {
+    path: Option<String>,
+    language: Option<String>,
 }
 
 struct TmdbClient {
@@ -233,12 +225,16 @@ impl TmdbClient {
         Ok(Self { http, token })
     }
 
-    async fn images(&self, path: &str) -> Result<TmdbImages, String> {
+    async fn get<T: serde::de::DeserializeOwned>(
+        &self,
+        path: &str,
+        query: &[(&str, &str)],
+    ) -> Result<T, String> {
         let url = format!("{TMDB_API}{path}");
         let response = self
             .http
             .get(&url)
-            .query(&[("include_image_language", "ko,en,null")])
+            .query(query)
             .bearer_auth(&self.token.0)
             .send()
             .await
@@ -248,7 +244,7 @@ impl TmdbClient {
             return Err(format!("TMDB {status} ({path})"));
         }
         response
-            .json::<TmdbImages>()
+            .json::<T>()
             .await
             .map_err(|error| error.without_url().to_string())
     }
@@ -309,8 +305,8 @@ impl ScreenImageRefresher {
         let mut updated = 0;
 
         for target in &targets {
-            let selection = match Self::fetch(pool, &client, target).await {
-                Ok(selection) => selection,
+            let choice = match Self::fetch(&client, target).await {
+                Ok(choice) => choice,
                 Err(reason) => {
                     skipped.push(SkippedTitle {
                         slug: target.slug.clone(),
@@ -319,30 +315,22 @@ impl ScreenImageRefresher {
                     continue;
                 }
             };
-            let stored_stills = target
-                .still_paths
-                .as_deref()
-                .and_then(|text| serde_json::from_str::<Vec<String>>(text).ok())
-                .unwrap_or_default();
-            let changed = target.poster_path != selection.poster_path
-                || target.backdrop_path != selection.backdrop_path
-                || stored_stills != selection.still_paths;
+            // 예전에 받아 둔 대표 스틸·스틸 후보가 남아 있으면 이번에 비운다
+            let changed = target.poster_path != choice.path
+                || target.backdrop_path.is_some()
+                || target.still_paths.is_some();
             if changed {
                 planned_updates += 1;
             }
             if !options.dry_run {
                 // 바뀌지 않아도 받은 시각은 새로 적는다(6개월 기준은 받은 때부터 센다)
-                let stills = serde_json::to_string(&selection.still_paths)
-                    .unwrap_or_else(|_| "[]".to_string());
                 sqlx::query(
                     "UPDATE screen_titles
-                     SET poster_path = ?, backdrop_path = ?, still_paths = CAST(? AS JSON),
+                     SET poster_path = ?, backdrop_path = NULL, still_paths = NULL,
                          images_fetched_at = NOW(6)
                      WHERE id = ?",
                 )
-                .bind(&selection.poster_path)
-                .bind(&selection.backdrop_path)
-                .bind(stills)
+                .bind(&choice.path)
                 .bind(target.id)
                 .execute(pool)
                 .await?;
@@ -353,8 +341,8 @@ impl ScreenImageRefresher {
             refreshed.push(RefreshedTitle {
                 slug: target.slug.clone(),
                 changed,
-                poster: selection.poster_path.is_some(),
-                still_count: selection.still_paths.len(),
+                poster: choice.path.is_some(),
+                poster_language: choice.language,
             });
             // TMDB 요청 한도에 한참 못 미치게 천천히 돈다
             tokio::time::sleep(Duration::from_millis(250)).await;
@@ -376,53 +364,43 @@ impl ScreenImageRefresher {
         })
     }
 
-    async fn fetch(
-        pool: &DbPool,
-        client: &TmdbClient,
-        target: &TitleTarget,
-    ) -> Result<ImageSelection, String> {
+    /// 작품 상세에서 원어를 읽고, 한국어·원어·영어·글자 없는 포스터를 받아 하나 고른다.
+    /// 언어를 지정하지 않으면 TMDB 가 일부 언어만 주므로 원어를 꼭 넣어 묻는다
+    async fn fetch(client: &TmdbClient, target: &TitleTarget) -> Result<PosterChoice, String> {
         let id = target
             .external_id
             .parse::<u64>()
             .map_err(|_| format!("TMDB id 가 숫자가 아님: {}", target.external_id))?;
-        let is_tv = target.namespace == "tmdb_tv";
-        let base = if is_tv {
+        let base = if target.namespace == "tmdb_tv" {
             format!("/tv/{id}")
         } else {
             format!("/movie/{id}")
         };
-        let images = client.images(&format!("{base}/images")).await?;
-
-        let mut episode_stills = Vec::new();
-        if is_tv {
-            let labels = sqlx::query_scalar::<_, String>(
-                "SELECT DISTINCT episode_label FROM screen_music_cues
-                 WHERE screen_title_id = ? AND episode_label IS NOT NULL
-                 ORDER BY episode_label",
+        let details = client.get::<TmdbDetails>(&base, &[]).await?;
+        let original_language = details.original_language.as_deref();
+        let languages = image_language_query(original_language);
+        let images = client
+            .get::<TmdbImages>(
+                &format!("{base}/images"),
+                &[("include_image_language", languages.as_str())],
             )
-            .bind(target.id)
-            .fetch_all(pool)
-            .await
-            .map_err(|error| error.to_string())?;
-            for (season, episode) in labels.iter().filter_map(|label| parse_episode(label)) {
-                let path = format!("{base}/season/{season}/episode/{episode}/images");
-                // 회차 스틸이 없는 회차도 있다. 작품 그림은 받았으니 그 회차만 건너뛴다
-                if let Ok(episode_images) = client.images(&path).await {
-                    episode_stills.push(episode_images.stills);
-                }
-            }
-        }
-
-        Ok(select_images(&TmdbImagesForSelection {
-            images,
-            episode_stills,
-        }))
+            .await?;
+        let poster = select_poster(&images.posters, original_language);
+        Ok(PosterChoice {
+            path: poster.map(|image| image.file_path.clone()),
+            language: poster.and_then(|image| {
+                image
+                    .iso_639_1
+                    .clone()
+                    .filter(|language| !language.is_empty())
+            }),
+        })
     }
 }
 
 #[cfg(test)]
 mod tests {
-    use super::{parse_episode, select_images, TmdbImage, TmdbImages, TmdbImagesForSelection};
+    use super::{image_language_query, poster_languages, select_poster, TmdbImage};
 
     fn image(path: &str, language: Option<&str>, votes: u32) -> TmdbImage {
         TmdbImage {
@@ -433,52 +411,51 @@ mod tests {
         }
     }
 
-    #[test]
-    fn episode_labels_are_parsed() {
-        assert_eq!(parse_episode("S1E3"), Some((1, 3)));
-        assert_eq!(parse_episode("E24"), Some((1, 24)));
-        assert_eq!(parse_episode("S2E10"), Some((2, 10)));
-        assert_eq!(parse_episode("여러 회"), None);
-        assert_eq!(parse_episode("S0E1"), None);
-        assert_eq!(parse_episode("E"), None);
+    fn chosen(posters: &[TmdbImage], original: Option<&str>) -> Option<String> {
+        select_poster(posters, original).map(|image| image.file_path.clone())
     }
 
     #[test]
-    fn korean_poster_and_textless_backdrop_are_preferred() {
-        let selection = select_images(&TmdbImagesForSelection {
-            images: TmdbImages {
-                posters: vec![
-                    image("/en.jpg", Some("en"), 50),
-                    image("/ko.jpg", Some("ko"), 3),
-                ],
-                backdrops: vec![
-                    image("/titled.jpg", Some("en"), 90),
-                    image("/plain-b.jpg", None, 4),
-                    image("/plain-a.jpg", None, 9),
-                ],
-                stills: Vec::new(),
-            },
-            episode_stills: vec![vec![
-                image("/ep.jpg", None, 1),
-                image("/plain-a.jpg", None, 1),
-            ]],
-        });
-        assert_eq!(selection.poster_path.as_deref(), Some("/ko.jpg"));
-        assert_eq!(selection.backdrop_path.as_deref(), Some("/plain-a.jpg"));
-        assert_eq!(
-            selection.still_paths,
-            vec!["/plain-a.jpg", "/plain-b.jpg", "/ep.jpg"]
-        );
+    fn languages_are_korean_then_original_then_english() {
+        assert_eq!(poster_languages(Some("ja")), vec!["ko", "ja", "en"]);
+        assert_eq!(poster_languages(Some("ko")), vec!["ko", "en"]);
+        assert_eq!(poster_languages(Some("en")), vec!["ko", "en"]);
+        assert_eq!(poster_languages(Some("xx")), vec!["ko", "en"]);
+        assert_eq!(poster_languages(None), vec!["ko", "en"]);
+        assert_eq!(image_language_query(Some("fr")), "ko,fr,en,null");
     }
 
     #[test]
-    fn empty_images_give_nothing() {
-        let selection = select_images(&TmdbImagesForSelection {
-            images: TmdbImages::default(),
-            episode_stills: Vec::new(),
-        });
-        assert_eq!(selection.poster_path, None);
-        assert_eq!(selection.backdrop_path, None);
-        assert!(selection.still_paths.is_empty());
+    fn korean_poster_is_preferred_even_with_fewer_votes() {
+        let posters = [
+            image("/en.jpg", Some("en"), 50),
+            image("/ja.jpg", Some("ja"), 30),
+            image("/ko-low.jpg", Some("ko"), 1),
+            image("/ko.jpg", Some("ko"), 3),
+        ];
+        assert_eq!(chosen(&posters, Some("ja")).as_deref(), Some("/ko.jpg"));
+    }
+
+    #[test]
+    fn original_language_comes_before_english() {
+        let posters = [
+            image("/en.jpg", Some("en"), 50),
+            image("/ja.jpg", Some("ja"), 2),
+            image("/plain.jpg", None, 90),
+        ];
+        assert_eq!(chosen(&posters, Some("ja")).as_deref(), Some("/ja.jpg"));
+        assert_eq!(chosen(&posters, Some("fr")).as_deref(), Some("/en.jpg"));
+    }
+
+    #[test]
+    fn textless_then_any_poster_is_the_last_resort() {
+        let posters = [
+            image("/de.jpg", Some("de"), 9),
+            image("/plain.jpg", None, 1),
+        ];
+        assert_eq!(chosen(&posters, Some("ja")).as_deref(), Some("/plain.jpg"));
+        let posters = [image("/de.jpg", Some("de"), 9)];
+        assert_eq!(chosen(&posters, Some("ja")).as_deref(), Some("/de.jpg"));
+        assert_eq!(chosen(&[], Some("ja")), None);
     }
 }

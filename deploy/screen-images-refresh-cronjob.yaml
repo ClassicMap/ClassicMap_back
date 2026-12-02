@@ -1,7 +1,9 @@
-# 영화 속 클래식 포스터·스틸 경로를 TMDB 에서 다시 받는다.
+# 영화 속 클래식 포스터 경로를 TMDB 에서 다시 받는다(한국어 → 원어 → 영어 포스터 순).
 # TMDB 약관상 받은 정보를 6개월 넘게 두지 않는다. 매달 1일 새벽에 30일 넘은 작품만 다시 받는다.
+# 받은 포스터는 사람이 화면에서 눈으로 확인한다(TMDB 이미지는 AI 에 넣지 않는다).
 #
 # TMDB 읽기 토큰은 시크릿으로만 둔다(값을 파일·로그에 남기지 않는다).
+# 토큰은 TMDB 계정 설정 > API 의 'API 읽기 액세스 토큰'(v4, eyJ 로 시작)이다. v3 API 키는 받지 않는다.
 #   kubectl -n homeserver create secret generic classicmap-tmdb --from-literal=TMDB_API_READ_TOKEN=<토큰>
 #   kubectl apply -f deploy/screen-images-refresh-cronjob.yaml
 #
