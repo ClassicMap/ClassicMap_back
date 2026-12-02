@@ -231,11 +231,7 @@ THUMBS = json.loads((HERE / "thumbs.json").read_text()) if (HERE / "thumbs.json"
 #  "clip": 조사 때 없던 공식 장면 클립을 새로 찾았으면 그 클립, "source": 확인 표·추천})
 SCENES_PATH = HERE / "scene-frames.json"
 SCENE_FRAMES = json.loads(SCENES_PATH.read_text()) if SCENES_PATH.exists() else {}
-# KMDb 포스터(probe_posters.py 가 찾고 사람이 확인한다). status 가 ok 인 것만 싣는다
-POSTERS = (
-    json.loads((HERE / "posters.json").read_text()) if (HERE / "posters.json").exists() else {}
-)
-# 클립이 그 장면을 그대로 담았는지(scene) 관련 영상인지(related). 사람이 채널·설명·시작 초로 판정
+# 클립이 그 장면을 그대로 담았는지(scene) 관련 영상인지(related). 에이전트가 채널·설명으로 판정
 # ("<slug>/<cue key>" → {"match": scene·related, "why": 이유}).
 # apply_clip_match.py 도 같은 파일을 쓴다
 CLIP_MATCH = (
@@ -390,9 +386,9 @@ def main() -> int:
         cover = COVERS.get(slug)
         if cover:
             cover = with_thumbs(cover)
-        poster = POSTERS.get(slug) or {}
-        if poster.get("status") != "ok":
-            poster = {}
+        # 2026-12-03 KMDb 포스터는 싣지 않는다(영상자료원 저작권정책: 영화 포스터 사용 불가).
+        # 포스터는 refresh_screen_images 가 TMDB 에서 받는다. posters.json 은 기록으로만 남긴다
+        poster: dict[str, str] = {}
         title = {
             "slug": slug,
             "kind": data["kind"],

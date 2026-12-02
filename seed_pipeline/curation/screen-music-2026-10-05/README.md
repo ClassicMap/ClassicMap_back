@@ -13,7 +13,7 @@
 | `research-brief.md` | 조사 에이전트에게 준 지침 |
 | `build_titles.py` | 조사 원본 → `titles.jsonl`. 곡 매핑(`MAP`)은 사람이 확인한 값이다 |
 | `covers.json` | 작품 대표 그림으로 쓸 권리자 공식 YouTube 예고편·클립 28편(oEmbed 로 채널 확인). 큐 공식 클립이 없는 작품용 |
-| `probe_posters.py` · `posters.json` | 한국영상자료원 KMDb 오픈 API 로 찾은 작품 포스터. 사람이 확인한 `status: ok` 만 `build_titles.py` 가 `posterUrl`·`posterCredit` 으로 싣는다 |
+| `probe_posters.py` · `posters.json` | 한국영상자료원 KMDb 오픈 API 로 찾은 작품 포스터(기록). 2026-12-03 부터 싣지 않는다 — 기관 저작권정책이 포스터를 '사용 불가'로 둬서 TMDB 포스터로 바꿨다. 포스터가 없는 작품은 화면에서 숨는다 |
 | `scene-frames.json` | 곡이 나오는 장면 그림(`frame`)·곡 시작 시점(`startSec`)과, 조사 때 없던 공식 장면 클립(`clip`). `build_titles.py` 가 `officialClip` 의 `sceneFrame`·`startSec` 으로 싣는다 |
 | `clip-match.json` · `apply_clip_match.py` | 공식 클립이 그 장면을 그대로 담았는지(`scene`) 관련 영상인지(`related`)와 이유. 화면은 `scene` 만 곡 줄 안에서 재생한다. 2026-12-03 판정 기준은 아래 「장면 영상 기준」 |
 | `probe_thumbs.py` · `thumbs.json` | 공식 클립 영상마다 있는 가장 높은 jpg·webp 썸네일 화질. `build_titles.py` 가 `thumbJpg`·`thumbWebp` 로 싣는다 |
@@ -114,7 +114,7 @@ KMDb 는 '국민 개인 및 단체, 기업 등이 제한 없이 활용할 수 �
 
 영화 화면 개편(포스터 위주, 곡은 표 한 줄)에서 YouTube 는 그 장면이 그대로 담긴 공식 클립만 곡 줄 안에 임베드한다. 예고편 표지(`coverClip`)와 잘라 쓴 썸네일은 화면에서 쓰지 않는다.
 
-- `scene`: ① 올린 곳이 제작사·방송사·배급사나 그 공식 클립 채널이고(watch 페이지 채널·설명으로 확인) ② 그 곡이 나오는 장면이 들어 있고(영상 제목·설명, 10/6 장면 그림 확인) ③ 모음·긴 영상이면 `startSec` 이 그 장면을 가리킨다(10/6 스토리보드 확인).
+- `scene`: ① 올린 곳이 제작사·방송사·배급사나 그 공식 클립 채널이고(watch 페이지 채널·설명으로 확인) ② 그 곡이 나오는 장면이 들어 있고(영상 제목·설명, 10/6 장면 그림) ③ 여러 장면을 이은 모음 영상이면 `startSec` 이 그 장면을 가리킨다(10/6 `scene-frames.json` 값을 그대로 씀). 한 장면을 길게 담은 클립(2001 「Dawn of Man」·「The Moon Monolith」, 베토벤 바이러스 10회 #07, 타르 바흐 수업)은 0초부터 틀고 곡은 중간에 나온다.
 - `related`: 위 셋 중 하나라도 확인하지 못한 클립. 리뷰·소개 프로그램(방구석1열, 출발! 비디오여행), 비하인드 스페셜, 권리자인지 모르는 채널(NOW PLAYING), 시작 초를 모르는 긴 모음 영상, 연령 확인 때문에 임베드가 막힌 영상.
-- 판정은 사람이 영상을 끝까지 본 것이 아니다. 틀린 줄은 `clip-match.json` 을 고치고 `python3 apply_clip_match.py` → 적재 Job 으로 반영한다.
+- 판정은 에이전트가 채널·제목·설명과 10/6 기록으로 한 것이고, 사람이 영상을 끝까지 본 것이 아니다. 틀린 줄은 `clip-match.json` 을 고치고 `python3 apply_clip_match.py` → 적재 Job 으로 반영한다.
 
