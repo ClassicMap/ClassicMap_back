@@ -1,0 +1,1201 @@
+id	composer_id	title	title_en	type	genre	form_key	origin	editor_locked	hidden_reason	composition_year	mbids	linked_by
+353	93	오페라 <해변의 아인슈타인>	Opera <Einstein on the Beach>	album	stage	opera	manual	1	NULL	1976	NULL	0
+354	93	피아노 연습곡 6번	Piano Etude No. 6	song	piano	etude	manual	1	NULL	1994	f4e481ae-e994-4ca5-aff0-d2d8c1d06ccf	1
+355	93	영화 <디 아워스> 사운드트랙	The Hours (Soundtrack)	album	screen	soundtrack	manual	1	NULL	2002	bc66b6d4-ff32-4d24-b370-6a1974b8d16d	0
+7502	93	Wichita Vortex Sutra	Wichita Vortex Sutra	song	NULL	NULL	seed	1	NULL	NULL	579e5f5a-1c10-307f-875a-67747ee80ec4	0
+7517	93	발레 <Glasspieces>	Glasspieces	album	stage	ballet	seed	1	NULL	NULL	6f4c59b6-4068-4cb5-9cd0-56327872508a	0
+7670	93	Einstein on the Beach	Einstein on the Beach	song	NULL	NULL	seed	0	catalog_unmatched	NULL	95bbf02f-0df4-4985-80e9-5a1d3b0b917d	0
+7678	93	Glassworks	Glassworks	album	NULL	NULL	seed	1	NULL	NULL	1d0df1a9-52a4-48ca-a6e5-290cd880e249	0
+7680	93	Days and Nights in Rocinha	Days and Nights in Rocinha	song	NULL	NULL	seed	1	NULL	NULL	69829295-835f-4228-a2ad-c1f093f4e1c9	0
+7721	93	Persephone	Persephone	album	NULL	NULL	seed	1	NULL	NULL	ee3181fe-a09f-4f82-ab9f-937862c254f1	0
+7732	93	칸타타 <Itaipu>	Itaipu	album	vocal	cantata	seed	1	NULL	NULL	0066f6fa-de12-49fc-a657-92323ff869be	0
+7744	93	A Life Lived Together	A Life Lived Together	song	NULL	NULL	seed	1	NULL	NULL	012c3edf-fa7b-4bb7-949b-9d8788f68b31	0
+7781	93	A Musical Portrait of Chuck Close	A Musical Portrait of Chuck Close	album	NULL	NULL	seed	1	NULL	NULL	03d2e2b4-212c-4e23-96cb-275e7c61fcbc	0
+7784	93	The Proposal	The Proposal	song	NULL	NULL	seed	0	catalog_unmatched	NULL	03e3cb93-e6c7-4f10-be4a-f79feb76c5d8	0
+7793	93	Ange des Orages	Ange des Orages	song	NULL	NULL	seed	1	NULL	NULL	043d2316-25bd-4746-8a4b-1b14d64ca818	0
+7798	93	연가곡집 <Book of Longing>	Book of Longing	album	vocal	song	seed	1	NULL	NULL	048c567a-9684-4750-a560-de89bae9ca0e	0
+7804	93	Coleman’s Theme	Coleman’s Theme	song	NULL	NULL	seed	1	NULL	NULL	04c61c6d-0bd9-4580-953a-70d4e38dea91	0
+7805	93	Suite from Dracula	Suite from Dracula	song	NULL	NULL	seed	0	catalog_unmatched	NULL	04c808a3-2612-4c36-92ce-a07ed613fbc1	0
+7815	93	첼로 협주곡 1번	Concerto for Cello and Orchestra no. 1	album	concerto	cello_concerto	seed	1	NULL	NULL	05a1ca71-fa46-4bca-a74e-19379652f33d	0
+7816	93	Statistical Control	Statistical Control	song	NULL	NULL	seed	1	NULL	NULL	05a272e7-39c1-45db-bcec-dc4b2d861403	0
+7821	93	오페라 <Satyagraha>	Satyagraha	album	stage	opera	seed	1	NULL	NULL	060456cf-eed4-42dc-b51a-2647694b52ee	0
+7837	93	7 Months After Launch	7 Months After Launch	song	NULL	NULL	seed	1	NULL	NULL	06d5db73-9123-417f-9c08-e3cd7ae93af7	0
+7840	93	1+1	1+1	song	NULL	NULL	seed	1	NULL	NULL	071226e8-0161-42ba-a9b7-b250bfbaa6e0	0
+7846	93	A Brief History of Time 중 "Dice"	A Brief History of Time: Dice	song	NULL	NULL	seed	1	NULL	NULL	076d7022-b98d-4653-8946-4b5dbc27d89a	1
+7853	93	Return to Cabrini	Return to Cabrini	song	NULL	NULL	seed	1	NULL	NULL	0803aadd-2951-45f5-9f89-64dc54874984	0
+7862	93	The First Meridian	The First Meridian	song	NULL	NULL	seed	1	NULL	NULL	08bc8221-dcec-4a57-b38d-c2aa3e6f170e	0
+7870	93	Opportunity vs. Spirit	Opportunity vs. Spirit	song	NULL	NULL	seed	1	NULL	NULL	095480b7-0efb-404f-891a-15f1c5c76215	0
+7874	93	Reverend's Walk	Reverend's Walk	song	NULL	NULL	seed	1	NULL	NULL	0996679d-d239-4942-9b1f-a92e34d221bd	0
+7883	93	Metamorphosis	Metamorphosis	album	NULL	NULL	seed	1	NULL	NULL	0a0b8c60-daf4-4d6b-beff-864068f1f832	0
+7897	93	Across the World	Across the World	song	NULL	NULL	seed	1	NULL	NULL	0ae870f2-df1b-451b-be60-9552d08e157b	0
+7915	93	“When I Was a Little Girl…”	“When I Was a Little Girl…”	song	NULL	NULL	seed	1	NULL	NULL	0c401686-bc0c-4fb0-a000-eda8cffaa8e0	0
+7916	93	Time of Discovery	Time of Discovery	song	NULL	NULL	seed	0	catalog_unmatched	NULL	0c51d824-543a-479b-b1e5-5c91b43e7cb2	0
+7932	93	A Brief History of Time 중 "Bombs with Fidelity"	A Brief History of Time: Bombs with Fidelity	song	NULL	NULL	seed	1	NULL	NULL	0d84e0fe-be91-4a34-aeba-17b3f1f79129	1
+7938	93	Part V (From Dressed Like an Egg)	Part V (From Dressed Like an Egg)	song	NULL	NULL	seed	1	NULL	NULL	0e0ee19d-cdf7-4546-b32a-767fc0e6bb2d	0
+7952	93	Grub Is Born	Grub Is Born	song	NULL	NULL	seed	0	catalog_unmatched	NULL	0eed3c4c-81d3-4248-bef5-6d9f65dcb894	0
+7964	93	A Brief History of Time 중 "Climbing the Stairs"	A Brief History of Time: Climbing the Stairs	song	NULL	NULL	seed	1	NULL	NULL	0fcef3c9-c2a5-4d78-b5a0-01654bf4cb8c	1
+7970	93	67 Cities	67 Cities	song	NULL	NULL	seed	1	NULL	NULL	1050d2c9-3f8a-4a18-8315-4765158a4fe2	0
+7974	93	"Trilogy" Sonata	"Trilogy" Sonata	album	piano	sonata	seed	1	NULL	NULL	10c495a0-e5e6-4054-bed4-01fb2158cf17	0
+7975	93	Death on the Boat	Death on the Boat	song	NULL	NULL	seed	1	NULL	NULL	10d03123-0769-4fb5-aea5-a1d08d232547	0
+8019	93	영화음악 <Kundun>	Kundun	album	screen	soundtrack	seed	1	NULL	NULL	1320bcb9-a3db-4414-bddf-a752f79be3de	0
+8029	93	Jenipapo Finale	Jenipapo Finale	song	NULL	NULL	seed	1	NULL	NULL	139b64d4-a659-48f7-834d-eca335b8a96b	0
+8035	93	파사칼리아 <Distant Figure> (피아노 독주)	Distant Figure (Passacaglia for Solo Piano)	song	piano	piano_other	seed	1	NULL	NULL	13fedf26-6b44-4b96-9664-7ec19db225ec	0
+8038	93	오페라 <The Perfect American>	The Perfect American	album	stage	opera	seed	1	NULL	NULL	143531d4-34e7-4951-8450-739e721e7836	0
+8051	93	저녁 노래 2번	Evening Song no. 2	song	vocal	song	seed	1	NULL	NULL	1512259c-bbe3-4fde-b430-2e8c5233e9d0	0
+8063	93	A Brief History of Time 중 "Slow, Simple, Sad no. 4"	A Brief History of Time: Slow, Simple, Sad no. 4	song	NULL	NULL	seed	1	NULL	NULL	162d4c7c-2d88-4cdc-adf4-78712506e200	1
+8064	93	Company	Company	album	NULL	NULL	seed	1	NULL	NULL	163aecd7-2191-4152-bf42-d4306e850604	0
+8068	93	Robot Geologist	Robot Geologist	song	NULL	NULL	seed	1	NULL	NULL	16a27706-a8c2-4e70-ad00-4cd0d0c939c5	0
+8069	93	마드리갈 오페라	A Madrigal Opera	album	vocal	choral	seed	1	NULL	NULL	16a62a73-fc0b-426a-bb21-86646d82d64a	0
+8075	93	Teeming Life	Teeming Life	song	NULL	NULL	seed	0	catalog_unmatched	NULL	1726a10a-f961-45c9-afef-5ed6781399e3	0
+8124	93	Deel’s Song	Deel’s Song	song	vocal	song	seed	1	NULL	NULL	1a325edb-ba42-4277-a4d5-77d042f8cbc7	0
+8137	93	Engagement	Engagement	song	NULL	NULL	seed	1	NULL	NULL	1bbd8694-5f92-496b-8878-f3c57e485468	0
+8147	93	발레를 위한 12개의 소품 중 "변주 2번"	12 Pieces for a Ballet: Variation No. 2	song	piano	variations	seed	1	NULL	NULL	1c66085a-d67c-4004-9213-38c7505390f9	1
+8149	93	Where We Go	Where We Go	song	NULL	NULL	seed	1	NULL	NULL	1c88ab65-30ee-43df-b6d5-d9c6d9e7950a	0
+8152	93	영화음악 <Dracula>	Dracula	album	screen	soundtrack	seed	1	NULL	NULL	1c9e6e68-ea47-4ebd-8f7c-9f5e8d2c9d0f	0
+8160	93	Private and Public	Private and Public	song	NULL	NULL	seed	1	NULL	NULL	1d66e449-26c8-4f39-bede-d92165035990	0
+8167	93	The Windcatcher	The Windcatcher	album	NULL	NULL	seed	1	NULL	NULL	1e0ab588-21fe-49eb-81ff-f76ec11f2c03	0
+8173	93	The Demise of Candyman	The Demise of Candyman	song	NULL	NULL	seed	1	NULL	NULL	1e8e96b5-705e-4623-8409-f847f4f1f4f2	0
+8185	93	A Brief History of Time 중 "Title"	A Brief History of Time: Title	song	NULL	NULL	seed	1	NULL	NULL	1f166136-8786-4bb2-914a-e9548cb0e23b	1
+8208	93	Secret Agent Ending	Secret Agent Ending	song	NULL	NULL	seed	1	NULL	NULL	20ea0d46-9dd1-43a6-8772-fa85d4f3152d	0
+8221	93	The Aggression	The Aggression	song	NULL	NULL	seed	0	catalog_unmatched	NULL	22438320-4032-4dd7-b2b5-802d97bd69aa	0
+8234	93	Winnie?	Winnie?	song	NULL	NULL	seed	1	NULL	NULL	244975fc-6c9f-4f1d-9fa4-21cab5936f8a	0
+8235	93	Land‐Grab	Land‐Grab	song	NULL	NULL	seed	1	NULL	NULL	247da6bb-ff51-4695-b953-26e37bbae96a	0
+8253	93	가곡 <Zoe & Kate Watch Video>	Zoe & Kate Watch Video	song	vocal	song	seed	1	NULL	NULL	25e6721d-4ddf-47e8-9c89-747c21e1180e	0
+8261	93	바이올린, 첼로, 관현악을 위한 이중 협주곡	Double Concerto for Violin, Cello & Orchestra	album	concerto	other_concerto	seed	1	NULL	NULL	26b9f520-8b96-44fd-ae1b-3431414c54c6	0
+8270	93	Parent and Child	Parent and Child	song	NULL	NULL	seed	0	catalog_unmatched	NULL	271611b2-ad9a-40bc-af90-c32336308835	0
+8288	93	Roast Beef	Roast Beef	song	NULL	NULL	seed	1	NULL	NULL	2854a3ba-d690-4bae-9c04-21ef8f0ca2a8	0
+8289	93	November 1, 1967	November 1, 1967	song	NULL	NULL	seed	1	NULL	NULL	288db5c6-c42b-48f8-9c48-3b228106a152	0
+8292	93	<Endgame> 전주곡	Prelude to Endgame	song	chamber	chamber_other	seed	1	NULL	NULL	28c73949-08e8-44c4-9a5f-af5e7028d93a	0
+8293	93	Norman Morrison	Norman Morrison	song	NULL	NULL	seed	1	NULL	NULL	28ccb959-0b7a-410a-9429-656488132455	0
+8302	93	가곡 <Music Box>	Music Box	song	vocal	song	seed	1	NULL	NULL	293bd8d5-f5c7-4ff4-bc19-e18f35fbe20b	0
+8303	93	바이올린 협주곡 2번 "The American Four Seasons"	Violin Concerto no. 2 “The American Four Seasons”	album	concerto	violin_concerto	seed	1	NULL	NULL	2949ec03-e84c-4802-bbb8-8a3a26af232b	0
+8312	93	The Lobster Bowl	The Lobster Bowl	song	NULL	NULL	seed	1	NULL	NULL	2a122ae8-1219-48e0-9e1d-5043d1e92171	0
+8313	93	현악 4중주 7번	String Quartet no. 7	song	chamber	string_quartet	seed	1	NULL	NULL	2a1d16d8-2340-4a4e-a99f-1abb2a340cb9	0
+8365	93	Les Regards des flairs	Les Regards des flairs	song	NULL	NULL	seed	1	NULL	NULL	2e1bb249-74f6-4850-8415-de1fb7e83790	0
+8374	93	Winnie Goes to Sea	Winnie Goes to Sea	song	NULL	NULL	seed	1	NULL	NULL	2e828bf4-3314-43eb-9d95-6ec9e4d3519c	0
+8381	93	바이올린 협주곡 1번	Violin Concerto no. 1	album	concerto	violin_concerto	seed	1	NULL	NULL	2f339706-50e7-4dfa-8b39-cd5eed6ff0ed	0
+8395	93	The Civil warS: a tree is best measured when it is down, Act V "The Rome Section": Prologue	The Civil warS: a tree is best measured when it is down, Act V "The Rome Section": Prologue	song	NULL	NULL	seed	0	NULL	NULL	30365205-19c1-4c33-920b-23c54a50fc2c	0
+8400	93	오페라 <The Trial>	The Trial	album	stage	opera	seed	1	NULL	NULL	3094226c-cc5e-4770-927c-c26ab58e5d23	0
+8408	93	Melody for Saxophone No. 10	Melody for Saxophone No. 10	song	chamber	chamber_other	seed	1	NULL	NULL	310bc3be-eaa4-4863-8534-c9427bea6c19	0
+8414	93	Novus Ordo Seclorum	Novus Ordo Seclorum	song	NULL	NULL	seed	1	NULL	NULL	31731b67-0088-4f7b-8b88-ae3d932f4387	0
+8420	93	Two Pages	Two Pages	song	NULL	NULL	seed	1	NULL	NULL	31c15466-9779-4dcf-93cd-a4b855b73014	0
+8423	93	Elizabeth Chooses a Career	Elizabeth Chooses a Career	song	NULL	NULL	seed	1	NULL	NULL	31dcdef6-3a60-385e-9e7a-c5a1dbaf1899	0
+8427	93	Blood on the Stairs	Blood on the Stairs	song	NULL	NULL	seed	1	NULL	NULL	32091d64-8aaf-4bf1-bcd6-b15324ade610	0
+8432	93	교향곡 1번 "Low"	Symphony no. 1 “Low”	song	symphony	symphony	seed	1	NULL	NULL	324a7bd2-08a4-4c7b-aa29-624809cb634c	0
+8438	93	A Secret Solo 2	A Secret Solo 2	song	NULL	NULL	seed	1	NULL	NULL	32746fc7-071d-4bdd-aec4-9a2ff349af3e	0
+8443	93	Metamorphosis One	Metamorphosis One	song	NULL	NULL	seed	0	catalog_unmatched	NULL	32b56b70-6a36-4466-b05f-24d8bc29082f	0
+8449	93	Junkyard	Junkyard	song	NULL	NULL	seed	1	NULL	NULL	330d8215-548c-425a-9397-85265fb3daf9	0
+8488	93	Closing (Stalteri Dramatic version)	Closing (Stalteri Dramatic version)	song	NULL	NULL	seed	0	catalog_unmatched	NULL	3604caac-c611-306d-b329-91588a9ffade	0
+8499	93	Safe Journey	Safe Journey	song	NULL	NULL	seed	1	NULL	NULL	36cefd00-b8de-42b5-a27c-d689a14531c5	0
+8500	93	In Again Out Again	In Again Out Again	song	NULL	NULL	seed	1	NULL	NULL	36e1611f-1e8e-4614-8074-308b2509bd91	0
+8506	93	Gertrude Leaves the Summer House	Gertrude Leaves the Summer House	song	NULL	NULL	seed	1	NULL	NULL	37304278-56fc-4a85-af4e-2635a87e5db3	0
+8524	93	Le Retour des animaux	Le Retour des animaux	song	NULL	NULL	seed	1	NULL	NULL	386a1cd3-01b5-4edb-b9de-aba6f0431498	0
+8529	93	In the Shadow of Man	In the Shadow of Man	song	NULL	NULL	seed	0	catalog_unmatched	NULL	38dab3ec-ccfa-4799-b67a-f875533909ba	0
+8566	93	Unilateralism	Unilateralism	song	NULL	NULL	seed	1	NULL	NULL	3b15e258-1eef-4f4f-8dbc-bd740ec5f7eb	0
+8575	93	Good Girl	Good Girl	song	NULL	NULL	seed	1	NULL	NULL	3c6d9a84-0c74-4a4e-ba14-53142bb19723	0
+8588	93	The Truman Show	The Truman Show	song	NULL	NULL	seed	0	catalog_unmatched	NULL	3e326ded-b8c0-4507-848d-a24d094d0990	0
+8604	93	Jenipapo	Jenipapo	song	NULL	NULL	seed	1	NULL	NULL	3fa91c8d-d9c5-4132-8c4f-a79d66a3c417	0
+8606	93	Ave	Ave	song	NULL	NULL	seed	1	NULL	NULL	3fbcc848-224d-3ecc-97ee-59ffe502ec73	0
+8622	93	Perpetulum	Perpetulum	album	NULL	NULL	seed	1	NULL	NULL	40ac49a3-946b-4755-954d-fa1525323dbd	0
+8632	93	“I Knew You’d Come Back.”	“I Knew You’d Come Back.”	song	NULL	NULL	seed	1	NULL	NULL	415f6dec-7f8f-493d-a849-89dad326dff3	0
+8639	93	추모의 아라베스크	Arabesque in Memoriam	song	piano	character	seed	1	NULL	NULL	41b38b61-eff7-4165-8ab9-d6866b1a6737	0
+8645	93	Anima Mundi	Anima Mundi	album	NULL	NULL	seed	1	NULL	NULL	42369fa9-b0d0-4947-a77a-802f5d13b42a	0
+8658	93	가곡 <The Plant-Boy's Song>	The Plant-Boy's Song	song	vocal	song	seed	1	NULL	NULL	42c61b1c-2ac5-440c-aee0-e9b90a7546ed	0
+8663	93	IBM Punch Cards	IBM Punch Cards	song	NULL	NULL	seed	1	NULL	NULL	43369432-792d-424c-b8f0-b2879db0b7b3	0
+8666	93	Les Orangs outans et les Petits Canards	Les Orangs outans et les Petits Canards	song	NULL	NULL	seed	1	NULL	NULL	435ae272-4951-4125-9782-bd6a7463e0b1	0
+8682	93	Serengeti	Serengeti	song	NULL	NULL	seed	0	catalog_unmatched	NULL	4449d66c-ee1d-40e4-9fcd-335c14c221c1	0
+8690	93	Coleman’s Consequences	Coleman’s Consequences	song	NULL	NULL	seed	1	NULL	NULL	45529cef-e672-49c9-9ae6-99df4fca49a1	0
+8703	93	Abandonment	Abandonment	song	NULL	NULL	seed	1	NULL	NULL	45e82651-5692-4aef-a8de-76a182e8f6f5	0
+8712	93	현악 4중주 2번 "Company"	String Quartet no. 2 “Company”	album	chamber	string_quartet	seed	1	NULL	NULL	468c7895-74db-4e6f-a9fa-a11c1ee5c7e1	0
+8718	93	It Was Always You, Helen	It Was Always You, Helen	song	NULL	NULL	seed	1	NULL	NULL	46dbbf10-8b4d-48f3-a411-d73f4b2d645c	0
+8722	93	가곡 <Zoe Goes to the Restaurant>	Zoe Goes to the Restaurant	song	vocal	song	seed	1	NULL	NULL	47529239-70d2-47e3-8572-46f2e96ed1f0	0
+8727	93	Life Itself	Life Itself	song	NULL	NULL	seed	1	NULL	NULL	478d9c81-b976-4e6f-b245-d72180babaf5	0
+8731	93	Voices for Didgeridoo and Organ	Voices for Didgeridoo and Organ	album	piano	organ	seed	1	NULL	NULL	47e37ec9-0fda-426c-90e2-c2a1042c5f17	0
+8739	93	Mr. Solares’ Picnic Lunch	Mr. Solares’ Picnic Lunch	song	NULL	NULL	seed	1	NULL	NULL	48560cb0-f008-443e-a701-bad935ed7a83	0
+8742	93	바이올린 독주를 위한 사라방드 (4/4박자)	Sarabande in Common Time for Solo Violin	song	chamber	solo	seed	1	NULL	NULL	48d6ebec-ca72-4d17-8f0d-3f1c64167da7	0
+8754	93	Les cygnes reviennent	Les cygnes reviennent	song	NULL	NULL	seed	1	NULL	NULL	49c83478-05a9-44cd-b86e-28bfed5de832	0
+8761	93	Neverwas Restored	Neverwas Restored	song	NULL	NULL	seed	1	NULL	NULL	4a28ac0d-2a62-4221-846a-5c26727d67a6	0
+8764	93	정사각형 모양의 소품	Piece in the Shape of a Square	song	piano	character	seed	1	NULL	NULL	4a4cbdb6-ec90-4752-a5a5-3f2079647678	0
+8766	93	A Brief History of Time 중 "Bombs"	A Brief History of Time: Bombs	song	NULL	NULL	seed	1	NULL	NULL	4a5c2c77-b575-4e37-92e6-7edcb75804eb	1
+8772	93	Floating Candyman	Floating Candyman	song	NULL	NULL	seed	1	NULL	NULL	4ab78ab7-d95e-4e79-a70a-5477ffeeebca	0
+8778	93	현악 4중주 1번	String Quartet no. 1	album	chamber	string_quartet	seed	1	NULL	NULL	4b061177-c9c0-41bd-bea4-4e9bf87600d5	0
+8780	93	Waiting for the Barbarians	Waiting for the Barbarians	song	NULL	NULL	seed	0	catalog_unmatched	NULL	4b45f17b-332a-4de9-ac2a-84c9e77b66e3	0
+8781	93	교향곡 12번 "Lodger"	Symphony No. 12 "Lodger"	album	symphony	symphony	seed	1	NULL	NULL	4b53ab26-fa91-4882-9919-7a2055863aa6	0
+8794	93	Sediments	Sediments	song	NULL	NULL	seed	1	NULL	NULL	4c90a1d7-e263-4f20-9115-810e8735df90	0
+8808	93	Return From Vietnam	Return From Vietnam	song	NULL	NULL	seed	1	NULL	NULL	4d671e76-a93d-431a-ac5e-7d8eef619056	0
+8810	93	No More, You Petty Spirits	No More, You Petty Spirits	song	NULL	NULL	seed	1	NULL	NULL	4db842fa-01e1-4883-83da-3c188debae7d	0
+8812	93	연주회용 서곡 (2012를 위한 서곡)	Concert Overture (Overture for 2012)	song	orchestral	overture	seed	1	NULL	NULL	4dd5a424-a8a2-477c-b58e-223915160ba4	0
+8837	93	Opening Rework (Arr. for piano and vibraphone by Pascal Schumacher)	Opening Rework (Arr. for piano and vibraphone by Pascal Schumacher)	song	NULL	NULL	seed	0	catalog_unmatched	NULL	4fe23553-fedb-45c1-aa7c-8270dee5e9a9	0
+8839	93	They Enter the Stream	They Enter the Stream	song	NULL	NULL	seed	1	NULL	NULL	4ff3824c-6eb1-4409-a349-b7cf27464e98	0
+8852	93	Community Divides	Community Divides	song	NULL	NULL	seed	0	catalog_unmatched	NULL	50d6850b-53b0-443e-b08f-cf8cbb5f2b95	0
+8867	93	Lady Day	Lady Day	song	NULL	NULL	seed	1	NULL	NULL	517ee9a4-007f-4c49-a313-52258b978fdd	0
+8873	93	Running Away	Running Away	song	NULL	NULL	seed	1	NULL	NULL	51a1f419-f3e3-47bd-9cce-f99b415198b7	0
+8879	93	I'm Going to Make a Cake	I'm Going to Make a Cake	song	NULL	NULL	seed	0	catalog_unmatched	NULL	5212a769-b29b-48e0-8841-2da211d196cb	0
+8890	93	The Canyon	The Canyon	song	NULL	NULL	seed	1	NULL	NULL	52d11da2-2bc8-4229-9ba6-b6e9e5dd4f6e	0
+8901	93	The Man in the Bath	The Man in the Bath	song	NULL	NULL	seed	1	NULL	NULL	53a9cbf8-984a-426b-bea5-279371214764	0
+8903	93	Tissue No. 7	Tissue No. 7	song	NULL	NULL	seed	1	NULL	NULL	53e8acb4-f8f9-3280-b067-f7d2bec7ac4c	0
+8905	93	색소폰 4중주	Saxophone Quartet	album	chamber	chamber_other	seed	1	NULL	NULL	53f16ba1-f5bc-40a5-b5a7-19c81342aadc	0
+8907	93	Cabrini Green	Cabrini Green	song	NULL	NULL	seed	1	NULL	NULL	540f89bd-71ec-4e2f-bcd5-37bdfcfc3651	0
+8916	93	오페라 <Akhnaten>	Akhnaten	album	stage	opera	seed	1	NULL	NULL	54ed49fd-41e1-431e-b641-9a3dc8a67021	0
+8928	93	Opening Titles	Opening Titles	song	NULL	NULL	seed	1	NULL	NULL	5597b1b3-db80-4325-838e-9bb48282a3cc	0
+8932	93	La Toilette	La Toilette	song	NULL	NULL	seed	1	NULL	NULL	55c47473-414c-4c0a-a05b-9f7808042c10	0
+8939	93	A Brief History of Time 중 "House"	A Brief History of Time: House	song	NULL	NULL	seed	1	NULL	NULL	560479f3-829b-496f-b875-07ba7b008010	1
+8940	93	영화음악 <Bent>	Bent	album	screen	soundtrack	seed	1	NULL	NULL	56319295-a203-4a95-a717-6bddec337606	0
+8941	93	Howard’s Request / In the Apt.	Howard’s Request / In the Apt.	song	NULL	NULL	seed	1	NULL	NULL	5677a819-faf5-4943-9679-e6d27e213c62	0
+8947	93	3개의 가곡	Three Songs for Chorus a Cappella	album	vocal	song	seed	1	NULL	NULL	56c8b3b3-8a1f-42fd-bc31-82ea06513036	0
+8957	93	A Brief History of Time 중 "Slow, Simple, Sad no. 3"	A Brief History of Time: Slow, Simple, Sad no. 3	song	NULL	NULL	seed	1	NULL	NULL	571d6844-24ec-4738-8a33-c713526c6292	1
+8964	93	A Brief History of Time 중 "Utility no. 1"	A Brief History of Time: Utility no. 1	song	NULL	NULL	seed	1	NULL	NULL	57d5a0e9-45b8-4e60-85ff-df28e9df5bb7	1
+8965	93	오페라 <Orphée>	Orphée	album	stage	opera	seed	1	NULL	NULL	57dd6d6c-049f-47c5-891a-ed8fac1681ee	0
+8969	93	Sheba’s Longing	Sheba’s Longing	song	NULL	NULL	seed	1	NULL	NULL	580edbb8-3dce-4ccf-b469-551e239b611b	0
+8972	93	Someone in Your Garden	Someone in Your Garden	song	NULL	NULL	seed	1	NULL	NULL	583f49bc-7d09-41f1-9b88-d274fbc66121	0
+8995	93	All Falls Apart	All Falls Apart	song	NULL	NULL	seed	1	NULL	NULL	59a7bf65-6e65-4dca-a396-8f9f02baf6b4	0
+9010	93	Remaining Silent Now	Remaining Silent Now	song	NULL	NULL	seed	1	NULL	NULL	5a73e8bf-0f71-4559-bbca-01b787ba7d66	0
+9016	93	Ossipon is Tempted	Ossipon is Tempted	song	NULL	NULL	seed	1	NULL	NULL	5ab6f648-c7ba-4e9a-91b3-bd9cffc40aa1	0
+9019	93	Tissue No. 2	Tissue No. 2	song	NULL	NULL	seed	1	NULL	NULL	5b03ad9e-5511-3978-9ad2-d85c851e5616	0
+9022	93	현악 4중주 4번 "Buczak"	String Quartet no. 4 “Buczak”	album	chamber	string_quartet	seed	1	NULL	NULL	5b3cf815-2bcd-477a-823a-cbe85f878d26	0
+9045	93	He Is Coerced to Look	He Is Coerced to Look	song	NULL	NULL	seed	1	NULL	NULL	5d03cfa6-6d80-4fe4-ad1e-fb6f1140720e	0
+9050	93	바이올린 독주를 위한 파르티타	Partita for Solo Violin	album	chamber	solo	seed	1	NULL	NULL	5d395b02-8565-4c66-80c9-0efca75a6784	0
+9056	93	Facades	Facades	song	NULL	NULL	seed	1	NULL	NULL	5da992ff-7c2f-4173-8caa-3444286fcce1	0
+9061	93	Trust	Trust	song	NULL	NULL	seed	1	NULL	NULL	5e02ad44-3b05-405b-b961-cff27364d171	0
+9087	93	Cassandra’s Dream	Cassandra’s Dream	song	NULL	NULL	seed	1	NULL	NULL	5fff0486-5fde-429f-85bb-f54a6fc5051d	0
+9092	93	In the Upper Room, Pt. 2	In the Upper Room, Pt. 2	song	NULL	NULL	seed	1	NULL	NULL	605a0884-fb9e-44a8-821a-e04b4a56e8e1	0
+9103	93	La Naissance du faon	La Naissance du faon	song	NULL	NULL	seed	1	NULL	NULL	6114a98d-eb1e-47fb-8446-f9594db3ff58	0
+9104	93	오페라 <The Fall of the House of Usher>	The Fall of the House of Usher	album	stage	opera	seed	1	NULL	NULL	61189e74-bc53-4e5f-a4b4-d88122020869	0
+9115	93	Rolling Thunder	Rolling Thunder	song	NULL	NULL	seed	1	NULL	NULL	61d96e22-e9bb-4c94-a31a-d92f549b76ca	0
+9131	93	2대의 피아노를 위한 협주곡	Concerto for Two Pianos	song	concerto	other_concerto	seed	1	NULL	NULL	631d7565-286e-41d1-ba57-c152da254ed5	0
+9158	93	Annie's Theme	Annie's Theme	song	NULL	NULL	seed	1	NULL	NULL	64f4d732-9655-4b97-8171-58dff47258c1	0
+9159	93	Metamorphosis Three	Metamorphosis Three	song	NULL	NULL	seed	0	catalog_unmatched	NULL	64f7dc62-b89e-4fe1-854b-eda4f4050886	0
+9179	93	One Plus One	One Plus One	song	NULL	NULL	seed	1	NULL	NULL	66dd0d01-5caf-4799-bd18-485da1ef94bc	0
+9181	93	Hugo Arrives	Hugo Arrives	song	NULL	NULL	seed	0	catalog_unmatched	NULL	66ebf9f3-bf1f-4d9a-96d1-f1c44e7a0caa	0
+9185	93	1000 Airplanes on the Roof	1000 Airplanes on the Roof	album	NULL	NULL	seed	1	NULL	NULL	67902542-ee78-4206-b026-21ec4cfc1e4e	0
+9212	93	A Brief History of Time 중 "Melody in Major"	A Brief History of Time: Melody in Major	song	NULL	NULL	seed	1	NULL	NULL	69ceb6a8-7f0f-40d3-be8f-b522a22dc04e	1
+9216	93	The Harts	The Harts	song	NULL	NULL	seed	1	NULL	NULL	6a26b783-d21e-429f-b4c7-01e954527804	0
+9220	93	Vivian’s Death / Two Marriages	Vivian’s Death / Two Marriages	song	NULL	NULL	seed	1	NULL	NULL	6a8d4260-28b2-4c0a-8513-0fb8a1266f8b	0
+9226	93	교향곡 14번 "Liechtenstein"	Symphony No. 14, "Liechtenstein"	album	symphony	symphony	seed	1	NULL	NULL	6b082f45-c38c-460a-bb5b-ce1487e27f59	0
+9231	93	Origami Spacekraft	Origami Spacekraft	song	NULL	NULL	seed	1	NULL	NULL	6b2a4664-f3d3-4ca7-b3fd-0b893233e534	0
+9237	93	A New Weapon	A New Weapon	song	NULL	NULL	seed	1	NULL	NULL	6b5d6197-faed-4f22-a3b3-5b6aef531108	0
+9250	93	Verloc and the Russian Embassy	Verloc and the Russian Embassy	song	NULL	NULL	seed	1	NULL	NULL	6c61affe-e2c1-4d2d-977e-e0d2e1eae515	0
+9253	93	Hour of the Slack and Escape	Hour of the Slack and Escape	song	NULL	NULL	seed	1	NULL	NULL	6c8282ed-f51b-4b67-b547-261dbca58dc4	0
+9257	93	Ignorant Sky	Ignorant Sky	song	NULL	NULL	seed	1	NULL	NULL	6c9ee6a3-ca67-42f6-b75b-d856a38ea08b	0
+9259	93	Part IV (From Dressed Like an Egg)	Part IV (From Dressed Like an Egg)	song	NULL	NULL	seed	1	NULL	NULL	6ca6ec93-5641-4248-bf39-e1b163fee4e9	0
+9261	93	So Much of Our Hopes	So Much of Our Hopes	song	NULL	NULL	seed	1	NULL	NULL	6cbbb7f6-ca55-4fba-bd46-9ff9f7e8aaa1	0
+9264	93	Gertrude’s Paradise	Gertrude’s Paradise	song	NULL	NULL	seed	1	NULL	NULL	6d0973c3-9563-40d3-bbc2-942c1b7321fd	0
+9288	93	저녁 노래 3번	Evening Song No. 3	song	vocal	song	seed	1	NULL	NULL	6ea24a23-8e7a-4cc4-ae2d-5892ce9bbdf8	0
+9303	93	Low Evil	Low Evil	song	NULL	NULL	seed	1	NULL	NULL	6fafe0d6-1f1f-444e-85dc-9b8ee6fbaaff	0
+9331	93	발레 <In the Upper Room>	In the Upper Room	album	stage	ballet	seed	1	NULL	NULL	716d9ef3-fcb8-4920-8f81-e7753268746a	0
+9348	93	오페라 <La Belle et la Bête>	La Belle et la Bête	album	stage	opera	seed	1	NULL	NULL	72fdb3a1-4031-4228-86a1-001a8a07289d	0
+9355	93	첼로 독주를 위한 노래와 시	Songs and Poems for Solo Cello	album	vocal	song	seed	1	NULL	NULL	734ab61a-4f46-4142-9482-cb4a2de7350f	0
+9377	93	Melody for Saxophone No. 12	Melody for Saxophone No. 12	song	chamber	chamber_other	seed	1	NULL	NULL	74c7ace9-4ce5-4136-9f1b-e49a5a1ca337	0
+9379	93	Backwoods Couple	Backwoods Couple	song	NULL	NULL	seed	1	NULL	NULL	74da06f0-e854-4185-b22e-f3ce9d92520a	0
+9384	93	현악 4중주 3번 "Mishima"	String Quartet no. 3 “Mishima”	album	chamber	string_quartet	seed	1	NULL	NULL	751e5259-299f-4b7e-8e1a-bdbeab53e4af	0
+9385	93	Melody for Saxophone No. 5	Melody for Saxophone No. 5	song	chamber	chamber_other	seed	1	NULL	NULL	7520bfdd-4c35-4e27-bb9e-be18591e3064	0
+9390	93	Winnie Remembers	Winnie Remembers	song	NULL	NULL	seed	1	NULL	NULL	756403a0-ee86-4a4a-b24b-cd9942f2c2b8	0
+9424	93	Chris and the Model Airplane	Chris and the Model Airplane	song	NULL	NULL	seed	1	NULL	NULL	77dcacba-9b0b-498a-9ac6-51740577c6ab	0
+9433	93	Floe 87	Floe 87	song	NULL	NULL	seed	1	NULL	NULL	78f255f0-9f76-4dae-80a2-5050ab26fa39	0
+9443	93	영화음악 <Visitors>	Visitors	song	screen	soundtrack	seed	1	NULL	NULL	798cfa87-9a5c-46e5-bf1a-171b5680482c	0
+9446	93	A Choice	A Choice	song	NULL	NULL	seed	1	NULL	NULL	799bcfa9-daf8-4945-ae79-a3fad9411d59	0
+9448	93	The Entrance of the Moon	The Entrance of the Moon	song	NULL	NULL	seed	1	NULL	NULL	7a14429e-bd24-40a5-9ca5-035fc16cd1b4	0
+9456	93	Through the Woods	Through the Woods	song	NULL	NULL	seed	1	NULL	NULL	7a8f2154-0997-4c75-98d4-a5b00428048a	0
+9460	93	A Brief History of Time 중 "Mysterious no. 1"	A Brief History of Time: Mysterious no. 1	song	NULL	NULL	seed	1	NULL	NULL	7aaa89ef-f0e4-45d2-92fe-0983c682a952	1
+9470	93	The Maelström	The Maelström	song	NULL	NULL	seed	1	NULL	NULL	7b10bb9d-c08f-4b71-93ec-20fafcc61322	0
+9481	93	Symphony for Eight	Symphony for Eight	song	NULL	NULL	seed	0	catalog_unmatched	NULL	7bcc728d-b138-43c1-b82f-b94270240763	0
+9485	93	The Passion of Ramakrishna	The Passion of Ramakrishna	album	vocal	oratorio_passion	seed	1	NULL	NULL	7bf43030-02a8-4c34-8178-d02fd6bbd2af	0
+9487	93	600 Lines	600 Lines	song	NULL	NULL	seed	1	NULL	NULL	7c0de0fc-b804-4353-87d8-4239e60160fb	0
+9490	93	가곡 <Compassion in Exile>	Compassion in Exile	song	vocal	song	seed	1	NULL	NULL	7c387d66-7018-4839-ba69-e39952c36fe2	0
+9493	93	“For Your Own Benefit”	“For Your Own Benefit”	song	NULL	NULL	seed	1	NULL	NULL	7c6d634b-9837-350f-a37f-55a3d4347c40	0
+9502	93	The Secret Agent	The Secret Agent	song	NULL	NULL	seed	1	NULL	NULL	7cf77906-737b-47f5-9bdb-2e24ffca741f	0
+9509	93	The Promise	The Promise	song	NULL	NULL	seed	1	NULL	NULL	7dae2462-9e49-47e3-8334-2a12c319b634	0
+9514	93	A Brief History of Time 중 "Hawking Radiation with Brass"	A Brief History of Time: Hawking Radiation with Brass	song	NULL	NULL	seed	1	NULL	NULL	7e0aa48b-b33a-4028-9052-20eb7c52bae4	1
+9525	93	Orphée Suite	Orphée Suite	song	NULL	NULL	seed	0	catalog_unmatched	NULL	7e8bc25b-85ef-41c5-bc01-c13ed76a5ac2	0
+9532	93	The First Mad Rush	The First Mad Rush	song	NULL	NULL	seed	1	NULL	NULL	7ed7499a-3567-4aad-87e8-ff2c8e9464c1	0
+9538	93	A Brief History of Time 중 "End Credits Major and Minor"	A Brief History of Time: End Credits Major and Minor	song	NULL	NULL	seed	1	NULL	NULL	7f647890-54e8-41f5-b10a-608b770f25b7	1
+9539	93	교향곡 4번 "Heroes"	Symphony no. 4 "Heroes"	song	symphony	symphony	seed	1	NULL	NULL	7fa37220-7fd3-47cd-9b4c-80b8b9243348	0
+9542	93	The Paris Sky	The Paris Sky	song	NULL	NULL	seed	1	NULL	NULL	7ff7cdc0-5e7c-49ef-90be-0642867f2ee9	0
+9561	93	교향곡 2번	Symphony no. 2	album	symphony	symphony	seed	1	NULL	NULL	816fcce9-f7de-4a4f-9b6b-dd30da762b00	0
+9569	93	The Fog of War	The Fog of War	song	NULL	NULL	seed	1	NULL	NULL	823d09a4-5e4c-4363-bc39-d3ad9aebc3d0	0
+9577	93	How Now	How Now	song	NULL	NULL	seed	1	NULL	NULL	8300ee17-cdb5-4115-ac42-e23e3dab7b60	0
+9581	93	Secret Agent	Secret Agent	song	NULL	NULL	seed	1	NULL	NULL	833f68ed-3340-4529-bce2-59f628b695bc	0
+9584	93	A Brief History of Time 중 "Mysterious no. 2"	A Brief History of Time: Mysterious no. 2	song	NULL	NULL	seed	1	NULL	NULL	834d8410-d0a5-4ad3-814f-d6fbedbd29c2	1
+9588	93	Eyes, Hands, Wheels	Eyes, Hands, Wheels	song	NULL	NULL	seed	1	NULL	NULL	837a0fb6-f2fa-429d-bb7e-f0d300aa6c4e	0
+9599	93	“My One and Only Hope…”	“My One and Only Hope…”	song	NULL	NULL	seed	1	NULL	NULL	845a20ac-5550-454d-a933-767ebd3deb5a	0
+9616	93	Off Planet, Part 2	Off Planet, Part 2	song	NULL	NULL	seed	1	NULL	NULL	85628d6a-448e-4d0d-8113-5ddae6ed38ed	0
+9621	93	The Photographer	The Photographer	album	NULL	NULL	seed	1	NULL	NULL	85e623b8-f352-41ba-8513-afbb219a73e0	0
+9622	93	The Light That Failed	The Light That Failed	song	NULL	NULL	seed	1	NULL	NULL	85e680e4-5377-4af6-951a-41888b5b86e8	0
+9623	93	Dominoes	Dominoes	song	NULL	NULL	seed	1	NULL	NULL	85e8b60c-811f-47d8-8cad-d1ca9a8c9602	0
+9624	93	The Beggin	The Beggin	song	NULL	NULL	seed	1	NULL	NULL	85fe533f-0b1d-4400-bcf1-2dd02b7f80ec	0
+9632	93	Les Combats	Les Combats	song	NULL	NULL	seed	1	NULL	NULL	864cc23a-fb6d-4318-847d-eeae2924cfc6	0
+9637	93	L'Envol des cygnes	L'Envol des cygnes	song	NULL	NULL	seed	1	NULL	NULL	86b18b03-e2f6-467d-8eef-0f710bd4832d	0
+9659	93	Gertrude Returns	Gertrude Returns	song	NULL	NULL	seed	1	NULL	NULL	888bea17-f116-422b-8050-9b9db992cf55	0
+9667	93	춤곡 1-5번	Dance Nos. 1-5	album	NULL	NULL	seed	1	NULL	NULL	892eed23-0585-4cd6-9efe-e4d9b0503868	0
+9670	93	Monsters of Grace: Epilogue	Monsters of Grace: Epilogue	song	NULL	NULL	seed	0	catalog_unmatched	NULL	8975ebce-9f50-46b4-a3f6-43246128fc63	0
+9671	93	Les Kangourous	Les Kangourous	song	NULL	NULL	seed	1	NULL	NULL	898e5c8e-02a1-4731-acfe-3599aacc591b	0
+9675	93	Data	Data	song	NULL	NULL	seed	1	NULL	NULL	8a015726-3c1f-462b-a3f3-b39deef5c293	0
+9684	93	Des insectes aux baleines	Des insectes aux baleines	song	NULL	NULL	seed	1	NULL	NULL	8a8d73bd-5f40-4758-bb34-1766ae4fd71f	0
+9686	93	Suite from Les Enfants terribles	Suite from Les Enfants terribles	song	NULL	NULL	seed	0	catalog_unmatched	NULL	8a9adf2e-4972-47bd-94a6-3381f842b3e1	0
+9688	93	모음곡 <The Sound of a Voice>	The Sound of a Voice: Suite	song	orchestral	orch_suite	seed	0	NULL	NULL	8aa6fbbf-65dd-4a8a-ab34-2fe5b856147d	0
+9692	93	On My Watch and Caught	On My Watch and Caught	song	NULL	NULL	seed	1	NULL	NULL	8ae12b84-47de-4225-b62a-500d069f82c7	0
+9710	93	Enter Vivian	Enter Vivian	song	NULL	NULL	seed	1	NULL	NULL	8c12ff2b-fe5a-4dad-b583-f0416045ceee	0
+9733	93	현악 4중주 6번	String Quartet no. 6	album	chamber	string_quartet	seed	1	NULL	NULL	8e0adb87-4dcd-4912-ab19-85ebe6e7327e	0
+9736	93	가곡 <Evening Song>	Evening Song	song	vocal	song	seed	1	NULL	NULL	8eb6fc3e-238c-4314-aea7-25bee1fe7159	0
+9754	93	The Day Room	The Day Room	song	NULL	NULL	seed	1	NULL	NULL	8f817a58-9099-4a03-b3ad-f65ed07c3dd6	0
+9761	93	교향곡 7번 "Toltec"	Symphony no. 7 “Toltec”	album	symphony	symphony	seed	1	NULL	NULL	8fe672bf-def4-42d0-93c5-321ecdbe731b	0
+9762	93	A Brief History of Time 중 "End with Strings and Trumpets"	A Brief History of Time: End with Strings and Trumpets	song	NULL	NULL	seed	1	NULL	NULL	8ff1cf32-5fdb-4817-be62-d01f493d21d3	1
+9764	93	교향곡 6번 "Plutonian Ode"	Symphony no. 6 “Plutonian Ode”	album	symphony	symphony	seed	1	NULL	NULL	9021139a-9460-4150-be3d-6ac8f46bd9c4	0
+9779	93	Explosives	Explosives	song	NULL	NULL	seed	1	NULL	NULL	91a06216-b0b4-4f41-b0f1-8e93dfd306ff	0
+9785	93	In the Upper Room, Pt. 1	In the Upper Room, Pt. 1	song	NULL	NULL	seed	1	NULL	NULL	91fac579-c97f-49e0-bb8f-86daa27c70ef	0
+9786	93	Tissue No. 1	Tissue No. 1	song	NULL	NULL	seed	1	NULL	NULL	9207b20f-a607-35fc-8d18-5772923b133b	0
+9802	93	Snow Falling in the Playground	Snow Falling in the Playground	song	NULL	NULL	seed	1	NULL	NULL	92f7abc5-54b2-3f44-b622-e21e9ec8a996	0
+9805	93	Concerto for Saxophone Quartet	Concerto for Saxophone Quartet	song	NULL	NULL	seed	0	catalog_unmatched	NULL	93221356-d2ff-4d07-9b75-f13d887901fc	0
+9839	93	The Cockney Brothers	The Cockney Brothers	song	NULL	NULL	seed	1	NULL	NULL	96510b0d-13dd-4df7-ad9f-9c6f3c1be5dc	0
+9852	93	Molly Is a Dreamer	Molly Is a Dreamer	song	NULL	NULL	seed	1	NULL	NULL	9773e70c-e700-483b-8eaa-132b6da229c3	0
+9856	93	The Reciprocal Gaze	The Reciprocal Gaze	song	NULL	NULL	seed	1	NULL	NULL	97a4e4c7-dbd8-4583-8f70-9f4d3478e33d	0
+9863	93	피아노와 관현악을 위한 티롤 협주곡	Tirol Concerto for Piano & Orchestra	album	concerto	piano_concerto	seed	1	NULL	NULL	98769f5d-fc2b-4010-80b8-2a2efa0064aa	0
+9874	93	Gradus	Gradus	song	NULL	NULL	seed	1	NULL	NULL	991dda12-0e8f-4521-86a1-a04bacc346e9	0
+9895	93	Face to Razor	Face to Razor	song	NULL	NULL	seed	1	NULL	NULL	9a0127a7-15da-419c-9bae-2ca7af78330b	0
+9911	93	A Brief History of Time 중 "End Credits Arpeggio and Brass"	A Brief History of Time: End Credits Arpeggio and Brass	song	NULL	NULL	seed	1	NULL	NULL	9abb8eed-c532-4299-b2ce-1a72108408c0	1
+9929	93	Spirit and Opportunity	Spirit and Opportunity	song	NULL	NULL	seed	1	NULL	NULL	9bb6777f-7fc3-4fbc-92ba-6363a62a9541	0
+9933	93	Landing	Landing	song	NULL	NULL	seed	1	NULL	NULL	9c0fe835-4ce1-4f0a-a099-208b674d9393	0
+9938	93	Cassandra’s Dream Finale	Cassandra’s Dream Finale	song	NULL	NULL	seed	1	NULL	NULL	9c53cc76-4668-4e6b-baaa-606f15d6c854	0
+9941	93	새들의 발레	Le Ballet des oiseaux	song	NULL	NULL	seed	1	NULL	NULL	9c7778c6-ad9e-4c27-a78d-37c573ec6fd7	0
+9967	93	The Reclamation Bill	The Reclamation Bill	song	NULL	NULL	seed	1	NULL	NULL	9f37c3e1-c29a-4326-8628-d0507dcb4af1	0
+9971	93	Mon Père, Mon Père	Mon Père, Mon Père	song	NULL	NULL	seed	1	NULL	NULL	9f9af5df-facf-4897-955c-74324a9d0abc	0
+9977	93	Strung Out	Strung Out	song	NULL	NULL	seed	1	NULL	NULL	a0047ac1-f7bd-4005-b39f-0b03e3cce921	0
+10007	93	Second Perception of Light, Moon, Mist, and Rainbow	Second Perception of Light, Moon, Mist, and Rainbow	song	NULL	NULL	seed	1	NULL	NULL	a2216f09-beec-4802-9250-cc3ba9e5b597	0
+10033	93	Le Paon et les Grues japonaises	Le Paon et les Grues japonaises	song	NULL	NULL	seed	1	NULL	NULL	a384d7e4-7f26-493d-b37d-586d54e0fee3	0
+10037	93	Golden Coins	Golden Coins	song	NULL	NULL	seed	1	NULL	NULL	a3f7e3e1-8a84-4e9d-9654-dbf048585cef	0
+10052	93	The Fog of War: The War to End All Wars	The Fog of War: The War to End All Wars	song	NULL	NULL	seed	1	NULL	NULL	a49f00de-589b-4a47-9c78-78edbb84c916	0
+10053	93	Dreaming Awake	Dreaming Awake	song	NULL	NULL	seed	1	NULL	NULL	a4bbea15-a60e-4fd7-831a-4050b5f7a218	0
+10057	93	I Knew Her	I Knew Her	song	NULL	NULL	seed	1	NULL	NULL	a51ac254-0334-491c-8009-4eff9873255b	0
+10075	93	Left Alone…	Left Alone…	song	NULL	NULL	seed	1	NULL	NULL	a6751cff-b15d-4ebf-a89d-bf179bf76693	0
+10079	93	협주곡 <Echorus>	Echorus	song	concerto	other_concerto	seed	1	NULL	NULL	a69778c2-2dfc-4fdd-99fa-52016c948190	0
+10091	93	In the Upper Room, Pt. 3	In the Upper Room, Pt. 3	song	NULL	NULL	seed	1	NULL	NULL	a757f72d-4d9c-451e-8e46-4a0b71727e6d	0
+10098	93	The Beach / Lionel and Molly	The Beach / Lionel and Molly	song	NULL	NULL	seed	1	NULL	NULL	a7ff7fc8-507a-4a28-b75b-4c832db8e98f	0
+10118	93	LIFE: A Journey Through Time	LIFE: A Journey Through Time	song	NULL	NULL	seed	0	catalog_unmatched	NULL	a9b2ac3b-b8e3-4388-b00e-5d07fffb928d	0
+10133	93	Buying the Boat	Buying the Boat	song	NULL	NULL	seed	1	NULL	NULL	aaa63cbf-b494-4e67-a1ee-15c0e068ead9	0
+10140	93	5 Weeks	5 Weeks	song	NULL	NULL	seed	1	NULL	NULL	ab1c0c15-7a38-495a-9213-2f1ce67c2ca2	0
+10141	93	No Second Chance	No Second Chance	song	NULL	NULL	seed	1	NULL	NULL	ab324a2b-1da9-42e5-aac5-68e38c43047e	0
+10176	93	Sheba & Steven	Sheba & Steven	song	NULL	NULL	seed	1	NULL	NULL	add0c05c-d877-4c89-ba98-ba995a5fcd47	0
+10186	93	Someone Has Died	Someone Has Died	song	NULL	NULL	seed	1	NULL	NULL	ae6671db-e510-4937-89c0-56d5f78c110d	0
+10199	93	Death of the Twins / Finale	Death of the Twins / Finale	song	NULL	NULL	seed	1	NULL	NULL	af5b980b-553a-3d90-bbf8-ca88603f00e8	0
+10214	93	Back to Sad Things	Back to Sad Things	song	NULL	NULL	seed	1	NULL	NULL	b03969e9-472d-44d1-8155-98107dde2b14	0
+10224	93	Blind Moles	Blind Moles	song	NULL	NULL	seed	1	NULL	NULL	b1005133-7317-4c21-a814-5f96ef8dad34	0
+10246	93	Tranquility	Tranquility	song	NULL	NULL	seed	1	NULL	NULL	b33e4c5d-fcba-458c-a2c0-cccd15704c52	0
+10253	93	Bahia	Bahia	song	NULL	NULL	seed	1	NULL	NULL	b37f0993-f608-4996-ab69-a26d199ce1d1	0
+10257	93	Closing	Closing	song	NULL	NULL	seed	1	NULL	NULL	b3a61d82-6b8a-4598-bf03-dd9d1e32cfd8	0
+10268	93	Music in Contrary Motion	Music in Contrary Motion	song	NULL	NULL	seed	1	NULL	NULL	b459a1a8-0e37-4470-8b72-babaef30f00f	0
+10271	93	Étoile Polaire	Étoile Polaire	song	NULL	NULL	seed	1	NULL	NULL	b4c533bc-721d-31f2-a65b-e2c52aa1e287	0
+10279	93	Candyman: It Was Always You, Helen	Candyman: It Was Always You, Helen	song	NULL	NULL	seed	1	NULL	NULL	b5f4685c-3383-4037-9536-57f99275f2f1	0
+10282	93	A Brief History of Time 중 "Signature"	A Brief History of Time: Signature	song	NULL	NULL	seed	1	NULL	NULL	b622ad49-594f-4abd-b92f-7257eb2ba408	1
+10285	93	Lift Off	Lift Off	song	NULL	NULL	seed	0	catalog_unmatched	NULL	b62e2eaf-2438-4685-a598-053c7eb0e597	0
+10286	93	오페라 <Monsters of Grace>	Monsters of Grace	album	stage	opera	seed	1	NULL	NULL	b6386e92-1c35-4b36-977a-d7b7a18bd87a	0
+10316	93	Suite from “Bent” for String Quartet	Suite from “Bent” for String Quartet	song	NULL	NULL	seed	0	catalog_unmatched	NULL	b840b2c6-66b0-47d2-b1fe-fb179e57f1d7	0
+10321	93	피아노 협주곡 3번	Piano Concerto no. 3	album	concerto	piano_concerto	seed	1	NULL	NULL	b8bfb900-e912-44ac-9794-93a139010793	0
+10323	93	하프시코드와 실내 관현악을 위한 협주곡	Concerto for Harpsichord and Chamber Orchestra	album	concerto	piano_concerto	seed	1	NULL	NULL	b8de6a44-37b2-4c8f-8432-b092abee4cbc	0
+10328	93	The Ending	The Ending	song	NULL	NULL	seed	1	NULL	NULL	b9489956-1cb2-4f50-838a-7f7a182baba8	0
+10335	93	The Sighting	The Sighting	song	NULL	NULL	seed	1	NULL	NULL	b9c8fd75-ee55-421e-b96a-636d5f31db68	0
+10336	93	In the Summer House	In the Summer House	song	NULL	NULL	seed	1	NULL	NULL	b9dbae3b-d538-421c-8eb5-196fe311b655	0
+10339	93	Emigration	Emigration	song	NULL	NULL	seed	1	NULL	NULL	ba0bcb2a-b240-4298-9a5b-e0b6dde0e305	0
+10340	93	Les Couples heureux	Les Couples heureux	song	NULL	NULL	seed	1	NULL	NULL	ba204612-c01a-412b-84df-700b8c2ecd87	0
+10344	93	Music in Similar Motion	Music in Similar Motion	song	NULL	NULL	seed	1	NULL	NULL	ba59e54f-8c7c-40e4-b832-159eea3061ce	0
+10345	93	Body Count	Body Count	song	NULL	NULL	seed	1	NULL	NULL	ba724409-52c1-4f13-9bbc-113726f87b27	0
+10348	93	Going Home	Going Home	song	NULL	NULL	seed	1	NULL	NULL	bab38aa3-72c9-4b8b-83a6-dcbc8f2abb99	0
+10353	93	Truman Sleeps	Truman Sleeps	song	NULL	NULL	seed	0	NULL	NULL	bafbe7ba-7fa5-49f1-8938-18e31945c974	0
+10356	93	Satyagraha: Conclusion	Satyagraha: Conclusion	song	NULL	NULL	seed	0	catalog_unmatched	NULL	bb4c8f5f-9ec6-4918-864c-fde1863a268d	0
+10360	93	Unfolding	Unfolding	song	NULL	NULL	seed	1	NULL	NULL	bb8a21fe-6bfb-44d1-86c7-2105ae29c9ef	0
+10377	93	교향곡 5번 "Requiem, Bardo, Nirmanakaya"	Symphony no. 5 “Requiem, Bardo, Nirmanakaya”	album	symphony	symphony	seed	1	NULL	NULL	bd124738-46b9-4f2f-bafa-4ee071ac3070	0
+10389	93	River Run	River Run	song	NULL	NULL	seed	1	NULL	NULL	bdcc4f24-21c9-324b-8669-4a542bc336f5	0
+10396	93	“Life Is Tragic, Mrs. Constable.”	“Life Is Tragic, Mrs. Constable.”	song	NULL	NULL	seed	1	NULL	NULL	be834d68-483a-49ff-aba9-fe9d3580de18	0
+10411	93	Ik-Ook	Ik-Ook	song	NULL	NULL	seed	1	NULL	NULL	bfb0bc4a-8959-4743-a028-88eb62d8f7ae	0
+10422	93	The Strategem	The Strategem	song	NULL	NULL	seed	1	NULL	NULL	c0448023-b14b-4c17-b43a-70bfeb210a17	0
+10423	93	Coleman’s Dilemma	Coleman’s Dilemma	song	NULL	NULL	seed	1	NULL	NULL	c0602095-5c2d-4b41-92d0-5569b95d16e1	0
+10424	93	금관 6중주	Brass Sextet	album	chamber	chamber_other	seed	1	NULL	NULL	c081053c-1534-4299-810b-3b0bfec3b0a2	0
+10427	93	밀라레파의 노래	Songs of Milarepa	album	vocal	song	seed	1	NULL	NULL	c098541c-2142-4f5d-82fa-0bf2a229873f	0
+10429	93	Angela	Angela	song	NULL	NULL	seed	1	NULL	NULL	c0f8b140-16c8-42a5-9653-b82c9efc96fe	0
+10457	93	Connected Politically	Connected Politically	song	NULL	NULL	seed	1	NULL	NULL	c375b091-9a62-480e-94e3-e8f273054a01	0
+10460	93	Paul Sleepwalking	Paul Sleepwalking	song	NULL	NULL	seed	1	NULL	NULL	c3b0e35f-0a7d-372e-8b67-87f929c98c35	0
+10485	93	A Brief History of Time 중 "Mysterious no. 4"	A Brief History of Time: Mysterious no. 4	song	NULL	NULL	seed	1	NULL	NULL	c529d983-2df7-4baf-b275-f32cb2aa5df6	1
+10488	93	오페라 <The Voyage>	The Voyage	song	stage	opera	seed	1	NULL	NULL	c5490ad0-d8f2-460a-b645-0a40133ff457	0
+10496	93	First Day of School	First Day of School	song	NULL	NULL	seed	1	NULL	NULL	c5eecbf2-40de-4cde-a91b-7da0c57b9e9b	0
+10513	93	Lionel Departs	Lionel Departs	song	NULL	NULL	seed	1	NULL	NULL	c7170345-5cfe-412f-a38f-7bcaeb87b43a	0
+10516	93	A Brief History of Time 중 "Closing no. 1"	A Brief History of Time: Closing no. 1	song	NULL	NULL	seed	1	NULL	NULL	c75bc1f2-4855-43df-aaea-3fa75042b733	1
+10535	93	The Slave Quarters	The Slave Quarters	song	NULL	NULL	seed	1	NULL	NULL	c8e95b45-e317-4190-bb83-493b4bc9c885	0
+10536	93	Mother	Mother	song	NULL	NULL	seed	0	catalog_unmatched	NULL	c8f54713-b09c-4e0e-8c83-888043047469	0
+10561	93	A New Generation	A New Generation	song	NULL	NULL	seed	0	catalog_unmatched	NULL	cace4b3f-1047-4907-8443-d0c25ece9829	0
+10562	93	Music in Twelve Parts	Music in Twelve Parts	album	NULL	NULL	seed	1	NULL	NULL	cae4355e-c8a4-42d7-adda-d7a508fe609f	0
+10587	93	Shipyard	Shipyard	song	NULL	NULL	seed	1	NULL	NULL	cc820796-f311-493d-bd81-651e9e9893e8	0
+10629	93	교향곡 3번	Symphony no. 3	album	symphony	symphony	seed	1	NULL	NULL	cffa7d94-bde0-4fc5-aac6-086bc3a43356	0
+10632	93	Barbara’s House	Barbara’s House	song	NULL	NULL	seed	1	NULL	NULL	d0199c39-8698-4990-b9ff-2e0130ce1f22	0
+10650	93	Why Are We Here?	Why Are We Here?	song	NULL	NULL	seed	1	NULL	NULL	d186270a-28ed-4df2-89a0-67c1ef4e1ff9	0
+10656	93	All the Money	All the Money	song	NULL	NULL	seed	1	NULL	NULL	d1e27a4b-ad6b-4232-8a6f-0fed0ede1b32	0
+10666	93	Music with Changing Parts	Music with Changing Parts	song	NULL	NULL	seed	1	NULL	NULL	d26767b1-5d3a-4c63-983f-6f7b203a21d7	0
+10670	93	Courage	Courage	song	NULL	NULL	seed	1	NULL	NULL	d29d0443-cb15-4b88-801c-16a32bc6092d	0
+10677	93	The History	The History	song	NULL	NULL	seed	1	NULL	NULL	d3641cd0-91b8-4eed-b128-50e8ab7f8ce1	0
+10703	93	<사티아그라하> 3막의 아리아	Aria From Act III of Satyagraha	song	NULL	NULL	seed	1	NULL	NULL	d5a17e17-9b65-3e47-abcd-65758a4bff90	0
+10717	93	The Brother Becomes a Maniac	The Brother Becomes a Maniac	song	NULL	NULL	seed	1	NULL	NULL	d73db12d-c8c8-4542-bea3-51851d0aab25	0
+10722	93	Candyman Revisited	Candyman Revisited	song	NULL	NULL	seed	0	catalog_unmatched	NULL	d788d6d6-2fa4-4ff2-81ce-c615b2358a00	0
+10733	93	영화음악 <Mishima>	Mishima	album	screen	soundtrack	seed	1	NULL	NULL	d81254ab-41da-4241-a3d2-b4d8341bda82	0
+10740	93	모던 러브 왈츠	Modern Love Waltz	song	piano	waltz	seed	1	NULL	NULL	d84beb4a-e7c7-47d9-9d21-63600ba5488a	0
+10751	93	Tissue no. 6	Tissue no. 6	song	NULL	NULL	seed	1	NULL	NULL	d8e4753d-e7d4-33e9-85da-fcdb25033fa8	0
+10762	93	Floating in Space	Floating in Space	song	NULL	NULL	seed	1	NULL	NULL	d9b62f20-f318-4fc3-8372-a65bc3b374bd	0
+10763	93	Are Years What? (For Marianne Moore)	Are Years What? (For Marianne Moore)	song	NULL	NULL	seed	1	NULL	NULL	d9b6f690-75ff-40ec-990c-4a24e3ca7e27	0
+10767	93	Music in Fifths	Music in Fifths	song	NULL	NULL	seed	1	NULL	NULL	d9df1f39-da5d-4cbb-997e-bc42f494f284	0
+10774	93	Sailing	Sailing	song	NULL	NULL	seed	1	NULL	NULL	da3dc732-f174-465e-a655-67b4d7cc2f2d	0
+10779	93	Mad Rush	Mad Rush	song	NULL	NULL	seed	1	NULL	NULL	dab2b054-185a-3a54-a868-594f9efba55e	0
+10789	93	King Lear	King Lear	album	NULL	NULL	seed	1	NULL	NULL	db735216-195e-4530-9d59-59734e116963	0
+10808	93	The War to End All Wars	The War to End All Wars	song	NULL	NULL	seed	1	NULL	NULL	dd389297-4051-4609-93a7-80bae09c7bd6	0
+10844	93	Damned If I Don’t	Damned If I Don’t	song	NULL	NULL	seed	1	NULL	NULL	dfc65848-4a6f-42b3-be21-ddcc4a01ff1f	0
+10850	93	파르티타 2번	Partita no. 2 for Solo Cello	album	chamber	solo	seed	1	NULL	NULL	e06c4329-5cfa-4966-8a45-c9acb12c5413	0
+10859	93	Organ Suite: Four Movements Arranged for Organ	Organ Suite: Four Movements Arranged for Organ	song	NULL	NULL	seed	0	catalog_unmatched	NULL	e0e19952-b947-4d07-a6c3-8eb8beb45334	0
+10864	93	Time in Gombe	Time in Gombe	song	NULL	NULL	seed	0	catalog_unmatched	NULL	e1649bee-1849-465f-b158-d7bda0bc62fd	0
+10871	93	“Molly Is a Dreamer.”	“Molly Is a Dreamer.”	song	NULL	NULL	seed	0	catalog_unmatched	NULL	e26410b1-893a-45d0-b352-39281e6bd50e	0
+10877	93	Daniel's Flashback	Daniel's Flashback	song	NULL	NULL	seed	1	NULL	NULL	e2b48b4c-2542-433a-9534-7e810d0a8423	0
+10881	93	발레를 위한 12개의 소품 중 "변주 1번"	12 Pieces for a Ballet: Variation No. 1	song	piano	variations	seed	1	NULL	NULL	e3302ac7-afe3-4342-93cf-5e0ab1b1c976	1
+10885	93	Love Divided By	Love Divided By	song	NULL	NULL	seed	1	NULL	NULL	e38c9bd3-7095-43c5-b3f1-5fa3fc3bda80	0
+10890	93	Three Pieces from Appomattox	Three Pieces from Appomattox	song	NULL	NULL	seed	0	catalog_unmatched	NULL	e4093a24-ba3a-4128-aede-7ae7103fabd8	0
+10902	93	La Course sur l'eau des grèbes	La Course sur l'eau des grèbes	song	NULL	NULL	seed	1	NULL	NULL	e515ac4b-bf0c-4fdd-83d6-4c2f49b5979d	0
+10913	93	피아노 연습곡 전곡	The Complete Piano Etudes	album	piano	etude	seed	1	NULL	NULL	e5919526-d00a-4d33-ad46-f6791a39f366	0
+10923	93	Four Movements for Two Pianos	Four Movements for Two Pianos	album	piano	four_hands	seed	1	NULL	NULL	e626454a-c2a6-435d-902c-e4970339af0f	0
+10935	93	Gulf of Tonkin	Gulf of Tonkin	song	NULL	NULL	seed	1	NULL	NULL	e70f92e9-5764-47f0-9915-97568526b98a	0
+10936	93	Victor's Lament	Victor's Lament	song	NULL	NULL	seed	1	NULL	NULL	e711648a-62e0-3b72-b90b-ff99fd349d1b	0
+10971	93	A Brief History of Time 중 "Hawking Radiation"	A Brief History of Time: Hawking Radiation	song	NULL	NULL	seed	1	NULL	NULL	e981cf4c-55dd-4d26-8113-38a8a0f77918	1
+10977	93	Vanessa and the Changelings	Vanessa and the Changelings	song	NULL	NULL	seed	1	NULL	NULL	e9d25acb-b474-3216-91d5-63b1000555cc	0
+10982	93	The Not Doings of an Insomniac	The Not Doings of an Insomniac	album	NULL	NULL	seed	1	NULL	NULL	e9e6b852-e976-4d22-b862-10a28295eb29	0
+10989	93	The Hurricane and Recognition of Death	The Hurricane and Recognition of Death	song	NULL	NULL	seed	1	NULL	NULL	ea414b23-71b9-47c1-8cff-52fd5c71b71c	0
+11003	93	Orbit	Orbit	song	NULL	NULL	seed	1	NULL	NULL	eb9f4d63-b5b4-4392-b777-4d903a1f80f1	0
+11017	93	The Pursuit & Murder in the Park	The Pursuit & Murder in the Park	song	NULL	NULL	seed	1	NULL	NULL	ec7f4af5-c24b-4a7f-8e55-d2a53041a253	0
+11021	93	Success	Success	song	NULL	NULL	seed	1	NULL	NULL	ecda2c02-3863-4f07-bfff-593bf9427700	0
+11022	93	Off Planet, Part 1	Off Planet, Part 1	song	NULL	NULL	seed	1	NULL	NULL	ecfc7005-f902-4385-9c32-60bf7f99c4ef	0
+11024	93	Behind the Moon	Behind the Moon	song	NULL	NULL	seed	1	NULL	NULL	ed2df71d-1be6-4f04-9aa0-985d200c985f	0
+11042	93	Father Stephen Lewis	Father Stephen Lewis	song	NULL	NULL	seed	1	NULL	NULL	eeb0ab03-19b1-4907-b5fd-989a1ef5815c	0
+11058	93	Abandoned Factory	Abandoned Factory	song	NULL	NULL	seed	1	NULL	NULL	ef9b4291-07f0-4bde-87b1-7201685e2adb	0
+11077	93	String Sextet	String Sextet	song	NULL	NULL	seed	0	catalog_unmatched	NULL	f1b86a89-4279-4d7b-90bc-61dfa6621e7a	0
+11079	93	Simple	Simple	song	NULL	NULL	seed	1	NULL	NULL	f1c40a11-aa43-4e5f-8053-5cc5f7298749	0
+11102	93	교향곡 10번	Symphony no. 10	album	symphony	symphony	seed	1	NULL	NULL	f36cc773-cbd7-4373-ba5f-6cbdf10687fa	0
+11103	93	The Naming	The Naming	song	NULL	NULL	seed	1	NULL	NULL	f370dba1-5bb2-491d-b423-221397a25f86	0
+11125	93	Journalism 101	Journalism 101	song	NULL	NULL	seed	1	NULL	NULL	f534f6c9-e609-446c-8db3-9050950f94d1	0
+11129	93	Suite from "The Hours"	Suite from "The Hours"	song	NULL	NULL	seed	0	catalog_unmatched	NULL	f55be8c3-bd30-4571-a156-582445a26a44	0
+11167	93	Des gazelles aux kangourous	Des gazelles aux kangourous	song	NULL	NULL	seed	1	NULL	NULL	f82c5b7d-17c7-4302-a461-8bd96c34cca7	0
+11170	93	Disappearance	Disappearance	song	NULL	NULL	seed	1	NULL	NULL	f85ce92d-46b1-4930-a000-0790cb7d203d	0
+11175	93	Flint Dies	Flint Dies	song	NULL	NULL	seed	0	catalog_unmatched	NULL	f89d934c-bcd4-46c9-ac1a-900f68c849a8	0
+11201	93	Stalking	Stalking	song	NULL	NULL	seed	1	NULL	NULL	fa47ec50-4039-44c6-9663-b94664faa6d1	0
+11202	93	The Plot Unravels	The Plot Unravels	song	NULL	NULL	seed	1	NULL	NULL	fa4855aa-7148-409b-be3a-b714d81d56f4	0
+11222	93	The Interview	The Interview	song	NULL	NULL	seed	1	NULL	NULL	fbba9da2-d0d7-41ef-afcf-6fdf0d1741d8	0
+11227	93	오페라 <Hydrogen Jukebox>	Hydrogen Jukebox	album	stage	opera	seed	1	NULL	NULL	fc0b9270-e374-49c0-bf92-fe2f9bd8bc2d	0
+11228	93	Target Destruction	Target Destruction	song	NULL	NULL	seed	1	NULL	NULL	fc1bf91e-7f5a-4d9b-9624-2c7f2bb982b2	0
+11239	93	Snowing	Snowing	song	NULL	NULL	seed	1	NULL	NULL	fd0e71f8-c14d-4186-af12-7ffeb752e955	0
+11255	93	Perfect Life	Perfect Life	song	NULL	NULL	seed	0	catalog_unmatched	NULL	fda1178c-64aa-48cc-bce9-0c216fc4f701	0
+11259	93	The Olympian - Lighting of the Torch	The Olympian - Lighting of the Torch	song	NULL	NULL	seed	1	NULL	NULL	fdc25f23-2d42-3beb-bc7c-2d6b320b3808	0
+11270	93	Political Connections	Political Connections	song	NULL	NULL	seed	1	NULL	NULL	fe26de98-2ec6-4fb4-992b-7f0295d72c19	0
+11274	93	It’s Your Choice	It’s Your Choice	song	NULL	NULL	seed	1	NULL	NULL	fe98605b-27e7-48f6-83ff-8239c43b22b0	0
+11284	93	Car Ride	Car Ride	song	NULL	NULL	seed	1	NULL	NULL	ff874899-ed27-402e-ba8e-823685c907a7	0
+15793	290	Siwa mgła	Siwa mgła	song	NULL	NULL	seed	1	NULL	NULL	8bbf09ff-44ff-4a64-aeb7-c840c7199059	0
+15893	280	Sheep ’n’ Tides	Sheep ’n’ Tides	song	NULL	NULL	seed	1	NULL	NULL	95a0d31f-0e4d-4472-b64a-f86a33112dba	0
+15894	280	Knowing the Ropes	Knowing the Ropes	song	NULL	NULL	seed	1	NULL	NULL	debd2c25-b259-427b-a710-553dfc5c7554	0
+15895	280	Endgame	Endgame	song	NULL	NULL	seed	1	NULL	NULL	d4f4693d-a00c-4774-a6e7-7f387026112a	0
+15896	280	In re Don Giovanni	In re Don Giovanni	song	chamber	chamber_other	seed	1	NULL	NULL	e52d44b3-97e7-49b6-be54-1bdf719712ee	0
+15901	280	Diary of Hate	Diary of Hate	song	NULL	NULL	seed	1	NULL	NULL	53fd8d89-8bba-4a9e-b524-501de526b5f8	0
+15968	280	An Eye for Optical Theory	An Eye for Optical Theory	song	NULL	NULL	seed	0	catalog_unmatched	NULL	b71d63d1-5ca5-4553-8af7-30629b295cb5	0
+15970	290	Walc	Walc	song	NULL	NULL	seed	1	NULL	NULL	b7b461fd-c081-4540-bde7-0848d2ce2253	0
+15990	293	Keep In Touch	Keep In Touch	song	NULL	NULL	seed	1	NULL	NULL	000ddf05-2995-4519-87a3-e4f68d6a5d1d	0
+15991	293	Plan on a Boat	Plan on a Boat	song	NULL	NULL	seed	1	NULL	NULL	0022e55e-5ff8-48e8-aa4e-dd6e3b2cd05c	0
+15992	280	Man and Boy: Dada 중 "Scene 2: A Few Things I Collect Beside Bus Tickets"	Man and Boy: Dada: Scene 2: A Few Things I Collect Beside Bus Tickets	song	NULL	NULL	seed	1	NULL	NULL	0026f048-7dfa-4f22-8acc-1516dca1281a	1
+16000	293	Benedicite Recitation	Benedicite Recitation	song	NULL	NULL	seed	1	NULL	NULL	00e03d61-c9df-410b-878a-8faa01463b91	0
+16003	290	So Cold	So Cold	song	NULL	NULL	seed	1	NULL	NULL	013df3d0-6f19-424b-b7e3-93b161ec7d9a	0
+16005	293	"Hey… I knew you wouldn't believe"	"Hey… I knew you wouldn't believe"	song	NULL	NULL	seed	1	NULL	NULL	014918fa-5447-40c3-91ba-30b29fb3e32a	0
+16008	290	La Bergère et le Ramoneur	La Bergère et le Ramoneur	song	NULL	NULL	seed	1	NULL	NULL	017f0067-d20a-49e4-9308-4c0f169b51a1	0
+16016	280	트롬본과 관현악을 위한 협주곡 중 "9악장"	Concerto for Trombone and Orchestra: 9악장	song	concerto	other_concerto	seed	1	NULL	NULL	01cb0bba-d2e6-3e6b-bd66-761ec71ae8c9	1
+16019	293	Two Boys 중 "Scene 5 (Brian's Bedroom): "Brian… I have a proposition""	Two Boys: Scene 5 (Brian's Bedroom): "Brian… I have a proposition"	song	NULL	NULL	seed	1	NULL	NULL	01ee6a5d-6356-4a36-acb3-23ba0c4e83a8	1
+16026	293	Pottery Studio	Pottery Studio	song	NULL	NULL	seed	1	NULL	NULL	0228ebb5-f3ba-4725-8ab5-6b157dd35e6b	0
+16034	293	Proposal	Proposal	song	NULL	NULL	seed	1	NULL	NULL	02a38d00-d866-4ee7-a14c-3eaf433ccb87	0
+16036	280	Scene 11 - "Now, in Hebrew Mathematical Art"	Scene 11 - "Now, in Hebrew Mathematical Art"	song	NULL	NULL	seed	1	NULL	NULL	02b89c81-0862-40e7-91f0-144aacbf5d3a	0
+16039	280	연가곡집 <Six Celan Songs>	Six Celan Songs	album	vocal	song	seed	1	NULL	NULL	02f4d946-8493-4f5e-b2e1-069a933d6b71	0
+16044	280	Movement III	Movement III	song	NULL	NULL	seed	1	NULL	NULL	03436c04-3881-4a2e-861e-71b99de80421	0
+16051	280	McQueen 중 "Tape No. 1: A Sixth Part of the World 1"	McQueen: Tape No. 1: A Sixth Part of the World 1	song	NULL	NULL	seed	1	NULL	NULL	03f0fa9a-95d1-4a58-bf73-a7e1a7411209	1
+16053	293	Tops	Tops	song	NULL	NULL	seed	1	NULL	NULL	03fb0ab1-4238-482b-97db-9fb84f8fbb5d	0
+16055	280	[That's Why] I’m Here	[That's Why] I’m Here	song	NULL	NULL	seed	1	NULL	NULL	03fec374-7720-4f1b-9ed8-1de4c172391e	0
+16063	280	The Closet	The Closet	song	NULL	NULL	seed	1	NULL	NULL	04631b69-fd2d-42d2-9427-26c6c3345dc3	0
+16064	290	Race Against the Sunset	Race Against the Sunset	song	NULL	NULL	seed	1	NULL	NULL	0463d0c6-dd0d-4547-a422-65c5a12f345a	0
+16066	290	영화음악 <Bram Stoker’s Dracula>	Bram Stoker’s Dracula	album	screen	soundtrack	seed	1	NULL	NULL	04924c5c-a713-4ff9-a810-c8b92984fc8c	0
+16068	293	Pleasure Ground	Pleasure Ground	album	NULL	NULL	seed	1	NULL	NULL	049ebc58-9c3a-4cd7-8670-e7cac85acc22	0
+16072	280	Scene 3 - "Wore These My First Pro Win"	Scene 3 - "Wore These My First Pro Win"	song	NULL	NULL	seed	1	NULL	NULL	04bea261-802d-4c69-b130-3ed294f0f6cc	0
+16074	280	Dolores on the Beach	Dolores on the Beach	song	NULL	NULL	seed	0	catalog_unmatched	NULL	04d0577c-de38-45ad-b08a-415689037ec6	0
+16078	290	Plane To Spain	Plane To Spain	song	NULL	NULL	seed	1	NULL	NULL	0529b6b2-b822-4174-a63f-bebf6cd3b509	0
+16080	293	Long Phrases for the Wilton Diptych	Long Phrases for the Wilton Diptych	song	NULL	NULL	seed	1	NULL	NULL	05311a03-d45c-4d37-95a8-1b3ca5103589	0
+16081	280	The Singing of the Names	The Singing of the Names	song	NULL	NULL	seed	1	NULL	NULL	0539ab7e-c092-4fde-8b04-daa22ad67144	0
+16089	293	머스터드 목사의 취임 전주곡	The Revd Mustard his Installation Prelude	song	piano	prelude_fugue	seed	1	NULL	NULL	05c64acf-4089-470f-92f8-6404611caa27	0
+16093	280	Scene 20 - "I've Spoken to the Guv'nor at the Gym"	Scene 20 - "I've Spoken to the Guv'nor at the Gym"	song	NULL	NULL	seed	1	NULL	NULL	05fb8bd7-0fc0-44b9-adb5-14a93be4cca1	0
+16094	280	Rochester's Farewell	Rochester's Farewell	song	NULL	NULL	seed	1	NULL	NULL	0604f0f7-1216-4e06-b453-00f58b7bb518	0
+16099	293	Joshua Hiding	Joshua Hiding	song	NULL	NULL	seed	1	NULL	NULL	066e86af-5358-449a-90c0-2e03f68e3275	0
+16102	290	Mina / Jonathan	Mina / Jonathan	song	NULL	NULL	seed	1	NULL	NULL	068125a8-e51c-480d-a116-964a02159ae6	0
+16103	280	Playing at Soldiering	Playing at Soldiering	song	NULL	NULL	seed	1	NULL	NULL	068245b9-a069-428f-8066-e5639cbec7e5	0
+16108	280	L’Orgie parisienne 중 "Allez! On préviendra les reflux d’incendie"	L’Orgie parisienne: Allez! On préviendra les reflux d’incendie	song	vocal	song	seed	1	NULL	NULL	06d37dd8-990c-4018-a943-32f7c3612e3e	1
+16111	280	Up Stairs	Up Stairs	song	NULL	NULL	seed	1	NULL	NULL	072cff32-2343-3896-922a-26abbed28685	0
+16113	293	Hansu Sees Sunja	Hansu Sees Sunja	song	NULL	NULL	seed	1	NULL	NULL	073487b0-6aa4-4ede-909f-6e818da21938	0
+16115	280	트롬본과 관현악을 위한 협주곡 중 "1악장"	Concerto for Trombone and Orchestra: 1악장	song	concerto	other_concerto	seed	1	NULL	NULL	074943b2-5234-3279-b13c-20307a0dd618	1
+16117	280	Drowning by Number 3	Drowning by Number 3	song	NULL	NULL	seed	1	NULL	NULL	0770f5f4-e000-4014-aa7f-5bfffa4c5541	0
+16121	293	A Communist	A Communist	song	NULL	NULL	seed	1	NULL	NULL	0798de49-68ef-4bae-be1a-5b3bdb4f7829	0
+16122	293	Handwriting	Handwriting	song	NULL	NULL	seed	1	NULL	NULL	07a940ca-2b15-36f2-9b54-7b444657269a	0
+16126	280	영화 <사랑한다면 이들처럼> 사운드트랙: Michael Nyman 5	Le Mari de la coiffeuse: Michael Nyman 5	song	screen	soundtrack	seed	1	NULL	1990	07ef1d54-4bfb-4477-9be1-29835ef7b1bb	0
+16133	280	Man and Boy: Dada 중 "Scene 19: I Was Trying to Explain Something About Dada"	Man and Boy: Dada: Scene 19: I Was Trying to Explain Something About Dada	song	NULL	NULL	seed	1	NULL	NULL	0849ae86-f6ff-48b5-846c-451339ba7a2a	1
+16139	293	Osaka 1931 / Busan 1989	Osaka 1931 / Busan 1989	song	NULL	NULL	seed	1	NULL	NULL	08a94781-4855-41f2-b6d2-87705a56c9b6	0
+16148	293	That's Decided	That's Decided	song	NULL	NULL	seed	1	NULL	NULL	093c5f7e-b56c-4ac2-82d0-a6683c7a11ea	0
+16151	280	Trysting Fields/Sheep & Tides	Trysting Fields/Sheep & Tides	song	NULL	NULL	seed	1	NULL	NULL	097df904-ce3e-4714-a0c2-af20095967e4	0
+16155	280	After Extra Time XV	After Extra Time XV	song	NULL	NULL	seed	1	NULL	NULL	09afb751-db2b-425f-bffc-3f78b806b8e4	0
+16160	293	Irredeemable	Irredeemable	song	NULL	NULL	seed	1	NULL	NULL	0a13baa4-2dc0-49ab-9bcc-3490996e15a4	0
+16161	290	Die Hinrichtung	Die Hinrichtung	song	NULL	NULL	seed	1	NULL	NULL	0a2179e0-3897-4963-8d8c-2ccbee26bb2e	0
+16162	280	Scene 16 - "Hello, Guv'Nor, Yes, It's Me"	Scene 16 - "Hello, Guv'Nor, Yes, It's Me"	song	NULL	NULL	seed	1	NULL	NULL	0a26e9af-2092-458c-a12c-032093cc0365	0
+16178	290	Cypresses	Cypresses	song	NULL	NULL	seed	1	NULL	NULL	0b10e55c-f5ac-4601-8148-f648c1a5519a	0
+16179	280	The Final Score I	The Final Score I	song	NULL	NULL	seed	1	NULL	NULL	0b118781-3e84-443f-a48c-4c554fc3f615	0
+16182	293	Step Team	Step Team	song	NULL	NULL	seed	1	NULL	NULL	0b6944ae-ce17-4c4f-9142-dbb5cefc0f6e	0
+16189	290	Dracula Toolbox 중 "Tears to Diamonds"	Dracula Toolbox: Tears to Diamonds	song	NULL	NULL	seed	1	NULL	NULL	0be5e299-e0fb-4646-b327-0414f852c841	1
+16194	290	가곡 <Szepty i łzy (Whispers and Tears)>	Szepty i łzy (Whispers and Tears)	song	vocal	song	seed	1	NULL	NULL	0c4f53fa-b01b-4e2f-88a5-ea31256dddad	0
+16200	290	Riff 62	Riff 62	song	NULL	NULL	seed	1	NULL	NULL	0c9625d5-d39a-48a3-b652-ee11aeb74f93	0
+16202	280	Diary of Love	Diary of Love	song	NULL	NULL	seed	1	NULL	NULL	0c9e0a87-24b6-4522-a512-ee735189f7ad	0
+16206	293	Two Boys 중 "Scene 3 (Brian's Bedroom): "It had to be done… I'm sure you understand""	Two Boys: Scene 3 (Brian's Bedroom): "It had to be done… I'm sure you understand"	song	NULL	NULL	seed	1	NULL	NULL	0ce0077d-0111-4163-94e7-e014ef0be074	1
+16220	293	Two Boys 중 "Scene 12 (Alley): "Do what I say / Okay""	Two Boys: Scene 12 (Alley): "Do what I say / Okay"	song	NULL	NULL	seed	1	NULL	NULL	0d8c21ca-bc7b-4e29-9bd0-ebf54f23576d	1
+16236	280	Scene 10 - "It's for You. Why Is It for You?"	Scene 10 - "It's for You. Why Is It for You?"	song	NULL	NULL	seed	1	NULL	NULL	0e70451b-acb2-45fc-b784-7fc2d413d8ed	0
+16240	290	The Cinema	The Cinema	song	NULL	NULL	seed	1	NULL	NULL	0e96925e-f021-46f3-8acd-1caae89ab71c	0
+16242	293	Your Words are Terrifying	Your Words are Terrifying	song	NULL	NULL	seed	1	NULL	NULL	0eee0453-db14-4f3b-94be-85380ef98e9b	0
+16257	293	Innsbruck	Innsbruck	song	NULL	NULL	seed	1	NULL	NULL	0f8ff8de-bf92-4942-a14f-a6123d0c35a7	0
+16264	280	The Convertibility of the Lute Strings	The Convertibility of the Lute Strings	song	NULL	NULL	seed	1	NULL	NULL	100cdf28-2d57-4636-b7e3-807f4e23af8c	0
+16278	280	Balancing the Books	Balancing the Books	song	NULL	NULL	seed	1	NULL	NULL	10a70512-39fb-40a3-9b68-54cb202abf15	0
+16281	280	Bees in Trees	Bees in Trees	song	NULL	NULL	seed	1	NULL	NULL	10e539c1-5ab2-4ff7-b12f-0317c6dfb428	0
+16282	293	Lorne Ys My Likinge	Lorne Ys My Likinge	song	NULL	NULL	seed	1	NULL	NULL	10e9c996-a656-4924-a962-e9b32b4a851c	0
+16286	290	Vocalise – Theme From The Ninth Gate	Vocalise – Theme From The Ninth Gate	song	NULL	NULL	seed	1	NULL	NULL	11228a7d-020b-444e-a784-c9264827bae4	0
+16302	280	Scene 5 - "This Is a Set"	Scene 5 - "This Is a Set"	song	NULL	NULL	seed	1	NULL	NULL	11d8573f-4f6e-4309-87d4-8a6a0ad35e7c	0
+16303	293	Advice to a Young Woman	Advice to a Young Woman	song	NULL	NULL	seed	1	NULL	NULL	11f699ed-111c-4520-b706-61489281ef7b	0
+16309	293	The Egg	The Egg	song	NULL	NULL	seed	1	NULL	NULL	12758a30-4e02-3937-8eb3-def457744777	0
+16312	290	Le Portrait du Roi	Le Portrait du Roi	song	NULL	NULL	seed	1	NULL	NULL	1289638f-adc9-4dd7-aadd-9905da76c4a2	0
+16313	290	Engele - Melodie	Engele - Melodie	song	vocal	song	seed	1	NULL	NULL	129786a6-6577-455b-bdbd-f33ad7e94852	0
+16318	293	Who Was She?	Who Was She?	song	NULL	NULL	seed	1	NULL	NULL	12ee6d48-b85b-3cb7-b682-0653b2ca6436	0
+16322	280	Her Man Awaits	Her Man Awaits	song	NULL	NULL	seed	1	NULL	NULL	1310ecc5-d020-4457-b4f4-a7c39d7f1c62	0
+16330	280	What Is This? … Six Inches in Length	What Is This? … Six Inches in Length	song	NULL	NULL	seed	1	NULL	NULL	13d06e65-d457-4c4e-a4e7-df1030198b09	0
+16331	280	McQueen 중 "Tape No. 5: Fish Beach"	McQueen: Tape No. 5: Fish Beach	song	NULL	NULL	seed	1	NULL	NULL	13d5f715-1f8c-49fd-b633-a3d225627325	1
+16332	280	What Is This? … It’s a Square	What Is This? … It’s a Square	song	NULL	NULL	seed	1	NULL	NULL	13dd5a0c-f149-4d88-9e12-d52f6c812b03	0
+16335	280	3개의 4중주	3 Quartets	song	chamber	chamber_other	seed	1	NULL	NULL	13fbe2c9-204b-402c-955c-0667e4a6a8f5	0
+16336	280	After Extra Time XIV	After Extra Time XIV	song	NULL	NULL	seed	1	NULL	NULL	140d4c7a-6ed5-4040-a93d-3aa5fb15bb74	0
+16339	293	Drones & Violin 중 "Material in Eb"	Drones & Violin: Material in Eb	song	NULL	NULL	seed	1	NULL	NULL	14299b4c-67cd-4393-bddf-42978bdb0eb7	1
+16345	293	Mushrooms	Mushrooms	song	NULL	NULL	seed	1	NULL	NULL	1467a61a-283c-41ad-aa48-d299f2420458	0
+16361	290	From a Far Countrty	From a Far Countrty	song	NULL	NULL	seed	1	NULL	NULL	155f72cc-961d-4ca9-9afe-e4a757104450	0
+16366	280	Scene 18 - "I've Tried to Tell You What I Think"	Scene 18 - "I've Tried to Tell You What I Think"	song	NULL	NULL	seed	1	NULL	NULL	15af0e6e-547e-46cd-9ffa-a5ffd7782ef3	0
+16369	280	McQueen 중 "Search for the Golden Fleece: A Satire Against Manhood"	McQueen: Search for the Golden Fleece: A Satire Against Manhood	song	NULL	NULL	seed	1	NULL	NULL	15c4d91d-afb2-4507-8804-624713ae6243	1
+16371	293	Two Boys 중 "Scene 1 (Police Station): "Even senseless crimes make sense""	Two Boys: Scene 1 (Police Station): "Even senseless crimes make sense"	song	NULL	NULL	seed	1	NULL	NULL	15f4ae2f-5662-4bdf-bbc3-94eb31f5785a	1
+16382	280	Look for an Enemy!	Look for an Enemy!	song	NULL	NULL	seed	1	NULL	NULL	16830dd4-fe93-4687-8834-0496d88a0c92	0
+16383	293	Balance Problems	Balance Problems	song	NULL	NULL	seed	1	NULL	NULL	168d11a5-2035-400e-b604-40c6b0a00763	0
+16388	280	McQueen 중 "Jack the Ripper Stalks His Victims: Mgv 1st Region"	McQueen: Jack the Ripper Stalks His Victims: Mgv 1st Region	song	NULL	NULL	seed	1	NULL	NULL	16b80a06-affa-49a4-972f-4738bf5e6fc1	1
+16391	290	Mina Possessed	Mina Possessed	song	NULL	NULL	seed	1	NULL	NULL	16c03348-0b72-4632-afbd-a99d2a05c8f3	0
+16397	293	Two Boys 중 "Scene 3 (Police Station): "Brian? I'm detective Sargeant Strawson""	Two Boys: Scene 3 (Police Station): "Brian? I'm detective Sargeant Strawson"	song	NULL	NULL	seed	1	NULL	NULL	16ff1a0f-0560-4c2d-8f04-7d5284615aa2	1
+16404	280	Exit No Exit (Part 1)	Exit No Exit (Part 1)	song	NULL	NULL	seed	1	NULL	NULL	17594dce-8a3b-4a3c-a40b-a77e8a230ddd	0
+16416	293	오페라 <Marnie>	Marnie	song	stage	opera	seed	1	NULL	NULL	1834b3ba-df0c-47be-b7d5-086edfbb3a8e	0
+16433	293	Two Boys 중 "Scene 9 (Police Station): "Copy of the security tape from the shopping centre""	Two Boys: Scene 9 (Police Station): "Copy of the security tape from the shopping centre"	song	NULL	NULL	seed	1	NULL	NULL	1974803b-40b1-4f83-b97a-c62b76d6e12e	1
+16440	293	Abyss	Abyss	song	NULL	NULL	seed	1	NULL	NULL	19b3aa12-9372-4652-b453-f0051185bba4	0
+16445	280	After Extra Time XVI	After Extra Time XVI	song	NULL	NULL	seed	1	NULL	NULL	19ea61ca-4e61-4d6b-b4fb-52fc0c952e21	0
+16454	280	Main Theme - Reprise	Main Theme - Reprise	song	NULL	NULL	seed	1	NULL	NULL	1a2d43ee-4292-4025-92c0-e6b9c1c841c8	0
+16459	280	The Eleventh Year 1	The Eleventh Year 1	song	NULL	NULL	seed	1	NULL	NULL	1a54f834-4fcf-4da2-8fbd-b7ccc04f0832	0
+16460	280	Scene 13 - Instrumental 1	Scene 13 - Instrumental 1	song	NULL	NULL	seed	1	NULL	NULL	1a96f9a4-9688-4a19-a08a-6821dcdc6ada	0
+16462	280	Call Me Eugene	Call Me Eugene	song	NULL	NULL	seed	1	NULL	NULL	1aa3ba82-14ac-3eeb-bc70-f5d84a790a6b	0
+16465	280	Odessa Beach	Odessa Beach	song	NULL	NULL	seed	1	NULL	NULL	1ad5f8ba-1027-469a-bbef-a88cbbf5a9fb	0
+16473	293	Side Piece	Side Piece	song	NULL	NULL	seed	1	NULL	NULL	1b41a433-7081-4ae8-9ae4-4efc576c5b8d	0
+16474	290	Lucy’s Neck	Lucy’s Neck	song	NULL	NULL	seed	1	NULL	NULL	1b5faa1b-f0be-4333-9996-2c55168535f9	0
+16492	280	The Wish	The Wish	song	NULL	NULL	seed	1	NULL	NULL	1cc17d85-c2c6-44bb-9165-3349915e799d	0
+16497	280	Exit No Exit (Part 1) (중복 16497)	Exit No Exit (Part 1)	song	NULL	NULL	seed	0	catalog_unmatched	NULL	1cf296a9-4eb0-4169-9651-dd230a660a06	0
+16498	280	Bösendorfer!	Bösendorfer!	song	NULL	NULL	seed	1	NULL	NULL	1d048aa8-388f-458c-aa31-8e6fc90b95aa	0
+16501	280	McQueen 중 "Bleached Jeans and Attitude: Here to There"	McQueen: Bleached Jeans and Attitude: Here to There	song	NULL	NULL	seed	1	NULL	NULL	1d5b279f-6ac7-435f-8b2e-ba699c464379	1
+16524	280	Man and Boy: Dada 중 "Scene 18: A Hundred Stops but They Have No Names"	Man and Boy: Dada: Scene 18: A Hundred Stops but They Have No Names	song	NULL	NULL	seed	1	NULL	NULL	1f32af45-a1d5-4a8d-bcb5-0dca46be7652	1
+16533	280	Walls	Walls	song	NULL	NULL	seed	1	NULL	NULL	1fbc6455-ed46-401b-8f7e-d403b59939ed	0
+16534	293	Letters	Letters	song	NULL	NULL	seed	1	NULL	NULL	1fc18be9-e806-3601-92e6-770cb7d66e46	0
+16538	293	Move	Move	song	NULL	NULL	seed	1	NULL	NULL	1fd7eae5-63ce-4774-9ec1-90e4f2eb0eab	0
+16545	280	A Sixth Part of the World 1	A Sixth Part of the World 1	song	NULL	NULL	seed	1	NULL	NULL	204cdcba-d683-4337-938d-0a1b677bc5df	0
+16550	280	즉흥곡 3번 G♭장조 "s"	Impromptu for 12 Fingers (From Schubert's "Impromptu in G-flat major, op. 90 no. 3")	song	piano	impromptu	seed	1	NULL	NULL	20bb3a29-514a-3a1a-82ec-fdd01e453753	0
+16555	293	Old Bones	Old Bones	song	NULL	NULL	seed	1	NULL	NULL	20fb9ea4-253b-417a-8605-4d72d7abf8f2	0
+16557	280	A Certain Party	A Certain Party	song	NULL	NULL	seed	0	catalog_unmatched	NULL	2145f521-65f8-4ba5-8015-ab1600e4f3f7	0
+16558	293	Two Boys 중 "Scene 12 (Brian's Bedroom): "Brian…You don't know me… Chorus: Can't stop talking""	Two Boys: Scene 12 (Brian's Bedroom): "Brian…You don't know me… Chorus: Can't stop talking"	song	vocal	choral	seed	1	NULL	NULL	2167be76-3e6f-4502-8e35-c3eb8bcb556c	1
+16559	293	연습곡 1번	Étude 1	song	piano	etude	seed	1	NULL	NULL	2179aad6-fc0c-3e91-a83a-2fbc3c4beb2e	0
+16562	280	Irene / The Morrow	Irene / The Morrow	song	NULL	NULL	seed	1	NULL	NULL	21a48e08-952b-3075-9669-587b77ec95a1	0
+16571	293	Drones & Piano 중 "The 8th Tune"	Drones & Piano: The 8th Tune	song	piano	piano_other	seed	1	NULL	NULL	2240c934-66c4-4e6b-a97d-18fcae1b0e49	1
+16579	280	McQueen 중 "The Final Collection: Lost and Found"	McQueen: The Final Collection: Lost and Found	song	NULL	NULL	seed	1	NULL	NULL	22eb936d-202b-49dd-9282-1c2ee8919b21	1
+16583	293	가곡 <Inward Things>	Inward Things	song	vocal	song	seed	1	NULL	NULL	231139a7-830b-41b7-8f93-92ee041e9092	0
+16587	293	Two Boys 중 "Scene 14 (Hospital): "Detective, this is my daughter, Rebecca…" Chorus: "Kill urself""	Two Boys: Scene 14 (Hospital): "Detective, this is my daughter, Rebecca…" Chorus: "Kill urself"	song	vocal	choral	seed	1	NULL	NULL	23335eae-57e9-4356-b4c8-17347cab9aab	1
+16609	293	"Trick or treat!"	"Trick or treat!"	song	NULL	NULL	seed	1	NULL	NULL	24f258ef-5bc7-4a73-8d06-87a75f13ba4a	0
+16613	280	Earth in Turmoil	Earth in Turmoil	song	NULL	NULL	seed	1	NULL	NULL	2540bae9-4abb-4f0d-ba9e-aacdb720224a	0
+16640	290	Hymn paschalny	Hymn paschalny	song	vocal	sacred	seed	1	NULL	NULL	26ef9eb4-a5e1-4f04-8643-d2a60cd994fd	0
+16654	290	Vocalise – Theme From The Ninth Gate (중복 16654)	Vocalise – Theme From The Ninth Gate	song	NULL	NULL	seed	0	catalog_unmatched	NULL	27ae5443-3383-423b-b5a3-35319cb09acc	0
+16656	280	Ich grolle nicht	Ich grolle nicht	song	NULL	NULL	seed	1	NULL	NULL	27b2c3a7-83ec-4b15-b58a-3426ea9d5617	0
+16658	280	Return to the Scene of the Crime	Return to the Scene of the Crime	song	NULL	NULL	seed	0	catalog_unmatched	NULL	27c7d2e1-1838-4636-9eff-288100bf2cc3	0
+16666	280	The Engine Turns	The Engine Turns	song	NULL	NULL	seed	1	NULL	NULL	281b8684-711c-43f0-808f-85c9a9a88385	0
+16669	290	La chasse à l'oiseau	La chasse à l'oiseau	song	NULL	NULL	seed	1	NULL	NULL	2872b992-383d-429b-af69-9aebd156731d	0
+16679	280	The Otherwise Very Beautiful Blue Danube Waltz	The Otherwise Very Beautiful Blue Danube Waltz	song	NULL	NULL	seed	0	catalog_unmatched	NULL	295eae60-6557-4b56-839c-5e42dcd87043	0
+16680	290	Dracula Toolbox D18B	Dracula Toolbox D18B	song	NULL	NULL	seed	1	NULL	NULL	2973c932-799a-4692-84de-461bfc3c4ff0	0
+16693	293	A Thief	A Thief	song	NULL	NULL	seed	1	NULL	NULL	2a12575b-af6d-4c35-adfb-aec2fe72af1a	0
+16694	290	Les Appartements Secrets	Les Appartements Secrets	song	NULL	NULL	seed	1	NULL	NULL	2a1365bf-db45-4119-b458-a551adb97da6	0
+16696	293	Drones & Piano 중 "4악장"	Drones & Piano: 4악장	song	piano	piano_other	seed	1	NULL	NULL	2a3e51d4-1e08-45ee-8cad-c868ebe847a8	1
+16706	280	McQueen 중 "Tape No. 4: Es war erde in ihnen"	McQueen: Tape No. 4: Es war erde in ihnen	song	NULL	NULL	seed	1	NULL	NULL	2aefca14-c721-4b21-b414-e1c7f69ae7db	1
+16707	280	McQueen 중 "Armour for the Heart: I Am Also a Painter"	McQueen: Armour for the Heart: I Am Also a Painter	song	NULL	NULL	seed	1	NULL	NULL	2af94fb3-597d-45ed-b142-39c9bc49dfad	1
+16726	293	가곡 <Recordare, Domine>	Recordare, Domine	song	vocal	song	seed	1	NULL	NULL	2c1329e1-6d2b-4381-990a-4ab30cb4e2e3	0
+16732	280	Exit No Exit (Part 7)	Exit No Exit (Part 7)	song	NULL	NULL	seed	0	catalog_unmatched	NULL	2c6933f2-b286-4a0d-beb5-f2e5185940a8	0
+16743	280	Wheelchair Chase	Wheelchair Chase	song	NULL	NULL	seed	0	catalog_unmatched	NULL	2d74ad67-a790-4951-a95e-df335f846bb8	0
+16745	290	교향시 <Krzesany>	Krzesany	song	orchestral	symphonic_poem	seed	1	NULL	NULL	2d89139d-b645-4236-89bc-d3bd255cb1c4	0
+16749	280	Scene 14 - "You Look as Though You Have Lost Something"	Scene 14 - "You Look as Though You Have Lost Something"	song	NULL	NULL	seed	1	NULL	NULL	2dc59f87-1536-4360-8c8e-715d9af0a45d	0
+16756	290	Miserere - Die Büßer	Miserere - Die Büßer	song	NULL	NULL	seed	1	NULL	NULL	2e3869a0-d54c-4b68-8529-9a1472541ab6	0
+16763	293	Two Boys 중 "Scene 2 (Police Station): "Told you. You think I'm smart enough…" Chorus: [Grocery items]"	Two Boys: Scene 2 (Police Station): "Told you. You think I'm smart enough…" Chorus: [Grocery items]	song	vocal	choral	seed	1	NULL	NULL	2e6a46a2-087a-4192-8352-1cae970a0b3b	1
+16771	290	Prélude au mariage	Prélude au mariage	song	piano	prelude_fugue	seed	1	NULL	NULL	2f45d333-0616-4770-a84b-0a9638786ebe	0
+16777	280	I Cannot Tell You What Is Wrong	I Cannot Tell You What Is Wrong	song	NULL	NULL	seed	1	NULL	NULL	2f96b7a1-a2de-42d5-8965-b220e5c6f17a	0
+16783	290	Que la vie était belle	Que la vie était belle	song	NULL	NULL	seed	1	NULL	NULL	2fd9a5ae-d12d-4606-9fed-571353ee0622	0
+16788	280	No Time in Eternity	No Time in Eternity	album	NULL	NULL	seed	1	NULL	NULL	303c9396-18a4-4713-a5ac-8f79da610fd0	0
+16793	293	Bast Appears	Bast Appears	song	NULL	NULL	seed	1	NULL	NULL	306a80a5-d38e-46d2-bbdf-1c9148e38573	0
+16811	293	Drones & Viola 중 "Material in a Long Cadence"	Drones & Viola: Material in a Long Cadence	song	NULL	NULL	seed	1	NULL	NULL	31904f00-d3f5-4926-89a0-f64565ca6f9c	1
+16813	290	Whispered Drac	Whispered Drac	song	NULL	NULL	seed	1	NULL	NULL	31a7972a-bf7b-4bec-b970-f0caa53edfc5	0
+16828	290	Blood On His Face	Blood On His Face	song	NULL	NULL	seed	1	NULL	NULL	3268c0e5-31a2-4ef7-936f-2528bf1d55dd	0
+16837	280	After Extra Time IX	After Extra Time IX	song	NULL	NULL	seed	1	NULL	NULL	32d24490-9c08-4367-9f61-a38a958c9505	0
+16851	290	The Stake	The Stake	song	NULL	NULL	seed	1	NULL	NULL	33724098-aeca-47d6-b327-b86f4add2192	0
+16855	280	Scene 4 - "How Much Does This Bill Say?"	Scene 4 - "How Much Does This Bill Say?"	song	NULL	NULL	seed	1	NULL	NULL	33caa3a0-2806-4fe5-a4ff-0d853d20e884	0
+16858	280	하프시코드 협주곡	Concerto for Harpsichord and Strings	album	concerto	piano_concerto	seed	1	NULL	NULL	33fc1c9b-21c1-494e-a4fd-b4a08c6eab31	0
+16859	280	“Urtod” (re‐recording)	“Urtod” (re‐recording)	song	NULL	NULL	seed	1	NULL	NULL	34078814-58e3-45f9-ba2b-5c990abbfe27	0
+16874	280	On the Fiddle	On the Fiddle	album	NULL	NULL	seed	1	NULL	NULL	34ad4707-d9e8-4430-bd75-8ef38fbe6189	0
+16878	290	Gloria (Schluß)	Gloria (Schluß)	song	NULL	NULL	seed	1	NULL	NULL	34cd8ce6-0b8f-4605-a149-d340365ddb11	0
+16881	293	빠른 춤곡	Fast Dances	album	NULL	NULL	seed	1	NULL	NULL	350df6ca-02ab-48ae-ad59-908113fe276a	0
+16898	293	Runs to Setsu	Runs to Setsu	song	NULL	NULL	seed	1	NULL	NULL	35fee816-61df-44e6-9d8d-d5b6dc760b08	0
+16902	293	Endless Space	Endless Space	song	NULL	NULL	seed	1	NULL	NULL	3618ca5f-a3f6-4c3b-a94b-82f5efd92baa	0
+16907	280	The Final Score IX	The Final Score IX	song	NULL	NULL	seed	1	NULL	NULL	3655fa01-3c66-4080-b986-91e1e15c1f3a	0
+16908	280	Act One	Act One	song	NULL	NULL	seed	0	catalog_unmatched	NULL	368bab82-a2fe-49e1-9264-1a122a703f16	0
+16909	293	Buster	Buster	song	NULL	NULL	seed	1	NULL	NULL	3692bd3c-eba2-46cc-9e70-f4c0e1c92183	0
+16929	293	Two Voices	Two Voices	song	NULL	NULL	seed	1	NULL	NULL	37e64895-4cdc-4b28-bded-174d305d3b6c	0
+16931	280	Man and Boy: Dada 중 "Scene 17: Latin À La Hammersmith Broadway"	Man and Boy: Dada: Scene 17: Latin À La Hammersmith Broadway	song	NULL	NULL	seed	1	NULL	NULL	382671be-7fb7-4713-b138-e66580371884	1
+16936	280	But What of the Parietal Regions?	But What of the Parietal Regions?	song	NULL	NULL	seed	1	NULL	NULL	384c41fb-b6db-46a5-b188-d3d03ada1e19	0
+16937	293	Seeing Is Believing	Seeing Is Believing	song	NULL	NULL	seed	1	NULL	NULL	3852721b-5621-46c4-a3c4-33c3dbff47f4	0
+16944	280	The Dead and the Two Plots	The Dead and the Two Plots	song	NULL	NULL	seed	1	NULL	NULL	38c17c12-77f2-4d67-b472-878f75e47524	0
+16958	280	Exit No Exit (Part 3)	Exit No Exit (Part 3)	song	NULL	NULL	seed	0	catalog_unmatched	NULL	3a05b6ce-fe54-444f-802d-a136c3f6c4ac	0
+16968	293	Comfortable Cruising Altitude	Comfortable Cruising Altitude	song	NULL	NULL	seed	1	NULL	NULL	3a6e0bd6-2bfe-4b7c-b0ef-9678fa08b5f3	0
+16969	293	47 Days Old	47 Days Old	song	NULL	NULL	seed	1	NULL	NULL	3a7fe468-2a25-4328-8b84-349aacc69306	0
+16970	290	La course du fils à travers les puces	La course du fils à travers les puces	song	NULL	NULL	seed	1	NULL	NULL	3a8df42d-b109-4c41-8d96-03eed2e3d39c	0
+16973	280	The Musicologist Scores	The Musicologist Scores	song	NULL	NULL	seed	1	NULL	NULL	3ad436db-15b3-4989-b976-7bcc03e8bce5	0
+16979	280	A Swift Exit	A Swift Exit	song	NULL	NULL	seed	1	NULL	NULL	3b6620b8-02f2-43f6-83d3-e2bafc2bde83	0
+16986	293	가곡 <Set Me as a Seal>	Set Me as a Seal	song	vocal	song	seed	1	NULL	NULL	3bde5952-5c84-4383-8476-18c7f06defc7	0
+16996	290	The Black Sun - Version 1	The Black Sun - Version 1	song	NULL	NULL	seed	1	NULL	NULL	3c344ffc-cd31-46b9-90e5-2bbe3f30ed5b	0
+17002	293	Two Boys 중 "Scene 6 (Brian's Bedroom): "Brian?... Church in ten minutes…" Chorus: "How are u?""	Two Boys: Scene 6 (Brian's Bedroom): "Brian?... Church in ten minutes…" Chorus: "How are u?"	song	vocal	choral	seed	1	NULL	NULL	3c98b587-d979-4bca-bffd-27a2c40b139c	1
+17003	293	Okinawa Footage	Okinawa Footage	song	NULL	NULL	seed	1	NULL	NULL	3c9a9bf9-a7e9-4572-950d-af49a6291fa1	0
+17004	290	La complainte de l'aveugle	La complainte de l'aveugle	song	NULL	NULL	seed	1	NULL	NULL	3cac9cb3-aa20-4875-a476-67e7d4ce768c	0
+17005	280	Man and Boy: Dada 중 "Scene 15: Happy Birthday, Dear Michael"	Man and Boy: Dada: Scene 15: Happy Birthday, Dear Michael	song	NULL	NULL	seed	1	NULL	NULL	3cb70e64-3146-4d35-8cbb-08a41a015a46	1
+17012	293	Spying	Spying	song	NULL	NULL	seed	1	NULL	NULL	3d07478a-cf20-3411-8550-fdceadcdaae9	0
+17013	290	Die Belagerung	Die Belagerung	song	NULL	NULL	seed	1	NULL	NULL	3d0b904c-47f2-4e65-a366-90d79cf3cbcf	0
+17014	280	Family Reflections	Family Reflections	song	NULL	NULL	seed	1	NULL	NULL	3d24231b-9fc7-4bd9-8a88-90f14f14ea02	0
+17016	280	Exit No Exit (Part 8)	Exit No Exit (Part 8)	song	NULL	NULL	seed	0	catalog_unmatched	NULL	3d3e302b-c101-4e3a-adfa-7e24f0d1680d	0
+17026	293	Two Boys 중 "Scene 5 (Police Station): I'm not! / Brian. There are witnesses"	Two Boys: Scene 5 (Police Station): I'm not! / Brian. There are witnesses	song	NULL	NULL	seed	1	NULL	NULL	3d99b7e7-26c5-44b9-bad6-e7f2a5d34775	1
+17028	280	Man and Boy: Dada 중 "Scene 11: This Was a Good One - Ponders End to Waterloo"	Man and Boy: Dada: Scene 11: This Was a Good One - Ponders End to Waterloo	song	NULL	NULL	seed	1	NULL	NULL	3daf5aab-7ec9-4107-9f6c-79357b634770	1
+17030	290	Le Petit Clown	Le Petit Clown	song	NULL	NULL	seed	1	NULL	NULL	3de44eb0-77cc-40d5-8da2-49ac126a58b3	0
+17042	280	The Garden Is Becoming a Robe Room	The Garden Is Becoming a Robe Room	song	NULL	NULL	seed	1	NULL	NULL	3ea239c1-9c8f-468f-8bc6-0e178b5b3a05	0
+17060	280	McQueen 중 "Silhouette: Diary of Love"	McQueen: Silhouette: Diary of Love	song	NULL	NULL	seed	1	NULL	NULL	3ffa0507-0e63-4d5f-8a40-e3a6a643a9fd	1
+17065	290	Paulina's Vigil	Paulina's Vigil	song	NULL	NULL	seed	1	NULL	NULL	40460ce0-7b77-4e0b-b04d-88d98db8c45d	0
+17070	280	Marulla's Hobby	Marulla's Hobby	song	NULL	NULL	seed	1	NULL	NULL	40647441-20f8-401b-a417-d29828de3a6d	0
+17073	293	연습곡 1A번	Étude 1A	song	piano	etude	seed	1	NULL	NULL	408bb540-e1f9-3e48-8596-aa40932892c6	0
+17076	293	Mount Hiei Rhythm Version	Mount Hiei Rhythm Version	song	NULL	NULL	seed	1	NULL	NULL	40be7b96-6846-4bd5-8f88-ded75dbace9d	0
+17096	293	"And there they are—Rebecca. Fiona. Peter..."	"And there they are—Rebecca. Fiona. Peter..."	song	NULL	NULL	seed	1	NULL	NULL	4259bf01-883f-4c9e-a606-f7a4ded87ad1	0
+17098	280	After Extra Time I	After Extra Time I	song	NULL	NULL	seed	1	NULL	NULL	42869f6b-ec12-4b59-865f-727c8e931660	0
+17099	293	I’m Home	I’m Home	song	NULL	NULL	seed	1	NULL	NULL	428cf91b-4b54-4a54-92a3-4e3634abf912	0
+17104	290	Salvo's Theme	Salvo's Theme	song	NULL	NULL	seed	1	NULL	NULL	42c7ada2-c501-497a-b839-609e64c651f9	0
+17108	280	After Extra Time X	After Extra Time X	song	NULL	NULL	seed	1	NULL	NULL	43191967-f2b1-4962-9209-8d975a266c6b	0
+17114	280	영화 <사랑한다면 이들처럼> 사운드트랙: Michael Nyman 2	Le Mari de la coiffeuse: Michael Nyman 2	song	screen	soundtrack	seed	1	NULL	1990	435cbc95-ce82-46a7-bf10-d0b86b31ac8d	0
+17132	280	After Extra Time XII	After Extra Time XII	song	NULL	NULL	seed	1	NULL	NULL	449ec9ba-70d4-4aa2-9b76-41c65b25fa3d	0
+17133	293	Home Video	Home Video	song	NULL	NULL	seed	1	NULL	NULL	44b6a2af-8fc2-4f6a-8571-b508d20e730c	0
+17135	280	Traces	Traces	song	NULL	NULL	seed	1	NULL	NULL	44cb78de-ef07-3e73-9fc3-628409d598ab	0
+17153	293	A Man Who Doesn’t Matter	A Man Who Doesn’t Matter	song	NULL	NULL	seed	1	NULL	NULL	4560084a-198b-4b21-affc-f50365c1d643	0
+17171	290	Victoria	Victoria	song	NULL	NULL	seed	1	NULL	NULL	463e1b4a-6d5e-4659-8535-f89fddecec5c	0
+17177	293	Two Boys 중 "Scene 11 (Police Station): "No one else goes in or out… You stabbed him""	Two Boys: Scene 11 (Police Station): "No one else goes in or out… You stabbed him"	song	NULL	NULL	seed	1	NULL	NULL	466e58d6-ed02-442a-bada-1df563a4df8b	1
+17178	293	Go Back to Your Friends	Go Back to Your Friends	song	NULL	NULL	seed	1	NULL	NULL	46776e19-f571-34e0-9e94-9ed1ff597fa7	0
+17184	293	Drones & Violin 중 "Material with Shifting Drones"	Drones & Violin: Material with Shifting Drones	song	NULL	NULL	seed	1	NULL	NULL	46fc5e80-b8c4-42c2-8a3c-f58258b492f9	1
+17191	280	Upon Leaving His Mistress	Upon Leaving His Mistress	song	NULL	NULL	seed	1	NULL	NULL	474dd249-f512-4610-b691-45a14915a523	0
+17203	290	Générique Fin	Générique Fin	song	NULL	NULL	seed	1	NULL	NULL	47f05144-5ac2-4152-b511-0380fb21d89f	0
+17221	280	The Eleventh Year 4	The Eleventh Year 4	song	NULL	NULL	seed	1	NULL	NULL	48e94e6f-e777-4185-a8ae-9be04311c895	0
+17226	280	The Dead Are Sad Enough in Their Eternal Silence	The Dead Are Sad Enough in Their Eternal Silence	song	NULL	NULL	seed	1	NULL	NULL	49406bed-ca28-4402-813e-b9c8c8d026f0	0
+17233	280	Man and Boy: Dada 중 "Scene 7: Coughs and Sneezes Spread Diseases"	Man and Boy: Dada: Scene 7: Coughs and Sneezes Spread Diseases	song	NULL	NULL	seed	1	NULL	NULL	4993e24a-11dc-43f7-acea-4c44d8665b17	1
+17246	280	연가곡집 <And Do They Do>	And Do They Do	song	vocal	song	seed	1	NULL	NULL	4a553368-55a0-43d6-9bc0-f0dfe489a687	0
+17250	280	협주곡 <Where the Bee Dances>	Where the Bee Dances	song	concerto	other_concerto	seed	1	NULL	NULL	4a98b1f5-7758-4687-9bde-137180aa0abe	0
+17253	280	Time Lapse	Time Lapse	song	NULL	NULL	seed	1	NULL	NULL	4afcf58f-3907-4b09-a77d-ef53bf9a5022	0
+17254	290	가곡 <Odwiązała Mi Się>	Odwiązała Mi Się	song	vocal	song	seed	1	NULL	NULL	4b01217c-97a7-4796-87dc-78e8cd7c51d7	0
+17259	280	Zinc Piano	Zinc Piano	song	NULL	NULL	seed	0	catalog_unmatched	NULL	4b69d403-dc32-4b27-9e5e-6b38d41655e8	0
+17268	280	McQueen 중 "Sky's the Limit: Chasing Sheep Is Best Left to Shepherds"	McQueen: Sky's the Limit: Chasing Sheep Is Best Left to Shepherds	song	NULL	NULL	seed	1	NULL	NULL	4bc0b8ce-7462-44e9-a2b6-0315aa990a76	1
+17270	293	LIAR	LIAR	song	NULL	NULL	seed	0	catalog_unmatched	NULL	4bc399bd-f072-4108-a18b-7541dbc0a236	0
+17274	280	트롬본과 관현악을 위한 협주곡 중 "2악장"	Concerto for Trombone and Orchestra: 2악장	song	concerto	other_concerto	seed	1	NULL	NULL	4c02f801-bcbb-3c23-9229-08207081275f	1
+17281	280	Exit No Exit (Part 11)	Exit No Exit (Part 11)	song	NULL	NULL	seed	0	catalog_unmatched	NULL	4c7c4754-1790-4b90-93bc-c22156f3e4ea	0
+17286	280	Life's Chaos	Life's Chaos	song	NULL	NULL	seed	1	NULL	NULL	4d24b89b-5e8c-41f4-9cb9-f74ef3e7ff95	0
+17294	280	McQueen 중 "Kinky Gerlinky: Secrets, Accusations and Charges"	McQueen: Kinky Gerlinky: Secrets, Accusations and Charges	song	NULL	NULL	seed	1	NULL	NULL	4dd01951-fe86-4a08-8d58-f0d4ecebfc4c	1
+17310	293	They're Starving	They're Starving	song	NULL	NULL	seed	1	NULL	NULL	4f853bac-b8d2-4e2e-a54d-6cb65347e0dd	0
+17312	290	La Polka Des Lions	La Polka Des Lions	song	orchestral	dance_march	seed	1	NULL	NULL	4fb06a64-3800-4dc0-b22f-488fd02724ca	0
+17318	293	Genshikaku Bakudan	Genshikaku Bakudan	song	NULL	NULL	seed	1	NULL	NULL	4fea04d7-6684-4f88-8c2d-ced763ddd20c	0
+17322	293	Young Sunja	Young Sunja	song	NULL	NULL	seed	1	NULL	NULL	50225fdb-4cd8-4f33-86c9-f2fb41d41eb2	0
+17324	290	Prologue: My Life Before Me	Prologue: My Life Before Me	song	NULL	NULL	seed	0	NULL	NULL	503127f1-246f-486b-b157-8b971e533e53	0
+17346	293	Drones & Viola 중 "Material in a Handsome Stack"	Drones & Viola: Material in a Handsome Stack	song	NULL	NULL	seed	1	NULL	NULL	51c7880c-9684-416f-bfc1-b4df94155d76	1
+17348	290	L'escalier Aux Cent-Mille Marches	L'escalier Aux Cent-Mille Marches	song	NULL	NULL	seed	1	NULL	NULL	52145883-2bc5-4559-a856-4eb8ce396068	0
+17349	280	영화음악 <Wonderland>	Wonderland	album	screen	soundtrack	seed	1	NULL	NULL	52147ddc-2075-47fb-9ede-6852a51c73a0	0
+17358	280	Man and Boy: Dada 중 "Scene 8: Except Take a Piss"	Man and Boy: Dada: Scene 8: Except Take a Piss	song	NULL	NULL	seed	1	NULL	NULL	52c245e7-1d8c-408f-8c0c-3501a4823159	1
+17362	293	Funeral	Funeral	song	NULL	NULL	seed	1	NULL	NULL	52f9299a-1c3b-478f-8c32-05e653ffe702	0
+17380	290	La Table Tournante	La Table Tournante	song	NULL	NULL	seed	1	NULL	NULL	53c887a8-f67b-4de0-beac-54dd109cb0f2	0
+17382	280	The Final Score VII	The Final Score VII	song	NULL	NULL	seed	1	NULL	NULL	53de586d-a59a-481f-a423-f082e052727c	0
+17400	280	Man and Boy: Dada 중 "Scene 13: Show Me a Bike"	Man and Boy: Dada: Scene 13: Show Me a Bike	song	NULL	NULL	seed	1	NULL	NULL	549830ce-0b28-472c-bb3b-47884e465e6c	1
+17401	290	Dracula Toolbox D18C	Dracula Toolbox D18C	song	NULL	NULL	seed	1	NULL	NULL	54a2e050-7e4d-4f20-9d97-47e06e36b0ce	0
+17405	293	In a Mist	In a Mist	song	NULL	NULL	seed	1	NULL	NULL	54d17b70-64ff-4863-9b3b-d4956bcbbc99	0
+17410	293	Opening Cards	Opening Cards	song	NULL	NULL	seed	1	NULL	NULL	551e00c3-1e9e-459e-8164-86d6518c4974	0
+17414	280	The Ballad of Kastriot Rexhepi	The Ballad of Kastriot Rexhepi	song	NULL	NULL	seed	1	NULL	NULL	554cc128-4936-470b-9257-887cc86387c2	0
+17422	290	Rules Café Waltz	Rules Café Waltz	song	piano	waltz	seed	1	NULL	NULL	55925d34-0285-414f-b18e-b98ede3d09a4	0
+17425	280	The Final Score VI	The Final Score VI	song	NULL	NULL	seed	1	NULL	NULL	56108b47-4eab-443a-a322-424cf28d93d6	0
+17426	290	Lucy Squirms	Lucy Squirms	song	NULL	NULL	seed	1	NULL	NULL	561cd663-c92e-4c82-9910-99607c6d401a	0
+17429	293	Sentimental Reasons	Sentimental Reasons	song	NULL	NULL	seed	1	NULL	NULL	564563d8-c5e8-48c2-98f6-8c6df87fe7d6	0
+17438	290	Agata's Theme	Agata's Theme	song	NULL	NULL	seed	1	NULL	NULL	56eae70d-53c5-4120-a2d5-b7ef618a7e29	0
+17448	280	The 96	The 96	song	NULL	NULL	seed	1	NULL	NULL	57796108-1a62-45eb-92b4-240ae4ea549a	0
+17467	280	Irene's Theme	Irene's Theme	song	NULL	NULL	seed	1	NULL	NULL	58463be2-cf7f-3490-8cf6-901837b87273	0
+17470	290	Agata's Theme - Version 1	Agata's Theme - Version 1	song	NULL	NULL	seed	1	NULL	NULL	589413e3-a18f-48a6-bd60-00b99fd0d4cd	0
+17472	290	Corso And The Girl	Corso And The Girl	song	NULL	NULL	seed	1	NULL	NULL	58a81be3-1c80-4424-afe8-a2ac95f15e68	0
+17475	293	This Reminds Me	This Reminds Me	song	NULL	NULL	seed	1	NULL	NULL	58da51d2-25c6-4cf6-b6d0-4d48f6051a61	0
+17480	293	The Park	The Park	song	NULL	NULL	seed	1	NULL	NULL	59138cd3-bd59-4d83-91a3-4101e9fa0a88	0
+17484	280	The Maimed Debauchee	The Maimed Debauchee	song	NULL	NULL	seed	1	NULL	NULL	5971d183-bce2-40cc-ab31-b9b43caee9d0	0
+17489	290	Spilled Ink	Spilled Ink	song	NULL	NULL	seed	1	NULL	NULL	59e2cdc0-c929-4c34-b8a0-94d8219e6f7c	0
+17492	290	Lucy’s Lullaby	Lucy’s Lullaby	song	NULL	NULL	seed	1	NULL	NULL	5a028974-d6e4-4865-91ef-eb78f2ccb76f	0
+17506	293	By All Means	By All Means	song	NULL	NULL	seed	1	NULL	NULL	5ada8a72-9719-4974-9951-04b9ccfdb5e6	0
+17525	290	교향시 <Kościelec 1909>	Kościelec 1909	song	orchestral	symphonic_poem	seed	1	NULL	NULL	5bd893f1-41a5-480e-a954-a180e341c8a2	0
+17531	280	Puppenkorper	Puppenkorper	song	NULL	NULL	seed	1	NULL	NULL	5c664726-d166-4fcf-8a52-5bac9be7ae65	0
+17545	293	Final Call	Final Call	song	NULL	NULL	seed	1	NULL	NULL	5d912408-df5b-42f3-90a5-a2825c398596	0
+17553	290	Phantasms of Love	Phantasms of Love	song	NULL	NULL	seed	1	NULL	NULL	5e40b57f-eb63-4c9c-b27b-450c3089f984	0
+17557	290	Rules Café	Rules Café	song	NULL	NULL	seed	1	NULL	NULL	5e6d9502-ae0e-4ae8-b5d5-f8ccfbc17337	0
+17564	290	Valse des Fantômes	Valse des Fantômes	song	piano	waltz	seed	1	NULL	NULL	5eb5e80c-9df6-425e-8d4e-a776ac20d0f0	0
+17572	290	À Biarritz, au Casino un soir d'été	À Biarritz, au Casino un soir d'été	song	NULL	NULL	seed	1	NULL	NULL	5f14396c-c8ae-48b5-90fb-82f24d419cf3	0
+17580	293	A Song of Ephrem the Syrian	A Song of Ephrem the Syrian	song	vocal	song	seed	1	NULL	NULL	5f973bee-6581-4e5c-bed5-d78b38816ea5	0
+17587	293	Choking	Choking	song	NULL	NULL	seed	1	NULL	NULL	60531832-1e12-46e9-a9ce-f747b78d40d8	0
+17598	293	63 Days Old	63 Days Old	song	NULL	NULL	seed	0	catalog_unmatched	NULL	60bf9439-04a5-45c3-bb1d-25bfb5e24bc9	0
+17601	280	After Extra Time VII	After Extra Time VII	song	NULL	NULL	seed	1	NULL	NULL	60e32dda-1c9f-4f34-b704-69485fd9c790	0
+17608	280	The Final Score II	The Final Score II	song	NULL	NULL	seed	1	NULL	NULL	6128873c-565f-4d30-838c-6445f2297d49	0
+17612	280	What’s the Time?	What’s the Time?	song	NULL	NULL	seed	1	NULL	NULL	615cf6e5-b0d4-495b-b361-18d02c955d31	0
+17616	280	War Work 중 "Song 3: “Kinder vor einem Londoner armenspeise Haus”"	War Work: Song 3: “Kinder vor einem Londoner armenspeise Haus”	song	vocal	song	seed	1	NULL	NULL	61a6364e-d5f0-4218-8b04-7300146ddc21	1
+17627	280	Prospero’s Books	Prospero’s Books	album	NULL	NULL	seed	1	NULL	NULL	6237b08f-d689-441e-a54b-136720de693c	0
+17633	280	Man and Boy: Dada 중 "Scene 4: It's a Kind of Interesting Rubbish"	Man and Boy: Dada: Scene 4: It's a Kind of Interesting Rubbish	song	NULL	NULL	seed	1	NULL	NULL	62ce14ac-d7bf-4850-81fd-2069ea52fbb1	1
+17634	280	War Work 중 "Song 7: “Louse Hunting”"	War Work: Song 7: “Louse Hunting”	song	vocal	song	seed	1	NULL	NULL	62f8ccd8-7ef9-4930-9f38-e63a42ab64c9	1
+17635	280	Thoughtful	Thoughtful	song	NULL	NULL	seed	1	NULL	NULL	62fe0287-d640-4cdb-a6a1-2cac2e983fcc	0
+17643	293	Miscommunication	Miscommunication	song	NULL	NULL	seed	1	NULL	NULL	63420b38-616a-4df0-a4f8-167b119919a7	0
+17646	293	비올라 협주곡 1부	Viola Concerto Part. I	song	concerto	other_concerto	seed	1	NULL	NULL	6376f805-23ab-4d36-bbde-92927bf8c45a	0
+17650	293	Two Boys 중 "Scene 13 (Police Station): "Thank you, Brian. Do you understand what's happened to you?""	Two Boys: Scene 13 (Police Station): "Thank you, Brian. Do you understand what's happened to you?"	song	NULL	NULL	seed	1	NULL	NULL	63bd3b5a-b7ac-4114-bf0c-f0d3d43d0850	1
+17654	280	Red Drum	Red Drum	song	NULL	NULL	seed	1	NULL	NULL	6439af7b-c794-4bfa-94bf-bfc780ec9347	0
+17660	280	Mrs O’Growney Appears	Mrs O’Growney Appears	song	NULL	NULL	seed	0	catalog_unmatched	NULL	6481b42f-7f19-450d-a0c2-2f952f544cad	0
+17663	280	Now That You're Here	Now That You're Here	song	NULL	NULL	seed	1	NULL	NULL	64b95dc0-5478-32ce-9084-73c11dbead2d	0
+17664	290	Dracula Toolbox 중 "Lucy’s Lullaby"	Dracula Toolbox: Lucy’s Lullaby	song	NULL	NULL	seed	1	NULL	NULL	64c37425-b215-434f-a5cc-e9cd4b9b8e39	1
+17679	280	Man and Boy: Dada 중 "Scene 9: Doodlebug"	Man and Boy: Dada: Scene 9: Doodlebug	song	NULL	NULL	seed	1	NULL	NULL	65c988b7-a253-4636-b436-d0f54f8adffc	1
+17687	280	Becoming Jerome	Becoming Jerome	song	NULL	NULL	seed	1	NULL	NULL	66499cb9-e6eb-3d28-8cf6-cdd589781ddd	0
+17692	293	Mail	Mail	song	NULL	NULL	seed	1	NULL	NULL	66a17812-c41b-3365-a428-2c83f8503ef2	0
+17714	290	Engeles Traum	Engeles Traum	song	NULL	NULL	seed	1	NULL	NULL	67bbf8fa-141a-44cc-a13d-8b996ab081b2	0
+17719	280	Disaster	Disaster	song	NULL	NULL	seed	1	NULL	NULL	680ae92a-674e-417a-9480-fd146f980354	0
+17732	293	Come Back Safe	Come Back Safe	song	NULL	NULL	seed	1	NULL	NULL	68bb15dd-abcb-40f6-acb0-9d2acb1036d4	0
+17739	293	Meeting	Meeting	song	NULL	NULL	seed	1	NULL	NULL	6907a8e6-e45c-475e-b982-40ed76f1c80f	0
+17741	280	Final Act	Final Act	song	NULL	NULL	seed	0	catalog_unmatched	NULL	6923db11-0e23-4dc5-9e0f-87dd63793205	0
+17742	290	Agnus Dei - Clarissas Thema	Agnus Dei - Clarissas Thema	song	vocal	sacred	seed	1	NULL	NULL	6937056c-2f1f-4bc0-96da-795692989380	0
+17746	280	McQueen 중 "La Dame Bleue: The Promise"	McQueen: La Dame Bleue: The Promise	song	NULL	NULL	seed	1	NULL	NULL	696dbe3c-12ad-4940-a2fb-beb2897e1321	1
+17748	280	Can I Help?	Can I Help?	song	NULL	NULL	seed	1	NULL	NULL	698a2916-346e-479b-8a30-f72afea64ebf	0
+17774	280	McQueen 중 "Tape No. 2: Knights at School"	McQueen: Tape No. 2: Knights at School	song	NULL	NULL	seed	1	NULL	NULL	6b4e6506-499f-4fc8-89c6-4edde0cc33f3	1
+17783	280	A Sixth Part of the World 5	A Sixth Part of the World 5	song	NULL	NULL	seed	1	NULL	NULL	6bcf8232-3f61-4017-a95d-26079a9d8010	0
+17787	293	연습곡 3번 "Running"	Etude no. 3 "Running"	song	piano	etude	seed	1	NULL	NULL	6bf01e83-2b5a-4189-9632-975ff14c8ccc	0
+17810	293	Stranger	Stranger	album	NULL	NULL	seed	1	NULL	NULL	6d87ddee-3b2c-457f-abba-ea4e193e325b	0
+17811	280	A Walk Through H	A Walk Through H	song	NULL	NULL	seed	1	NULL	NULL	6d8cf42b-2102-4b29-882d-28d5f75f6859	0
+17829	293	Impossible Things	Impossible Things	album	NULL	NULL	seed	1	NULL	NULL	6e843731-c904-458a-85f1-36835f65b196	0
+17831	280	Polish Song	Polish Song	song	vocal	song	seed	1	NULL	NULL	6e98be41-be2e-427d-af92-b9f521538e80	0
+17832	293	You Don't Matter	You Don't Matter	song	NULL	NULL	seed	1	NULL	NULL	6e9a7e95-14a6-3a61-b189-bfb40c18ddcc	0
+17836	290	L’Envol	L’Envol	song	NULL	NULL	seed	1	NULL	NULL	6ed4869a-a29f-495f-85d5-06cb7b24b66b	0
+17837	290	Une Française à New-York	Une Française à New-York	song	NULL	NULL	seed	1	NULL	NULL	6ed65fb4-a580-4ad1-95cb-ec4a028d3a08	0
+17838	280	A Watery Death	A Watery Death	song	NULL	NULL	seed	1	NULL	NULL	6edde53d-2124-4c0f-b2b4-dbbfa878edf9	0
+17839	293	Like as the Hart	Like as the Hart	song	NULL	NULL	seed	1	NULL	NULL	6ede5fef-fd57-4057-a191-6d2c0bdced02	0
+17847	290	Twilight Cellos	Twilight Cellos	song	NULL	NULL	seed	1	NULL	NULL	6f591149-0453-49e4-9ee9-2544da75e3ca	0
+17850	293	Fast Cycles	Fast Cycles	song	NULL	NULL	seed	1	NULL	NULL	6f81d8af-ac22-4508-9a87-f1a594e4e8d0	0
+17853	280	The Making of Faces	The Making of Faces	song	NULL	NULL	seed	1	NULL	NULL	6f97305c-c8e6-4da4-8620-27c0abb3c3f6	0
+17863	280	You Can See Very Clearly	You Can See Very Clearly	song	NULL	NULL	seed	1	NULL	NULL	70336647-59dd-41ef-bdb4-c7cd692449c2	0
+17865	280	After Extra Time II	After Extra Time II	song	NULL	NULL	seed	1	NULL	NULL	703c416c-ed79-46c9-bf85-a6282dac192e	0
+17872	280	Rope Trick	Rope Trick	song	NULL	NULL	seed	0	catalog_unmatched	NULL	7084575d-e3e9-404f-a9dd-dd8f91a6e7c1	0
+17888	280	We Are at a Film Studio	We Are at a Film Studio	song	NULL	NULL	seed	1	NULL	NULL	7172ec6c-9072-462e-9566-0a777122ed07	0
+17894	293	Tram at Dawn	Tram at Dawn	song	NULL	NULL	seed	1	NULL	NULL	72005b88-bf87-3726-8bf6-413e96a33691	0
+17900	280	영화음악 <The Diary of Anne Frank>	The Diary of Anne Frank	album	screen	soundtrack	seed	1	NULL	NULL	72790b5f-15f7-40c3-9806-5486f8eaf467	0
+17903	280	Scene 19 - Instrumental 3	Scene 19 - Instrumental 3	song	NULL	NULL	seed	1	NULL	NULL	72973db9-2ee0-4d1e-9218-caa83ae81dc5	0
+17904	280	Man and Boy: Dada 중 "Scene 12: I'm Highly Adept at the Tango"	Man and Boy: Dada: Scene 12: I'm Highly Adept at the Tango	song	NULL	NULL	seed	1	NULL	NULL	72a041d1-96a6-4311-acd5-1d34a973c20b	1
+17915	280	McQueen 중 "Joyce: Passage de l'égalite"	McQueen: Joyce: Passage de l'égalite	song	NULL	NULL	seed	1	NULL	NULL	73099e36-87dc-4b7a-b42f-439a2392f79c	1
+17916	280	1-100	1-100	song	NULL	NULL	seed	1	NULL	NULL	730a8c2a-c506-46f2-ba01-b97624ba9ec5	0
+17926	293	비올라 협주곡 3부	Viola Concerto Part. III	song	concerto	other_concerto	seed	1	NULL	NULL	73adafc5-d63d-494b-a3b7-e7817dc0bff2	0
+17928	280	Strong on Oaks, Strong on the Causes of Oaks	Strong on Oaks, Strong on the Causes of Oaks	song	NULL	NULL	seed	1	NULL	NULL	73cb6418-9349-4ffe-a149-8666d4555773	0
+17943	293	Isak Arrested	Isak Arrested	song	NULL	NULL	seed	1	NULL	NULL	74bab3be-e73a-4ce4-9db3-25234c31fa93	0
+17947	280	Water	Water	song	NULL	NULL	seed	1	NULL	NULL	75763c56-b72a-4b20-b3b4-520156bb89e7	0
+17948	290	가곡 <The Journey>	The Journey	song	vocal	song	seed	1	NULL	NULL	7587ab81-3d97-4a02-9fa8-4d8bf470bbcb	0
+17957	280	Water Dances	Water Dances	album	NULL	NULL	seed	1	NULL	NULL	761a338a-d26a-45c5-ac26-5cc0d0df6b1e	0
+17958	280	Scene 2 - "This Lah-Di-Dah Dame"	Scene 2 - "This Lah-Di-Dah Dame"	song	NULL	NULL	seed	1	NULL	NULL	7625b01f-8c54-4c8b-8814-4e2b700beeee	0
+17960	280	A Borrowed Ladder	A Borrowed Ladder	song	NULL	NULL	seed	1	NULL	NULL	763aee8b-cb60-3772-9687-688196c5403e	0
+17962	280	Movement II	Movement II	song	NULL	NULL	seed	1	NULL	NULL	76be4fac-69de-43b0-9c1c-cf6951ad978d	0
+17971	280	Great Death Game	Great Death Game	song	NULL	NULL	seed	1	NULL	NULL	773b2309-7ddb-4ebb-bcfc-50395d39c2e6	0
+17972	290	Paulina's Escape	Paulina's Escape	song	NULL	NULL	seed	1	NULL	NULL	777a9fbe-c687-4013-a92a-2f6ba11f85f7	0
+17980	280	McQueen 중 "Solitude: Trysting Fields / Sheep 'n' Tides"	McQueen: Solitude: Trysting Fields / Sheep 'n' Tides	song	NULL	NULL	seed	1	NULL	NULL	77bf5ccd-82be-4e34-9c98-07668de2d11e	1
+17981	293	My Days	My Days	song	NULL	NULL	seed	1	NULL	NULL	77ed401c-90ca-4742-a286-cae91694900d	0
+17982	293	Body in Water	Body in Water	song	NULL	NULL	seed	1	NULL	NULL	77f478b5-c61a-43bb-ac04-ad6a965b8013	0
+17985	293	Mistress	Mistress	song	NULL	NULL	seed	1	NULL	NULL	781d11c4-29d4-4f50-afcc-9908e35a29cd	0
+17993	280	War Work 중 "Song 8: “Abschied”"	War Work: Song 8: “Abschied”	song	vocal	song	seed	1	NULL	NULL	789e03e4-5917-47d9-95c3-1c73dd97810d	1
+17996	290	Dracula Revealed	Dracula Revealed	song	NULL	NULL	seed	1	NULL	NULL	78c37edd-ee24-4efd-aa40-fec1f95633b2	0
+17998	280	Miserere Paraphrase	Miserere Paraphrase	song	NULL	NULL	seed	1	NULL	NULL	790ba07f-08b0-4a9e-bc8a-ffa07b28a605	0
+18021	293	Honest Music	Honest Music	song	NULL	NULL	seed	1	NULL	NULL	7a6bc12b-0d02-4a61-90cf-98908d5b2bc0	0
+18023	280	From Our End, High Up Here	From Our End, High Up Here	song	NULL	NULL	seed	1	NULL	NULL	7a8b835e-c926-416a-a2dc-56fed373f987	0
+18037	290	The Kiss	The Kiss	song	NULL	NULL	seed	1	NULL	NULL	7b464430-8df8-4f3b-b86b-6bbee168fa42	0
+18046	280	영화 <사랑한다면 이들처럼> 사운드트랙: Michael Nyman 1	Le Mari de la coiffeuse: Michael Nyman 1	song	screen	soundtrack	seed	1	NULL	1990	7bb16df5-57b1-4875-8c2c-75e3113c6b03	0
+18050	280	Man and Boy: Dada 중 "Scene 5: Scarper!"	Man and Boy: Dada: Scene 5: Scarper!	song	NULL	NULL	seed	1	NULL	NULL	7bde15b8-8804-448c-ba98-09ffe2ee7706	1
+18052	293	Fairy Tales	Fairy Tales	song	NULL	NULL	seed	1	NULL	NULL	7bf1694e-bf9e-4a10-bb57-2b9bf9b87ebf	0
+18054	290	Die unmögliche Liebe	Die unmögliche Liebe	song	NULL	NULL	seed	1	NULL	NULL	7c03f624-95ba-4f8a-a2e5-8b45ebe1a978	0
+18055	290	Der falsche Engel	Der falsche Engel	song	NULL	NULL	seed	1	NULL	NULL	7c191be7-c086-4f33-be48-0d61d916aa1c	0
+18057	293	The Failed Visit	The Failed Visit	song	NULL	NULL	seed	1	NULL	NULL	7c55e443-75b3-3401-98ed-4108fc9890a3	0
+18060	293	Scruples	Scruples	song	NULL	NULL	seed	1	NULL	NULL	7c76eed7-56d6-4a1e-b78d-82e5b792bc5b	0
+18068	280	MGV	MGV	song	NULL	NULL	seed	1	NULL	NULL	7cba4cba-afa0-4af5-a084-0ba137db05c4	0
+18070	280	Now, What Is This?	Now, What Is This?	song	NULL	NULL	seed	1	NULL	NULL	7ce550a1-0219-4f1d-881b-b1c3e8a50701	0
+18078	280	A Sixth Part of the World 2	A Sixth Part of the World 2	song	NULL	NULL	seed	1	NULL	NULL	7d8fa588-bbfa-4271-9657-981156ed9609	0
+18082	280	Man and Boy: Dada 중 "Scene 14: Chuk Persh Szing"	Man and Boy: Dada: Scene 14: Chuk Persh Szing	song	NULL	NULL	seed	1	NULL	NULL	7dd87d12-8821-4397-a13d-9ae68fd433f3	1
+18090	293	Slow Twitchy Organs	Slow Twitchy Organs	song	NULL	NULL	seed	1	NULL	NULL	7e57343c-ad34-4297-92c4-03dfe6cb5d19	0
+18097	290	Le Fou du Roi	Le Fou du Roi	song	NULL	NULL	seed	1	NULL	NULL	7e9f8242-123d-452c-b36f-1f55028b1d33	0
+18102	293	You Haven’t Changed	You Haven’t Changed	song	NULL	NULL	seed	1	NULL	NULL	7f12ad07-93d3-47c9-9811-71f50359a7b2	0
+18106	293	Drones & Violin 중 "Material in Sevenths"	Drones & Violin: Material in Sevenths	song	NULL	NULL	seed	1	NULL	NULL	7f635161-7434-4f7d-b768-ee43d20cfdff	1
+18109	293	Two Boys 중 "Scene 9 (Brian's Bedroom): "What's up? / U updated your photo""	Two Boys: Scene 9 (Brian's Bedroom): "What's up? / U updated your photo"	song	NULL	NULL	seed	1	NULL	NULL	7f73757a-6081-4d29-a08c-8ce3cbf3619c	1
+18115	290	Knipperdollings Tanz	Knipperdollings Tanz	song	NULL	NULL	seed	1	NULL	NULL	7fdbc5ac-0179-4c23-8208-31f993fd7df0	0
+18118	290	Oboe Solo	Oboe Solo	song	chamber	solo	seed	1	NULL	NULL	800eba0a-2f26-4388-bede-e782fb0a41b4	0
+18124	280	After Extra Time III	After Extra Time III	song	NULL	NULL	seed	1	NULL	NULL	80d1f4be-94cc-4309-884e-434f8eb80fd1	0
+18125	280	McQueen 중 "Haute Couture: Outside Looking In"	McQueen: Haute Couture: Outside Looking In	song	NULL	NULL	seed	1	NULL	NULL	80e7d073-ed08-45b7-8230-6fa7c7ba4782	1
+18128	280	The Imperfect Enjoyment	The Imperfect Enjoyment	song	NULL	NULL	seed	1	NULL	NULL	812b1a96-71a6-49ea-a7ea-760bf41e1b3a	0
+18135	280	트롬본과 관현악을 위한 협주곡 중 "8악장"	Concerto for Trombone and Orchestra: 8악장	song	concerto	other_concerto	seed	1	NULL	NULL	81c775ef-7fe3-3640-88f1-e5229f3ae1cb	1
+18150	280	The Eleventh Year 2	The Eleventh Year 2	song	NULL	NULL	seed	1	NULL	NULL	82a291cf-8006-44ea-b07c-78d9c4e16996	0
+18164	280	가곡 <I Am an Unusual Thing>	I Am an Unusual Thing	song	vocal	song	seed	1	NULL	NULL	840adad0-9481-4bee-8892-6cff927a036d	0
+18168	280	Decomposing by the Numbers	Decomposing by the Numbers	song	NULL	NULL	seed	1	NULL	NULL	846f352b-732a-4853-9eb1-db650be12ae8	0
+18169	280	Contract on the Draughtsman	Contract on the Draughtsman	song	NULL	NULL	seed	1	NULL	NULL	8479fc10-c73c-4694-abae-ce649ee4772f	0
+18170	293	2중창 1번 "Chorale Pointing Downwards"	Duet no. 1 "Chorale Pointing Downwards"	song	vocal	song	seed	1	NULL	NULL	847da569-b95b-3669-8dca-ef6359e6f8d2	0
+18173	280	Bravura in the Face of Grief	Bravura in the Face of Grief	song	NULL	NULL	seed	1	NULL	NULL	84a90dc8-40e5-45c2-8114-5fcc5e6ab712	0
+18175	293	Not What I Expected	Not What I Expected	song	NULL	NULL	seed	1	NULL	NULL	84af6ec8-73d6-3f12-acd2-07c2dad2810c	0
+18179	293	I Cannot Attain Unto It	I Cannot Attain Unto It	song	NULL	NULL	seed	1	NULL	NULL	84cc867c-e888-45c9-b8aa-49305957a619	0
+18182	280	Scene 15 - "Give Me My Card Back!"	Scene 15 - "Give Me My Card Back!"	song	NULL	NULL	seed	1	NULL	NULL	850a1324-1428-4794-beb3-345460cc3794	0
+18185	290	Theme for Oboe and Orchestra	Theme for Oboe and Orchestra	song	concerto	concertante	seed	1	NULL	NULL	855c6a39-d5fb-4c5b-8687-f0c4388faf97	0
+18186	280	Memorial (remix)	Memorial (remix)	song	NULL	NULL	seed	0	catalog_unmatched	NULL	857f02a7-4551-4e44-bee6-61a1420ad79c	0
+18198	280	Ordinary Citizens	Ordinary Citizens	song	NULL	NULL	seed	1	NULL	NULL	86a0197f-25f5-4332-96fc-dcd0e11a7ac4	0
+18202	280	Vermeer's Wife	Vermeer's Wife	song	NULL	NULL	seed	1	NULL	NULL	86ca79da-bb2a-4e5e-b720-d96a56a5d0d1	0
+18203	293	Two Boys 중 "Scene 6 (Police Station): "You refused / He was my friend!""	Two Boys: Scene 6 (Police Station): "You refused / He was my friend!"	song	NULL	NULL	seed	1	NULL	NULL	86d26880-3c35-4151-bc18-244c82243023	1
+18206	280	The Final Score V	The Final Score V	song	NULL	NULL	seed	1	NULL	NULL	8710d926-5e93-4692-8d58-e76c0594292e	0
+18209	280	Car Crash	Car Crash	song	NULL	NULL	seed	1	NULL	NULL	874e1b80-3b5e-4091-a3e6-a56b97a8013e	0
+18232	280	After Extra Time VIII	After Extra Time VIII	song	NULL	NULL	seed	1	NULL	NULL	89181694-8f90-440a-bcbb-f1eae5496108	0
+18235	293	Stampede	Stampede	song	NULL	NULL	seed	1	NULL	NULL	8969d2ea-c4c6-4158-9754-af7df77df0d8	0
+18241	280	McQueen 중 "Plato's Atlantis: The Piano Concerto, The Beach"	McQueen: Plato's Atlantis: The Piano Concerto, The Beach	song	concerto	piano_concerto	seed	1	NULL	NULL	89a58247-a3cb-4c6a-bf79-32fcda5b70b7	1
+18242	293	A Lot to Say	A Lot to Say	song	NULL	NULL	seed	1	NULL	NULL	89a5bb2f-bf5b-4519-927a-954a629f7507	0
+18247	280	Crematorium Conspiracy	Crematorium Conspiracy	song	NULL	NULL	seed	1	NULL	NULL	8a122f68-d51a-464a-a735-7692e8135e6f	0
+18266	293	Mount Hiei Crazy Version	Mount Hiei Crazy Version	song	NULL	NULL	seed	1	NULL	NULL	8b2be1d0-e38d-41ab-a4a2-337b913b7264	0
+18267	293	The Murder	The Murder	song	NULL	NULL	seed	1	NULL	NULL	8b2c1c91-f25a-43d2-a323-2a6bcc57dee4	0
+18281	280	Convening the Coven	Convening the Coven	song	NULL	NULL	seed	1	NULL	NULL	8c2cecef-a0b5-4d5a-8c1a-6fd77590ae9f	0
+18288	280	Scene 9 - "Forty Seven", "Sixty Three"	Scene 9 - "Forty Seven", "Sixty Three"	song	NULL	NULL	seed	1	NULL	NULL	8c547ab7-766e-4f67-89a5-60ea9e496ef8	0
+18293	280	Yellow Beach	Yellow Beach	song	NULL	NULL	seed	1	NULL	NULL	8c91a051-0e16-40b5-8a82-faf2c99123ff	0
+18303	280	The Morrow	The Morrow	song	NULL	NULL	seed	1	NULL	NULL	8d1b1b66-2c64-3111-933e-b358570abfaa	0
+18305	293	Piles of Books	Piles of Books	song	NULL	NULL	seed	1	NULL	NULL	8d4a9d18-3c26-301a-9ff9-fbc516fc8145	0
+18309	293	Control (Five Landscapes for Orchestra)	Control (Five Landscapes for Orchestra)	album	orchestral	orchestral_other	seed	1	NULL	NULL	8d76c749-d81a-4aed-bafa-9cf79f2654a2	0
+18315	293	Kimchi	Kimchi	song	NULL	NULL	seed	1	NULL	NULL	8db5a8a2-ba09-4e3b-9661-e3176b240f2f	0
+18318	293	Two Boys 중 "Scene 16 (Police Station): "The transcripts from the server""	Two Boys: Scene 16 (Police Station): "The transcripts from the server"	song	NULL	NULL	seed	1	NULL	NULL	8df6e30f-4d3b-4e9a-b4a7-4cd581163c23	1
+18319	280	The Departure	The Departure	song	NULL	NULL	seed	1	NULL	NULL	8e17a176-d96e-430d-baf4-93ae963c2ae5	0
+18320	293	Doublespeak	Doublespeak	song	NULL	NULL	seed	1	NULL	NULL	8e1c7ca1-ed62-4bda-9a74-3bc71f311bd0	0
+18322	280	A Neat Slice of Tango	A Neat Slice of Tango	song	NULL	NULL	seed	1	NULL	NULL	8e457d40-a1e9-4cac-b6eb-47a6517e6148	0
+18327	280	The Eleventh Year 3	The Eleventh Year 3	song	NULL	NULL	seed	1	NULL	NULL	8e6ca59e-8c56-4fb2-856d-9cf836c6ea19	0
+18334	293	Two Boys 중 "Scene 13 (Hallway): "That's for damn sure""	Two Boys: Scene 13 (Hallway): "That's for damn sure"	song	NULL	NULL	seed	1	NULL	NULL	8ec848f8-f233-415f-a733-727bf7d26c61	1
+18335	280	Maria Owens	Maria Owens	song	NULL	NULL	seed	1	NULL	NULL	8edfe574-ef49-4721-a760-5957b418a4e5	0
+18336	293	Drones & Piano 중 "2악장"	Drones & Piano: 2악장	song	piano	piano_other	seed	1	NULL	NULL	8eeeb531-0a60-41c1-ad60-079594ea1435	1
+18340	280	Man and Boy: Dada 중 "Scene 10: A Famous Cup of British Tea"	Man and Boy: Dada: Scene 10: A Famous Cup of British Tea	song	NULL	NULL	seed	1	NULL	NULL	8f2a94ee-f8ff-494f-b33e-3b7e9f25db0a	1
+18347	280	Göring's Huntig Party	Göring's Huntig Party	song	NULL	NULL	seed	1	NULL	NULL	8f819f9b-7afc-4fca-8406-6bccefd82a4b	0
+18351	293	Formula	Formula	song	NULL	NULL	seed	1	NULL	NULL	8fb7d8fd-20b6-4a2f-83fb-9ed18aa2959b	0
+18352	293	카논이 있는 밝은 미사	Bright Mass with Canons	song	vocal	mass_requiem	seed	1	NULL	NULL	8fc63f22-0f67-4522-855e-ae3cf152db1b	0
+18355	290	Le Fantôme, son Fils, son Chauffeur et sa Voiture	Le Fantôme, son Fils, son Chauffeur et sa Voiture	song	NULL	NULL	seed	1	NULL	NULL	8fd9d002-daec-4335-8b2e-12aa9f75e6d7	0
+18357	293	Tambourin	Tambourin	song	NULL	NULL	seed	1	NULL	NULL	8fe70fb7-2a5a-43f8-a49b-0b3dbfa7946a	0
+18359	293	It's Not Just About You	It's Not Just About You	song	NULL	NULL	seed	1	NULL	NULL	8fee650a-da11-342f-a526-d02c05c8b345	0
+18364	280	Dead Man's Catch	Dead Man's Catch	song	NULL	NULL	seed	1	NULL	NULL	90140f0b-9869-4cec-87e1-2ed63a546814	0
+18375	280	Your Husband’s a Painter, I See	Your Husband’s a Painter, I See	song	NULL	NULL	seed	1	NULL	NULL	914c7b10-ed14-40e8-8f47-3ab03403718d	0
+18376	293	Columbia	Columbia	song	NULL	NULL	seed	1	NULL	NULL	91594e55-e285-4162-86f0-54765ad872d3	0
+18380	280	After Extra Time XIII	After Extra Time XIII	song	NULL	NULL	seed	1	NULL	NULL	916d82ce-8863-4383-afb8-385e4de8e145	0
+18388	293	Allen & Lucien	Allen & Lucien	song	NULL	NULL	seed	1	NULL	NULL	91c85208-7d3a-4347-8e59-c040fb366288	0
+18389	293	Opening	Opening	song	NULL	NULL	seed	1	NULL	NULL	91cd19ae-bbfb-48e3-86f8-2fc902573bb1	0
+18407	293	가곡 <Pater noster>	Pater noster	song	vocal	song	seed	1	NULL	NULL	92fd0c72-c343-478e-ab9d-1c8e2386194d	0
+18410	280	Only a Matter of Time	Only a Matter of Time	song	NULL	NULL	seed	1	NULL	NULL	9338492a-ad59-3ecb-8c50-ac8a1d9d45c5	0
+18412	290	The Funeral	The Funeral	song	NULL	NULL	seed	1	NULL	NULL	93482cc3-94f7-46fd-ba40-3132abcfed13	0
+18413	293	A Hudson Cycle	A Hudson Cycle	song	NULL	NULL	seed	1	NULL	NULL	935234bc-53e2-457e-98b6-1b2333b13246	0
+18419	293	I Have No One Else to Ask	I Have No One Else to Ask	song	NULL	NULL	seed	1	NULL	NULL	93a3718c-83ad-3207-b622-d94992c1929d	0
+18420	293	3개의 달의 노래	Three Moon Songs	album	vocal	song	seed	1	NULL	NULL	93ada32a-dec2-4feb-a697-5cca19293715	0
+18422	290	Dracula Toolbox D21	Dracula Toolbox D21	song	NULL	NULL	seed	1	NULL	NULL	93bc4c8c-00cb-48b1-a2e8-1b2f010828b7	0
+18425	293	Credits	Credits	song	NULL	NULL	seed	1	NULL	NULL	93e6c459-070b-4202-bc04-aae3d680fcf9	0
+18427	280	The Final Score IV	The Final Score IV	song	NULL	NULL	seed	1	NULL	NULL	94199624-fc68-4a8a-9bea-56269724c60c	0
+18428	290	Paulina's Revenge	Paulina's Revenge	song	NULL	NULL	seed	1	NULL	NULL	942fa700-b024-418c-8d63-c13ec2a1f652	0
+18430	280	Scene 8 - "They Say Nothing Is Secret"	Scene 8 - "They Say Nothing Is Secret"	song	NULL	NULL	seed	1	NULL	NULL	94695653-4988-467a-b8d1-818dd8470ef5	0
+18433	290	The Ninth Gate	The Ninth Gate	song	NULL	NULL	seed	1	NULL	NULL	9493f6f6-3013-4c75-a32f-8383bf2d4cd7	0
+18434	290	Deux fantômes au paradis	Deux fantômes au paradis	song	NULL	NULL	seed	1	NULL	NULL	949e6454-bc3d-4be6-bdd4-3d3223b892ac	0
+18439	280	A Sixth Part of the World 4	A Sixth Part of the World 4	song	NULL	NULL	seed	1	NULL	NULL	94e9499f-cf59-4035-8acb-3c8c2ef53696	0
+18440	290	Angelus	Angelus	song	NULL	NULL	seed	1	NULL	NULL	94eac66c-499b-4f8b-8ac1-6783ecde357a	0
+18444	280	Exit No Exit (Part 9)	Exit No Exit (Part 9)	song	NULL	NULL	seed	0	catalog_unmatched	NULL	9533bec5-9d3c-45db-9392-afbada7a1e92	0
+18448	290	Die Eroberung	Die Eroberung	song	NULL	NULL	seed	1	NULL	NULL	954e5a9a-dcb6-463a-837a-0e83eab82d87	0
+18468	293	Through the Ceiling	Through the Ceiling	song	NULL	NULL	seed	1	NULL	NULL	96ca9416-3775-49f1-b063-2a7ffc4cc88a	0
+18474	280	God's Hands	God's Hands	song	NULL	NULL	seed	1	NULL	NULL	973437d6-2396-3978-b96d-37feb58ebcae	0
+18496	280	영화음악 <The Cook, The Thief, His Wife and Her Lover>	The Cook, The Thief, His Wife and Her Lover	album	screen	soundtrack	seed	1	NULL	NULL	985b2e99-50b1-43c3-a72d-25c5f8f090c2	0
+18497	280	Second Morrow	Second Morrow	song	NULL	NULL	seed	1	NULL	NULL	987571ed-c3c3-358e-9f66-70bcc05988df	0
+18501	280	A Sixth Part of the World 3	A Sixth Part of the World 3	song	NULL	NULL	seed	1	NULL	NULL	989b1515-9149-4705-a46d-afccf9faaae1	0
+18502	280	Music After a While	Music After a While	song	NULL	NULL	seed	1	NULL	NULL	98a0dc9d-7510-4931-b31a-09c6ad8ca051	0
+18503	293	Drones, Variations, Ornaments	Drones, Variations, Ornaments	song	piano	variations	seed	1	NULL	NULL	98bb1a84-b300-4e25-a452-1db82cf4c18d	0
+18507	293	Drones & Viola 중 "Material in D"	Drones & Viola: Material in D	song	NULL	NULL	seed	1	NULL	NULL	98dc6166-002d-4f91-bd85-0b05dc276a37	1
+18522	293	Shu In The Water	Shu In The Water	song	NULL	NULL	seed	1	NULL	NULL	9a075df1-57cd-4a9a-80b8-367fad45d858	0
+18523	280	Man and Boy: Dada 중 "Scene 6: Forty Sheep and Twenty Reindeer?"	Man and Boy: Dada: Scene 6: Forty Sheep and Twenty Reindeer?	song	NULL	NULL	seed	1	NULL	NULL	9a18efbc-9ddc-4790-ae95-111ae5160adb	1
+18525	293	Two Boys 중 "Scene 7 (Anne's Flat) & Scene 8 (Police Station): "Mother!... Are you all right?""	Two Boys: Scene 7 (Anne's Flat) & Scene 8 (Police Station): "Mother!... Are you all right?"	song	NULL	NULL	seed	1	NULL	NULL	9a2ec6b6-06ae-40b8-a902-05cf61fb09c3	1
+18534	280	Scene 17 - Instrumental 2	Scene 17 - Instrumental 2	song	NULL	NULL	seed	1	NULL	NULL	9aa82252-96e3-4e91-96b0-fa87fb3bbcc1	0
+18543	293	Drones & Viola 중 "Material with no Tricks"	Drones & Viola: Material with no Tricks	song	NULL	NULL	seed	1	NULL	NULL	9b5eba0a-25b2-4943-937a-8300a33ebece	1
+18545	280	트롬본과 관현악을 위한 협주곡 중 "4악장"	Concerto for Trombone and Orchestra: 4악장	song	concerto	other_concerto	seed	1	NULL	NULL	9b7d2182-3292-3460-ba2b-8011518a7716	1
+18546	280	McQueen 중 "Fairlight: Franklyn"	McQueen: Fairlight: Franklyn	song	NULL	NULL	seed	1	NULL	NULL	9b85a563-fe41-4b64-97c4-86f5a9ecc201	1
+18548	280	War Work 중 "Song 2: “What’s Left of the Soldier‐Man?”"	War Work: Song 2: “What’s Left of the Soldier‐Man?”	song	vocal	song	seed	1	NULL	NULL	9ba2349f-b7a8-441a-8235-b4d78e1a3c22	1
+18549	280	It Must Be the Light	It Must Be the Light	song	NULL	NULL	seed	1	NULL	NULL	9bb2769f-ae29-3d02-a633-ea9730826bac	0
+18560	280	Exit No Exit (Part 5)	Exit No Exit (Part 5)	song	NULL	NULL	seed	0	catalog_unmatched	NULL	9c5a31c7-481c-4acd-8bf8-b021c651f498	0
+18567	280	찬가 <The Self-Laudatory Hymn of Inanna and her Omnipotence>	The Self-Laudatory Hymn of Inanna and her Omnipotence	song	vocal	sacred	seed	1	NULL	NULL	9ce33dfc-2567-4131-b3f7-19af2ea14647	0
+18571	293	7개의 변주를 곁들인 자장가	Berceuse with Seven Variations	album	piano	variations	seed	1	NULL	NULL	9d2d6351-7729-47cb-b3de-4398a27e7e31	0
+18591	290	Paulina's Theme	Paulina's Theme	song	NULL	NULL	seed	1	NULL	NULL	9ebcbc42-b498-4a9f-8f35-e37fb9ea23b5	0
+18594	293	Books	Books	song	NULL	NULL	seed	1	NULL	NULL	9ed4ba4e-977b-4c36-9909-310b9a6060b2	0
+18604	280	McQueen 중 "Metamorphosis: All Imperfect Things"	McQueen: Metamorphosis: All Imperfect Things	song	NULL	NULL	seed	1	NULL	NULL	9fc0f66d-4722-46af-9b4e-ca89fb93b748	1
+18624	293	Textbook Abuse	Textbook Abuse	song	NULL	NULL	seed	1	NULL	NULL	a102b9a0-3362-418d-9cd6-20109bbde87c	0
+18625	293	4개의 연습곡	Four Studies	album	piano	etude	seed	1	NULL	NULL	a103339c-a04d-4d3b-9abf-9ba9c9fceade	0
+18638	293	Two Boys 중 "Scene 15 (Hospital): "Mrs. Wilson? / I know he hears us""	Two Boys: Scene 15 (Hospital): "Mrs. Wilson? / I know he hears us"	song	NULL	NULL	seed	1	NULL	NULL	a19e5cef-7ad2-4aeb-8a3d-5d9641271b9f	1
+18653	293	Fourteen Years	Fourteen Years	song	NULL	NULL	seed	1	NULL	NULL	a2e4dafd-25f3-4ee6-89b6-8a3c1e81211a	0
+18654	280	McQueen 중 "Paris Chic: Revisiting the Don"	McQueen: Paris Chic: Revisiting the Don	song	NULL	NULL	seed	1	NULL	NULL	a2e87eea-5f43-4f74-adcc-9c9187337eb8	1
+18656	293	Sophie / The Lady With the Little Dog	Sophie / The Lady With the Little Dog	song	NULL	NULL	seed	1	NULL	NULL	a2feb842-2215-3dbd-af7e-700c3d0265da	0
+18661	280	The Piano from Hell	The Piano from Hell	song	piano	piano_other	seed	1	NULL	NULL	a3919133-cfec-4da4-a489-071e1a120e7a	0
+18663	293	She's Made a Mistake	She's Made a Mistake	song	NULL	NULL	seed	1	NULL	NULL	a3ba2b7a-0f54-4a0a-8e6a-21b4988cf4b1	0
+18670	280	<Opus Tree>를 위한 5개의 관현악 소품	Five Orchestral Pieces for Opus Tree	song	orchestral	orchestral_other	seed	1	NULL	NULL	a41e2a51-4beb-4243-8eb4-37bd7706fbd9	0
+18683	280	Yourself for the Day	Yourself for the Day	song	NULL	NULL	seed	1	NULL	NULL	a47ff668-ee54-3af6-b4ec-76c49e06a986	0
+18687	290	가곡 <Jo Z Opola>	Jo Z Opola	song	vocal	song	seed	1	NULL	NULL	a4c81a8d-3588-4679-8f54-8b88ac7c08ba	0
+18690	280	색소폰, 첼로, 관현악을 위한 이중 협주곡 중 "1악장"	Double Concerto for Saxophone, Cello and Orchestra: 1악장	song	concerto	other_concerto	seed	1	NULL	NULL	a4e29bbe-1b1b-33bc-93c3-37ab9995b1d9	1
+18694	280	Jealousy and Revenge	Jealousy and Revenge	song	NULL	NULL	seed	1	NULL	NULL	a508dbc3-0b58-45e7-8ffa-0bf6102d802d	0
+18698	280	Wings	Wings	song	NULL	NULL	seed	1	NULL	NULL	a545cabb-7184-4bd0-9b9f-2018ad5c2c71	0
+18699	280	Man and Boy: Dada 중 "Scene 1: You Need a Ticket to Breathe the Air"	Man and Boy: Dada: Scene 1: You Need a Ticket to Breathe the Air	song	NULL	NULL	seed	1	NULL	NULL	a5473631-e68b-4292-bd63-620edfd6d1b2	1
+18705	293	Bridge of Tears	Bridge of Tears	song	NULL	NULL	seed	1	NULL	NULL	a582d915-7125-4915-85bd-4270ee7504ff	0
+18709	290	Flowers of Firenze	Flowers of Firenze	song	NULL	NULL	seed	1	NULL	NULL	a5e71ec9-2aaa-4a56-802e-dee5c7c8cd65	0
+18714	293	4개의 전통 노래	Four Traditional Songs	album	vocal	song	seed	1	NULL	NULL	a6237915-1fef-4911-9cc9-966ed7601bc2	0
+18717	293	비올라를 위한 3개의 연습곡 중 3번	Three Études for Viola: Étude 3	song	piano	etude	seed	0	NULL	NULL	a6431f5e-08ed-46f6-9619-3a6a5fe3adb4	0
+18740	293	It's Delightful	It's Delightful	song	NULL	NULL	seed	1	NULL	NULL	a781aed2-fefe-45f3-bdda-a5220bbadcb1	0
+18743	280	영화 <사랑한다면 이들처럼> 사운드트랙: Michael Nyman 3	Le Mari de la coiffeuse: Michael Nyman 3	song	screen	soundtrack	seed	1	NULL	1990	a7b005eb-42e3-4c29-97f1-834232238471	0
+18755	293	Self-Defense	Self-Defense	song	NULL	NULL	seed	1	NULL	NULL	a8b1ec89-0928-4395-8d2b-668fa0caec11	0
+18757	280	The Arrival	The Arrival	song	NULL	NULL	seed	1	NULL	NULL	a8cbba53-912d-32ac-9d6a-b8311c947026	0
+18760	293	Packing	Packing	song	NULL	NULL	seed	1	NULL	NULL	a9223116-b96e-417e-925d-c2a34fc3960d	0
+18762	293	Reading	Reading	song	NULL	NULL	seed	1	NULL	NULL	a946f1c2-7b94-3107-ae25-12bfb26ee940	0
+18764	290	La Fin du Grand Automate	La Fin du Grand Automate	song	NULL	NULL	seed	1	NULL	NULL	a9537337-4250-469a-b150-dd3dd27c4df2	0
+18765	293	Drones & Piano 중 "1악장"	Drones & Piano: 1악장	song	piano	piano_other	seed	1	NULL	NULL	a9a14110-343b-4ebd-b369-931dab6f3264	1
+18769	293	성탄 찬가	A Hymn on the Nativity	song	vocal	sacred	seed	1	NULL	NULL	a9c8c952-d65a-460d-aae0-c8be8fbe22ae	0
+18775	293	So Many Things	So Many Things	song	NULL	NULL	seed	1	NULL	NULL	a9fb7dc3-57ee-4739-8c15-7574d4e84497	0
+18779	293	How About Now	How About Now	song	NULL	NULL	seed	1	NULL	NULL	aa1e3da1-96a7-408c-afc0-a5df1894f9eb	0
+18784	293	Senex puerum portabat	Senex puerum portabat	song	NULL	NULL	seed	1	NULL	NULL	aa6fa558-93f3-45d5-ab19-10416dee2cae	0
+18790	293	Drones & Violin 중 "Material in Two Keys"	Drones & Violin: Material in Two Keys	song	NULL	NULL	seed	1	NULL	NULL	aacfa908-f7ea-4985-9d0b-6fb199be2eb6	1
+18795	293	Two Boys 중 "Scene 8 (Brian's House): Has Brian been in trouble before?"	Two Boys: Scene 8 (Brian's House): Has Brian been in trouble before?	song	NULL	NULL	seed	1	NULL	NULL	ab226d06-07a9-4348-a81a-8a654c238437	1
+18796	293	I Have To Die	I Have To Die	song	NULL	NULL	seed	1	NULL	NULL	ab250656-ea4c-4a4f-9ee9-0c61286bde7f	0
+18810	280	War Work 중 "Song 6: “For Just One Night”"	War Work: Song 6: “For Just One Night”	song	vocal	song	seed	1	NULL	NULL	ac32d09c-18ee-4d77-9c77-3e956e0f4e9e	1
+18812	280	Passage De L'Égalité	Passage De L'Égalité	song	NULL	NULL	seed	1	NULL	NULL	ac3fd5d3-176f-4706-a9ad-0666c97b173e	0
+18816	293	Two Boys 중 "Scene 7 (Church): "Amen… O Lord, open thou our lips""	Two Boys: Scene 7 (Church): "Amen… O Lord, open thou our lips"	song	NULL	NULL	seed	1	NULL	NULL	acd7dc4c-90d8-45d1-9932-a9fc432b728c	1
+18822	290	Liana’s Death	Liana’s Death	song	NULL	NULL	seed	1	NULL	NULL	ad0903c1-db18-41ce-bae5-9f056068f285	0
+18825	293	Without a Body	Without a Body	song	NULL	NULL	seed	1	NULL	NULL	ad613d02-981f-477a-8f5f-9319edd1c337	0
+18833	280	색소폰, 첼로, 관현악을 위한 이중 협주곡 중 "4악장"	Double Concerto for Saxophone, Cello and Orchestra: 4악장	song	concerto	other_concerto	seed	1	NULL	NULL	add0b21a-35f7-32ce-8ecc-a124a58a6c7c	1
+18838	293	New Baby	New Baby	song	NULL	NULL	seed	1	NULL	NULL	adf7d641-7d99-48ec-845f-dc733315da0f	0
+18840	280	색소폰, 첼로, 관현악을 위한 이중 협주곡 중 "3악장"	Double Concerto for Saxophone, Cello and Orchestra: 3악장	song	concerto	other_concerto	seed	1	NULL	NULL	ae034e77-7cd0-34d3-b1f1-532d0ec38896	1
+18843	293	The Fishermen	The Fishermen	song	NULL	NULL	seed	1	NULL	NULL	ae1bd3b1-a059-4725-9287-324f93548d97	0
+18857	293	Two Boys 중 "Scene 4 (Brian's Bedroom): Chorus: "U there? / Who is this?""	Two Boys: Scene 4 (Brian's Bedroom): Chorus: "U there? / Who is this?"	song	vocal	choral	seed	1	NULL	NULL	af5a7479-8594-4fc0-bdd4-b67fb7c1f231	1
+18860	280	Mary Directs Tom	Mary Directs Tom	song	NULL	NULL	seed	0	catalog_unmatched	NULL	af76c2f5-5a19-48d6-bc2a-5594b26a830e	0
+18861	290	서곡 <Uwertura uroczysta>	Uwertura uroczysta	song	orchestral	overture	seed	1	NULL	NULL	afa04d52-0e58-4a99-9593-06072bb164f3	0
+18872	293	Two Boys 중 "Scene 11 (Brian's Bedroom): "If I'm not at the doctor""	Two Boys: Scene 11 (Brian's Bedroom): "If I'm not at the doctor"	song	NULL	NULL	seed	1	NULL	NULL	b0be83f6-c058-478f-bf65-224bf8d8641a	1
+18881	290	Paulina In Charge	Paulina In Charge	song	NULL	NULL	seed	1	NULL	NULL	b140da1f-f0b4-4655-b0c0-ce94198f3728	0
+18882	280	McQueen 중 "No Way Back: The Exchange"	McQueen: No Way Back: The Exchange	song	NULL	NULL	seed	1	NULL	NULL	b1422736-05c1-4638-ba54-0716f07d8f1e	1
+18888	293	Appalling Umbrella	Appalling Umbrella	song	NULL	NULL	seed	1	NULL	NULL	b1990045-f135-4ee7-bb34-296d93c5912c	0
+18893	280	Halt, We Are Specialists	Halt, We Are Specialists	song	NULL	NULL	seed	1	NULL	NULL	b1f12acd-1fc9-4bef-84a5-46dd46afe1d2	0
+18912	290	Orawa	Orawa	song	NULL	NULL	seed	1	NULL	NULL	b2cbef2b-0a1e-49d1-b441-0a611b5635b5	0
+18937	293	Abalone Dive	Abalone Dive	song	NULL	NULL	seed	1	NULL	NULL	b46ec909-6292-4f5e-b690-752486f2fe45	0
+18946	280	트롬본과 관현악을 위한 협주곡 중 "3악장"	Concerto for Trombone and Orchestra: 3악장	song	concerto	other_concerto	seed	1	NULL	NULL	b4b45418-168b-33ab-9ad5-8c3717f6082c	1
+18947	280	영화 <사랑한다면 이들처럼> 사운드트랙: Michael Nyman 6	Le Mari de la coiffeuse: Michael Nyman 6	song	screen	soundtrack	seed	1	NULL	1990	b4db7986-56e7-49bf-a9dc-55b92d2185b6	0
+18964	293	Beaming Music	Beaming Music	song	NULL	NULL	seed	1	NULL	NULL	b64b8c50-1bb0-4751-bda6-dc6fa80bb468	0
+18965	293	가곡 <A Great Stone>	A Great Stone	song	vocal	song	seed	1	NULL	NULL	b674670d-2016-468a-9925-51c7220d3662	0
+18976	293	비올라 협주곡 2부	Viola Concerto Part. II	song	concerto	other_concerto	seed	1	NULL	NULL	b6d25dd4-b55f-45ab-95fc-101d7a73a71d	0
+18980	280	Scene 12 - "You Didn't Tell Me You Did This Every Morning"	Scene 12 - "You Didn't Tell Me You Did This Every Morning"	song	NULL	NULL	seed	1	NULL	NULL	b7507f24-41f4-45a0-82ee-b8bbb45a2a89	0
+18983	290	교향시 <엑소더스>	Exodus	song	orchestral	symphonic_poem	seed	1	NULL	NULL	b77ccb14-2078-4d19-a5d3-e6f3b388b1e3	0
+18998	280	The Eleventh Year 5	The Eleventh Year 5	song	NULL	NULL	seed	1	NULL	NULL	b872c2d2-79fe-431f-9450-e1d16db62112	0
+19003	293	Two Boys 중 "Chorus: "I saw u in algebra…""	Two Boys: Chorus: "I saw u in algebra…"	song	vocal	choral	seed	1	NULL	NULL	b8d5626d-c2a7-429d-811f-4c9b7190c426	1
+19011	290	Ghetto	Ghetto	song	NULL	NULL	seed	1	NULL	NULL	b99a28c2-8483-4b4b-acb8-2022e2a30f5a	0
+19016	280	McQueen 중 "Lee's Sarabande: Dealing for the Sarabande"	McQueen: Lee's Sarabande: Dealing for the Sarabande	song	NULL	NULL	seed	1	NULL	NULL	ba35ad35-15cd-4d56-9113-3763ba793392	1
+19030	290	교향곡 5번 "Adwentowa"	V Symfonia "Adwentowa"	album	symphony	symphony	seed	1	NULL	NULL	bb3efeea-36de-423a-a147-757a397016ac	0
+19033	293	Drones and Viola da Gamba	Drones and Viola da Gamba	song	NULL	NULL	seed	1	NULL	NULL	bb581b33-9398-4b71-b538-db3c9ebaf846	0
+19042	280	Scene 7 - "Let's Suppose for Today"	Scene 7 - "Let's Suppose for Today"	song	NULL	NULL	seed	1	NULL	NULL	bbb3ecaa-e966-4c24-aeed-bda11a93e19f	0
+19044	280	McQueen 중 "Lee Scissorhands: Bird List"	McQueen: Lee Scissorhands: Bird List	song	NULL	NULL	seed	1	NULL	NULL	bbb9557b-63c2-4342-b16c-6ed76f346ebf	1
+19060	290	A Certain Light	A Certain Light	song	NULL	NULL	seed	1	NULL	NULL	bcc0c079-5c62-4344-8000-761b95532edf	0
+19061	280	McQueen 중 "Nocturne (Stitching to Nyman): Big My Secret"	McQueen: Nocturne (Stitching to Nyman): Big My Secret	song	piano	nocturne	seed	1	NULL	NULL	bce118df-7811-4ed9-a57d-5ead2df33c8c	1
+19064	280	The Damned	The Damned	song	NULL	NULL	seed	1	NULL	NULL	bd2061ea-577c-4355-ba9b-90e68616cc75	0
+19065	280	교향곡 5번	Symphony No. 5	song	symphony	symphony	seed	1	NULL	NULL	bd225be3-a868-4a15-86e9-052bfe08ed59	0
+19067	293	A New Flame (after Sweelinck)	A New Flame (after Sweelinck)	song	NULL	NULL	seed	1	NULL	NULL	bd2b8009-6af3-4a96-82e3-6481ce968e58	0
+19069	290	Carillon	Carillon	song	NULL	NULL	seed	1	NULL	NULL	bd6e82b8-f389-4895-9084-7e6eb9ec6e81	0
+19071	293	The Cove	The Cove	song	NULL	NULL	seed	1	NULL	NULL	bd9aef10-f703-4587-abb8-2de71299df8a	0
+19084	280	Further and Further	Further and Further	song	NULL	NULL	seed	1	NULL	NULL	be507f82-65bb-31ab-b01d-48de94fbed10	0
+19087	293	Drones in Large Cycles	Drones in Large Cycles	song	NULL	NULL	seed	1	NULL	NULL	be5a811a-dd03-4504-b7e5-405023ca2f03	0
+19090	293	Americans	Americans	song	NULL	NULL	seed	1	NULL	NULL	be941116-eaf9-4c89-94bb-41149d52479e	0
+19093	280	영화음악 <The Draughtman’s Contract>	The Draughtman’s Contract	album	screen	soundtrack	seed	1	NULL	NULL	bebd2c69-b744-4946-829e-98d5db9d5d33	0
+19097	293	It Goes Without Saying	It Goes Without Saying	song	NULL	NULL	seed	1	NULL	NULL	bef1e75c-3324-4d50-970e-ed1ea4efab06	0
+19111	293	Sea Side	Sea Side	song	NULL	NULL	seed	1	NULL	NULL	bfc427f6-ae9d-4221-a205-78988e297868	0
+19113	293	The Mudang	The Mudang	song	NULL	NULL	seed	1	NULL	NULL	bfc48663-0793-4503-a250-a22542452833	0
+19120	280	The Exchange	The Exchange	song	NULL	NULL	seed	1	NULL	NULL	c073d808-a6be-4b6b-be15-cfe7ca943ea0	0
+19127	280	Dreaming of Home	Dreaming of Home	song	NULL	NULL	seed	1	NULL	NULL	c0b02ef5-22c6-4398-8d53-021f269f17a0	0
+19134	290	The Book	The Book	song	NULL	NULL	seed	1	NULL	NULL	c134cf6b-c0b3-45fc-aa53-dbecc48639bd	0
+19145	280	War Work 중 "Song 5: “L’Adieu du cavalier / The Cavalier’s Farewell”"	War Work: Song 5: “L’Adieu du cavalier / The Cavalier’s Farewell”	song	vocal	song	seed	1	NULL	NULL	c21ae44a-a55a-41b3-a66c-763808ec42c8	1
+19152	280	Impromptu on an English Court	Impromptu on an English Court	song	piano	impromptu	seed	1	NULL	NULL	c26d2fba-49d7-478f-98db-d2e2bc63457a	0
+19155	280	Noises, Sounds & Sweet Airs	Noises, Sounds & Sweet Airs	song	NULL	NULL	seed	0	catalog_unmatched	NULL	c2be809b-5512-407f-82e4-490205222e27	0
+19164	293	7개의 O 안티폰 전주곡	Seven O Antiphon Preludes	album	piano	prelude_fugue	seed	1	NULL	NULL	c337684f-70fb-47b9-80d7-c3fcc881867c	0
+19166	290	영화음악 <Le roi et l'oiseau>	Le roi et l'oiseau	album	screen	soundtrack	seed	1	NULL	NULL	c345c115-dcfd-4924-beb7-f9a9301d148c	0
+19176	280	The One Moment	The One Moment	song	NULL	NULL	seed	1	NULL	NULL	c3abc524-612a-3f0f-a790-5877a0d4f541	0
+19178	293	Christmas Shopping	Christmas Shopping	song	NULL	NULL	seed	1	NULL	NULL	c3bf4138-71b2-4206-b72c-a01c256eb6fe	0
+19180	280	L’Orgie parisienne 중 "Quand tes pieds ont dansé"	L’Orgie parisienne: Quand tes pieds ont dansé	song	vocal	song	seed	1	NULL	NULL	c3f9b24a-38e4-41d1-8447-f98ff0314847	1
+19182	280	McQueen 중 "The Highland Rape: Abel Carries Ephraim"	McQueen: The Highland Rape: Abel Carries Ephraim	song	NULL	NULL	seed	1	NULL	NULL	c447e3c5-b3f1-46a0-bb14-62aa973c99a4	1
+19184	290	Kalwaria	Kalwaria	song	NULL	NULL	seed	1	NULL	NULL	c475c659-54c9-446a-80ae-b9c55c879fd9	0
+19207	290	La Marche Nuptiale	La Marche Nuptiale	song	NULL	NULL	seed	1	NULL	NULL	c5c172b3-b77b-4304-b3e8-f83fe0862690	0
+19216	280	Ach! Tea from China, Lovely Fragrance	Ach! Tea from China, Lovely Fragrance	song	NULL	NULL	seed	1	NULL	NULL	c61821ee-f0ba-4b45-a958-202480a7a083	0
+19218	293	가곡 <New‐Made Tongue>	New‐Made Tongue	song	vocal	song	seed	1	NULL	NULL	c61f0493-6c04-4e7f-9ca3-c58d21d7fcd2	0
+19222	293	Empty House	Empty House	song	NULL	NULL	seed	1	NULL	NULL	c66cbef0-c417-4a4f-a058-18f4a2d6f357	0
+19232	293	Rubble	Rubble	song	NULL	NULL	seed	1	NULL	NULL	c6e68e73-6c53-46b6-bc86-f7e3d7d3a4a3	0
+19237	280	Time Will Pronounce	Time Will Pronounce	song	NULL	NULL	seed	1	NULL	NULL	c71f243f-c5af-451c-95b0-1be3302518d2	0
+19242	293	가곡 <A Good Understanding>	A Good Understanding	song	vocal	song	seed	1	NULL	NULL	c7bcfc55-bed1-417d-97c5-b2ee614dd559	0
+19245	280	오페라 <The Man Who Mistook His Wife for a Hat>	The Man Who Mistook His Wife for a Hat	song	stage	opera	seed	1	NULL	NULL	c81fbca9-7b77-49f1-ac04-4e6df8c033c2	0
+19252	280	Exit No Exit (Part 6)	Exit No Exit (Part 6)	song	NULL	NULL	seed	0	catalog_unmatched	NULL	c8e94956-9fbc-42b7-bf51-b67e586b517a	0
+19261	293	Mummification	Mummification	song	NULL	NULL	seed	1	NULL	NULL	c95460c6-6556-4f5b-b1ae-cc60b96bd671	0
+19269	280	And Yet … and Yet	And Yet … and Yet	song	NULL	NULL	seed	1	NULL	NULL	c9cfa257-b258-4f86-925e-1a3bc0910c66	0
+19292	293	Shrink	Shrink	album	NULL	NULL	seed	1	NULL	NULL	cb21c051-2132-47d0-9acb-9cae379ec04c	0
+19299	280	영화 <사랑한다면 이들처럼> 사운드트랙: Michael Nyman 4	Le Mari de la coiffeuse: Michael Nyman 4	song	screen	soundtrack	seed	1	NULL	1990	cbaf5cf0-baad-4053-8e1b-ac2508ddbd97	0
+19300	290	Chateau Saint Martin	Chateau Saint Martin	song	NULL	NULL	seed	1	NULL	NULL	cbc25489-440f-483d-9fe5-1d30ef6b69be	0
+19301	280	트롬본과 관현악을 위한 협주곡 중 "5악장"	Concerto for Trombone and Orchestra: 5악장	song	concerto	other_concerto	seed	1	NULL	NULL	cbc37e88-b527-33ff-8cb0-75918aea80f7	1
+19311	280	Man and Boy: Dada 중 "Scene 16: I Am Having Trouble With Hanky Panky"	Man and Boy: Dada: Scene 16: I Am Having Trouble With Hanky Panky	song	NULL	NULL	seed	1	NULL	NULL	ccc922a7-4f24-4fab-a194-4c0efab0ca96	1
+19314	280	The Crossing	The Crossing	song	NULL	NULL	seed	1	NULL	NULL	ccdef343-bff4-3d0a-9992-b470c55d9d38	0
+19320	293	The First Bath	The First Bath	song	NULL	NULL	seed	1	NULL	NULL	cd6df2a2-062f-366f-b98c-d5b1cc143933	0
+19325	290	Meditation	Meditation	song	NULL	NULL	seed	1	NULL	NULL	cda08151-6969-478a-8607-5c8a3f94fdec	0
+19334	293	White Rice	White Rice	song	NULL	NULL	seed	1	NULL	NULL	ce3dd253-776f-4fb5-853e-b08169938ac1	0
+19342	280	Fly Drive	Fly Drive	song	NULL	NULL	seed	1	NULL	NULL	cea374b9-3c84-4584-8463-cd1044f4f0a1	0
+19347	290	Les Deux Rois	Les Deux Rois	song	NULL	NULL	seed	1	NULL	NULL	cf69bda6-24a1-4dad-843c-3094152363b7	0
+19349	293	Letter	Letter	song	NULL	NULL	seed	1	NULL	NULL	cf7c23bd-8531-4d00-9bdd-bc5d835e3e92	0
+19351	290	Nowa Huta	Nowa Huta	song	NULL	NULL	seed	1	NULL	NULL	cf8d71bf-4c60-47b2-aee7-7ce41630a6e5	0
+19352	280	A la Pensee des Absents	A la Pensee des Absents	song	NULL	NULL	seed	1	NULL	NULL	cf91d468-289c-41ad-bd86-25ac7e03bc78	0
+19358	293	Typing	Typing	song	NULL	NULL	seed	1	NULL	NULL	cfd1cce9-4532-49e8-a751-8b2effef0689	0
+19365	290	The Fire	The Fire	song	NULL	NULL	seed	1	NULL	NULL	d04f4ae0-f4e1-42fd-8fef-e2c3c293c8e7	0
+19387	280	Man and Boy: Dada 중 "Scene 3: Any More Fares Please?"	Man and Boy: Dada: Scene 3: Any More Fares Please?	song	NULL	NULL	seed	1	NULL	NULL	d1e8b4a1-19f1-4f7d-b3b4-a6bfab1c6261	1
+19389	280	Where Was His Hat?	Where Was His Hat?	song	NULL	NULL	seed	1	NULL	NULL	d2088d28-888f-4750-8a5d-583adf1ce27f	0
+19390	293	Pillaging Music	Pillaging Music	song	NULL	NULL	seed	1	NULL	NULL	d21c873a-d86d-4388-b75c-bfe359920574	0
+19396	290	The Motorbike	The Motorbike	song	NULL	NULL	seed	1	NULL	NULL	d26a66a7-234b-4467-954d-dadd521c2a43	0
+19404	293	Two Boys 중 "Scene 4 (Police Station): "Did you have sex?""	Two Boys: Scene 4 (Police Station): "Did you have sex?"	song	NULL	NULL	seed	1	NULL	NULL	d2ac2e34-08d2-496d-8649-8c8cac9f8980	1
+19407	290	Liana	Liana	song	NULL	NULL	seed	1	NULL	NULL	d2f43ddb-5a0d-4745-9af6-1a8d78b7b705	0
+19416	280	Exit No Exit (Part 4)	Exit No Exit (Part 4)	song	NULL	NULL	seed	0	catalog_unmatched	NULL	d381d44a-0b43-4fa2-a0ba-251d2d6a637a	0
+19422	280	Pawn to King 4	Pawn to King 4	song	NULL	NULL	seed	1	NULL	NULL	d3c2f4de-bfd3-4376-be7b-0691e0c1a0b3	0
+19428	280	Act Two	Act Two	song	NULL	NULL	seed	0	catalog_unmatched	NULL	d423987d-8f22-4481-9d2b-48cce09b76cf	0
+19445	290	Papa, tu es toujours là ?	Papa, tu es toujours là ?	song	NULL	NULL	seed	1	NULL	NULL	d54200c2-650d-4d90-a5f8-9060556a24b1	0
+19453	293	Two Boys 중 "Prologue & Scene 1 (Alley/Police Station): "Help! Help! My friend has been stabbed!""	Two Boys: Prologue & Scene 1 (Alley/Police Station): "Help! Help! My friend has been stabbed!"	song	NULL	NULL	seed	1	NULL	NULL	d5e1ca25-8d00-4f98-9c99-13f5b344f886	1
+19458	290	The Letter II	The Letter II	song	NULL	NULL	seed	1	NULL	NULL	d66451d2-b7d9-4148-b58b-149658f3acf1	0
+19461	280	색소폰, 첼로, 관현악을 위한 이중 협주곡 중 "2악장"	Double Concerto for Saxophone, Cello and Orchestra: 2악장	song	concerto	other_concerto	seed	1	NULL	NULL	d6928856-bdfd-3955-b1e1-3b3126c29e11	1
+19465	280	결혼식 탱고	Wedding Tango	song	NULL	NULL	seed	1	NULL	NULL	d6ecf5c3-27e8-445c-b8f5-f8c73a15c32f	0
+19466	280	영화음악 <The Falls>	The Falls	album	screen	soundtrack	seed	1	NULL	NULL	d6fe0bd8-ed15-45c5-827b-bd09d7646aaf	0
+19485	280	After Extra Time IV	After Extra Time IV	song	NULL	NULL	seed	1	NULL	NULL	d8052633-f993-4239-b64d-59185254a188	0
+19490	280	색소폰, 첼로, 관현악을 위한 이중 협주곡 중 "5악장"	Double Concerto for Saxophone, Cello and Orchestra: 5악장	song	concerto	other_concerto	seed	1	NULL	NULL	d863593e-d764-314e-9deb-182f3a8d4438	1
+19491	290	Le Cardinal	Le Cardinal	song	NULL	NULL	seed	1	NULL	NULL	d8826dde-7cee-42d5-8237-f7b769db3acc	0
+19498	290	Dracula Toolbox D18A	Dracula Toolbox D18A	song	NULL	NULL	seed	1	NULL	NULL	d8e6f149-4448-40cd-826b-76cfe83c025b	0
+19502	290	평화를 위한 미사 A. D. 2000	Missa Pro Pace A. D. 2000	album	vocal	mass_requiem	seed	1	NULL	NULL	d976f533-f1a2-4269-b41d-aad4e167b358	0
+19503	280	The Sorcerer, the Warlock, His Wife & Her Troll	The Sorcerer, the Warlock, His Wife & Her Troll	song	NULL	NULL	seed	1	NULL	NULL	d984c921-5287-421e-8a38-fbc4582a03d0	0
+19504	280	Exit No Exit (Part 2)	Exit No Exit (Part 2)	song	NULL	NULL	seed	0	catalog_unmatched	NULL	d99b6184-cf5f-4964-a9f0-3e223a2c28c1	0
+19512	290	The Confession	The Confession	song	NULL	NULL	seed	1	NULL	NULL	da4127af-ff75-438f-920b-374326bca675	0
+19513	280	Miserere (from The Cook, the Thief, his Wife and her Lover)	Miserere (from The Cook, the Thief, his Wife and her Lover)	song	NULL	NULL	seed	1	NULL	NULL	da46225c-5181-4f53-b12e-6e2b7ff2ed6f	0
+19518	280	War Work 중 "Song 4: “Haidekampf”"	War Work: Song 4: “Haidekampf”	song	vocal	song	seed	1	NULL	NULL	da94fbaa-2965-4da7-a6e9-7b65a08380bd	1
+19519	293	Hana Calls	Hana Calls	song	NULL	NULL	seed	1	NULL	NULL	da990ed7-6f64-4bdc-8c9d-5c9a324074e5	0
+19523	290	The Legacy	The Legacy	song	NULL	NULL	seed	1	NULL	NULL	db1a1fc8-d6f0-4ac0-aa47-9499f136ced3	0
+19542	290	La Révolte Des Fauves	La Révolte Des Fauves	song	NULL	NULL	seed	1	NULL	NULL	dc234c9d-a95b-45ad-87b7-4fb28bf61dc8	0
+19544	280	Come Unto These Yellow Sands	Come Unto These Yellow Sands	song	NULL	NULL	seed	1	NULL	NULL	dc38fc49-d519-4368-92db-24dfee4cf69b	0
+19546	280	For John Cage	For John Cage	song	NULL	NULL	seed	1	NULL	NULL	dc48968f-82de-4946-a5f8-160f81551452	0
+19550	293	Cycling Holiday	Cycling Holiday	song	NULL	NULL	seed	1	NULL	NULL	dc6ce58f-58d1-32d5-97f5-a3d2bbe5f82c	0
+19554	293	Isak Taken	Isak Taken	song	NULL	NULL	seed	1	NULL	NULL	dc7f8670-8e15-4bde-a36e-7408090c75d3	0
+19556	290	Piano Solo	Piano Solo	song	piano	piano_other	seed	1	NULL	NULL	dcb853c3-30b9-4140-b8f0-3fd01a3e23a7	0
+19561	280	The Mechanical Horse	The Mechanical Horse	song	NULL	NULL	seed	1	NULL	NULL	dd3fbbda-b32d-41fe-9754-7028919ea63e	0
+19572	280	Sounds of the Night	Sounds of the Night	song	NULL	NULL	seed	1	NULL	NULL	de5264b1-67d8-4110-b375-d652103cfb32	0
+19573	280	Movement I	Movement I	song	NULL	NULL	seed	1	NULL	NULL	de542d77-0a52-456d-b756-23b822b72c65	0
+19579	280	Traffic. Street Sounds	Traffic. Street Sounds	song	NULL	NULL	seed	1	NULL	NULL	ded81c51-d612-4a8f-9e00-d16ffac2636e	0
+19594	280	… [Mistake His] Wife for a Hat?	… [Mistake His] Wife for a Hat?	song	NULL	NULL	seed	1	NULL	NULL	dfed549f-9023-4984-8f19-d7e36cba666f	0
+19597	280	Upon Drinking in a Bowl	Upon Drinking in a Bowl	song	NULL	NULL	seed	1	NULL	NULL	e017ab11-d565-4fd7-9d44-8a60ac032601	0
+19601	293	Two Boys 중 "Scene 14 (Interview Room/Brian's Room): "You searched for Rebecca…""	Two Boys: Scene 14 (Interview Room/Brian's Room): "You searched for Rebecca…"	song	NULL	NULL	seed	1	NULL	NULL	e077576d-4d49-4b00-a64f-7d14a44d11dc	1
+19606	293	Clear Music	Clear Music	song	NULL	NULL	seed	1	NULL	NULL	e0a91788-a94c-4d8e-bc1f-37f546ae41fe	0
+19617	293	Yellow, Fission & Title	Yellow, Fission & Title	song	NULL	NULL	seed	1	NULL	NULL	e13d8909-d8fe-4492-9552-b6ac542a7f07	0
+19624	280	War Work 중 "Song 1: “Urtod”"	War Work: Song 1: “Urtod”	song	vocal	song	seed	1	NULL	NULL	e166a605-0693-441b-9acb-ecd4b37e3812	1
+19637	290	Corso	Corso	song	NULL	NULL	seed	1	NULL	NULL	e22f891c-238f-4d3f-90b2-779944a42278	0
+19638	280	Signior D	Signior D	song	NULL	NULL	seed	1	NULL	NULL	e231a6d6-9967-46d6-bf98-385f33153f73	0
+19643	280	The Nightmare Begins	The Nightmare Begins	song	NULL	NULL	seed	1	NULL	NULL	e284426d-326a-41b7-b1d1-47c8ebcf68b7	0
+19644	280	House on Fire	House on Fire	song	NULL	NULL	seed	0	catalog_unmatched	NULL	e285054b-c65e-438b-9d6c-3e51f0e64746	0
+19646	293	Let’s Call Him Noa	Let’s Call Him Noa	song	NULL	NULL	seed	1	NULL	NULL	e29a9cf3-eced-488a-a4dd-8c59ab7ea1bf	0
+19647	290	Les Grands Ateliers du Roi	Les Grands Ateliers du Roi	song	NULL	NULL	seed	1	NULL	NULL	e2abb28c-e9a1-45ec-94a3-77831bb4e548	0
+19654	280	The Truth	The Truth	song	NULL	NULL	seed	1	NULL	NULL	e378fed5-8c27-3cfe-a35f-f2b14d548fb2	0
+19657	280	The Effects of Gas	The Effects of Gas	song	NULL	NULL	seed	1	NULL	NULL	e39f65fe-15e7-483f-b8a7-cc84b59dc4b7	0
+19662	280	Picabia’s Pigeons	Picabia’s Pigeons	song	NULL	NULL	seed	1	NULL	NULL	e434a4d6-720e-45d2-975a-ff0ae4e59adc	0
+19676	293	Drones & Piano 중 "5악장"	Drones & Piano: 5악장	song	piano	piano_other	seed	1	NULL	NULL	e5ad55a8-be20-4968-8016-039122b67f32	1
+19681	293	Nobody Will Ever Love You	Nobody Will Ever Love You	song	NULL	NULL	seed	1	NULL	NULL	e6032d30-276c-4f2d-b009-fba9e84d6abe	0
+19682	293	My Dearest Boy	My Dearest Boy	song	NULL	NULL	seed	1	NULL	NULL	e60694f6-3db1-41ee-a5b6-569eb0766ded	0
+19685	290	Miserere - Engeles Kind	Miserere - Engeles Kind	song	NULL	NULL	seed	1	NULL	NULL	e62dccda-40bf-4f89-9b0e-38c8c3d0962a	0
+19688	280	McQueen 중 "Incubus: Flying Machines"	McQueen: Incubus: Flying Machines	song	NULL	NULL	seed	1	NULL	NULL	e6480b72-23f0-4044-b74f-76f7807e380a	1
+19690	290	“BOO !” / The Chase	“BOO !” / The Chase	song	NULL	NULL	seed	1	NULL	NULL	e699d3ca-0c43-4e25-a6b7-735c3efb8ae5	0
+19697	280	Miranda	Miranda	song	NULL	NULL	seed	1	NULL	NULL	e72aebd2-dc41-4b96-b5eb-4bc93dcbf72d	0
+19705	280	McQueen 중 "Time Lapse"	McQueen: Time Lapse	song	NULL	NULL	seed	1	NULL	NULL	e7c282ce-636e-4b3a-8bac-48e9cb144869	1
+19728	280	트롬본과 관현악을 위한 협주곡 중 "6악장"	Concerto for Trombone and Orchestra: 6악장	song	concerto	other_concerto	seed	1	NULL	NULL	e9fa881e-3a18-3280-ad54-b6ec9220f89c	1
+19740	290	Clarissas Tod	Clarissas Tod	song	NULL	NULL	seed	1	NULL	NULL	eabde9f8-a29a-42c1-ac60-d486acc1a211	0
+19743	280	Abel's Revolt	Abel's Revolt	song	NULL	NULL	seed	1	NULL	NULL	eac96af4-67db-44fe-a5c2-7b03bf134a5d	0
+19750	280	What Do You See Now?	What Do You See Now?	song	NULL	NULL	seed	1	NULL	NULL	eb1ff763-772f-4bfc-8f65-1f72614599e7	0
+19753	280	가곡 <Fish Beach>	Fish Beach	song	vocal	song	seed	1	NULL	NULL	eb555d88-9cd2-4ac7-89a8-843f81d22249	0
+19764	293	Two Boys 중 "Scene 10 (Police Station): "You taking the piss? / Maybe not""	Two Boys: Scene 10 (Police Station): "You taking the piss? / Maybe not"	song	NULL	NULL	seed	1	NULL	NULL	ec4a2996-7d27-431e-a0ea-4a9a667a32d4	1
+19766	280	McQueen 중 "Devil Crossing the Door: Lyra da Braccio"	McQueen: Devil Crossing the Door: Lyra da Braccio	song	NULL	NULL	seed	1	NULL	NULL	ec5cf4aa-6f58-4149-98ea-6249e368f60f	1
+19771	280	Signior Dildo	Signior Dildo	song	NULL	NULL	seed	1	NULL	NULL	ece9fd81-aef7-4a8a-b6a7-4b4996fc4eee	0
+19773	293	Demolished House	Demolished House	song	NULL	NULL	seed	1	NULL	NULL	ed0892b1-9d37-4a62-a5e5-3562b9641d8f	0
+19785	280	Scene 6 - "Patsy, My Love"	Scene 6 - "Patsy, My Love"	song	NULL	NULL	seed	1	NULL	NULL	edf18984-1bd2-4fc7-b41f-1bdd788f66fd	0
+19790	280	Tubbetstown Elegy	Tubbetstown Elegy	song	NULL	NULL	seed	0	catalog_unmatched	NULL	ee190265-b0f8-4f9e-a7dc-d14bfcf6d1a3	0
+19807	280	Zinc Bar Walk	Zinc Bar Walk	song	NULL	NULL	seed	0	catalog_unmatched	NULL	eeca7137-a1d9-401e-b4af-3ae2e2950784	0
+19809	280	팀을 위한 탱고	Tango for Tim	song	NULL	NULL	seed	1	NULL	NULL	ef3d933d-9e77-423f-98ef-82116bb52a93	0
+19816	293	I Know	I Know	song	NULL	NULL	seed	1	NULL	NULL	efcdaeb1-c1cb-4c15-9873-7ae069fbbef2	0
+19819	280	Trysting Fields / Sheep 'n' Tides	Trysting Fields / Sheep 'n' Tides	song	NULL	NULL	seed	1	NULL	NULL	eff1726e-623b-4268-94b8-76afe5bc1218	0
+19822	290	Sanctus - Der Prophet	Sanctus - Der Prophet	song	NULL	NULL	seed	1	NULL	NULL	f027b90a-874e-4a7d-87f0-8061ee7d0a17	0
+19827	290	Paulina's Secret	Paulina's Secret	song	NULL	NULL	seed	1	NULL	NULL	f06a3e20-8990-488b-a035-e221b27f5b77	0
+19828	293	Gait	Gait	song	NULL	NULL	seed	1	NULL	NULL	f072611b-f8e5-4c06-914c-99c62474268c	0
+19829	280	The Nightmare Ends	The Nightmare Ends	song	NULL	NULL	seed	1	NULL	NULL	f08f7210-d3d5-4a17-a8d5-e98d0b4a68ae	0
+19847	280	After Extra Time V	After Extra Time V	song	NULL	NULL	seed	1	NULL	NULL	f1755e41-a014-483a-9ecd-d6b2bc9bdc90	0
+19857	293	Refine	Refine	song	NULL	NULL	seed	1	NULL	NULL	f20a19c8-d85f-4502-83cf-e3326c59e2a5	0
+19858	280	Scene 21 - "There You Are... And That Tree"	Scene 21 - "There You Are... And That Tree"	song	NULL	NULL	seed	1	NULL	NULL	f21b8d66-d5f2-43a1-bd28-076f543ebd9d	0
+19859	293	Two Boys 중 "Scene 2 (Hospital): "You understand your son had no pulse…""	Two Boys: Scene 2 (Hospital): "You understand your son had no pulse…"	song	NULL	NULL	seed	1	NULL	NULL	f21def1f-5adb-4587-90e9-8f5446c8a3de	1
+19860	293	Train	Train	song	NULL	NULL	seed	1	NULL	NULL	f2306af3-cb54-4bd6-87f9-1c85066cb4e3	0
+19864	280	The Submission	The Submission	song	NULL	NULL	seed	1	NULL	NULL	f276d663-e0e4-4975-bac4-763baf6427af	0
+19866	290	To the Brides	To the Brides	song	NULL	NULL	seed	1	NULL	NULL	f295390f-3aea-41aa-8af7-9e1c06a71397	0
+19875	280	Prologue: Neurology’s Favourite Term	Prologue: Neurology’s Favourite Term	song	NULL	NULL	seed	0	NULL	NULL	f3177494-7a46-467b-8a5b-3360a7ba82aa	0
+19889	290	Balkan’s Death	Balkan’s Death	song	NULL	NULL	seed	1	NULL	NULL	f3b26d14-0353-4727-8ccb-9dec8c75e412	0
+19890	280	The Final Score III	The Final Score III	song	NULL	NULL	seed	1	NULL	NULL	f3d15ad3-ac0d-4c2a-8a69-8d6cbf2b954b	0
+19894	293	Bright Star Carol	Bright Star Carol	song	NULL	NULL	seed	1	NULL	NULL	f40c04ba-3754-4c9e-b8ff-bb191a9430bf	0
+19899	293	Two Boys 중 "Scene 10 (Anne's Flat): "You should see this boy they've stuck me with""	Two Boys: Scene 10 (Anne's Flat): "You should see this boy they've stuck me with"	song	NULL	NULL	seed	1	NULL	NULL	f455d3e6-42c7-49e3-9643-3f44e113da91	1
+19902	280	트롬본과 관현악을 위한 협주곡 중 "7악장"	Concerto for Trombone and Orchestra: 7악장	song	concerto	other_concerto	seed	1	NULL	NULL	f494aeb5-606f-3b8a-9d96-ac23aba37778	1
+19906	280	McQueen 중 "Angels and Daemons: Upon Leaving His Mistress"	McQueen: Angels and Daemons: Upon Leaving His Mistress	song	NULL	NULL	seed	1	NULL	NULL	f4e0af3b-f21a-4231-a90a-7dbb23fc3bae	1
+19915	280	영화음악 <The Piano>	The Piano	album	screen	soundtrack	seed	1	NULL	NULL	f551eaae-0b20-4ccb-928e-b2ed815e9e8d	0
+19916	280	Taking It as Read	Taking It as Read	album	NULL	NULL	seed	1	NULL	NULL	f5533e82-4431-4ce6-b7ff-efda096de951	0
+19926	280	Scene 1 - "Excuse Me. Excuse Me"	Scene 1 - "Excuse Me. Excuse Me"	song	NULL	NULL	seed	1	NULL	NULL	f5b84954-2f8f-4b7c-9263-2e5a27e723d6	0
+19928	290	The Castle	The Castle	song	NULL	NULL	seed	1	NULL	NULL	f5c75efb-2b40-4c82-814b-55ead2062934	0
+19929	293	Quiet Music	Quiet Music	song	NULL	NULL	seed	1	NULL	NULL	f5dc2256-bc74-4a5b-b592-f5a15419ca06	0
+19936	290	Roberto Trapped	Roberto Trapped	song	NULL	NULL	seed	1	NULL	NULL	f63baa62-16dc-48bb-a8c4-86cb5dbc3ae0	0
+19938	290	The Black Sun	The Black Sun	song	NULL	NULL	seed	1	NULL	NULL	f64df67b-0cd6-4449-9afc-2155ef5c9a9d	0
+19944	293	Bast's Death	Bast's Death	song	NULL	NULL	seed	1	NULL	NULL	f6997235-61fd-4494-8e5b-920e34a586c1	0
+19955	290	Gloria - Die Wiedertäufer	Gloria - Die Wiedertäufer	song	NULL	NULL	seed	1	NULL	NULL	f70b080e-b656-4db0-9eb1-0e4fc71f15bf	0
+19964	293	Eiris, Sones	Eiris, Sones	song	NULL	NULL	seed	1	NULL	NULL	f74ba2ba-04e2-4423-83c5-1ce7e259667c	0
+19967	290	Chez Toutankhamon	Chez Toutankhamon	song	NULL	NULL	seed	1	NULL	NULL	f7769266-2842-40e7-bf72-dc2cfefbaa6f	0
+19979	280	After Extra Time XI	After Extra Time XI	song	NULL	NULL	seed	1	NULL	NULL	f82337bf-9ec1-4e95-a00c-573167d6f518	0
+19980	293	The Library	The Library	song	NULL	NULL	seed	1	NULL	NULL	f840c9c6-de66-4058-b6dd-0633a022f73b	0
+19986	293	"I have to see you! / Ur in danger"	"I have to see you! / Ur in danger"	song	NULL	NULL	seed	1	NULL	NULL	f853d906-66c2-4cd0-84ee-eeac06465861	0
+19989	280	After Extra Time VI	After Extra Time VI	song	NULL	NULL	seed	1	NULL	NULL	f88f5eb5-7ac9-41df-a1e5-20c6cb84e315	0
+20000	280	The Final Score VIII	The Final Score VIII	song	NULL	NULL	seed	1	NULL	NULL	f9631db3-999a-48e2-b234-628396ace504	0
+20004	280	I Thought You Wanted to Dance	I Thought You Wanted to Dance	song	NULL	NULL	seed	1	NULL	NULL	f9c7a0c2-a5ae-38d3-9a2b-6befccb15a81	0
+20006	280	Due figliuole di un contadino	Due figliuole di un contadino	song	NULL	NULL	seed	1	NULL	NULL	f9cb1b16-acf5-4bb4-b843-4bc9c87b19da	0
+20014	293	All a Front	All a Front	song	NULL	NULL	seed	1	NULL	NULL	fa5f6da2-ae0b-4755-8f0c-1149c399b302	0
+20015	280	The Piano Concerto	The Piano Concerto	song	NULL	NULL	seed	0	catalog_unmatched	NULL	fa651bbc-985e-4451-8196-d25ecb1c25e8	0
+20017	280	McQueen 중 "It's a Jungle out There: Queen of the Night"	McQueen: It's a Jungle out There: Queen of the Night	song	NULL	NULL	seed	1	NULL	NULL	fa82f6d1-10f6-4029-8ce0-e65428e5c668	1
+20024	290	Epilogue: The Portrait of a Lady	Epilogue: The Portrait of a Lady	song	NULL	NULL	seed	1	NULL	NULL	fb03c045-f662-4f5e-b818-ad1c0850b5c6	0
+20032	290	Roberto's Last Chance	Roberto's Last Chance	song	NULL	NULL	seed	1	NULL	NULL	fb7f8049-33f8-48d4-a914-17828ccf2683	0
+20033	290	Missing Book / Stalking Corso	Missing Book / Stalking Corso	song	NULL	NULL	seed	1	NULL	NULL	fbaaa584-a37f-489e-9898-5b14dc0a0df3	0
+20039	290	Bernie Is Dead	Bernie Is Dead	song	NULL	NULL	seed	1	NULL	NULL	fbe6dc9e-73d3-4ccb-bf1d-889f8ca6c3b2	0
+20044	293	Seth and Apep	Seth and Apep	song	NULL	NULL	seed	1	NULL	NULL	fc481b5c-7388-4ed7-990f-b930c643f4fe	0
+20056	290	Manfredi's Death	Manfredi's Death	song	NULL	NULL	seed	1	NULL	NULL	fd3c8d3a-88c1-4956-8f9b-4d413dd9b0cf	0
+20072	293	Night Walk	Night Walk	song	NULL	NULL	seed	1	NULL	NULL	fe66caff-0623-4689-9b0b-403d9964f64d	0
+20074	290	Love Remains	Love Remains	song	NULL	NULL	seed	1	NULL	NULL	fe8015e2-90be-4c6d-bbba-e3119232909d	0
+20081	290	Lucy’s Window	Lucy’s Window	song	NULL	NULL	seed	1	NULL	NULL	fee8b5c6-7f11-4b00-83a3-b6cbe3364142	0
+20082	280	Not the Only One	Not the Only One	song	NULL	NULL	seed	1	NULL	NULL	fee9c9a5-825b-3aba-813d-fad4e739e792	0
+20088	293	허드슨 전주곡	Hudson Preludes	album	piano	prelude_fugue	seed	1	NULL	NULL	ff4b815a-c094-4ef8-9153-086e7989351a	0
+20095	290	Moving to the Ghetto Oct. 31, 1940	Moving to the Ghetto Oct. 31, 1940	song	NULL	NULL	seed	1	NULL	NULL	ffceb145-ba3f-435b-9239-fde7b4b2a523	0
+23104	280	Trysting Fields (편곡 23104)	Trysting Fields	song	NULL	NULL	seed	0	catalog_unmatched	NULL	279f8c35-237d-4bc2-9fc2-5624d541745e	0
+26020	280	Trysting Fields	Trysting Fields	song	NULL	NULL	seed	1	NULL	NULL	992621d3-c236-4a85-b75f-88c547e232e0	0
+32799	93	100,000 People	100,000 People	song	NULL	NULL	manual	1	NULL	NULL	89aef528-9932-4de8-932b-cb63dd741247	0
+32800	93	A Drive in the Country	A Drive in the Country	song	NULL	NULL	manual	1	NULL	NULL	4729642b-b067-4d29-bd36-919add51aadf	0
+32801	93	오페라 <Appomattox>	Appomattox	song	stage	opera	manual	1	NULL	NULL	31f645df-7224-415a-be49-90fada4d1ba2	0
+32802	93	Betrayal	Betrayal	song	NULL	NULL	manual	1	NULL	NULL	dd217905-36b4-466e-b92f-66f86edd8d77	0
+32803	93	영화음악 <Candyman>	Candyman	album	screen	soundtrack	manual	1	NULL	NULL	78f18add-6f7e-4771-a9ff-22968d49f0b3	0
+32804	93	두 팀파니 연주자와 관현악을 위한 협주 환상곡	Concerto Fantasy for Two Timpanists and Orchestra	album	concerto	other_concerto	manual	1	NULL	NULL	4a615f22-745f-4f4e-8eda-5a51db8db91a	0
+32805	93	Confession	Confession	song	NULL	NULL	manual	1	NULL	NULL	969e30b0-957a-4b9e-b29b-cb46755bd4b3	0
+32806	93	Discovery	Discovery	song	NULL	NULL	manual	1	NULL	NULL	765f69c1-f732-4a3b-8b5d-9f695b57b9cb	0
+32807	93	Gone	Gone	song	NULL	NULL	manual	1	NULL	NULL	fc11bec5-d155-40d1-8111-2a2c51a083a8	0
+32808	93	Helen's Theme	Helen's Theme	song	NULL	NULL	manual	1	NULL	NULL	ed54afac-f22c-4f59-8548-ce4ce494196e	0
+32809	93	가곡 <Help Me>	Help Me	song	vocal	song	manual	1	NULL	NULL	00b36d8f-77ea-44b2-9931-f9e21d6c9d05	0
+32810	93	Invitation	Invitation	song	NULL	NULL	manual	1	NULL	NULL	2fb5b08b-5c68-4209-9447-9e2245b5530c	0
+32811	93	영화음악 <Koyaanisqatsi>	Koyaanisqatsi	album	screen	soundtrack	manual	1	NULL	NULL	c4a6780c-6c0c-450f-b398-24bab7e2e09c	0
+32812	93	영화음악 <Naqoyqatsi>	Naqoyqatsi	album	screen	soundtrack	manual	1	NULL	NULL	a4ce50a1-e219-4b2b-b7d6-266a101265d4	0
+32813	93	Opening	Opening	song	NULL	NULL	manual	1	NULL	NULL	07693745-47e6-3356-ae3f-7ef79ce891ee	0
+32814	93	서곡	Overture	song	orchestral	overture	manual	1	NULL	NULL	96b18c5e-4795-366a-b968-32c7dceff922	0
+32815	93	피아노 협주곡 2번	Piano Concerto no. 2	album	concerto	piano_concerto	manual	1	NULL	NULL	31c18546-cb5c-424b-af28-4f4d78a8912c	0
+32816	93	영화음악 <Powaqqatsi>	Powaqqatsi	album	screen	soundtrack	manual	1	NULL	NULL	897d626e-b351-4e6b-a903-4fa4fe066ad8	0
+32817	93	Renfield	Renfield	song	NULL	NULL	manual	1	NULL	NULL	b5153eba-00b0-4066-a80e-8b120cb88616	0
+32818	93	바이올린과 피아노를 위한 소나타	Sonata for Violin and Piano	album	chamber	duo_sonata	manual	1	NULL	NULL	be303f26-8712-41ab-8292-dac1c9e66d70	0
+32819	93	연가곡집 <Songs from Liquid Days>	Songs from Liquid Days	album	vocal	song	manual	1	NULL	NULL	f84a8f8b-9f0c-46fb-892a-319b6eaeaed5	0
+32820	93	현악 4중주 5번	String Quartet no. 5	album	chamber	string_quartet	manual	1	NULL	NULL	54860ac7-42ee-4c3a-9639-9227effb8af6	0
+32821	93	Suspicion	Suspicion	song	NULL	NULL	manual	1	NULL	NULL	30bfdc95-59f4-4e73-a7e9-c093050c7687	0
+32822	93	교향곡 11번	Symphony no. 11	album	symphony	symphony	manual	1	NULL	NULL	5192d563-d99f-481b-97a5-94adf72f0c9e	0
+32823	93	교향곡 8번	Symphony no. 8	album	symphony	symphony	manual	1	NULL	NULL	35f705b6-c39a-47e1-8915-03d10ffa5011	0
+32824	93	교향곡 9번	Symphony no. 9	album	symphony	symphony	manual	1	NULL	NULL	cf7e2c14-6ca0-4241-9a3e-b0727d6a67a3	0
+32825	93	The Argument	The Argument	song	NULL	NULL	manual	1	NULL	NULL	b86420fc-e449-4f0e-a6ca-eadfa31cf3a3	0
+32826	93	The Bedroom	The Bedroom	song	NULL	NULL	manual	1	NULL	NULL	04d28ecd-8734-3ffc-8439-2583f4eb39c9	0
+32827	93	The Chase	The Chase	song	NULL	NULL	manual	1	NULL	NULL	61727825-2a5c-4c5b-8bcd-2ff473ff4dd1	0
+32828	93	영화음악 <The Family>	The Family	song	screen	soundtrack	manual	1	NULL	NULL	9ff6c7de-913b-4b21-97b1-eaed5b677dcb	0
+32829	93	영화음악 <The Hours>	The Hours	album	NULL	NULL	manual	1	duplicate	NULL	NULL	0
+32830	93	영화음악 <The Illusionist>	The Illusionist	album	screen	soundtrack	manual	1	NULL	NULL	14938ce5-6061-4c2e-a45c-a3e9a36c7f8f	0
+32831	93	The Kiss	The Kiss	song	NULL	NULL	manual	1	NULL	NULL	2aa9f0e9-c38e-480d-bf9f-049b6970f1d1	0
+32832	93	The Light	The Light	song	NULL	NULL	manual	1	NULL	NULL	46aac998-494e-484d-ad1a-82a33916a180	0
+32833	93	영화음악 <The Thin Blue Line>	The Thin Blue Line	album	screen	soundtrack	manual	1	NULL	NULL	89383861-70bd-4ad8-9d70-b1441ad7747f	0
+32834	93	Vertigo	Vertigo	song	NULL	NULL	manual	1	NULL	NULL	438cc333-b1ae-44b1-9966-3e959ea60b00	0
+32841	280	A Ramble in St. James's Park	A Ramble in St. James's Park	song	NULL	NULL	manual	1	NULL	NULL	51061366-caa9-46db-96c1-741c2b09d801	0
+32842	280	A Satire Against Mankind	A Satire Against Mankind	song	NULL	NULL	manual	1	NULL	NULL	54f6d9c9-87fa-4702-99f0-046f6c393d50	0
+32843	280	A Satire Against Reason	A Satire Against Reason	song	NULL	NULL	manual	1	NULL	NULL	1d97d1d4-fde2-4710-addc-a0dc1f7a6eac	0
+32844	280	Abel Carries Ephraim	Abel Carries Ephraim	song	NULL	NULL	manual	1	NULL	NULL	1e1c5295-8394-4323-9eb4-7d35bf5b68d5	0
+32845	280	Against Constancy	Against Constancy	song	NULL	NULL	manual	1	NULL	NULL	0ae2e380-ec8b-40b6-a400-ef11b4501a48	0
+32846	280	Chase	Chase	song	NULL	NULL	manual	1	NULL	NULL	84647e88-2e82-4e62-b6db-36553beee324	0
+32847	280	Child Bearer	Child Bearer	song	NULL	NULL	manual	1	NULL	NULL	3b15cae0-738c-40f3-930e-4f3d7cd1ab17	0
+32848	280	Drowning by Number 2	Drowning by Number 2	song	NULL	NULL	manual	1	NULL	NULL	1f4226a5-3995-4abb-9d35-8ca55a77d488	0
+32849	280	영화음악 <Enemy Zero>	Enemy Zero	album	screen	soundtrack	manual	1	NULL	NULL	f0bc4466-ed35-4e34-8df1-a813be5f75ee	0
+32850	280	History of the Insipid	History of the Insipid	song	NULL	NULL	manual	1	NULL	NULL	a6c00913-c30f-495e-ba32-1ea4f64b2f58	0
+32851	280	Into the Woods	Into the Woods	song	NULL	NULL	manual	1	NULL	NULL	e4d2a335-eb19-4829-b778-d5df0a9802dd	0
+32852	280	Knights at School	Knights at School	song	NULL	NULL	manual	1	NULL	NULL	a982f95f-3805-423e-863b-1f42df7cdc92	0
+32853	280	Magic Forest	Magic Forest	song	NULL	NULL	manual	1	NULL	NULL	9169fc1e-d556-4916-b00e-844f5a37692b	0
+32854	280	Main Theme	Main Theme	song	NULL	NULL	manual	1	NULL	NULL	a09563d5-39f0-40fe-b010-15a60d9be7ba	0
+32855	280	Meeting the Moose	Meeting the Moose	song	NULL	NULL	manual	1	NULL	NULL	eec62a4b-2ed5-48f9-b659-518b22e2e598	0
+32856	280	Memorial	Memorial	song	NULL	NULL	manual	1	NULL	NULL	4a7c1cec-6210-48f9-b0fd-2ea9b4b90edd	0
+32857	280	My Lord All-Pride	My Lord All-Pride	song	NULL	NULL	manual	1	NULL	NULL	0f067484-2e4f-416c-a78c-2a3f573a04d2	0
+32858	280	Queen of the Night	Queen of the Night	song	NULL	NULL	manual	1	NULL	NULL	3c8c62d5-9054-4881-941f-c79d194328c5	0
+32859	280	토니를 위한 노래	Songs for Tony	album	vocal	song	manual	1	NULL	NULL	a238b251-4a1a-48d1-a586-02cb2ffbbeba	0
+32860	280	현악 4중주 1번	String Quartet no. 1	album	chamber	string_quartet	manual	1	NULL	NULL	7702f48c-ec36-4834-9ebc-3293ede62ee6	0
+32861	280	현악 4중주 2번	String Quartet no. 2	album	chamber	string_quartet	manual	1	NULL	NULL	f136e3c5-9102-42a1-b4b0-e6ea79ea71a8	0
+32862	280	현악 4중주 3번	String Quartet no. 3	song	chamber	string_quartet	manual	1	NULL	NULL	04d42c4a-4e08-4838-8b2b-cfed92271d66	0
+32863	280	현악 4중주 4번	String Quartet no. 4	album	chamber	string_quartet	manual	1	NULL	NULL	f4d5d57c-3ac7-46fd-a627-73b627f0159e	0
+32864	280	교향곡 2번	Symphony No. 2	song	symphony	symphony	manual	1	NULL	NULL	92a86113-34f6-4af2-8dfb-d17d14609e23	0
+32865	280	The Disposition of the Linen	The Disposition of the Linen	song	NULL	NULL	manual	1	NULL	NULL	7080f2ab-41a3-471b-9e6d-d2631a8a6f09	0
+32866	280	The Mistress	The Mistress	song	NULL	NULL	manual	1	NULL	NULL	1692949a-b2a7-47fc-bf42-b077664f7294	0
+32867	280	The Other Side	The Other Side	song	NULL	NULL	manual	1	NULL	NULL	2029f87a-cb62-3685-becb-7a8ffc7d0f8a	0
+32868	280	Upon Nothing	Upon Nothing	song	NULL	NULL	manual	1	NULL	NULL	5c746bac-4eb6-42fb-a5aa-8a5e6815f90b	0
+32869	280	Utopia	Utopia	song	NULL	NULL	manual	1	NULL	NULL	be35f937-b75e-49a5-8735-37ab23239eac	0
+32870	280	Wheelbarrow Walk	Wheelbarrow Walk	song	NULL	NULL	manual	1	NULL	NULL	be5e84a4-7166-444d-b3c2-c96c9764e979	0
+32916	293	첼로 협주곡	Cello Concerto	album	concerto	cello_concerto	manual	1	NULL	NULL	9339e649-8c2e-49b2-82cd-d1cb9902775d	0
+32917	293	Hide and Seek	Hide and Seek	song	NULL	NULL	manual	1	NULL	NULL	3334b148-96e2-48c6-a3d8-3dee0f2e1882	0
+32918	293	Motion	Motion	song	NULL	NULL	manual	1	NULL	NULL	3b926475-a5cf-49f0-a59e-c5c4e08f7580	0
+32919	293	The Street	The Street	album	NULL	NULL	manual	1	NULL	NULL	d6373eff-4e9c-4090-8b04-578c5459f1fa	0
+32920	293	The Wedding	The Wedding	song	NULL	NULL	manual	1	NULL	NULL	c1361ff8-12ec-4527-b815-08ba2d3074c3	0
+32921	293	Verdict	Verdict	song	NULL	NULL	manual	1	NULL	NULL	cd93e509-566d-3d2f-9dc4-b5becdb2c20f	0
+33232	290	Agnus Dei	Agnus Dei	song	vocal	sacred	manual	1	NULL	NULL	eb3d9091-27e5-4da5-8f2c-1ed52decc9bf	0
+33233	290	Bogurodzica	Bogurodzica	song	NULL	NULL	manual	1	NULL	NULL	be9fb699-4434-4887-ab7f-a2b57b50ede4	0
+33234	290	Die Nacht	Die Nacht	song	NULL	NULL	manual	1	NULL	NULL	3f7710c3-d499-4365-b055-8c3d30f46601	0
+33235	290	End Credits	End Credits	song	NULL	NULL	manual	1	NULL	NULL	8ab1ef36-0521-4372-b103-d93b23822d68	0
+33236	290	End Titles	End Titles	song	NULL	NULL	manual	1	NULL	NULL	f6f3830c-11a5-43da-b29b-42c51eb21a11	0
+33237	290	Epilogue	Epilogue	song	NULL	NULL	manual	1	NULL	NULL	323090d0-9777-460b-b8cb-8c59a58c1622	0
+33238	290	Father Kolbe's Preaching	Father Kolbe's Preaching	song	NULL	NULL	manual	1	NULL	NULL	cf4b8bad-2c19-4f7f-8d73-39e4b38d707b	0
+33239	290	Générique	Générique	song	NULL	NULL	manual	1	NULL	NULL	44fd9491-205b-467b-9865-214f1882487c	0
+33240	290	마니피카트	Magnificat	album	vocal	sacred	manual	1	NULL	NULL	9c508553-692f-4fd4-b2ac-ace2ab24ec8e	0
+33241	290	Opening Titles	Opening Titles	song	NULL	NULL	manual	1	NULL	NULL	9dd2d3fd-f945-48f3-9e18-2262a668fcc9	0
+33242	290	피아노 협주곡	Piano Concerto	album	concerto	piano_concerto	manual	1	NULL	NULL	7c61db4c-1f77-4017-a894-9c2035c9d4f8	0
+33243	290	Ring of Fire	Ring of Fire	song	NULL	NULL	manual	1	NULL	NULL	8e7f1791-adc2-484d-b241-6be86fea5986	0
+33244	290	The End	The End	song	NULL	NULL	manual	1	NULL	NULL	00ceb92a-e942-47fc-a201-b78d77b36daa	0
+33245	290	The Fall	The Fall	song	NULL	NULL	manual	1	NULL	NULL	fc2de52f-74f2-4a78-b050-a57115fc15dc	0
+33246	290	The Letter	The Letter	song	NULL	NULL	manual	1	NULL	NULL	0e882dde-1e99-4093-9072-28156e194768	0
+33247	290	영화음악 <The Portrait of a Lady>	The Portrait of a Lady	album	screen	soundtrack	manual	1	NULL	NULL	23d2f844-b603-4673-b3c7-bf19224c0b31	0
+33248	290	Theme	Theme	song	NULL	NULL	manual	1	NULL	NULL	112f8f8a-ecc0-4fdd-8cdc-6f601c96c368	0
+33249	290	V Symfonia "Adwentowa": I. Larghetto meditativo	V Symfonia "Adwentowa": I. Larghetto meditativo	song	NULL	NULL	manual	1	NULL	NULL	92ea9f27-8b68-4ef9-8fad-b24f477880fa	0
+33862	93	발레를 위한 12개의 소품	12 Pieces for a Ballet	album	stage	ballet	manual	1	NULL	NULL	NULL	0
+33863	93	A Brief History of Time	A Brief History of Time	album	NULL	NULL	manual	1	NULL	NULL	NULL	0
+33885	280	트롬본과 관현악을 위한 협주곡	Concerto for Trombone and Orchestra	album	concerto	concertante	manual	1	NULL	NULL	NULL	0
+33886	280	색소폰, 첼로, 관현악을 위한 이중 협주곡	Double Concerto for Saxophone, Cello and Orchestra	album	concerto	other_concerto	manual	1	NULL	NULL	NULL	0
+33887	280	L’Orgie parisienne	L’Orgie parisienne	album	NULL	NULL	manual	1	NULL	NULL	NULL	0
+33888	280	McQueen	McQueen	album	NULL	NULL	manual	1	NULL	NULL	NULL	0
+33889	280	Man and Boy: Dada	Man and Boy: Dada	album	NULL	NULL	manual	1	NULL	NULL	NULL	0
+33890	280	War Work	War Work	album	NULL	NULL	manual	1	NULL	NULL	NULL	0
+33892	290	Dracula Toolbox	Dracula Toolbox	album	NULL	NULL	manual	1	NULL	NULL	NULL	0
+33893	293	Drones & Piano	Drones & Piano	album	piano	piano_other	manual	1	NULL	NULL	NULL	0
+33894	293	Drones & Viola	Drones & Viola	album	NULL	NULL	manual	1	NULL	NULL	NULL	0
+33895	293	Drones & Violin	Drones & Violin	album	NULL	NULL	manual	1	NULL	NULL	NULL	0
+33896	293	Two Boys	Two Boys	album	NULL	NULL	manual	1	NULL	NULL	NULL	0
