@@ -5232,7 +5232,7 @@ WHERE part.id = 54360 AND part.piece_id = 32803 AND part.linked_piece_id IS NULL
 
 INSERT INTO piece_parts
     (piece_id, parent_part_id, linked_piece_id, part_key, sequence_number, movement_number, name_ko, name_en, editorial_status, origin, editor_locked)
-SELECT p.id, NULL, (SELECT linked.id FROM pieces linked WHERE linked.id = 9895 AND linked.composer_id = 93), 'musicbrainz:9a0127a7-15da-419c-9bae-2ca7af78330b', 2, NULL, 'Candyman Suite: Face to Razor', 'Candyman Suite: Face to Razor', 'EDITOR_REVIEWED', 'manual', 1
+SELECT p.id, NULL, (SELECT linked.id FROM pieces linked WHERE linked.id = 9895 AND linked.composer_id = 93), 'musicbrainz:9a0127a7-15da-419c-9bae-2ca7af78330b', 6, NULL, 'Candyman Suite: Face to Razor', 'Candyman Suite: Face to Razor', 'EDITOR_REVIEWED', 'manual', 1
 FROM pieces p
 WHERE p.id = 32803 AND p.composer_id = 93
 AND NOT EXISTS (

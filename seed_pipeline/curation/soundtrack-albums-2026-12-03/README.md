@@ -61,6 +61,9 @@
 - '기타' 감소 = 이은 큐 + 낱곡 + 따로 채운 맨 위 작품(글래스 3·나이먼 2(McQueen·Prospero's Books)·킬라르 1)이에요.
 - F6 '음반 못 찾음' 252곡 중 19곡을 더 찾았어요: 킬라르 「König der letzten Tage」 14곡(유형 Album 인 영화 음반)·「피아니스트」·「트루먼 쇼」 각 1곡, 나이먼 「Practical Magic」 2곡·「Prospero's Books」 1곡. 나머지는 녹음이 MB 작품에 이어지지 않았거나 영화 음반이 아닌 음반에만 실려 그대로 두었어요(연주회 작품으로 단정하지 않음). 앙상블 이름(Michael Nyman Band 등)으로 낸 음반은 대부분 작곡가 이름도 같이 달려 있어 새로 나온 사운드트랙 음반이 없었어요.
 - 묶지 않은 '사운드트랙 음반 곡' 후보: 무대 음악 음반 36곡(위 `skip`), 연주회 곡 3곡, 이름이 두 영화에 걸친 곡 2곡(글래스 「The Chase」: Illusionist·Undertow, 나이먼 「Car Crash」), 옛 곡 모음에만 실린 곡 2곡(「Trysting Fields / Sheep 'n' Tides」·「Passage De L'Égalité」: Man on Wire), part 를 가진 「Anima Mundi」(그릇으로 갈래만).
+- **제목 근거뿐인 연결 24곡**(나이먼 21·글래스 3): 곡 자신의 MB 작품에 녹음이 없고, 음반 트랙과 이름만 같아요(`groups.json` 의 `seed_rgs` 가 `title`). MB 에 같은 이름 작품이 둘 있는 경우(「History of the Insipid」 a6c00913·da8c0e34)가 대부분이고, 글래스 셋은 MB 설명이 「from Cassandra's Dream」·「from Dracula Solo Piano」·「from Neverwas Soundtrack」이에요. 두 작품을 합치지는 않았어요(안 곡으로 잇기만).
+- '음반 못 찾음' 수집은 작품마다 녹음 6개까지만 봤어요. 녹음이 7개 넘는 6곡(글래스 5·킬라르 1)은 뒤 녹음을 안 봤어요.
+- 새 음반에 이름만 넣은 트랙 중 이미 다른 갈래로 목록 맨 위에 있는 곡 15곡은 음반 안과 목록에 두 번 보여요(예: 나이먼 「가곡 <Fish Beach>」, 킬라르 「Oboe Solo」·「Theme for Oboe and Orchestra」, 글래스 「Deel's Song」). '기타'가 아니라서 잇지 않았어요.
 - 따로 본 것(고치지 않음): 나이먼 「영화 <사랑한다면 이들처럼> 사운드트랙: Michael Nyman 1~6」은 이미 사운드트랙 갈래인 낱곡 6줄이라 범위 밖이에요.
 
 ## 다시 만들기

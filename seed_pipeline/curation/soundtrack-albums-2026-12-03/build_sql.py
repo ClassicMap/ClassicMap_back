@@ -87,6 +87,7 @@ def main() -> None:
     blocks: list[str] = []
     stats: dict[str, Any] = defaultdict(lambda: defaultdict(int))
     report: list[list[str]] = []
+    container_seq: dict[str, int] = {}
     for key, g in plan["groups"].items():
         d = decisions[key]
         cid = g["cid"]
@@ -149,7 +150,10 @@ def main() -> None:
                     if head and k.startswith(head) and len(k) > len(head):
                         k = k[len(head) :]
                     by_name.setdefault(k, p)
-            next_seq = max((int(p["sequence_number"]) for p in have), default=0)
+            # 한 그릇에 묶음 여럿이 들어가면(「캔디맨」) 앞 묶음이 더한 순서 뒤에 잇는다
+            next_seq = container_seq.get(
+                container, max((int(p["sequence_number"]) for p in have), default=0)
+            )
             lines.append(
                 f"UPDATE pieces piece\nSET piece.genre = 'screen', piece.form_key = 'soundtrack'\n"
                 f"WHERE piece.id = {container} AND piece.composer_id = {cid} AND piece.genre IS NULL AND piece.form_key IS NULL;\n"
@@ -187,6 +191,7 @@ def main() -> None:
                         f"    SELECT 1 FROM piece_parts existing WHERE existing.piece_id = p.id AND existing.part_key = {q(t['key'])}\n);\n"
                     )
                     stats[cid]["parts"] += 1
+            container_seq[container] = next_seq
             stats[cid]["existing"] += 1
         ids = [t["piece"] for t in seeds_on]
         lines.append(fill_genre(ids, cid))
