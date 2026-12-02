@@ -1,0 +1,652 @@
+{"id": 351, "genre": null, "formKey": null, "scoring": "악기·연주자 수 자유(주로 피아노)", "confidence": "high", "evidence": "이 작품을 알고 있음: 4′33″은 어떤 악기·편성으로도 연주 가능하다고 악보에 적힘", "keep": "편성 자유"}
+{"id": 466, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "대관현악(101명)", "confidence": "medium", "evidence": "제목 '1O1'은 케이지 넘버 피스 '101'(1988, 보스턴 심포니 위촉)로 봄: 101명 관현악곡", "keep": null}
+{"id": 472, "genre": "chamber", "formKey": "chamber_other", "scoring": "타악 6중주", "confidence": "high", "evidence": "MB 헌정 Slagwerk Den Haag(타악 앙상블). 케이지 넘버 피스 Six(1991)는 타악기 6명. 음반은 다른 곡", "keep": null}
+{"id": 489, "genre": "piano", "formKey": "piano_other", "scoring": "피아노 독주(한 사람이 피아노 여러 대)", "confidence": "high", "evidence": "MB 헌정 Margaret Leng Tan, 음반 'cage one one2 one5'. One²는 피아니스트 1명용 넘버 피스", "keep": null}
+{"id": 497, "genre": null, "formKey": null, "scoring": "피아니스트 1명 이상과 라디오 등 소리", "confidence": "medium", "evidence": "이 작품을 알고 있음: Music Walk(1958)는 연주자 수·소리 재료를 정하지 않은 불확정 악보", "keep": "편성 자유"}
+{"id": 501, "genre": "concerto", "formKey": "concertante", "scoring": "피아노와 관현악", "confidence": "high", "evidence": "이 작품을 알고 있음: Réveil des oiseaux(1953)는 독주 피아노와 관현악을 위한 곡", "keep": null}
+{"id": 509, "genre": "piano", "formKey": "piano_other", "scoring": "피아노 독주", "confidence": "high", "evidence": "MB 헌정·초연 Ellsworth Snyder(피아니스트), 음반 'cage one one2 one5'. One⁵는 피아노 독주", "keep": null}
+{"id": 513, "genre": null, "formKey": null, "scoring": null, "confidence": "low", "evidence": "제목은 Four Dances, MB는 Three Dances(두 대 프리페어드 피아노)이고 악장도 두 곡이 섞여 있음", "keep": "모름(두 작품 섞임)"}
+{"id": 573, "genre": "piano", "formKey": "piano_other", "scoring": "프리페어드 피아노 독주", "confidence": "medium", "evidence": "이 작품을 알고 있음: The Unavailable Memory Of(1944)는 프리페어드 피아노 곡", "keep": null}
+{"id": 580, "genre": "piano", "formKey": "piano_other", "scoring": "피아노 독주", "confidence": "high", "evidence": "이 작품을 알고 있음: La Fauvette des jardins(1970)는 피아노 독주곡", "keep": null}
+{"id": 589, "genre": "chamber", "formKey": "string_ensemble", "scoring": "현악 5중주", "confidence": "high", "evidence": "MB 설명 'for string quintet'", "keep": null}
+{"id": 599, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "이 작품을 알고 있음: 하차투리안 어린이 앨범 1권 Op. 62는 피아노 소품집. 악장 이름도 소품들", "keep": null}
+{"id": 608, "genre": "chamber", "formKey": "solo", "scoring": "타악기(스네어 드럼 등) 독주", "confidence": "medium", "evidence": "MB 헌정 Stuart Saunders Smith(타악 연주자). 이 곡은 스네어 드럼·한면 북·베이스기타 독주 판본들", "keep": null}
+{"id": 635, "genre": "concerto", "formKey": "concertante", "scoring": "독주 피아노와 관악·타악 앙상블", "confidence": "medium", "evidence": "이 작품을 알고 있음: Couleurs de la cité céleste(1963)는 피아노 독주와 관악·금속 타악 앙상블", "keep": null}
+{"id": 636, "genre": "piano", "formKey": "piano_other", "scoring": "프리페어드 피아노 독주", "confidence": "medium", "evidence": "이 작품을 알고 있음: Valerie Bettis 춤을 위한 1943년 프리페어드 피아노 곡. MB 헌정 일치", "keep": null}
+{"id": 639, "genre": "piano", "formKey": "piano_other", "scoring": "피아노 독주", "confidence": "high", "evidence": "이 작품을 알고 있음: Cantéyodjayâ(1949)는 피아노 독주곡. 음반도 피아노 곡과 함께 실림", "keep": null}
+{"id": 647, "genre": null, "formKey": null, "scoring": "낭독자, 독창, 합창, 피아노, 관현악", "confidence": "high", "evidence": "이 작품을 알고 있음: Lélio는 낭독과 음악 번호가 번갈아 나오는 mélologue. 악장에 Narration 있음", "keep": "멜로드라마"}
+{"id": 650, "genre": "vocal", "formKey": "song", "scoring": "무반주 독창", "confidence": "medium", "evidence": "이 작품을 알고 있음: Sonnekus²(1985)는 창세기·이디시 노래 가사의 무반주 독창곡", "keep": null}
+{"id": 651, "genre": "concerto", "formKey": "concertante", "scoring": "바이올린과 관현악", "confidence": "high", "evidence": "이 작품을 알고 있음: 베를리오즈 Rêverie et caprice Op. 8은 바이올린과 관현악을 위한 로망스", "keep": null}
+{"id": 682, "genre": "piano", "formKey": "organ", "scoring": "오르간", "confidence": "high", "evidence": "이 작품을 알고 있음: Le Banquet céleste(1928)는 메시앙의 오르간 곡", "keep": null}
+{"id": 686, "genre": "piano", "formKey": "organ", "scoring": "오르간", "confidence": "high", "evidence": "이 작품을 알고 있음: Les Corps glorieux(1939)는 오르간 모음곡. 악장 7곡 일치", "keep": null}
+{"id": 687, "genre": "piano", "formKey": "organ", "scoring": "오르간", "confidence": "high", "evidence": "이 작품을 알고 있음: Diptyque(1930)는 오르간 곡. 음반도 오르간 곡 모음", "keep": null}
+{"id": 688, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "목관·금관·금속 타악기 관현악", "confidence": "high", "evidence": "이 작품을 알고 있음: Et exspecto(1964)는 목관·금관·금속 타악 오케스트라 곡", "keep": null}
+{"id": 692, "genre": "piano", "formKey": "organ", "scoring": "오르간", "confidence": "high", "evidence": "제목 'Livre d’orgue', 음반 이름에 orgue", "keep": null}
+{"id": 693, "genre": "piano", "formKey": "organ", "scoring": "오르간", "confidence": "high", "evidence": "이 작품을 알고 있음: Méditations sur le Mystère de la Sainte Trinité(1969)는 오르간 곡 9곡", "keep": null}
+{"id": 694, "genre": "chamber", "formKey": "chamber_other", "scoring": "플루트와 피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: Le Merle noir(1952)는 플루트와 피아노를 위한 곡", "keep": null}
+{"id": 697, "genre": "piano", "formKey": "organ", "scoring": "오르간", "confidence": "high", "evidence": "이 작품을 알고 있음: La Nativité du Seigneur(1935)는 오르간 명상곡 9곡", "keep": null}
+{"id": 698, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "관현악", "confidence": "high", "evidence": "이 작품을 알고 있음: Les Offrandes oubliées(1930)는 관현악 '교향적 명상'. 음반도 관현악곡 모음", "keep": null}
+{"id": 706, "genre": "piano", "formKey": "four_hands", "scoring": "피아노 두 대", "confidence": "high", "evidence": "MB 초연 Yvonne Loriod·Messiaen 두 사람. Visions de l’Amen은 두 대 피아노 곡", "keep": null}
+{"id": 707, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "독주 피아노·호른·타악기와 관현악", "confidence": "high", "evidence": "MB 초연 Loriod(피아노), Sharon Moe(호른), Musica Æterna Orchestra. 12악장 관현악곡", "keep": null}
+{"id": 710, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "관현악", "confidence": "high", "evidence": "이 작품을 알고 있음: Le tombeau resplendissant(1931)는 관현악곡. 음반도 관현악곡 모음", "keep": null}
+{"id": 711, "genre": "piano", "formKey": "organ", "scoring": "오르간", "confidence": "high", "evidence": "이 작품을 알고 있음: Livre du Saint Sacrement(1984)는 메시앙 마지막 오르간 대작 18곡", "keep": null}
+{"id": 712, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "MB 헌정 Yvonne Loriod. Petites esquisses d'oiseaux(1985)는 피아노 소품 6곡", "keep": null}
+{"id": 714, "genre": "concerto", "formKey": "concertante", "scoring": "피아노와 관악·타악 관현악", "confidence": "high", "evidence": "이 작품을 알고 있음: La Ville d’en haut(1987)는 독주 피아노와 관악·타악 관현악", "keep": null}
+{"id": 716, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "대관현악", "confidence": "high", "evidence": "MB 위촉 New York Philharmonic. Éclairs sur l’Au-delà는 대관현악 11악장", "keep": null}
+{"id": 717, "genre": "vocal", "formKey": "choral", "scoring": "합창과 관현악", "confidence": "medium", "evidence": "이 작품을 알고 있음: Chant des déportés(1945)는 대합창과 관현악을 위한 세속곡", "keep": null}
+{"id": 718, "genre": "piano", "formKey": "organ", "scoring": "오르간", "confidence": "high", "evidence": "이 작품을 알고 있음: Monodie(1963)는 오르간 단선율 곡. 음반도 오르간 곡 모음", "keep": null}
+{"id": 719, "genre": "chamber", "formKey": "chamber_other", "scoring": "클라리넷과 피아노", "confidence": "medium", "evidence": "이 작품을 알고 있음: Chant dans le style de Mozart(1986)는 클라리넷과 피아노 소품", "keep": null}
+{"id": 720, "genre": "piano", "formKey": "organ", "scoring": "오르간", "confidence": "high", "evidence": "이 작품을 알고 있음: Offrande au Saint-Sacrement는 메시앙 초기 오르간 곡. 음반도 오르간", "keep": null}
+{"id": 723, "genre": "chamber", "formKey": "chamber_other", "scoring": "옹드 마르트노 6대", "confidence": "medium", "evidence": "이 작품을 알고 있음: Fête des belles eaux(1937)는 옹드 마르트노 6중주(실연 전자악기, 테이프 아님)", "keep": null}
+{"id": 726, "genre": "vocal", "formKey": "oratorio_passion", "scoring": "혼성 합창, 독주 악기 7, 대관현악", "confidence": "high", "evidence": "MB 가사 언어 라틴어, 악장에 Gospel Narrative. 이 작품은 합창·관현악 오라토리오", "keep": null}
+{"id": 758, "genre": "stage", "formKey": "stage_excerpt", "scoring": "오페라 발췌(피아노·관현악)", "confidence": "high", "evidence": "MB 설명 'Porgy and Bess'. Jazzbo Brown은 오페라 1막 첫 장면 음악", "keep": null}
+{"id": 775, "genre": "piano", "formKey": "organ", "scoring": "오르간", "confidence": "high", "evidence": "이 작품을 알고 있음: Apparition de l’Église éternelle(1932)는 오르간 곡", "keep": null}
+{"id": 776, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "대관현악", "confidence": "high", "evidence": "이 작품을 알고 있음: Chronochromie(1960)는 대관현악곡. 악장 Strophe/Antistrophe 일치", "keep": null}
+{"id": 778, "genre": "piano", "formKey": "piano_other", "scoring": "피아노 독주", "confidence": "medium", "evidence": "이 작품을 알고 있음: La Fauvette passerinette(1961)는 사후 발견된 피아노 곡", "keep": null}
+{"id": 820, "genre": "concerto", "formKey": "concertante", "scoring": "피아노와 소관현악(관악·타악)", "confidence": "high", "evidence": "MB 헌정 Yvonne Loriod. Oiseaux exotiques(1956)는 독주 피아노와 소관현악", "keep": null}
+{"id": 836, "genre": "vocal", "formKey": "vocal_other", "scoring": "독창, 합창, 관현악", "confidence": "medium", "evidence": "MB 가사 프랑스어, 악장에 chant·chœur·romance. 괴테 파우스트 장면 성악곡(Op. 1)", "keep": null}
+{"id": 855, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "관현악(108명)", "confidence": "medium", "evidence": "이 작품을 알고 있음: 케이지 넘버 피스 108(1991)은 108명 관현악곡", "keep": null}
+{"id": 870, "genre": "concerto", "formKey": "concertante", "scoring": "플루트와 현악·타악·하프", "confidence": "high", "evidence": "이 작품을 알고 있음: Halil(1981)은 독주 플루트와 현악 오케스트라·타악의 녹턴", "keep": null}
+{"id": 878, "genre": null, "formKey": null, "scoring": null, "confidence": "low", "evidence": "입력에 편성 단서 없음. 이 작품 편성을 확실히 모름", "keep": "모름"}
+{"id": 882, "genre": "piano", "formKey": "piano_other", "scoring": "프리페어드 피아노 독주", "confidence": "medium", "evidence": "이 작품을 알고 있음: 34′46.776″(1954)은 '피아니스트를 위한' 시간 길이 제목 곡", "keep": null}
+{"id": 896, "genre": "chamber", "formKey": "solo", "scoring": "바이올린 독주", "confidence": "low", "evidence": "기억으로 One¹⁰(1992)은 바이올린 독주 넘버 피스. 입력엔 단서 없음", "keep": null}
+{"id": 897, "genre": null, "formKey": null, "scoring": "연주자 1~17명, 악기 조합 자유", "confidence": "high", "evidence": "MB 설명 'full title from 1 to 17 depends on parts used'. 편성이 연주마다 바뀜", "keep": "편성 자유"}
+{"id": 901, "genre": "vocal", "formKey": "vocal_other", "scoring": "무반주 두 목소리", "confidence": "medium", "evidence": "이 작품을 알고 있음: Litany for the Whale(1980)은 두 목소리의 주고받는 무반주 곡", "keep": null}
+{"id": 912, "genre": null, "formKey": null, "scoring": "연주자 수·악기 자유(독창 4명 선택)", "confidence": "medium", "evidence": "이 작품을 알고 있음: Apartment House 1776은 연주자 수·악기를 정하지 않은 곡", "keep": "편성 자유"}
+{"id": 914, "genre": "vocal", "formKey": "choral", "scoring": "합창 셋과 관현악", "confidence": "high", "evidence": "MB 설명 'for three choirs and orchestra', 위고 시", "keep": null}
+{"id": 923, "genre": "piano", "formKey": "piano_other", "scoring": "피아노 독주", "confidence": "medium", "evidence": "이 작품을 알고 있음: ASLSP(1985)는 피아노곡, 오르간판은 따로 Organ²/ASLSP", "keep": null}
+{"id": 925, "genre": null, "formKey": null, "scoring": null, "confidence": "low", "evidence": "연극 부수음악의 주제라는 것만 앎, 원래 편성 불확실", "keep": "모름"}
+{"id": 944, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "음반 'piano works', 번스타인 Anniversaries는 피아노 소품집", "keep": null}
+{"id": 952, "genre": "vocal", "formKey": "choral", "scoring": "합창", "confidence": "medium", "evidence": "이 작품을 알고 있음: 연극 The Lark 위한 합창곡 묶음 중 Gloria", "keep": null}
+{"id": 963, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "low", "evidence": "거슈윈 미출판 피아노 소품으로 기억하나 불확실", "keep": null}
+{"id": 964, "genre": "chamber", "formKey": "chamber_other", "scoring": "보잉 피아노와 13 악기", "confidence": "medium", "evidence": "이 작품을 알고 있음: 넘버 피스 Fourteen은 보잉 피아노+13인 앙상블", "keep": null}
+{"id": 976, "genre": "screen", "formKey": "soundtrack", "scoring": "프리페어드 피아노(영화 음악)", "confidence": "medium", "evidence": "이 작품을 알고 있음: 허버트 매터 영화 'Works of Calder'(1950) 음악", "keep": null}
+{"id": 979, "genre": null, "formKey": null, "scoring": null, "confidence": "low", "evidence": "하차투리안의 이 제목 작품을 분명히 모름", "keep": "모름"}
+{"id": 993, "genre": "chamber", "formKey": "chamber_other", "scoring": "피아노, 레인스틱, 바이올린(또는 발진기)", "confidence": "low", "evidence": "넘버 피스 Four³ 4인 혼합 편성으로 기억, 일부 선택 편성", "keep": null}
+{"id": 996, "genre": "orchestral", "formKey": "incidental", "scoring": null, "confidence": "low", "evidence": "콕토 연극 'The Eagle has two Heads' 부수음악의 팡파르로 추정", "keep": null}
+{"id": 1004, "genre": "piano", "formKey": "organ", "scoring": "오르간", "confidence": "medium", "evidence": "Voluntary는 오르간 곡 명칭, 브리튼 1940년 오르간곡으로 기억", "keep": null}
+{"id": 1027, "genre": null, "formKey": null, "scoring": null, "confidence": "high", "evidence": "이 작품을 알고 있음: 86개 파트 중 아무 수·조합으로 연주", "keep": "편성 자유"}
+{"id": 1041, "genre": null, "formKey": null, "scoring": null, "confidence": "medium", "evidence": "이 작품을 알고 있음: Four⁶은 소리 내는 수단 아무것이나 쓰는 4인", "keep": "편성 자유"}
+{"id": 1042, "genre": "chamber", "formKey": "string_quartet", "scoring": "현악 4중주", "confidence": "high", "evidence": "이 작품을 알고 있음: 케이지 Four(1989)는 현악 4중주", "keep": null}
+{"id": 1057, "genre": "vocal", "formKey": "sacred", "scoring": "칸토르(테너), 합창, 오르간", "confidence": "high", "evidence": "이 작품을 알고 있음: 1945년 유대교 저녁 기도문 합창곡", "keep": null}
+{"id": 1059, "genre": "chamber", "formKey": "wind_chamber", "scoring": "트럼펫 셋", "confidence": "high", "evidence": "이 작품을 알고 있음: 트럼펫 3대 팡파르", "keep": null}
+{"id": 1064, "genre": "chamber", "formKey": "chamber_other", "scoring": "프리페어드 피아노와 타악기 3중주", "confidence": "high", "evidence": "악장 이름 'Solo for Prepared Piano', 'Trio for 9 tom-toms…'", "keep": null}
+{"id": 1068, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "관현악", "confidence": "medium", "evidence": "넘버 피스 Eighty(1992)는 관현악곡으로 기억", "keep": null}
+{"id": 1073, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "이 작품을 알고 있음: 번스타인 Seven Anniversaries는 피아노 소품집", "keep": null}
+{"id": 1075, "genre": "screen", "formKey": "soundtrack", "scoring": "프리페어드 피아노(영화 음악)", "confidence": "medium", "evidence": "영화 'Works of Calder' 음악의 한 곡", "keep": null}
+{"id": 1078, "genre": "orchestral", "formKey": "incidental", "scoring": null, "confidence": "medium", "evidence": "제목 'Music to … Play': 연극 부수음악, 편성 미기재", "keep": null}
+{"id": 1086, "genre": "orchestral", "formKey": "incidental", "scoring": null, "confidence": "medium", "evidence": "제목 'Music to … Play': 연극 부수음악, 편성 미기재", "keep": null}
+{"id": 1097, "genre": "chamber", "formKey": "wind_chamber", "scoring": "색소폰 앙상블", "confidence": "low", "evidence": "넘버 피스 Four⁵ 색소폰 곡으로 기억하나 인원 불확실", "keep": null}
+{"id": 1098, "genre": "chamber", "formKey": "chamber_other", "scoring": "바이올린과 피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: 브로사 위한 바이올린·피아노 연주회용 연습곡(1937)", "keep": null}
+{"id": 1127, "genre": "vocal", "formKey": "song", "scoring": "목소리와 피아노", "confidence": "medium", "evidence": "악장 Evening·Morning·Night, 음반 'other songs'; 던컨 가면극 노래", "keep": null}
+{"id": 1139, "genre": "stage", "formKey": "operetta", "scoring": "뮤지컬", "confidence": "medium", "evidence": "workType·MB 유형 'Play', 거슈윈 미완 뮤지컬; 음반은 피아노 연주", "keep": null}
+{"id": 1143, "genre": "vocal", "formKey": "song", "scoring": "목소리와 피아노", "confidence": "high", "evidence": "MB 작사 오든; 이 작품을 알고 있음: 카바레 송 중 한 곡", "keep": null}
+{"id": 1144, "genre": "vocal", "formKey": "choral", "scoring": "무반주 합창", "confidence": "high", "evidence": "이 작품을 알고 있음: 무반주 합창 변주곡, 음반 Ceremony of Carols와 함께", "keep": null}
+{"id": 1146, "genre": null, "formKey": null, "scoring": null, "confidence": "low", "evidence": "케이지 Quest(1935) 편성을 분명히 모름", "keep": "모름"}
+{"id": 1183, "genre": "piano", "formKey": "organ", "scoring": "오르간", "confidence": "high", "evidence": "이 작품을 알고 있음: L'Ascension 오르간판에만 있는 악장", "keep": null}
+{"id": 1187, "genre": "piano", "formKey": "piano_other", "scoring": "피아노 독주", "confidence": "low", "evidence": "케이지 초기 피아노 소품으로 기억하나 불확실", "keep": null}
+{"id": 1194, "genre": "chamber", "formKey": "wind_chamber", "scoring": "금관", "confidence": "low", "evidence": "팡파르라 금관으로 추정, 편성 정보 없음", "keep": null}
+{"id": 1206, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "이 작품을 알고 있음: 거슈윈 피아노 소품", "keep": null}
+{"id": 1207, "genre": null, "formKey": null, "scoring": null, "confidence": "medium", "evidence": "Hymnkus는 여러 악기 중 고르는 가변 편성 실내 작품", "keep": "편성 자유"}
+{"id": 1217, "genre": "piano", "formKey": "piano_other", "scoring": "피아노 독주", "confidence": "high", "evidence": "이 작품을 알고 있음: 튜더 위한 피아노곡(1951)", "keep": null}
+{"id": 1219, "genre": null, "formKey": null, "scoring": null, "confidence": "low", "evidence": "케이지 Dad 편성을 모름", "keep": "모름"}
+{"id": 1222, "genre": "piano", "formKey": "piano_other", "scoring": "피아노 독주", "confidence": "medium", "evidence": "케이지 Waiting(1952)은 피아노곡으로 기억", "keep": null}
+{"id": 1236, "genre": "orchestral", "formKey": "incidental", "scoring": null, "confidence": "medium", "evidence": "제목 'Music to … Play': 연극 부수음악, 편성 미기재", "keep": null}
+{"id": 1238, "genre": "chamber", "formKey": "chamber_other", "scoring": "비올라와 피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: 브리튼 Reflection(1930) 비올라·피아노", "keep": null}
+{"id": 1242, "genre": "orchestral", "formKey": "incidental", "scoring": null, "confidence": "medium", "evidence": "제목 'Music to … Play': 연극 부수음악, 편성 미기재", "keep": null}
+{"id": 1249, "genre": "vocal", "formKey": "folk", "scoring": "목소리와 기타", "confidence": "high", "evidence": "이 작품을 알고 있음: 브리튼 민요 편곡집(잉글랜드, 기타 반주)", "keep": null}
+{"id": 1250, "genre": "orchestral", "formKey": "incidental", "scoring": null, "confidence": "medium", "evidence": "제목 'Music to … Play': 연극 부수음악, 편성 미기재", "keep": null}
+{"id": 1257, "genre": null, "formKey": null, "scoring": null, "confidence": "medium", "evidence": "토이 피아노 아무 수, 불확정 악보", "keep": "편성 자유"}
+{"id": 1269, "genre": null, "formKey": null, "scoring": null, "confidence": "high", "evidence": "MB 유형 'Play': 라디오 낭독극", "keep": "낭독극"}
+{"id": 1272, "genre": null, "formKey": null, "scoring": null, "confidence": "high", "evidence": "이 작품을 알고 있음: 테이프 12개 쓰는 작품", "keep": "전자 음악"}
+{"id": 1284, "genre": "piano", "formKey": "piano_other", "scoring": "프리페어드 피아노", "confidence": "medium", "evidence": "케이지 1940년 무용용 프리페어드 피아노곡으로 기억", "keep": null}
+{"id": 1293, "genre": null, "formKey": null, "scoring": null, "confidence": "low", "evidence": "BBC 라디오 시리즈 음악, 편성 모름", "keep": "모름"}
+{"id": 1311, "genre": "orchestral", "formKey": "incidental", "scoring": null, "confidence": "medium", "evidence": "제목 'Music to … Tragedy Macbeth': 연극 부수음악, 편성 미기재", "keep": null}
+{"id": 1319, "genre": null, "formKey": null, "scoring": null, "confidence": "medium", "evidence": "Improvisation III은 카세트 녹음기 쓰는 작품", "keep": "전자 음악"}
+{"id": 1329, "genre": null, "formKey": null, "scoring": null, "confidence": "medium", "evidence": "소로 텍스트로 만든 컴퓨터 처리 음성 작품", "keep": "전자 음악"}
+{"id": 1335, "genre": "concerto", "formKey": "concertante", "scoring": "피아노 둘과 관현악", "confidence": "high", "evidence": "이 작품을 알고 있음: Scottish Ballad Op. 26 두 피아노와 관현악", "keep": null}
+{"id": 1347, "genre": null, "formKey": null, "scoring": null, "confidence": "high", "evidence": "이 작품을 알고 있음: 라디오 1~8대", "keep": "편성 자유"}
+{"id": 1349, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "관현악", "confidence": "medium", "evidence": "넘버 피스 103은 103인 관현악곡으로 기억", "keep": null}
+{"id": 1363, "genre": "piano", "formKey": "piano_other", "scoring": "피아노 독주", "confidence": "medium", "evidence": "커닝햄·튜더 헌정, 1952년 피아노 소품으로 기억", "keep": null}
+{"id": 1364, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "이 작품을 알고 있음: 시카고 곳곳의 소리를 녹음·연주 장소 목록으로 정한 불확정 작품", "keep": "편성 자유"}
+{"id": 1366, "genre": "chamber", "formKey": "solo", "scoring": "바이올린 독주", "confidence": "high", "evidence": "MB 헌정 Paul Zukofsky(바이올리니스트). 이 작품을 알고 있음: One⁶ 은 무반주 바이올린 곡", "keep": null}
+{"id": 1369, "genre": "concerto", "formKey": "concertante", "scoring": "피아노, 현악 4중주, 현악 합주", "confidence": "medium", "evidence": "이 작품을 알고 있음: Young Apollo op. 16 은 피아노 독주와 현악 4중주·현악 합주의 팡파르. MB 태그 orchestral", "keep": null}
+{"id": 1372, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "MB 제목 'Irish Reel' 뿐, 편성 근거 없음", "keep": "모름"}
+{"id": 1377, "genre": "chamber", "formKey": "chamber_other", "scoring": "13인 혼합 앙상블", "confidence": "medium", "evidence": "MB 헌정 Ensemble 13. 넘버 피스 'Thirteen'은 13명 연주자용", "keep": null}
+{"id": 1379, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "이 작품을 알고 있음: 0′00″(4′33″ No. 2)는 한 사람이 행위를 하는 퍼포먼스", "keep": "퍼포먼스"}
+{"id": 1416, "genre": "piano", "formKey": "organ", "scoring": "오르간 독주", "confidence": "high", "evidence": "이 작품을 알고 있음: 메시앙 '봉헌 축일을 위한 베르세'(1960)는 오르간 곡", "keep": null}
+{"id": 1419, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "MB 제목 'Light Lunch' 뿐, 편성 근거 없음", "keep": "모름"}
+{"id": 1427, "genre": "piano", "formKey": "piano_other", "scoring": "프리페어드 피아노", "confidence": "high", "evidence": "음반 'cage works for prepared piano'. 이 작품을 알고 있음: 프리페어드 피아노 곡", "keep": null}
+{"id": 1433, "genre": "vocal", "formKey": "folk", "scoring": "합창과 피아노(추정)", "confidence": "low", "evidence": "히브리 민요 'Simchu Na' 편곡으로 기억, 편성은 확실치 않음", "keep": null}
+{"id": 1434, "genre": "orchestral", "formKey": "incidental", "scoring": "관현악(연극 음악)", "confidence": "high", "evidence": "제목 'Music to ... Play' — 연극 부수음악 op. 36", "keep": null}
+{"id": 1482, "genre": "concerto", "formKey": "concertante", "scoring": "피아노 독주와 소관현악", "confidence": "high", "evidence": "이 작품을 알고 있음: 일곱 개의 하이카이는 피아노와 소관현악 곡. 악장 III 'Cadenza'", "keep": null}
+{"id": 1491, "genre": "piano", "formKey": "organ", "scoring": "오르간 독주", "confidence": "medium", "evidence": "제목 'Voluntary'(오르간 곡 형식). 브리튼의 탈리스 주제 오르간 볼런터리로 알고 있음", "keep": null}
+{"id": 1513, "genre": "vocal", "formKey": "sacred", "scoring": "무반주 혼성 합창", "confidence": "medium", "evidence": "라틴어 시편 구절 제목. 연극 'This Way to the Tomb' 용 무반주 합창곡으로 알고 있음", "keep": null}
+{"id": 1539, "genre": "piano", "formKey": "piano_other", "scoring": "프리페어드 피아노", "confidence": "medium", "evidence": "이 작품을 알고 있음: 1945년 무용용 프리페어드 피아노 곡", "keep": null}
+{"id": 1546, "genre": "chamber", "formKey": "chamber_other", "scoring": "플루트, 트럼펫, 타악기 4, 바이올린, 피아노", "confidence": "medium", "evidence": "이 작품을 알고 있음: 커닝햄 무용용 9인 혼합 앙상블 곡", "keep": null}
+{"id": 1550, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "두 악장 이름만 있고 편성 근거 없음", "keep": "모름"}
+{"id": 1561, "genre": null, "formKey": null, "scoring": "카리용", "confidence": "unknown", "evidence": "제목 'Music for Carillon'. 그래픽 악보 곡이고 카리용은 갈래 표에 없음", "keep": "카리용 독주(그래픽 악보), 갈래 판단 보류"}
+{"id": 1581, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "관현악(68명)", "confidence": "medium", "evidence": "이 작품을 알고 있음: 넘버 피스 Sixty-Eight 은 68명 관현악 곡", "keep": null}
+{"id": 1586, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "이 작품을 알고 있음: 축음기 카트리지로 작은 소리를 증폭하는 라이브 전자 음악. 음반 'early electronic tape music'", "keep": "전자 음악"}
+{"id": 1589, "genre": "chamber", "formKey": "chamber_other", "scoring": "피아노와 타악기", "confidence": "medium", "evidence": "음반 'music for piano percussion'. 1940년 무용용 피아노·타악 곡으로 알고 있음", "keep": null}
+{"id": 1594, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "현악 합주(2번은 비올라 독주)", "confidence": "medium", "evidence": "음반에 프랭크 브리지 변주곡·심플 심포니와 함께, MB 태그 orchestral. 현악 합주 곡으로 알고 있음", "keep": null}
+{"id": 1622, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "바이올린 26대(추정)", "confidence": "low", "evidence": "넘버 피스 'Twenty-Six'는 26명 곡, 바이올린 합주로 기억하나 확실치 않음", "keep": null}
+{"id": 1629, "genre": "orchestral", "formKey": "incidental", "scoring": "관현악(연극 음악)", "confidence": "high", "evidence": "제목 'Music to ... Play' — 연극 부수음악 op. 73", "keep": null}
+{"id": 1647, "genre": "stage", "formKey": "stage_other", "scoring": "소년 합창과 피아노(무대용 보드빌)", "confidence": "high", "evidence": "이 작품을 알고 있음: 소년들과 피아노를 위한 보드빌, 무대 상연 작품. MB 작사 Colin Graham", "keep": null}
+{"id": 1650, "genre": "orchestral", "formKey": "incidental", "scoring": "관현악(연극 음악)", "confidence": "high", "evidence": "제목 'Music to ... Tragedy Macbeth' — 연극 부수음악 op. 33", "keep": null}
+{"id": 1661, "genre": "chamber", "formKey": "chamber_other", "scoring": "심벌즈(두 연주자)", "confidence": "low", "evidence": "제목 'Duet for Cymbal'만 근거, 작품 자체는 잘 모름", "keep": null}
+{"id": 1670, "genre": "orchestral", "formKey": "incidental", "scoring": "관현악(연극 음악)", "confidence": "high", "evidence": "제목 'Music to ... Play' — 연극 부수음악 op. 22", "keep": null}
+{"id": 1678, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "실내 관현악", "confidence": "medium", "evidence": "MB 태그 orchestral. 이 작품을 알고 있음: 소관현악(극장 관현악) 곡", "keep": null}
+{"id": 1703, "genre": null, "formKey": null, "scoring": "타악기 독주(식물 재료 증폭)", "confidence": "unknown", "evidence": "이 작품을 알고 있음: 증폭한 선인장 등 식물 재료로 하는 즉흥적 불확정 타악 곡", "keep": "편성 자유"}
+{"id": 1706, "genre": "piano", "formKey": "piano_other", "scoring": "프리페어드 피아노", "confidence": "high", "evidence": "MB 헌정 Merce Cunningham. 이 작품을 알고 있음: 1944년 무용용 프리페어드 피아노 곡", "keep": null}
+{"id": 1707, "genre": "chamber", "formKey": "chamber_other", "scoring": "바이올린과 쇼(笙)", "confidence": "high", "evidence": "악장 이름에 (sho)·(violin) 명시", "keep": null}
+{"id": 1712, "genre": "orchestral", "formKey": "orch_suite", "scoring": "관현악", "confidence": "medium", "evidence": "음반에 1600 Pennsylvania Avenue 모음곡·Slava 와 함께. CBS 50주년용 관현악 모음곡으로 알고 있음", "keep": null}
+{"id": 1747, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "음반 'bernstein complete solo piano works', 인물 소묘 4곡", "keep": null}
+{"id": 1754, "genre": "chamber", "formKey": "chamber_other", "scoring": "바이올린과 피아노", "confidence": "high", "evidence": "MB 헌정 Ami Flammer(바이올린)·Martine Joste(피아노). Two⁶ 은 바이올린·피아노 곡", "keep": null}
+{"id": 1763, "genre": "piano", "formKey": "piano_other", "scoring": "피아니스트 1~20명", "confidence": "medium", "evidence": "이 작품을 알고 있음: 피아니스트 1~20명을 위한 불확정 악보, 악기는 피아노로 정해짐", "keep": null}
+{"id": 1782, "genre": "chamber", "formKey": "solo", "scoring": "무반주 첼로", "confidence": "high", "evidence": "이 작품을 알고 있음: 자허 70세 기념 로스트로포비치 위촉 첼로 독주곡", "keep": null}
+{"id": 1824, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "MB 제목 빠르기말 뿐, 편성 근거 없음", "keep": "모름"}
+{"id": 1825, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "실내 관현악", "confidence": "high", "evidence": "MB 태그 orchestral. 이 작품을 알고 있음: 현악과 소관현악의 대비 곡", "keep": null}
+{"id": 1827, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "medium", "evidence": "이 작품을 알고 있음: 메시앙 1917년 초기 피아노 소품", "keep": null}
+{"id": 1840, "genre": "chamber", "formKey": "chamber_other", "scoring": "타악 6중주(오실레이터·턴테이블 등 전기 장치 포함)", "confidence": "medium", "evidence": "음반 'imaginary landscapes'. 이 작품을 알고 있음: 타악기와 전기 장치를 쓰는 6인 앙상블", "keep": null}
+{"id": 1841, "genre": "chamber", "formKey": "wind_chamber", "scoring": "리코더 3중주", "confidence": "medium", "evidence": "MB 헌정 Trio Dolce(리코더 3중주단). Three 는 리코더 세 명 곡으로 알고 있음", "keep": null}
+{"id": 1865, "genre": "chamber", "formKey": "chamber_other", "scoring": "트롬본과 현악 4중주", "confidence": "high", "evidence": "MB 헌정 James Fulkerson(트롬본)·Mondriaan Quartet. Five³ 은 트롬본·현악 4중주 곡", "keep": null}
+{"id": 1866, "genre": "vocal", "formKey": "choral", "scoring": "무반주 목소리들", "confidence": "medium", "evidence": "음반 'cage the choral works'. 이 작품을 알고 있음: 여러 목소리의 응답 곡(Antiphonies)", "keep": null}
+{"id": 1877, "genre": "chamber", "formKey": "chamber_other", "scoring": "색소폰 2와 타악기 3(추정)", "confidence": "low", "evidence": "넘버 피스 Five⁴ 는 5인 곡. 색소폰·타악 편성으로 기억하나 확실치 않음", "keep": null}
+{"id": 1886, "genre": "chamber", "formKey": "solo", "scoring": "현악기 독주", "confidence": "medium", "evidence": "음반 '26 1 1499 for a string player'. 현악기 하나를 위한 곡", "keep": null}
+{"id": 1889, "genre": "chamber", "formKey": "chamber_other", "scoring": "트롬본과 피아노", "confidence": "high", "evidence": "MB 헌정 Roland Dahinden(트롬본)·Hildegard Kleeb(피아노). Two⁵ 는 트롬본·피아노 곡", "keep": null}
+{"id": 1892, "genre": "orchestral", "formKey": "incidental", "scoring": "관현악(연극 음악)", "confidence": "high", "evidence": "제목 'Music to ... Play' — 연극 부수음악 op. 68", "keep": null}
+{"id": 1902, "genre": "orchestral", "formKey": "incidental", "scoring": "관현악(연극 음악)", "confidence": "high", "evidence": "제목 'Music to ... Play' — 연극 부수음악 op. 51", "keep": null}
+{"id": 1910, "genre": "chamber", "formKey": "solo", "scoring": "타악기 독주", "confidence": "high", "evidence": "MB 설명 'for solo drummer', 헌정 Fritz Hauser", "keep": null}
+{"id": 1913, "genre": "stage", "formKey": "opera", "scoring": "독창·합창·실내 앙상블(교회 우화)", "confidence": "high", "evidence": "MB 대본 William Plomer. 이 작품을 알고 있음: 교회 우화 3부작 둘째 곡(무대 작품)", "keep": null}
+{"id": 1916, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "MB 제목 'Prologue' 뿐, 편성 근거 없음", "keep": "모름"}
+{"id": 1933, "genre": "vocal", "formKey": "choral", "scoring": "남성 합창과 피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: 1943년 포로수용소 합창단용 남성 합창·피아노 발라드", "keep": null}
+{"id": 1936, "genre": "chamber", "formKey": "chamber_other", "scoring": "잉글리시 호른, 클라리넷 2, 베이스 클라리넷, 팀파니(추정)", "confidence": "low", "evidence": "넘버 피스 Five² 는 5인 곡. 목관·팀파니 편성으로 기억하나 확실치 않음", "keep": null}
+{"id": 1937, "genre": "chamber", "formKey": "chamber_other", "scoring": "옹드 마르트노 6중주", "confidence": "high", "evidence": "음반 'fête des belles eaux'. 이 작품을 알고 있음: 옹드 마르트노 앙상블 곡", "keep": null}
+{"id": 1945, "genre": "vocal", "formKey": "sacred", "scoring": "합창", "confidence": "medium", "evidence": "제목 'Choruses from The Lark: Benedictus'. 아는 사실: 『종달새』 부수음악용 라틴어 합창곡", "keep": null}
+{"id": 1951, "genre": "orchestral", "formKey": "incidental", "scoring": "관현악", "confidence": "high", "evidence": "제목 'Music to Lermontov's Drama Masquerade' = 연극 부수음악. 하차투리안 가면무도회", "keep": null}
+{"id": 1961, "genre": "piano", "formKey": "piano_other", "scoring": "피아노", "confidence": "medium", "evidence": "아는 사실: 케이지 'Crete'(1945)는 무용용 피아노 소품", "keep": null}
+{"id": 1966, "genre": "vocal", "formKey": "choral", "scoring": "합창", "confidence": "medium", "evidence": "제목 'The Lark (French Choruses)'. 『종달새』 부수음악의 프랑스어 합창곡", "keep": null}
+{"id": 1971, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "관현악", "confidence": "high", "evidence": "이 작품을 알고 있음: 메시앙 'Un sourire'(1989) 모차르트 기념 관현악곡", "keep": null}
+{"id": 1978, "genre": "piano", "formKey": "piano_other", "scoring": "피아노", "confidence": "medium", "evidence": "아는 사실: 케이지 'TV Köln'(1958)은 피아노 독주 소품", "keep": null}
+{"id": 1983, "genre": "orchestral", "formKey": "incidental", "scoring": "관현악", "confidence": "high", "evidence": "제목 'Music to Kirshon's Play The Big Day' = 연극 부수음악", "keep": null}
+{"id": 1985, "genre": "chamber", "formKey": "chamber_other", "scoring": "타악 앙상블(증폭 코일 포함)", "confidence": "medium", "evidence": "아는 사실: Imaginary Landscape No. 2(1942)는 타악 5중주용, 음반 'imaginary landscapes'", "keep": null}
+{"id": 1992, "genre": null, "formKey": null, "scoring": "가변속 턴테이블 2대·약음 피아노·심벌", "confidence": "high", "evidence": "아는 사실: Imaginary Landscape No. 1(1939)은 주파수 녹음 음반을 턴테이블로 트는 곡", "keep": "전자 음악"}
+{"id": 1998, "genre": "vocal", "formKey": "cantata", "scoring": "낭독자·독창·합창·오르간·팀파니·현악", "confidence": "high", "evidence": "이 작품을 알고 있음: 브리튼 『The Company of Heaven』(1937) 라디오 칸타타, 음반 'sacred choral music'", "keep": null}
+{"id": 2004, "genre": "piano", "formKey": "piano_other", "scoring": "프리페어드 피아노", "confidence": "medium", "evidence": "아는 사실: 케이지 'Primitive'(1942)는 프리페어드 피아노곡", "keep": null}
+{"id": 2010, "genre": "piano", "formKey": "four_hands", "scoring": "피아노 두 대", "confidence": "high", "evidence": "아는 사실: 케이지 Two²(1989)는 피아노 두 대용 넘버 피스", "keep": null}
+{"id": 2019, "genre": null, "formKey": null, "scoring": null, "confidence": "low", "evidence": "다카하시 아키 헌정. 피아노곡인지 테이프 콜라주인지 확실히 모름", "keep": "모름"}
+{"id": 2022, "genre": "chamber", "formKey": "wind_chamber", "scoring": "관악 8중주", "confidence": "medium", "evidence": "아는 사실: 케이지 Eight(1991)는 관악기 여덟 명용 넘버 피스, 음반 'fifty eight'와 함께 실림", "keep": null}
+{"id": 2034, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "관악 합주(28명)", "confidence": "medium", "evidence": "아는 사실: Twenty-Eight(1991)은 Twenty-Six·Twenty-Nine과 함께 쓰는 관악 합주곡", "keep": null}
+{"id": 2043, "genre": "piano", "formKey": "piano_other", "scoring": "프리페어드 피아노", "confidence": "medium", "evidence": "아는 사실: 'In the Name of the Holocaust'(1942)는 프리페어드 피아노곡", "keep": null}
+{"id": 2047, "genre": null, "formKey": null, "scoring": "8트랙 테이프", "confidence": "high", "evidence": "아는 사실: Williams Mix(1952)는 테이프 음악", "keep": "전자 음악"}
+{"id": 2048, "genre": "chamber", "formKey": "chamber_other", "scoring": "타악기 3명", "confidence": "medium", "evidence": "아는 사실: Three²(1991)는 타악 주자 셋을 위한 넘버 피스", "keep": null}
+{"id": 2049, "genre": null, "formKey": null, "scoring": "테이프·불확정 편성", "confidence": "high", "evidence": "아는 사실: Fontana Mix(1958)는 투명 도형 악보로 테이프판 등을 만드는 곡", "keep": "전자 음악"}
+{"id": 2054, "genre": "chamber", "formKey": "chamber_other", "scoring": "타악 앙상블", "confidence": "medium", "evidence": "MB 헌정 Les Percussions de Strasbourg. 타악 앙상블용 곡으로 알려짐", "keep": null}
+{"id": 2062, "genre": "chamber", "formKey": "string_quartet", "scoring": "현악 4중주", "confidence": "high", "evidence": "MB 설명 'for string quartet', 음반 'britten string quartets'", "keep": null}
+{"id": 2064, "genre": "stage", "formKey": "operetta", "scoring": "뮤지컬", "confidence": "high", "evidence": "이 작품을 알고 있음: 거슈윈 뮤지컬 『Tip-Toes』(1925), 악장에 노래·서곡", "keep": null}
+{"id": 2070, "genre": "vocal", "formKey": "song", "scoring": "독창과 피아노", "confidence": "medium", "evidence": "MB 가사 영어. 거슈윈 애국 노래(1919)로 알려짐", "keep": null}
+{"id": 2075, "genre": null, "formKey": null, "scoring": null, "confidence": "high", "evidence": "아는 사실: Sculptures Musicales(1989)는 소리 조각을 지시하는 텍스트 악보", "keep": "편성 자유"}
+{"id": 2079, "genre": "piano", "formKey": "piano_other", "scoring": "피아노", "confidence": "medium", "evidence": "MB 헌정 무용가 Jean Erdman. 'Ophelia'(1946)는 무용용 피아노곡", "keep": null}
+{"id": 2121, "genre": "orchestral", "formKey": "incidental", "scoring": "관현악", "confidence": "high", "evidence": "제목 'Music to Lope de Vega's Comedy' = 연극 부수음악", "keep": null}
+{"id": 2138, "genre": "chamber", "formKey": "chamber_other", "scoring": "악기 5명", "confidence": "low", "evidence": "넘버 피스 Five⁵, 가사 없음. 다섯 연주자용이나 악기 구성은 확실치 않음", "keep": null}
+{"id": 2146, "genre": "chamber", "formKey": "chamber_other", "scoring": "타악·말소리 4중주(생활 물건)", "confidence": "medium", "evidence": "악장 'For Household Objects'. 이 작품을 알고 있음: 타악·낭송 4중주(1940)", "keep": null}
+{"id": 2147, "genre": "piano", "formKey": "piano_other", "scoring": "프리페어드 피아노", "confidence": "medium", "evidence": "MB 헌정 무용가 Valerie Bettis. 프리페어드 피아노 무용곡(1942)", "keep": null}
+{"id": 2150, "genre": "vocal", "formKey": "song", "scoring": "독창과 기타(또는 피아노)", "confidence": "high", "evidence": "이 작품을 알고 있음: 베를리오즈 초기 로망스 'Fleuve du Tage' H. 5", "keep": null}
+{"id": 2165, "genre": null, "formKey": null, "scoring": "독주(오보에·플루트·목소리·트롬본 등)+타악/관현악", "confidence": "low", "evidence": "Ryoanji는 여러 독주 악기 판본이 따로 있어 원판 하나로 정하기 어려움", "keep": "편성 여러 판본"}
+{"id": 2174, "genre": "vocal", "formKey": "song", "scoring": "독창·합창과 피아노/관현악", "confidence": "medium", "evidence": "악장 Zaïde·Les champs·Chant des chemins de fer, MB 가사 프랑스어", "keep": null}
+{"id": 2178, "genre": null, "formKey": null, "scoring": null, "confidence": "low", "evidence": "제목 'Adagio'만 있고 메시앙의 어느 곡인지 모름", "keep": "모름"}
+{"id": 2179, "genre": "piano", "formKey": "waltz", "scoring": "피아노", "confidence": "medium", "evidence": "제목 'Two Waltzes in C'. 거슈윈 피아노판으로 알려진 곡(원래 쇼 삽입곡)", "keep": null}
+{"id": 2206, "genre": "concerto", "formKey": "concertante", "scoring": "비올라와 현악 합주", "confidence": "high", "evidence": "이 작품을 알고 있음: Lacrymae Op. 48a는 비올라와 현악 합주판", "keep": null}
+{"id": 2214, "genre": null, "formKey": null, "scoring": "테이프(음반 42장)", "confidence": "high", "evidence": "아는 사실: Imaginary Landscape No. 5(1952)는 음반을 녹음한 테이프 음악", "keep": "전자 음악"}
+{"id": 2223, "genre": "chamber", "formKey": "chamber_other", "scoring": "플루트·클라리넷·타악·피아노·현악 3명", "confidence": "medium", "evidence": "MB 헌정 실내악단 3곳, 음반 'seven quartets'. Seven(1988)은 7명 혼합 편성", "keep": null}
+{"id": 2227, "genre": "concerto", "formKey": "concertante", "scoring": "피아노 독주와 관악·타악", "confidence": "high", "evidence": "이 작품을 알고 있음: 메시앙 'Un vitrail et des oiseaux'(1986) 피아노와 관악·타악", "keep": null}
+{"id": 2235, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "금관과 타악", "confidence": "high", "evidence": "이 작품을 알고 있음: 브리튼 Russian Funeral(1936) 금관·타악 합주", "keep": null}
+{"id": 2238, "genre": "chamber", "formKey": "chamber_other", "scoring": "호른과 피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: Elegy for Mippy I은 호른과 피아노 소품", "keep": null}
+{"id": 2248, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "medium", "evidence": "아는 사실: 번스타인 'Moby Diptych'(1981)는 피아노 소품 두 곡", "keep": null}
+{"id": 2249, "genre": "piano", "formKey": "waltz", "scoring": "피아노", "confidence": "medium", "evidence": "제목 'Two Waltzes in C', 가사 없음. 거슈윈 피아노판으로 알려진 곡", "keep": null}
+{"id": 2278, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "관악 합주(58명)", "confidence": "high", "evidence": "MB 헌정 Pannonisches Blasorchester(취주악단). Fifty-Eight은 관악 합주곡", "keep": null}
+{"id": 2282, "genre": "screen", "formKey": "soundtrack", "scoring": "금관 편곡(원곡 영화 음악)", "confidence": "low", "evidence": "MB 'for brass'는 편곡판으로 보임. 원래는 영화 『워터프론트』 음악", "keep": null}
+{"id": 2284, "genre": "chamber", "formKey": "wind_chamber", "scoring": "트럼펫 3대", "confidence": "high", "evidence": "이 작품을 알고 있음: Fanfare for St Edmundsbury(1959)는 트럼펫 셋", "keep": null}
+{"id": 2289, "genre": null, "formKey": null, "scoring": null, "confidence": "low", "evidence": "악장 제목은 하이쿠 구절이나 가사 없음 표시. 편성을 모름", "keep": "모름"}
+{"id": 2309, "genre": "piano", "formKey": "piano_other", "scoring": "프리페어드 피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: 'Daughters of the Lonesome Isle'(1945) 프리페어드 피아노곡", "keep": null}
+{"id": 2315, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "high", "evidence": "음반 'cage piano works', 악장 일곱 헌정 소품. Seven Haiku(1952) 피아노곡", "keep": null}
+{"id": 2317, "genre": null, "formKey": null, "scoring": "카리용", "confidence": "low", "evidence": "제목 'Music for Carillon'. 카리용이 표의 어느 갈래인지 애매", "keep": "카리용 독주, 갈래 애매"}
+{"id": 2319, "genre": null, "formKey": null, "scoring": "아무 목소리·악기 다섯", "confidence": "high", "evidence": "아는 사실: Five(1988)는 목소리나 악기 다섯을 정하지 않은 곡", "keep": "편성 자유"}
+{"id": 2320, "genre": "screen", "formKey": "soundtrack", "scoring": "프리페어드 피아노·테이프", "confidence": "medium", "evidence": "제목 'Music for Works of Calder'. 허버트 매터 영화에 쓴 음악", "keep": null}
+{"id": 2326, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: 메시앙 초기 피아노 소품(1925)", "keep": null}
+{"id": 2331, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "현악·타악 2명·피아노", "confidence": "medium", "evidence": "아는 사실: Twenty-Nine(1991)은 현악 합주·타악·피아노용", "keep": null}
+{"id": 2344, "genre": "stage", "formKey": "opera", "scoring": "가수 6명·피아노 2대·축음기", "confidence": "high", "evidence": "이 작품을 알고 있음: 케이지 『Europera 3』(1990) 오페라 연작", "keep": null}
+{"id": 2379, "genre": "piano", "formKey": "organ", "scoring": "오르간", "confidence": "high", "evidence": "MB 헌정 오르가니스트 Gerd Zacher. 'Some of The Harmony of Maine'(1978) 오르간곡", "keep": null}
+{"id": 2382, "genre": "stage", "formKey": "operetta", "scoring": "브로드웨이 레뷔(가수·밴드)", "confidence": "high", "evidence": "이 작품을 알고 있음: 거슈윈이 곡을 쓴 1924년 브로드웨이 레뷔. MB 작사가 DeSylva", "keep": null}
+{"id": 2396, "genre": "vocal", "formKey": "vocal_other", "scoring": "무반주 독창", "confidence": "medium", "evidence": "이 작품을 알고 있음: Mirakus²(1984)는 뒤샹 텍스트에 의한 무반주 독창곡", "keep": null}
+{"id": 2397, "genre": "piano", "formKey": "four_hands", "scoring": "프리페어드 피아노 두 대", "confidence": "high", "evidence": "음반 'works for 2 keyboards', MB 헌정 Gold·Fizdale(피아노 듀오)", "keep": null}
+{"id": 2401, "genre": "chamber", "formKey": "wind_chamber", "scoring": "목관 5중주(3중주·2중주·5중주 악장)", "confidence": "high", "evidence": "제목 'Music for Wind Instruments', 악장 이름 Trio·Duo·Quintet", "keep": null}
+{"id": 2412, "genre": "piano", "formKey": "piano_other", "scoring": "카리용 독주", "confidence": "low", "evidence": "제목에 카리용 독주. 카리용은 건반으로 치는 종이라 건반 독주로 둠(갈래 경계 애매)", "keep": null}
+{"id": 2420, "genre": "orchestral", "formKey": "incidental", "scoring": "연극 부수음악", "confidence": "high", "evidence": "제목 'Music to A. Kron's Play' — 연극 부수음악", "keep": null}
+{"id": 2434, "genre": "vocal", "formKey": "choral", "scoring": "무반주 혼성 합창", "confidence": "medium", "evidence": "이 작품을 알고 있음: 브리튼의 젊은 시절 무반주 합창 캐럴(I saw three ships 가사)", "keep": null}
+{"id": 2467, "genre": "piano", "formKey": "piano_other", "scoring": "프리페어드 피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: Bacchanale(1940)는 케이지의 첫 프리페어드 피아노 곡", "keep": null}
+{"id": 2492, "genre": "orchestral", "formKey": "incidental", "scoring": "관현악(레르몬토프 연극 부수음악)", "confidence": "medium", "evidence": "이 작품을 알고 있음: 가면무도회는 1941년 연극 부수음악, 음반은 관현악 모음곡", "keep": null}
+{"id": 2493, "genre": "piano", "formKey": "piano_other", "scoring": "프리페어드 피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: 1944년 프리페어드 피아노 곡(3곡), 악장 I~III", "keep": null}
+{"id": 2500, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "입력은 제목뿐, MB 가사 없음. 이 거슈윈 곡의 편성을 모름", "keep": "모름"}
+{"id": 2506, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "이 작품을 알고 있음: Renga는 78명의 악기·목소리를 위한 그래픽 악보, 악기 정하지 않음", "keep": "편성 자유"}
+{"id": 2521, "genre": "chamber", "formKey": "chamber_other", "scoring": "플루트와 피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: Two(1987)는 플루트와 피아노. MB 헌정 Fabbriciani(플루트)", "keep": null}
+{"id": 2524, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "이 작품을 알고 있음: Branches는 인원 정하지 않은 증폭 식물 소리 타악 곡", "keep": "편성 자유"}
+{"id": 2530, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "이 작품을 알고 있음: Water Music(1952)은 피아니스트가 라디오·물·호루라기 등을 쓰는 연극적 곡", "keep": "퍼포먼스"}
+{"id": 2542, "genre": "chamber", "formKey": "chamber_other", "scoring": "타악 4중주", "confidence": "high", "evidence": "이 작품을 알고 있음: Third Construction(1941)은 타악기 주자 4명을 위한 곡", "keep": null}
+{"id": 2545, "genre": "piano", "formKey": "piano_other", "scoring": "피아노 독주", "confidence": "high", "evidence": "음반 'bernstein the complete solo piano works', 악장 3개", "keep": null}
+{"id": 2551, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "입력은 제목 'Epilogue'뿐. 어느 작품인지 알 수 없음", "keep": "모름"}
+{"id": 2552, "genre": "vocal", "formKey": "vocal_other", "scoring": "낭독자, 테너, 호른, 피아노", "confidence": "medium", "evidence": "악장에 Song·Reading 번갈아, MB 작사 Sitwell. 노래가 있는 낭독 섞인 곡", "keep": null}
+{"id": 2560, "genre": "chamber", "formKey": "solo", "scoring": "타악기 독주", "confidence": "high", "evidence": "이 작품을 알고 있음: 27′10.554″(1956)는 타악기 주자 한 명을 위한 곡", "keep": null}
+{"id": 2569, "genre": "chamber", "formKey": "solo", "scoring": "무반주 첼로", "confidence": "high", "evidence": "이 작품을 알고 있음: One⁸(1991)은 첼로 독주. 음반에 구바이둘리나 첼로 전주곡과 함께", "keep": null}
+{"id": 2574, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "1933년 곡을 뒤에 고친 판(MB revised by). 원판 편성을 확실히 모름", "keep": "모름"}
+{"id": 2578, "genre": "orchestral", "formKey": "incidental", "scoring": "연극 부수음악", "confidence": "high", "evidence": "제목 'Music to A. Iakobson's Play' — 연극 부수음악", "keep": null}
+{"id": 2588, "genre": "piano", "formKey": "organ", "scoring": "오르간", "confidence": "medium", "evidence": "이 작품을 알고 있음: 1927년 무렵 쓴 젊은 시절 오르간 소품. MB 가사 없음", "keep": null}
+{"id": 2589, "genre": "stage", "formKey": "opera", "scoring": "오페라", "confidence": "high", "evidence": "이 작품을 알고 있음: Europera 4(1990)는 케이지의 오페라 연작 넷째", "keep": null}
+{"id": 2605, "genre": "piano", "formKey": "piano_other", "scoring": "카리용 독주", "confidence": "low", "evidence": "제목에 카리용 독주. 카리용은 건반으로 치는 종이라 건반 독주로 둠(갈래 경계 애매)", "keep": null}
+{"id": 2606, "genre": "chamber", "formKey": "solo", "scoring": "현악기 독주", "confidence": "high", "evidence": "이 작품을 알고 있음: 59½″(1953)는 네 줄 현악기 한 대를 위한 곡", "keep": null}
+{"id": 2614, "genre": "piano", "formKey": "piano_other", "scoring": "프리페어드 피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: Our Spring Will Come(1943)은 프리페어드 피아노 곡", "keep": null}
+{"id": 2626, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "이 작품을 알고 있음: 'Music for ___' 연작은 아무 악기·목소리 조합으로 연주", "keep": "편성 자유"}
+{"id": 2629, "genre": "vocal", "formKey": "choral", "scoring": "혼성 합창(SATB)", "confidence": "medium", "evidence": "이 작품을 알고 있음: Four²(1990)는 혼성 합창곡", "keep": null}
+{"id": 2635, "genre": "chamber", "formKey": "chamber_other", "scoring": "타악 6중주", "confidence": "high", "evidence": "이 작품을 알고 있음: First Construction (In Metal)은 타악기 주자 6명", "keep": null}
+{"id": 2636, "genre": "chamber", "formKey": "chamber_other", "scoring": "바이올린과 피아노", "confidence": "high", "evidence": "음반 'six melodies for violin and piano'", "keep": null}
+{"id": 2639, "genre": "vocal", "formKey": "vocal_other", "scoring": "무반주 독창(마이크)", "confidence": "medium", "evidence": "이 작품을 알고 있음: 커닝엄 이름 메소스틱을 목소리 하나가 마이크로 부르는 곡", "keep": null}
+{"id": 2647, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "Experiences는 1번(피아노 두 대)·2번(독창) 두 곡이라 어느 쪽인지 알 수 없음", "keep": "모름"}
+{"id": 2658, "genre": "orchestral", "formKey": "incidental", "scoring": "연극 부수음악", "confidence": "high", "evidence": "제목 'Music to A. Perventsev's Play' — 연극 부수음악", "keep": null}
+{"id": 2659, "genre": "vocal", "formKey": "sacred", "scoring": "합창", "confidence": "medium", "evidence": "제목 'Choruses from The Lark: Sanctus' — 연극 부수음악 합창 중 라틴 전례문 곡", "keep": null}
+{"id": 2666, "genre": "vocal", "formKey": "choral", "scoring": "어린이 합창과 피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: 학교 아이들을 위해 쓴 어린이 합창곡집 12곡", "keep": null}
+{"id": 2670, "genre": "vocal", "formKey": "sacred", "scoring": "무반주 합창", "confidence": "medium", "evidence": "음반 'other choral works', 성탄 가사 악장들. 무반주 합창 성탄 모음", "keep": null}
+{"id": 2699, "genre": "piano", "formKey": "piano_other", "scoring": "피아노 독주", "confidence": "medium", "evidence": "이 작품을 알고 있음: Opening Dance(1942)는 피아노 곡. MB 가사 없음", "keep": null}
+{"id": 2721, "genre": "vocal", "formKey": "choral", "scoring": "혼성 합창", "confidence": "medium", "evidence": "제목 'Choruses from The Lark', 악장 Spring·Court·Soldier's Song — 합창곡", "keep": null}
+{"id": 2724, "genre": "chamber", "formKey": "chamber_other", "scoring": "쇼와 소라고둥", "confidence": "high", "evidence": "이 작품을 알고 있음: Two³은 쇼와 물 담은 소라고둥. MB 헌정 미야타 마유미(쇼 연주자)", "keep": null}
+{"id": 2726, "genre": "orchestral", "formKey": "incidental", "scoring": "연극 부수음악", "confidence": "high", "evidence": "제목 'Music to B. Lavrenev's Play' — 연극 부수음악", "keep": null}
+{"id": 2730, "genre": "vocal", "formKey": "vocal_other", "scoring": "무반주 독창(마이크)", "confidence": "medium", "evidence": "이 작품을 알고 있음: 커닝엄 이름 메소스틱을 목소리 하나가 마이크로 부르는 곡", "keep": null}
+{"id": 2735, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "이 작품을 알고 있음: 라디오 12대와 주자 24명. 악기가 라디오라 갈래에 안 맞음", "keep": "전자 음악"}
+{"id": 2753, "genre": "chamber", "formKey": "chamber_other", "scoring": "타악 4중주", "confidence": "high", "evidence": "이 작품을 알고 있음: Second Construction(1940)은 타악기 주자 4명", "keep": null}
+{"id": 2758, "genre": "piano", "formKey": "piano_other", "scoring": "피아노 독주", "confidence": "medium", "evidence": "이 작품을 알고 있음: 1934년 초견 시험용 피아노 소품. MB 가사 없음", "keep": null}
+{"id": 2759, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "이 작품을 알고 있음: 물 담은 소라고둥 주자 3명과 녹음된 불 소리", "keep": "전자 음악"}
+{"id": 2769, "genre": "stage", "formKey": "stage_excerpt", "scoring": "관현악(발레 발췌)", "confidence": "high", "evidence": "제목 'Spartak: Adagio' — 발레 스파르타쿠스의 아다지오 발췌", "keep": null}
+{"id": 2796, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "이 작품을 알고 있음: WBAI(1960)는 기계 조작용 보조 악보, 강연·퍼포먼스용", "keep": "퍼포먼스"}
+{"id": 2801, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "MB 가사 없음만 있음. 이 젊은 시절 소품의 편성을 확실히 모름", "keep": "모름"}
+{"id": 2808, "genre": "chamber", "formKey": "chamber_other", "scoring": "베이스플루트, 베이스클라리넷, 베이스트롬본, 타악 2, 첼로, 콘트라베이스", "confidence": "medium", "evidence": "이 작품을 알고 있음: Seven²(1990)는 7명 혼합 앙상블", "keep": null}
+{"id": 2817, "genre": "piano", "formKey": "piano_other", "scoring": "프리페어드 피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: The Perilous Night(1944)는 프리페어드 피아노 6곡", "keep": null}
+{"id": 2821, "genre": "stage", "formKey": "operetta", "scoring": "뮤지컬", "confidence": "high", "evidence": "이 작품을 알고 있음: La La Lucille(1919)는 거슈윈의 첫 브로드웨이 뮤지컬. MB 작사가", "keep": null}
+{"id": 2822, "genre": "piano", "formKey": "organ", "scoring": "오르간", "confidence": "medium", "evidence": "이 작품을 알고 있음: Souvenir(1983)는 오르간 곡. 음반은 피아노 곡과 함께", "keep": null}
+{"id": 2823, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "뮤지컬 Rosalie 춤곡에서 나온 피아노 곡으로 기억하나 원판 편성 확실치 않음", "keep": "모름"}
+{"id": 2835, "genre": "orchestral", "formKey": "incidental", "scoring": "연극 부수음악", "confidence": "high", "evidence": "제목 'Music to A. Paronian's Play' 연극에 붙인 음악 = 부수음악", "keep": null}
+{"id": 2847, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "관현악", "confidence": "high", "evidence": "이 작품을 알고 있음: 케이지 넘버 피스 Seventy-Four(1992)는 관현악곡, MB 헌정 American Composers Orchestra", "keep": null}
+{"id": 2852, "genre": "piano", "formKey": "variations", "scoring": "피아노 독주", "confidence": "high", "evidence": "이 작품을 알고 있음: Touches(1981)는 반 클라이번 콩쿠르용 피아노 독주곡(코랄, 8변주, 코다)", "keep": null}
+{"id": 2856, "genre": "chamber", "formKey": "chamber_other", "scoring": "타악 4중주", "confidence": "high", "evidence": "MB 헌정 Amadinda Percussion Group. 이 작품을 알고 있음: 타악기 4인용 넘버 피스", "keep": null}
+{"id": 2868, "genre": "stage", "formKey": "opera", "scoring": "교회 우화(실내 오페라): 독창·남성 합창·실내 앙상블", "confidence": "high", "evidence": "악장에 배역(Tempter·Father·Younger Son), MB 대본가 Plomer. 브리튼 세 번째 교회 우화", "keep": null}
+{"id": 2869, "genre": "piano", "formKey": "piano_other", "scoring": "피아노 독주", "confidence": "low", "evidence": "무용가에게 쓴 1957년 소품으로 기억하나 편성 확신 없음, MB zxx", "keep": null}
+{"id": 2879, "genre": "vocal", "formKey": "vocal_other", "scoring": "목소리와 손뼉", "confidence": "medium", "evidence": "제목 'Chant with Claps' 노래+손뼉. MB 가사 언어 없음", "keep": null}
+{"id": 2891, "genre": "orchestral", "formKey": "incidental", "scoring": "연극 부수음악", "confidence": "high", "evidence": "제목 'Music to W. Shakespeare's Tragedy King Lear' 연극 부수음악", "keep": null}
+{"id": 2895, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "관현악", "confidence": "high", "evidence": "이 작품을 알고 있음: 코스텔라네츠 추모 관현악 소품(1980)", "keep": null}
+{"id": 2901, "genre": "piano", "formKey": "piano_other", "scoring": "피아노(또는 프리페어드 피아노)", "confidence": "medium", "evidence": "이 작품을 알고 있음: A Room(1943)은 피아노 또는 프리페어드 피아노 독주곡", "keep": null}
+{"id": 2906, "genre": "piano", "formKey": "organ", "scoring": "하모니움(리드 오르간)", "confidence": "medium", "evidence": "이 작품을 알고 있음: H.98~100 하모니움용 세 곡 중 하나. MB 가사 없음", "keep": null}
+{"id": 2908, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "입력에 제목만 있고 이 작품 편성을 모름", "keep": "모름"}
+{"id": 2921, "genre": "chamber", "formKey": "chamber_other", "scoring": "하프 1~20대", "confidence": "high", "evidence": "이 작품을 알고 있음: Postcard from Heaven(1982)은 하프 1~20대를 위한 곡", "keep": null}
+{"id": 2930, "genre": null, "formKey": null, "scoring": "테이프 루프", "confidence": "unknown", "evidence": "이 작품을 알고 있음: Rozart Mix는 여러 테이프 루프를 돌리는 작품", "keep": "전자 음악"}
+{"id": 2950, "genre": "piano", "formKey": "piano_other", "scoring": "피아니스트(프리페어드 피아노)", "confidence": "medium", "evidence": "이 작품을 알고 있음: 시간 길이 제목 연작 중 피아니스트용 곡(1954)", "keep": null}
+{"id": 2955, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "제목만 있고 편성 근거 없음", "keep": "모름"}
+{"id": 2956, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "현악 합주(23명)", "confidence": "high", "evidence": "이 작품을 알고 있음: Twenty-Three는 현악기 23명용 넘버 피스", "keep": null}
+{"id": 2966, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "MB 가사 없음뿐, 편성을 확실히 모름", "keep": "모름"}
+{"id": 2978, "genre": "chamber", "formKey": "chamber_other", "scoring": "혼합 편성 10명", "confidence": "high", "evidence": "MB 헌정 Ives Ensemble. 이 작품을 알고 있음: 연주자 10명용 넘버 피스", "keep": null}
+{"id": 2994, "genre": "piano", "formKey": "piano_other", "scoring": "프리페어드 피아노", "confidence": "low", "evidence": "1944년 무용용 프리페어드 피아노 곡으로 기억하나 확신 없음", "keep": null}
+{"id": 2996, "genre": "vocal", "formKey": "choral", "scoring": "어린이 합창, 피아노 2대, 오르간, 타악기", "confidence": "high", "evidence": "이 작품을 알고 있음: 브레히트 시에 붙인 어린이 합창 발라드 Op. 82", "keep": null}
+{"id": 7511, "genre": "piano", "formKey": "dance", "scoring": "피아노 독주", "confidence": "high", "evidence": "MB 태그 keyboard·piano·solo. 케이크워크 풍 소품", "keep": null}
+{"id": 7561, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "MB 태그 keyboard·piano·solo", "keep": null}
+{"id": 7621, "genre": "vocal", "formKey": "song", "scoring": "독창과 피아노", "confidence": "high", "evidence": "MB 가사 프랑스어, 작사 Vincent Hyspa. 사티 카바레 노래", "keep": null}
+{"id": 7623, "genre": "piano", "formKey": "dance", "scoring": "피아노 독주", "confidence": "high", "evidence": "이 작품을 알고 있음: Premier Menuet(1920)은 피아노 독주곡", "keep": null}
+{"id": 7648, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "MB 태그 keyboard·piano·solo. 하프 음반은 편곡판", "keep": null}
+{"id": 7757, "genre": "chamber", "formKey": "chamber_other", "scoring": "바이올린과 피아노", "confidence": "medium", "evidence": "이 작품을 알고 있음: 1917년 바이올린과 피아노 소품(미완, 후대 완성)", "keep": null}
+{"id": 7759, "genre": "orchestral", "formKey": "orch_suite", "scoring": "실내 관현악", "confidence": "medium", "evidence": "아이브스 Set 연작은 실내 관현악 모음, 악장 The Indians·Gyp the Blood·The Last Reader", "keep": null}
+{"id": 7953, "genre": "chamber", "formKey": "wind_chamber", "scoring": "트럼펫 2대", "confidence": "high", "evidence": "이 작품을 알고 있음: 1921년 트럼펫 두 대를 위한 짧은 팡파르", "keep": null}
+{"id": 7957, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "제목만 있고 편성 근거 없음", "keep": "모름"}
+{"id": 7976, "genre": "vocal", "formKey": "sacred", "scoring": "합창과 오르간(또는 피아노)", "confidence": "medium", "evidence": "MB 가사 영어. 이 작품을 알고 있음: 찬송가 풍 성가(anthem)", "keep": null}
+{"id": 7985, "genre": "chamber", "formKey": "chamber_other", "scoring": "실내 앙상블", "confidence": "medium", "evidence": "MB 'Schuller completion', 가사 없음. 소편성 기악 앙상블 곡으로 알려짐", "keep": null}
+{"id": 8000, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "음반 'satie morceaux en forme de poire heures séculaires'. 1914년 피아노 소품집", "keep": null}
+{"id": 8099, "genre": "piano", "formKey": "piano_other", "scoring": "피아노 독주", "confidence": "high", "evidence": "MB 태그 keyboard·piano·solo, 'Satie's very first work'", "keep": null}
+{"id": 8127, "genre": "vocal", "formKey": "song", "scoring": "독창, 바이올린, 클라리넷, 베이스 클라리넷", "confidence": "high", "evidence": "악장 이름이 가사. 이 작품을 알고 있음: 목소리와 소편성 기악 Op. 17", "keep": null}
+{"id": 8158, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "관현악", "confidence": "low", "evidence": "S. 41이 S. 43(관현악) 근처 번호라 관현악 곡으로 추정", "keep": null}
+{"id": 8163, "genre": "piano", "formKey": "piano_other", "scoring": "피아노 독주", "confidence": "high", "evidence": "제목 'Klavierstück' 피아노 소품", "keep": null}
+{"id": 8169, "genre": "orchestral", "formKey": "orch_suite", "scoring": "실내 관현악", "confidence": "low", "evidence": "아이브스 Set 연작은 실내 관현악 모음. 노래(Charlie Rutlage·Ann Street) 편곡이라 목소리 여부 불확실", "keep": null}
+{"id": 8205, "genre": "vocal", "formKey": "song", "scoring": "목소리와 피아노", "confidence": "low", "evidence": "악장 Duty·Vita는 114 Songs 수록 곡 이름. 합창판일 수도 있음", "keep": null}
+{"id": 8248, "genre": "orchestral", "formKey": "orch_suite", "scoring": "실내 관현악", "confidence": "low", "evidence": "아이브스 Set 연작 S. 15. 실내 관현악 모음으로 추정", "keep": null}
+{"id": 8304, "genre": "vocal", "formKey": "choral", "scoring": "합창과 기악 앙상블", "confidence": "high", "evidence": "악장 Nänie·Die Sänger der Vorwelt·Dithyrambe는 실러 시. 오르프 합창곡", "keep": null}
+{"id": 8389, "genre": "piano", "formKey": "four_hands", "scoring": "피아노 네 손", "confidence": "high", "evidence": "이 작품을 알고 있음: Aperçus désagréables는 피아노 네 손 곡", "keep": null}
+{"id": 8404, "genre": "piano", "formKey": "piano_other", "scoring": "피아노 독주", "confidence": "high", "evidence": "MB 태그 keyboard·piano·solo", "keep": null}
+{"id": 8419, "genre": "piano", "formKey": "waltz", "scoring": "피아노 독주", "confidence": "high", "evidence": "MB 태그 keyboard·piano·solo. Poudre d'or는 왈츠", "keep": null}
+{"id": 8454, "genre": "piano", "formKey": "piano_other", "scoring": "피아노 독주", "confidence": "low", "evidence": "MB 가사 없음, James Nye 편집·완성. 사티 피아노 스케치 정리본으로 추정", "keep": null}
+{"id": 8457, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "음반 'satie gymnopedies gnossiennes other piano works'. 1913년 피아노 소품집", "keep": null}
+{"id": 8505, "genre": "orchestral", "formKey": "dance_march", "scoring": "극장 관현악", "confidence": "medium", "evidence": "이 작품을 알고 있음: 소년기 아이브스의 극장 관현악용 퀵스텝 행진곡", "keep": null}
+{"id": 8543, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "음반 'satie gymnopedies gnossiennes other piano works'. 1913년 피아노 소품집", "keep": null}
+{"id": 8608, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "MB 가사 없음뿐, 초기 Minuetto 편성을 확실히 모름", "keep": "모름"}
+{"id": 8623, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "음반 'satie solo piano'. 1913년 피아노 소품집", "keep": null}
+{"id": 8637, "genre": "screen", "formKey": "soundtrack", "scoring": "드라마 음악 큐", "confidence": "medium", "evidence": "제목 Where Silence Has Lease는 스타트렉 TNG 에피소드, M53A는 큐 번호. 짐노페디를 쓴 방송 음악", "keep": null}
+{"id": 8713, "genre": "orchestral", "formKey": "dance_march", "scoring": "극장 관현악", "confidence": "medium", "evidence": "이 작품을 알고 있음: 래그타임 춤곡은 극장 관현악용(피아노 판도 있음)", "keep": null}
+{"id": 8734, "genre": "piano", "formKey": "piano_other", "scoring": "피아노 독주", "confidence": "high", "evidence": "이 작품을 알고 있음: Vexations는 840번 반복하는 피아노 곡", "keep": null}
+{"id": 8849, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "이 작품을 알고 있음: 1913년 어린이용 피아노 소품집. 기타 음반은 편곡판", "keep": null}
+{"id": 8885, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "medium", "evidence": "Sonneries de la Rose+Croix의 셋째 곡으로 알고 있음, 피아노 판 출판", "keep": null}
+{"id": 8889, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "high", "evidence": "MB 태그 keyboard·piano·solo, 가사 없음. 사티 장미십자회 피아노곡", "keep": null}
+{"id": 8917, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "medium", "evidence": "이 작품을 알고 있음: 사티의 짧은 피아노 소품 San Bernardo(1913). MB 가사 없음", "keep": null}
+{"id": 8944, "genre": "chamber", "formKey": "piano_chamber", "scoring": "현악 4중주와 피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: 아이브스 In Re Con Moto et al.은 현악 4중주와 피아노를 위한 곡", "keep": null}
+{"id": 8945, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "high", "evidence": "음반 'satie complete piano works', 사티 「Enfantines」 피아노 소품", "keep": null}
+{"id": 8968, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "입력에 편성 단서 없음, 베베른의 이 곡을 알지 못함", "keep": "모름"}
+{"id": 8997, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "high", "evidence": "MB 태그 keyboard·piano·solo, 가사 없음", "keep": null}
+{"id": 9071, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "high", "evidence": "MB 태그 keyboard·piano·solo, 음반 'satie piano works vol 4'", "keep": null}
+{"id": 9126, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "실내 관현악", "confidence": "low", "evidence": "아이브스 Set 연작은 실내 관현악용 묶음이 많음. 이 곡 편성은 확실히 모름", "keep": null}
+{"id": 9182, "genre": "piano", "formKey": "organ", "scoring": "오르간", "confidence": "medium", "evidence": "이 작품을 알고 있음: 아이브스 'Adeste Fideles in an Organ Prelude'. MB 가사 없음", "keep": null}
+{"id": 9255, "genre": "chamber", "formKey": "chamber_other", "scoring": "바이올린과 피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: 사티 Choses vues à droite et à gauche는 바이올린과 피아노 곡", "keep": null}
+{"id": 9262, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: 사티 피아노 소품 3곡(드뷔시·뒤카·루셀 헌정). MB 초연 사티", "keep": null}
+{"id": 9298, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "medium", "evidence": "사티 'Prière'는 피아노곡 Pages mystiques의 한 곡으로 알려짐. 입력 단서는 제목뿐", "keep": null}
+{"id": 9321, "genre": "vocal", "formKey": "vocal_other", "scoring": "소프라노, 클라리넷, 베이스 클라리넷", "confidence": "high", "evidence": "악장에 라틴어 가사 제목. 이 작품을 알고 있음: 소프라노와 클라리넷 2대의 카논", "keep": null}
+{"id": 9406, "genre": "vocal", "formKey": "cantata", "scoring": "독창, 합창, 관현악", "confidence": "medium", "evidence": "악장: 카르미나 부라나·카툴리 카르미나·아프로디테의 승리. 오르프의 무대 칸타타 3부작", "keep": null}
+{"id": 9409, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: 사티 피아노 스케치 모음. 악장 이름이 피아노 소품들", "keep": null}
+{"id": 9450, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: 사티 Pièces froides 중 Danses de travers, 피아노곡", "keep": null}
+{"id": 9489, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "medium", "evidence": "음반 'satie discoveries'(제임스 나이 편집 피아노 스케치). MB 가사 없음", "keep": null}
+{"id": 9491, "genre": "piano", "formKey": "piano_other", "scoring": "피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: 아이브스가 1938년 녹음한 피아노 즉흥 연주 3곡", "keep": null}
+{"id": 9499, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "medium", "evidence": "사티 Les pantins dansent(1913)는 피아노곡으로 알려짐(관현악판도 있음). MB 가사 없음", "keep": null}
+{"id": 9516, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "medium", "evidence": "사티 'Nostalgie'는 피아노곡 Musiques intimes et secrètes의 한 곡. 입력 단서는 제목뿐", "keep": null}
+{"id": 9567, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "밴드", "confidence": "medium", "evidence": "MB 설명 'for band'", "keep": null}
+{"id": 9709, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "high", "evidence": "음반 'satie piano works vol 5', MB 가사 없음", "keep": null}
+{"id": 9711, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "high", "evidence": "음반 'pièces froides ii danses de travers no 2', 사티 피아노곡", "keep": null}
+{"id": 9801, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "실내 관현악", "confidence": "medium", "evidence": "MB 태그 orchestral. Hallowe'en·The Pond·Central Park in the Dark 묶음", "keep": null}
+{"id": 9806, "genre": "vocal", "formKey": "sacred", "scoring": null, "confidence": "low", "evidence": "MB 가사 언어 영어, 제목이 찬송 문구. 편성(독창·합창)은 모름", "keep": null}
+{"id": 9949, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "high", "evidence": "MB 태그 keyboard·piano·solo, 가사 없음", "keep": null}
+{"id": 9953, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "high", "evidence": "MB 설명 'Satie's early work for piano', 태그 piano·solo", "keep": null}
+{"id": 10034, "genre": "piano", "formKey": "sonata", "scoring": "피아노", "confidence": "medium", "evidence": "제목 Petite Sonate, MB 가사 없음. 사티 피아노 소나티네로 알려짐", "keep": null}
+{"id": 10073, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: 베베른 Kinderstück(1924), 어린이용 피아노 소품", "keep": null}
+{"id": 10089, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "high", "evidence": "MB 태그 keyboard·piano·solo", "keep": null}
+{"id": 10113, "genre": "chamber", "formKey": "piano_chamber", "scoring": "현악 4중주와 피아노", "confidence": "medium", "evidence": "아이브스 Largo Risoluto 1·2번은 In Re Con Moto(S.72)와 같은 현악 4중주+피아노 곡", "keep": null}
+{"id": 10121, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "high", "evidence": "음반 'satie piano works', 사티 어린이용 피아노 소품", "keep": null}
+{"id": 10126, "genre": "chamber", "formKey": "chamber_other", "scoring": "트럼펫, 트롬본, 종", "confidence": "medium", "evidence": "이 작품을 알고 있음: 트럼펫·트롬본과 종(차임) 여러 벌을 위한 곡", "keep": null}
+{"id": 10153, "genre": "vocal", "formKey": "choral", "scoring": "무반주 혼성 합창", "confidence": "medium", "evidence": "MB 가사 라틴어, 음반 'tempora'. 오르프의 무반주 합창곡 3부작", "keep": null}
+{"id": 10233, "genre": "vocal", "formKey": "sacred", "scoring": null, "confidence": "low", "evidence": "MB 가사 언어 영어, 찬송가 문구 제목. 독창·합창 여부는 모름", "keep": null}
+{"id": 10305, "genre": "vocal", "formKey": "song", "scoring": "독창과 피아노", "confidence": "high", "evidence": "음반 'webern complete songs with piano', MB 가사 독일어", "keep": null}
+{"id": 10313, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: 사티 Enfantines 중 어린이용 피아노 소품", "keep": null}
+{"id": 10390, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "high", "evidence": "MB 태그 keyboard·piano·solo, 악장 Vexations·Prière·Harmonies", "keep": null}
+{"id": 10447, "genre": "piano", "formKey": "dance", "scoring": "피아노", "confidence": "high", "evidence": "MB 태그 keyboard·piano·solo, 음반 'piano visions'", "keep": null}
+{"id": 10456, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: 사티 피아노 소품 3곡(1913)", "keep": null}
+{"id": 10560, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "실내 관현악", "confidence": "medium", "evidence": "이 작품을 알고 있음: 아이브스 Tone Roads 1·3번은 실내 관현악곡", "keep": null}
+{"id": 10576, "genre": "orchestral", "formKey": "incidental", "scoring": "관현악", "confidence": "medium", "evidence": "콕토 '한여름 밤의 꿈' 공연용 관현악곡. 음반은 'arr for piano' 편곡판", "keep": null}
+{"id": 10594, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "medium", "evidence": "음반 'satie discoveries'(제임스 나이 편집 피아노 스케치). MB 가사 없음", "keep": null}
+{"id": 10652, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "low", "evidence": "MB 가사 없음, Sato Matsui 편집. 사티 피아노 스케치로 추정", "keep": null}
+{"id": 10744, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "실내 관현악", "confidence": "medium", "evidence": "이 작품을 알고 있음: 아이브스 Yale-Princeton Football Game은 실내 관현악 스케치", "keep": null}
+{"id": 10786, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "high", "evidence": "음반 'satie the complete solo piano music', 사티 Enfantines", "keep": null}
+{"id": 10847, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "실내 관현악", "confidence": "high", "evidence": "MB 설명 'orchestral work'", "keep": null}
+{"id": 10932, "genre": "chamber", "formKey": "piano_chamber", "scoring": "현악 4중주와 피아노", "confidence": "medium", "evidence": "아이브스 Largo Risoluto 1·2번은 In Re Con Moto(S.72)와 같은 현악 4중주+피아노 곡", "keep": null}
+{"id": 10960, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: 사티 피아노 소품 3곡(1913)", "keep": null}
+{"id": 10967, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "low", "evidence": "MB 가사 없음, Sato Matsui 편집. 사티 피아노 소품으로 추정", "keep": null}
+{"id": 10968, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "medium", "evidence": "아이브스 Set of Five Take-Offs는 피아노 소품 묶음으로 알려짐. MB 가사 없음", "keep": null}
+{"id": 10980, "genre": "piano", "formKey": "waltz", "scoring": "피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: 사티 피아노곡 3개의 왈츠(1914)", "keep": null}
+{"id": 10990, "genre": "piano", "formKey": "piano_other", "scoring": "피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: 콩코드 소나타 'Emerson' 악장의 피아노 편곡 4곡", "keep": null}
+{"id": 11133, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: 사티 피아노 소품 21곡(1914)", "keep": null}
+{"id": 11135, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "실내 관현악", "confidence": "medium", "evidence": "아이브스 Set 3번은 가곡을 실내 관현악으로 옮긴 묶음으로 알려짐", "keep": null}
+{"id": 11194, "genre": null, "formKey": null, "scoring": null, "confidence": "low", "evidence": "제목·단독 음반명만 있고 편성 정보 없음. 이 작품을 분명히 알지 못함", "keep": "모름"}
+{"id": 11276, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "소편성 관현악(실내 관현악)", "confidence": "medium", "evidence": "이 작품을 알고 있음: 아이브스 Set No. 1(The See'r 등)은 극장·실내 관현악용 소품 묶음", "keep": null}
+{"id": 11412, "genre": "stage", "formKey": "stage_excerpt", "scoring": "원작 오페라(이 제목은 5중주 편곡)", "confidence": "low", "evidence": "제목이 카르멘의 5중주 편곡판. 원래 편성 기준이면 오페라 「카르멘」 발췌", "keep": null}
+{"id": 11417, "genre": "piano", "formKey": "character", "scoring": "건반 독주(하모니움 또는 피아노)", "confidence": "medium", "evidence": "음반명 'bizet complete piano works', 악장 Ronde turque·Sérénade·Caprice, MB 가사 없음", "keep": null}
+{"id": 11431, "genre": null, "formKey": null, "scoring": null, "confidence": "low", "evidence": "제목만 있고 편성 단서 없음. 가사 있을 법한 제목인데 MB는 가사 없음으로 엇갈림", "keep": "모름"}
+{"id": 11488, "genre": "vocal", "formKey": "choral", "scoring": "합창", "confidence": "medium", "evidence": "제목 'Chœur d'étudiants'(학생 합창). MB 가사 언어 표시는 없음", "keep": null}
+{"id": 11491, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "low", "evidence": "비제 피아노 소품 'Marine'로 기억하나 분명치 않음. MB 가사 없음", "keep": null}
+{"id": 11587, "genre": "stage", "formKey": "stage_excerpt", "scoring": "오페라 발췌", "confidence": "low", "evidence": "제목 'Carmen: …'. 다만 MB 설명이 잘못 붙은 곡 이름일 수 있다고 함", "keep": null}
+{"id": 11634, "genre": "stage", "formKey": "stage_excerpt", "scoring": "원작 오페라(탱고 편곡)", "confidence": "low", "evidence": "제목이 「진주잡이」 선율의 탱고 편곡. 원작 기준이면 오페라 발췌", "keep": null}
+{"id": 11637, "genre": "stage", "formKey": "stage_excerpt", "scoring": "오페라 발췌(투우사의 노래)", "confidence": "medium", "evidence": "제목 'Toreador'는 「카르멘」 투우사의 노래로 보임", "keep": null}
+{"id": 11706, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "medium", "evidence": "비제 초기 피아노 곡 'Thème brillant'으로 알고 있음. MB 가사 없음", "keep": null}
+{"id": 11713, "genre": "stage", "formKey": "stage_excerpt", "scoring": "원작 오페라 아리아(하바네라)", "confidence": "low", "evidence": "제목 '(Carmen Habanera)'. 피아노 편곡판 음반이나 원작은 오페라 아리아", "keep": null}
+{"id": 11721, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "medium", "evidence": "제목 'Romance sans paroles'(무언가), MB 가사 없음. 비제 피아노 소품으로 보임", "keep": null}
+{"id": 11722, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "이 작품을 알고 있음: 비제 「라인의 노래」는 피아노 무언가 6곡(1865)", "keep": null}
+{"id": 11738, "genre": "stage", "formKey": "stage_excerpt", "scoring": "오페라 서곡", "confidence": "high", "evidence": "제목 'Carmen: Abertura'(서곡), 음반 'bizet carmen'", "keep": null}
+{"id": 11745, "genre": "orchestral", "formKey": "dance_march", "scoring": "관현악", "confidence": "high", "evidence": "이 작품을 알고 있음: 프로코피예프 푸시킨 왈츠 Op. 120은 관현악 왈츠 2곡", "keep": null}
+{"id": 11824, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "medium", "evidence": "비제 Op. 3 'Caprice original'은 초기 피아노 곡으로 알고 있음. MB 가사 없음", "keep": null}
+{"id": 11833, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "low", "evidence": "제목과 MB 가사 없음뿐. 비제 건반 소품으로 추측", "keep": null}
+{"id": 11850, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "medium", "evidence": "제목 'Romance sans paroles'(무언가), MB 가사 없음. 비제 피아노 소품으로 보임", "keep": null}
+{"id": 11921, "genre": "piano", "formKey": "dance", "scoring": "피아노 독주", "confidence": "low", "evidence": "비제 피아노 폴카 'Casilda'로 기억하나 분명치 않음. MB 가사 없음", "keep": null}
+{"id": 11945, "genre": null, "formKey": null, "scoring": null, "confidence": "low", "evidence": "제목만 있고 편성 단서 없음", "keep": "모름"}
+{"id": 11956, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "medium", "evidence": "비제 Op. 5 'Caprice original'은 초기 피아노 곡으로 알고 있음. MB 가사 없음", "keep": null}
+{"id": 11957, "genre": "stage", "formKey": "stage_excerpt", "scoring": "오페라 발췌", "confidence": "low", "evidence": "제목 '(from Carmen)'. 어느 곡인지 분명치 않음", "keep": null}
+{"id": 11962, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "medium", "evidence": "비제 피아노 곡 'Chasse fantastique'(1865)로 알고 있음. MB 가사 없음", "keep": null}
+{"id": 12002, "genre": null, "formKey": null, "scoring": null, "confidence": "low", "evidence": "제목만 있고 편성 단서 없음", "keep": "모름"}
+{"id": 12067, "genre": "piano", "formKey": "dance", "scoring": "피아노 독주", "confidence": "high", "evidence": "MB 태그 keyboard, 슈베르트 D. 976 코티용은 피아노 무곡", "keep": null}
+{"id": 12144, "genre": "piano", "formKey": "piano_other", "scoring": "건반 독주", "confidence": "medium", "evidence": "H. 255 단악장 알레그로, MB 가사 없음. C.P.E. 바흐 H 번호 이 구간은 건반 소품", "keep": null}
+{"id": 12203, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "high", "evidence": "Wq. 117 인물 성격 소품 묶음(L'Aly Rupalich), 건반 곡", "keep": null}
+{"id": 12204, "genre": "piano", "formKey": "sonata", "scoring": "건반 독주", "confidence": "high", "evidence": "Wq. 56 「전문가와 애호가를 위한」 건반 소나타 묶음의 소나타 악장", "keep": null}
+{"id": 12228, "genre": null, "formKey": null, "scoring": null, "confidence": "low", "evidence": "제목 'Siciliana'만 있어 어느 작품인지 특정 불가", "keep": "모름"}
+{"id": 12275, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "high", "evidence": "Wq. 117 인물 성격 소품 묶음(La Louise), 건반 곡", "keep": null}
+{"id": 12290, "genre": "piano", "formKey": "piano_other", "scoring": "건반 독주", "confidence": "medium", "evidence": "H. 256 단악장 알레그로, MB 가사 없음. C.P.E. 바흐 H 번호 이 구간은 건반 소품", "keep": null}
+{"id": 12324, "genre": "piano", "formKey": "polonaise", "scoring": "건반 독주", "confidence": "medium", "evidence": "Wq. 112 「여러 종류의 건반 소품」 중 폴로네즈, MB 가사 없음", "keep": null}
+{"id": 12331, "genre": "symphony", "formKey": "sinfonia", "scoring": "관현악", "confidence": "high", "evidence": "제목·악장 'Symphony … Wq. 183'. 함부르크 신포니아 4곡(관현악)", "keep": null}
+{"id": 12351, "genre": "piano", "formKey": "dance", "scoring": "건반 독주", "confidence": "medium", "evidence": "Wq. 112 「여러 종류의 건반 소품」 중 미뉴에트, MB 가사 없음", "keep": null}
+{"id": 12367, "genre": "piano", "formKey": "piano_other", "scoring": "건반 독주", "confidence": "high", "evidence": "MB 제목 '4 Keyboard Pieces: Allegro'", "keep": null}
+{"id": 12393, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "medium", "evidence": "Wq. 112 「여러 종류의 건반 소품」 중 솔페지오, MB 가사 없음", "keep": null}
+{"id": 12405, "genre": "piano", "formKey": "dance", "scoring": "건반 독주", "confidence": "medium", "evidence": "Wq. 112 「여러 종류의 건반 소품」 중 미뉴에트, MB 가사 없음", "keep": null}
+{"id": 12412, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "high", "evidence": "제목 'Kurze und leichte Clavierstücke'(짧고 쉬운 건반 소품), MB 태그 keyboard", "keep": null}
+{"id": 12416, "genre": "piano", "formKey": "dance", "scoring": "피아노 독주", "confidence": "high", "evidence": "이 작품을 알고 있음: 슈베르트 D. 128 빈 독일 무곡 12곡은 피아노 곡", "keep": null}
+{"id": 12425, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "high", "evidence": "Wq. 117 인물 성격 소품 묶음(L'Herrmann), 건반 곡", "keep": null}
+{"id": 12451, "genre": "piano", "formKey": "polonaise", "scoring": "건반 독주", "confidence": "medium", "evidence": "Wq. 112 「여러 종류의 건반 소품」 중 폴로네즈, MB 가사 없음", "keep": null}
+{"id": 12453, "genre": "piano", "formKey": "polonaise", "scoring": "건반 독주", "confidence": "medium", "evidence": "Wq. 116 건반 소품 묶음 중 폴로네즈, MB 가사 없음", "keep": null}
+{"id": 12460, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "high", "evidence": "Wq. 117 인물 성격 소품 묶음(La Gabriel), 건반 곡", "keep": null}
+{"id": 12525, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "high", "evidence": "Wq. 117 인물 성격 소품 묶음(La Bergius), 건반 곡", "keep": null}
+{"id": 12548, "genre": "piano", "formKey": "polonaise", "scoring": "건반 독주", "confidence": "medium", "evidence": "Wq. 116 건반 소품 묶음 중 폴로네즈, MB 가사 없음", "keep": null}
+{"id": 12565, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "high", "evidence": "Wq. 117 인물 성격 소품 묶음(La Philippine), 건반 곡", "keep": null}
+{"id": 12585, "genre": "piano", "formKey": "variations", "scoring": "건반 독주", "confidence": "medium", "evidence": "C.P.E. 바흐 「라 폴리아」 12 변주곡(Wq. 118/9)은 건반 곡으로 알고 있음. 입력엔 번호 없음", "keep": null}
+{"id": 12592, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "high", "evidence": "Wq. 117 인물 성격 소품 묶음(L'Auguste), 건반 곡", "keep": null}
+{"id": 12612, "genre": "piano", "formKey": "sonata", "scoring": "건반 독주", "confidence": "high", "evidence": "음반명 '건반악기 연주법 시론', Wq. 63 시범 소나타 6곡(건반)", "keep": null}
+{"id": 12626, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "high", "evidence": "Wq. 117 인물 성격 소품 묶음(La Sophie), 건반 곡", "keep": null}
+{"id": 12635, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "high", "evidence": "Wq. 117 인물 성격 소품 묶음(La Stahl), 건반 곡", "keep": null}
+{"id": 12677, "genre": "piano", "formKey": "piano_other", "scoring": "건반 독주", "confidence": "medium", "evidence": "Wq. 116 건반 소품 묶음 중 알레그로, MB 가사 없음", "keep": null}
+{"id": 12716, "genre": "piano", "formKey": "waltz", "scoring": "피아노 독주", "confidence": "high", "evidence": "MB 태그 keyboard, 슈베르트 D. 779 감상적인 왈츠 34곡은 피아노 곡", "keep": null}
+{"id": 12717, "genre": "piano", "formKey": "organ", "scoring": "오르간 독주", "confidence": "medium", "evidence": "H. 352는 오르간용 아다지오 D단조(Wq. 70/7)로 기억함. MB 가사 없음", "keep": null}
+{"id": 12733, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "high", "evidence": "제목·MB 'Keyboard Pieces', Wq. 116 건반 소품집", "keep": null}
+{"id": 12755, "genre": null, "formKey": null, "scoring": null, "confidence": "low", "evidence": "제목 'Pastorale in A minor'만 있고 작품번호·편성 없음. 건반곡인지 오보에 트리오인지 가릴 수 없음", "keep": "모름"}
+{"id": 12783, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "high", "evidence": "Wq. 117 성격 소품(인물 초상 소품) 묶음. 이 작품을 알고 있음: 건반 성격 소품", "keep": null}
+{"id": 12794, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "제목 'Klavierstück'(피아노 소품), MB 가사 없음", "keep": null}
+{"id": 12849, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "제목 'Klavierstück'(피아노 소품), MB 가사 없음", "keep": null}
+{"id": 12852, "genre": "piano", "formKey": "dance", "scoring": "건반 독주", "confidence": "high", "evidence": "Wq. 112 「여러 종류의 건반 소품」 중 미뉴에트, MB 가사 없음", "keep": null}
+{"id": 12871, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "현악과 통주저음", "confidence": "low", "evidence": "부친 b단조 미사 Credo 앞 기악 서주로 기억하나 확실치 않음. 입력에 편성 없음", "keep": null}
+{"id": 12946, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "high", "evidence": "제목 'Clavierstücke'(건반 소품집), MB 태그 keyboard", "keep": null}
+{"id": 12991, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "high", "evidence": "Wq. 117 인물 초상 건반 소품 묶음, MB 가사 없음", "keep": null}
+{"id": 13041, "genre": "piano", "formKey": "sonata", "scoring": "건반 독주", "confidence": "high", "evidence": "이 작품을 알고 있음: 뷔르템베르크 소나타는 건반 소나타 6곡, 음반 이름도 같음", "keep": null}
+{"id": 13068, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "high", "evidence": "제목·MB 'Keyboard Pieces', Wq. 116 건반 소품집", "keep": null}
+{"id": 13075, "genre": "piano", "formKey": "polonaise", "scoring": "건반 독주", "confidence": "high", "evidence": "Wq. 112 건반 소품 묶음 중 알라 폴라카, MB 가사 없음", "keep": null}
+{"id": 13118, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "제목 'Klavierstück'(피아노 소품), MB 가사 없음", "keep": null}
+{"id": 13198, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "high", "evidence": "제목·MB 'Keyboard Pieces', Wq. 116 건반 소품집", "keep": null}
+{"id": 13221, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "high", "evidence": "Wq. 117 인물 초상 건반 소품 묶음, MB 가사 없음", "keep": null}
+{"id": 13228, "genre": "piano", "formKey": "polonaise", "scoring": "건반 독주", "confidence": "high", "evidence": "Wq. 116 건반 소품집 중 알라 폴라카, MB 가사 없음", "keep": null}
+{"id": 13246, "genre": "piano", "formKey": "polonaise", "scoring": "건반 독주", "confidence": "high", "evidence": "Wq. 116 건반 소품집 중 알라 폴라카, MB 가사 없음", "keep": null}
+{"id": 13263, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "high", "evidence": "Wq. 117 인물 초상 건반 소품 묶음, MB 가사 없음", "keep": null}
+{"id": 13264, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "high", "evidence": "Wq. 112 건반 소품 묶음 중 솔페지오, MB 가사 없음", "keep": null}
+{"id": 13289, "genre": "vocal", "formKey": "song", "scoring": "독창과 건반", "confidence": "high", "evidence": "제목 'Oden mit Melodien', 악장마다 독일어 가사 첫 줄, MB 언어 독일어", "keep": null}
+{"id": 13294, "genre": "piano", "formKey": "variations", "scoring": "건반 독주", "confidence": "high", "evidence": "제목 'Clavierstücke mit Veränderungen', 악장 모두 변주곡, MB 태그 keyboard", "keep": null}
+{"id": 13301, "genre": "vocal", "formKey": "song", "scoring": "독창과 건반", "confidence": "high", "evidence": "제목 'Oden und Liedern', 곡마다 독일어 가사, MB 언어 독일어", "keep": null}
+{"id": 13317, "genre": "piano", "formKey": "organ", "scoring": "오르간 독주", "confidence": "high", "evidence": "BWV 745 코랄 전주곡(옛날엔 J.S. 바흐 작으로 봄), MB 가사 없음", "keep": null}
+{"id": 13318, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "제목 'Klavierstück'(피아노 소품)", "keep": null}
+{"id": 13346, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "medium", "evidence": "H. 257 번호대가 건반 독주곡 구간, MB 가사 없음. 편성 직접 표기는 없음", "keep": null}
+{"id": 13387, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "high", "evidence": "Wq. 112 건반 소품 묶음 중 솔페지오, MB 가사 없음", "keep": null}
+{"id": 13451, "genre": "piano", "formKey": "four_hands", "scoring": "건반 두 대", "confidence": "medium", "evidence": "Wq. 115 「4개의 작은 이중주」는 건반 두 대용으로 알고 있음. 입력엔 편성 없음", "keep": null}
+{"id": 13460, "genre": "chamber", "formKey": "chamber_other", "scoring": "건반과 바이올린", "confidence": "medium", "evidence": "Wq. 79 는 건반과 바이올린을 위한 변주곡으로 알고 있음. 입력엔 편성 없음", "keep": null}
+{"id": 13472, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "high", "evidence": "Wq. 116 건반 소품집 중 알레그로, MB 가사 없음", "keep": null}
+{"id": 13519, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "high", "evidence": "Wq. 116 건반 소품집 중 안단티노, MB 가사 없음", "keep": null}
+{"id": 13542, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "제목 'Klavierstück'(피아노 소품), MB 가사 없음", "keep": null}
+{"id": 13550, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "high", "evidence": "Wq. 117 건반 소품 묶음 중 솔페지오, MB 가사 없음", "keep": null}
+{"id": 13560, "genre": "piano", "formKey": "dance", "scoring": "피아노 독주", "confidence": "high", "evidence": "이 작품을 알고 있음: D. 925 그라츠 갤롭은 피아노 무곡", "keep": null}
+{"id": 13566, "genre": "piano", "formKey": "character", "scoring": "건반 독주(한 손)", "confidence": "high", "evidence": "제목 'Clavierstück für die rechte oder linke Hand allein'", "keep": null}
+{"id": 13574, "genre": "piano", "formKey": "waltz", "scoring": "피아노 독주", "confidence": "high", "evidence": "제목 '2 Waltzes', 음반 'schubert dances for piano', MB 가사 없음", "keep": null}
+{"id": 13578, "genre": "vocal", "formKey": "cantata", "scoring": "독창·합창과 관현악", "confidence": "medium", "evidence": "MB 대본가 Alers, 레치타티보·아리오소와 우의 인물 배역. 함부르크 행사용 세레나타로 봄", "keep": null}
+{"id": 13581, "genre": "vocal", "formKey": "sacred", "scoring": "합창과 관현악", "confidence": "medium", "evidence": "MB 언어 독일어, 요한계시록 구절 가사 'Wer ist so würdig als du'로 종교 성악곡. 편성은 추정", "keep": null}
+{"id": 13618, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "high", "evidence": "Wq. 117 인물 초상 건반 소품 묶음, MB 가사 없음", "keep": null}
+{"id": 13626, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "high", "evidence": "Wq. 117 인물 초상 건반 소품 묶음, MB 가사 없음", "keep": null}
+{"id": 13654, "genre": "vocal", "formKey": "vocal_other", "scoring": "4성부 성악 카논", "confidence": "high", "evidence": "MB 설명 'four-part canon', 프랑크푸르트 오페라극장에 보낸 가사 있는 축하 카논", "keep": null}
+{"id": 13664, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "high", "evidence": "Wq. 116 건반 소품집 중 알레그레토, MB 가사 없음", "keep": null}
+{"id": 13665, "genre": "piano", "formKey": "character", "scoring": "건반 독주", "confidence": "high", "evidence": "Wq. 117 건반 소품 묶음 중 솔페지오, MB 가사 없음", "keep": null}
+{"id": 13685, "genre": "piano", "formKey": "sonata", "scoring": "건반 독주", "confidence": "high", "evidence": "이 작품을 알고 있음: 프로이센 소나타는 건반 소나타 6곡, 음반 이름도 같음", "keep": null}
+{"id": 13702, "genre": "piano", "formKey": "polonaise", "scoring": "건반 독주", "confidence": "high", "evidence": "Wq. 116 건반 소품집 중 폴로네즈, MB 가사 없음", "keep": null}
+{"id": 14562, "genre": null, "formKey": null, "scoring": null, "confidence": "low", "evidence": "BWV 1077 수수께끼 카논, 악기를 정하지 않은 카논. MB 가사 없음", "keep": "편성 자유"}
+{"id": 15262, "genre": null, "formKey": null, "scoring": null, "confidence": "low", "evidence": "BWV 1075 2성 카논, 악기를 정하지 않은 카논. MB 가사 없음", "keep": "편성 자유"}
+{"id": 15399, "genre": null, "formKey": null, "scoring": null, "confidence": "low", "evidence": "BWV 1076 6성 3중 카논, 악기를 정하지 않은 카논. MB 가사 없음", "keep": "편성 자유"}
+{"id": 26424, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "하프시코드와 관현악", "confidence": "high", "evidence": "MB 제목 'for Harpsichord & Orchestra ... Quodlibet', 17곡 접속곡", "keep": null}
+{"id": 26537, "genre": "vocal", "formKey": "oratorio_passion", "scoring": "독창과 관현악", "confidence": "medium", "evidence": "제목 '종교극', MB 태그 geistliches singspiel. 오라토리오 성격의 종교극(MB 유형은 Opera)", "keep": null}
+{"id": 26652, "genre": null, "formKey": null, "scoring": null, "confidence": "low", "evidence": "제목 '네 악기를 위한 카논'뿐, 어떤 악기인지 정해지지 않음", "keep": "편성 자유"}
+{"id": 26653, "genre": "vocal", "formKey": "vocal_other", "scoring": "성악 카논", "confidence": "high", "evidence": "악장마다 라틴어 가사(Cantate Domino 등), MB 언어 라틴어, 수수께끼 카논", "keep": null}
+{"id": 26895, "genre": "vocal", "formKey": "vocal_other", "scoring": "3성부 성악", "confidence": "high", "evidence": "MB 제목 'Musical joke for three voices'", "keep": null}
+{"id": 26896, "genre": "vocal", "formKey": "vocal_other", "scoring": "성악 중창", "confidence": "medium", "evidence": "WoO 101 가사 있는 음악적 농담('Graf, liebster Graf, liebstes Schaf'), WoO 100과 같은 갈래", "keep": null}
+{"id": 26947, "genre": "vocal", "formKey": "vocal_other", "scoring": "성악 카논", "confidence": "medium", "evidence": "악장 'O care selve'(가사 있는 카논), 음반 'beethoven canons musical jokes'", "keep": null}
+{"id": 26954, "genre": "vocal", "formKey": "vocal_other", "scoring": "성악 카논", "confidence": "high", "evidence": "악장에 가사 'Lerne schweigen, o Freund' 'Rede, rede', 수수께끼 카논", "keep": null}
+{"id": 26967, "genre": "vocal", "formKey": "vocal_other", "scoring": "성악 카논", "confidence": "high", "evidence": "제목 '3 Canons', 악장 이름이 독일어 가사(Gedenket heute an Baden 등)", "keep": null}
+{"id": 26985, "genre": "vocal", "formKey": "vocal_other", "scoring": "성악(음악적 농담·카논)", "confidence": "high", "evidence": "제목이 가사 'Ich bin der Herr von zu'인 음악적 농담. 베토벤 WoO 190번대 카논·농담곡", "keep": null}
+{"id": 26987, "genre": "vocal", "formKey": "vocal_other", "scoring": "성악(음악적 농담·카논)", "confidence": "high", "evidence": "제목이 가사 'Ich bin bereit! Amen'인 음악적 농담(WoO 201)", "keep": null}
+{"id": 26988, "genre": "vocal", "formKey": "vocal_other", "scoring": "성악 수수께끼 카논", "confidence": "high", "evidence": "제목 'Riddle canon', 가사 'Das Schöne zu dem Guten'", "keep": null}
+{"id": 26989, "genre": "vocal", "formKey": "vocal_other", "scoring": "성악(짧은 인사곡·카논)", "confidence": "high", "evidence": "MB 제목 'Musical greetings for Voice', 악장 이름이 가사", "keep": null}
+{"id": 26993, "genre": "piano", "formKey": "dance", "scoring": "피아노 독주", "confidence": "high", "evidence": "MB 제목 'Anglaise in D major for piano'", "keep": null}
+{"id": 27006, "genre": null, "formKey": null, "scoring": null, "confidence": "low", "evidence": "MB '2성 카논', 가사 없음(zxx). 악기 지정 근거 없음", "keep": "편성 불명(가사 없는 2성 카논, 악기 미지정)"}
+{"id": 27011, "genre": "vocal", "formKey": "vocal_other", "scoring": "성악 카논", "confidence": "high", "evidence": "제목이 가사 'Esel aller Esel'인 음악적 농담(WoO 227)", "keep": null}
+{"id": 27012, "genre": "vocal", "formKey": "vocal_other", "scoring": "성악 카논", "confidence": "medium", "evidence": "제목이 가사 'Ah, Tobias'. WoO 228 토비아스 하슬링거에게 준 농담 카논", "keep": null}
+{"id": 27013, "genre": "vocal", "formKey": "vocal_other", "scoring": "성악 카논", "confidence": "medium", "evidence": "제목이 가사 'Tobias'. WoO 228 묶음의 농담 카논", "keep": null}
+{"id": 27015, "genre": "vocal", "formKey": "vocal_other", "scoring": "성악 2성 수수께끼 카논", "confidence": "high", "evidence": "MB 'Riddle Canon for 2', 이탈리아어 가사 'Languisco e moro'", "keep": null}
+{"id": 27016, "genre": "piano", "formKey": "piano_other", "scoring": "피아노 독주", "confidence": "high", "evidence": "MB 제목 'Canon for Piano in G major'(베토벤 작품 여부는 의심됨)", "keep": null}
+{"id": 27147, "genre": "orchestral", "formKey": "serenade", "scoring": "플루트·오보에 2·호른 2·현악", "confidence": "high", "evidence": "이 작품을 알고 있음: Hob. II:33-38 스케르찬도 6곡은 관악과 현악의 디베르티멘토", "keep": null}
+{"id": 27148, "genre": "orchestral", "formKey": "serenade", "scoring": "플루트·오보에 2·호른 2·현악", "confidence": "high", "evidence": "이 작품을 알고 있음: Hob. II:33-38 스케르찬도 6곡은 관악과 현악의 디베르티멘토", "keep": null}
+{"id": 27149, "genre": "orchestral", "formKey": "serenade", "scoring": "플루트·오보에 2·호른 2·현악", "confidence": "high", "evidence": "이 작품을 알고 있음: Hob. II:33-38 스케르찬도 6곡은 관악과 현악의 디베르티멘토", "keep": null}
+{"id": 27150, "genre": "orchestral", "formKey": "serenade", "scoring": "플루트·오보에 2·호른 2·현악", "confidence": "high", "evidence": "이 작품을 알고 있음: Hob. II:33-38 스케르찬도 6곡은 관악과 현악의 디베르티멘토", "keep": null}
+{"id": 27151, "genre": "orchestral", "formKey": "serenade", "scoring": "플루트·오보에 2·호른 2·현악", "confidence": "high", "evidence": "이 작품을 알고 있음: Hob. II:33-38 스케르찬도 6곡은 관악과 현악의 디베르티멘토", "keep": null}
+{"id": 27152, "genre": "orchestral", "formKey": "serenade", "scoring": "플루트·오보에 2·호른 2·현악", "confidence": "high", "evidence": "이 작품을 알고 있음: Hob. II:33-38 스케르찬도 6곡은 관악과 현악의 디베르티멘토", "keep": null}
+{"id": 27373, "genre": "vocal", "formKey": "sacred", "scoring": "합창과 관현악", "confidence": "high", "evidence": "제목 'Offertory'(봉헌송), 라틴어 가사. Hob. XXIIIa는 하이든 종교 성악곡", "keep": null}
+{"id": 27387, "genre": "vocal", "formKey": "sacred", "scoring": "독창과 반주", "confidence": "medium", "evidence": "제목 'Cantilena pro Adventu', 라틴어 찬가 가사 'Jesu Redemptor'. Hob. XXIIId 종교 성악", "keep": null}
+{"id": 27448, "genre": "vocal", "formKey": "vocal_other", "scoring": "성악 카논", "confidence": "high", "evidence": "제목 '10 Canons', 악장 이름이 십계명 독일어 가사", "keep": null}
+{"id": 27495, "genre": "vocal", "formKey": "vocal_other", "scoring": "성악 카논", "confidence": "medium", "evidence": "Hob. XXVIIb는 하이든 세속 성악 카논 묶음", "keep": null}
+{"id": 27577, "genre": "vocal", "formKey": "sacred", "scoring": "소프라노·합창·관현악", "confidence": "high", "evidence": "이 작품을 알고 있음: 슈만 Op. 71 강림절 노래는 뤼케르트 시에 붙인 독창·합창·관현악곡", "keep": null}
+{"id": 27650, "genre": "vocal", "formKey": "cantata", "scoring": "합창과 관현악", "confidence": "high", "evidence": "이 작품을 알고 있음: 슈만 Op. 144 새해의 노래는 뤼케르트 시에 붙인 합창·관현악곡", "keep": null}
+{"id": 27664, "genre": null, "formKey": null, "scoring": null, "confidence": "low", "evidence": "악장 이름이 발라드 시 제목. 가곡인지 낭독용 발라드인지 입력만으로 판단 불가", "keep": "모름(가곡인지 낭독 멜로드라마인지 불확실)"}
+{"id": 27666, "genre": "vocal", "formKey": "choral", "scoring": "남성 합창(관악 반주 임의)", "confidence": "high", "evidence": "이 작품을 알고 있음: 1848 혁명 때 쓴 남성 합창곡. 음반 'singphonic'(성악 앙상블)", "keep": null}
+{"id": 27682, "genre": "piano", "formKey": "piano_other", "scoring": "피아노 독주", "confidence": "high", "evidence": "이 작품을 알고 있음: 멘델스존 Op. 5 카프리치오는 피아노곡. MB 가사 없음", "keep": null}
+{"id": 27790, "genre": "piano", "formKey": "piano_other", "scoring": "피아노 독주", "confidence": "high", "evidence": "이 작품을 알고 있음: 멘델스존 Op. 118 카프리치오 E장조는 피아노곡", "keep": null}
+{"id": 28061, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "음반 '알려지지 않은 리스트 피아노 작품 2'. 「시적이고 종교적인 선율」 무렵 피아노 찬가", "keep": null}
+{"id": 28104, "genre": "piano", "formKey": "waltz", "scoring": "피아노 독주", "confidence": "high", "evidence": "제목 'Caprices-Valses', 음반 'liszt dances'. 리스트 피아노 왈츠", "keep": null}
+{"id": 28105, "genre": "piano", "formKey": "piano_other", "scoring": "피아노 독주", "confidence": "medium", "evidence": "S. 214a 리스트 말년 피아노 소품으로 알고 있음. MB 가사 없음", "keep": null}
+{"id": 28117, "genre": "piano", "formKey": "dance", "scoring": "피아노 독주", "confidence": "high", "evidence": "이 작품을 알고 있음: 리스트 말년 피아노 차르다시 2곡(Csárdás obstinée)", "keep": null}
+{"id": 28129, "genre": "piano", "formKey": "piano_other", "scoring": "피아노 독주", "confidence": "high", "evidence": "음반 'Liszt complete piano music vol 48 hungarian rhapsodies'. 헝가리 선율 피아노 편곡", "keep": null}
+{"id": 28307, "genre": "concerto", "formKey": "piano_concerto", "scoring": "피아노와 관현악(타네예프 관현악 완성)", "confidence": "high", "evidence": "MB 관계 orchestrator 타네예프, 음반 '교향곡·피아노 협주곡 전집'. 피아노 협주곡 3번 후속 악장", "keep": null}
+{"id": 28590, "genre": "vocal", "formKey": "sacred", "scoring": "독창·합창·관현악", "confidence": "high", "evidence": "제목 'Chandos Anthems', 악장 이름이 시편 영어 가사", "keep": null}
+{"id": 28634, "genre": "piano", "formKey": "dance", "scoring": "하프시코드 독주", "confidence": "medium", "evidence": "HWV 355는 헨델 건반 소품 번호대로 알고 있음. MB 가사 없음", "keep": null}
+{"id": 28635, "genre": "orchestral", "formKey": "dance_march", "scoring": "현악 합주", "confidence": "medium", "evidence": "HWV 356은 1740년 복스홀 연주회용 혼파이프(현악)로 알고 있음", "keep": null}
+{"id": 28639, "genre": "chamber", "formKey": "duo_sonata", "scoring": "독주 악기(플루트·리코더·바이올린·오보에)와 통주저음", "confidence": "high", "evidence": "악장 이름이 Flute/Recorder/Violin/Oboe Sonata, MB 'Sonatas for an Accompanied Solo Instrument'", "keep": null}
+{"id": 29192, "genre": "vocal", "formKey": "sacred", "scoring": "합창과 관현악", "confidence": "high", "evidence": "제목 'Laetatus sum'는 저녁기도 시편 122. 비발디 RV 600번대 종교 성악", "keep": null}
+{"id": 29194, "genre": "vocal", "formKey": "sacred", "scoring": "독창·두 합창·관현악", "confidence": "high", "evidence": "제목 'Lauda Jerusalem'는 시편 147. 비발디 RV 609 시편곡", "keep": null}
+{"id": 29323, "genre": "vocal", "formKey": "sacred", "scoring": "합창과 관현악", "confidence": "high", "evidence": "제목 'Laetatus sum'는 저녁기도 시편 122(RV 827, 근래 발견된 비발디 시편곡)", "keep": null}
+{"id": 29363, "genre": "stage", "formKey": "stage_other", "scoring": "독창·합창·관현악·춤(무대)", "confidence": "high", "evidence": "제목 '코메디-발레'. 이 작품을 알고 있음: 볼테르 대본, 1745 베르사유 초연", "keep": null}
+{"id": 29536, "genre": "vocal", "formKey": "mass_requiem", "scoring": "합창과 관현악", "confidence": "medium", "evidence": "제목 'Credo'(미사 통상문). W.E는 J.C. 바흐 라틴어 종교곡 번호", "keep": null}
+{"id": 29537, "genre": "vocal", "formKey": "sacred", "scoring": "합창과 관현악", "confidence": "medium", "evidence": "제목 'Invitatorium'(성무일도 초대송). W.E 라틴어 종교곡 묶음", "keep": null}
+{"id": 29540, "genre": "vocal", "formKey": "mass_requiem", "scoring": "합창과 관현악", "confidence": "medium", "evidence": "제목 'Dies irae'(위령 미사 부속가). W.E 라틴어 종교곡 묶음", "keep": null}
+{"id": 29555, "genre": "vocal", "formKey": "sacred", "scoring": "독창과 관현악", "confidence": "medium", "evidence": "제목 'Lectio del officio per gli morti'(위령 성무일도 독서). W.E 종교곡", "keep": null}
+{"id": 29556, "genre": "vocal", "formKey": "sacred", "scoring": "독창과 관현악", "confidence": "medium", "evidence": "제목 'Lectio del officio per gli morti'(위령 성무일도 독서). W.E 종교곡", "keep": null}
+{"id": 29557, "genre": "vocal", "formKey": "sacred", "scoring": "독창과 관현악", "confidence": "medium", "evidence": "제목 'Lectio del officio per gli morti'(위령 성무일도 독서). W.E 종교곡", "keep": null}
+{"id": 29561, "genre": "vocal", "formKey": "vocal_other", "scoring": "성악과 반주", "confidence": "medium", "evidence": "제목이 영어 가사 'Let the solemn organs blow'. W.F 묶음 성악곡으로 보임, 세부 형식 불확실", "keep": null}
+{"id": 29574, "genre": "stage", "formKey": "stage_other", "scoring": "독창·관현악(세레나타)", "confidence": "medium", "evidence": "MB 유형 Opera, 대본가 메타스타시오. 제목 '세레나타'(극적 세레나타)", "keep": null}
+{"id": 29584, "genre": "vocal", "formKey": "cantata", "scoring": "독창·합창·관현악(송가)", "confidence": "medium", "evidence": "제목 '송가', 영어 가사 'Happy Morn, auspicious rise'. 축하용 송가로 보임", "keep": null}
+{"id": 29587, "genre": "vocal", "formKey": "vocal_other", "scoring": "성악(두 목소리와 통주저음 추정)", "confidence": "medium", "evidence": "제목 '칸초네타', 이탈리아어 가사. J.C. 바흐 칸초네타는 주로 2성 이중창", "keep": null}
+{"id": 29588, "genre": "vocal", "formKey": "vocal_other", "scoring": "성악(두 목소리와 통주저음 추정)", "confidence": "medium", "evidence": "제목 '칸초네타', 이탈리아어 가사. J.C. 바흐 칸초네타는 주로 2성 이중창", "keep": null}
+{"id": 29589, "genre": "vocal", "formKey": "vocal_other", "scoring": "성악(두 목소리와 통주저음 추정)", "confidence": "medium", "evidence": "제목 '칸초네타', 이탈리아어 가사. J.C. 바흐 칸초네타는 주로 2성 이중창", "keep": null}
+{"id": 29590, "genre": "vocal", "formKey": "vocal_other", "scoring": "성악(두 목소리와 통주저음 추정)", "confidence": "medium", "evidence": "제목 '칸초네타', 이탈리아어 가사. J.C. 바흐 칸초네타는 주로 2성 이중창", "keep": null}
+{"id": 29591, "genre": "vocal", "formKey": "vocal_other", "scoring": "두 목소리와 통주저음", "confidence": "medium", "evidence": "제목 Canzonetta. J.C. 바흐 칸초네타 Op.4·6은 두 목소리 이중창으로 알려짐(번호 대조는 불확실)", "keep": null}
+{"id": 29592, "genre": "vocal", "formKey": "vocal_other", "scoring": "두 목소리와 통주저음", "confidence": "medium", "evidence": "제목 Canzonetta. J.C. 바흐 칸초네타 Op.4·6은 두 목소리 이중창으로 알려짐(번호 대조는 불확실)", "keep": null}
+{"id": 29593, "genre": "vocal", "formKey": "vocal_other", "scoring": "두 목소리와 통주저음", "confidence": "medium", "evidence": "제목 Canzonetta. J.C. 바흐 칸초네타 Op.4·6은 두 목소리 이중창으로 알려짐(번호 대조는 불확실)", "keep": null}
+{"id": 29594, "genre": "vocal", "formKey": "vocal_other", "scoring": "두 목소리와 통주저음", "confidence": "medium", "evidence": "제목 Canzonetta. J.C. 바흐 칸초네타 Op.4·6은 두 목소리 이중창으로 알려짐(번호 대조는 불확실)", "keep": null}
+{"id": 29686, "genre": "vocal", "formKey": "sacred", "scoring": "베이스 독창과 관현악", "confidence": "medium", "evidence": "제목 Quoniam(글로리아 미사 문구), 1813. 로시니의 베이스와 관현악용 Quoniam으로 알고 있음", "keep": null}
+{"id": 29688, "genre": "vocal", "formKey": "song", "scoring": "독창과 반주(추정)", "confidence": "low", "evidence": "제목 Preghiera와 이탈리아어 가사 첫 줄로 성악곡은 분명, 편성 세부는 추측", "keep": null}
+{"id": 29694, "genre": "vocal", "formKey": "sacred", "scoring": "목소리와 반주(추정)", "confidence": "low", "evidence": "제목 Laus Deo(라틴어 찬미 문구)만 보고 종교 성악곡으로 추측", "keep": null}
+{"id": 29762, "genre": "piano", "formKey": "dance", "scoring": "피아노", "confidence": "medium", "evidence": "글린카 초기 카드리유·콩트르당스는 피아노 무곡으로 알려짐. 제목 quadrilles", "keep": null}
+{"id": 29763, "genre": "piano", "formKey": "dance", "scoring": "피아노", "confidence": "medium", "evidence": "글린카 1820년대 콩트르당스는 피아노 무곡으로 알려짐. 제목 Contredanses", "keep": null}
+{"id": 29764, "genre": "piano", "formKey": "dance", "scoring": "피아노", "confidence": "medium", "evidence": "글린카 1828년 코티용은 피아노 무곡으로 알려짐. 제목 Cotillon", "keep": null}
+{"id": 29786, "genre": "piano", "formKey": "dance", "scoring": "피아노", "confidence": "medium", "evidence": "글린카 갈로파드 E♭장조는 피아노 무곡으로 알려짐. 제목 Galopade", "keep": null}
+{"id": 29787, "genre": "piano", "formKey": "dance", "scoring": "피아노", "confidence": "medium", "evidence": "글린카 <La Conventine> 콩트르당스는 피아노곡으로 알려짐", "keep": null}
+{"id": 29799, "genre": "piano", "formKey": "dance", "scoring": "피아노", "confidence": "medium", "evidence": "이 작품을 알고 있음: 글린카가 안달루시아 춤 Las Mollares를 피아노곡으로 씀(1855)", "keep": null}
+{"id": 29800, "genre": "piano", "formKey": "piano_other", "scoring": "피아노(추정)", "confidence": "low", "evidence": "제목 Leggieramente(빠르기말)만 있음. 글린카 피아노 소품으로 추측", "keep": null}
+{"id": 30258, "genre": "orchestral", "formKey": "dance_march", "scoring": "관현악", "confidence": "high", "evidence": "슈트라우스 2세 작품번호 Op.23 차르다시, MB 가사 없음. 그의 작품번호 무곡은 관현악", "keep": null}
+{"id": 30272, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "관현악", "confidence": "medium", "evidence": "슈트라우스 2세 Op.39 포푸리. 그의 작품번호 포푸리는 관현악으로 연주됨", "keep": null}
+{"id": 30467, "genre": "concerto", "formKey": "concertante", "scoring": "첼로와 관현악(추정)", "confidence": "medium", "evidence": "슈트라우스 2세 로망스 Op.243은 독주 첼로와 관현악 로망스로 알고 있음(독주 악기는 다소 불확실)", "keep": null}
+{"id": 30479, "genre": "concerto", "formKey": "concertante", "scoring": "첼로와 관현악(추정)", "confidence": "medium", "evidence": "슈트라우스 2세 로망스 2번 Op.255는 독주 첼로와 관현악으로 알고 있음(독주 악기는 다소 불확실)", "keep": null}
+{"id": 30481, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "관현악", "confidence": "high", "evidence": "MB 태그 orchestral, 가사 없음. 이 작품을 알고 있음: 관현악 '음악적 농담' 무궁동 Op.257", "keep": null}
+{"id": 30685, "genre": "chamber", "formKey": "chamber_other", "scoring": "바이올린·하프·오르간(추정)", "confidence": "low", "evidence": "1896년 결혼식용 전주곡 Op.469. 바이올린·하프·오르간 편성으로 기억하나 확실치 않음", "keep": null}
+{"id": 30713, "genre": "vocal", "formKey": "sacred", "scoring": "합창과 관현악", "confidence": "high", "evidence": "제목 Graduale와 라틴어 가사. 이 작품을 알고 있음: 1844년 슈트라우스 2세의 첫 교회 합창곡", "keep": null}
+{"id": 30718, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "관현악", "confidence": "medium", "evidence": "1864년 러시아 파블롭스크 연주회용 포푸리. 슈트라우스 2세 포푸리는 관현악", "keep": null}
+{"id": 30724, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "관현악", "confidence": "medium", "evidence": "1894년 목가 Auf der Alm. 슈트라우스 2세의 관현악 소품으로 알고 있음", "keep": null}
+{"id": 30776, "genre": "vocal", "formKey": "oratorio_passion", "scoring": "독창·합창과 관현악", "confidence": "medium", "evidence": "이 작품을 알고 있음: 프랑크 성서 장면 Rébecca(1881), 독창·합창·관현악용 극적 성악곡", "keep": null}
+{"id": 30826, "genre": "stage", "formKey": "opera", "scoring": "독창·합창과 관현악(오페라)", "confidence": "high", "evidence": "제목 '코믹 오페라 <농장 하인>'. 프랑크의 오페라 코미크 Le valet de ferme", "keep": null}
+{"id": 30827, "genre": "piano", "formKey": "organ", "scoring": "오르간(하모니움)", "confidence": "medium", "evidence": "제목 Grand chœur는 오르간·하모니움 곡 이름. 프랑크 CFF 오르간 소품으로 추정", "keep": null}
+{"id": 30831, "genre": "piano", "formKey": "organ", "scoring": "오르간(하모니움)", "confidence": "medium", "evidence": "제목 Petit offertoire(봉헌송)는 전례용 오르간·하모니움 곡 이름. 프랑크 CFF 96b", "keep": null}
+{"id": 30833, "genre": "piano", "formKey": "organ", "scoring": "오르간(하모니움, 추정)", "confidence": "low", "evidence": "제목 Andante et Prière, 프랑크 만년 CFF 소품. 하모니움·오르간 곡으로 추측", "keep": null}
+{"id": 30848, "genre": "vocal", "formKey": "choral", "scoring": "독창·혼성 합창과 피아노", "confidence": "medium", "evidence": "제목 Festgesang과 독일어 가사. 브루크너 WAB 15는 독창·합창·피아노용 축전가로 알고 있음", "keep": null}
+{"id": 31184, "genre": "piano", "formKey": "variations", "scoring": "피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: 클라라 슈만 피아노 변주곡 Op.3, 로베르트 슈만에게 헌정(MB)", "keep": null}
+{"id": 31348, "genre": "chamber", "formKey": "string_ensemble", "scoring": "바이올린 2, 비올라", "confidence": "high", "evidence": "MB 제목 'Terzetto ... for Two Violin and Viola, op. 74', 태그 chamber music", "keep": null}
+{"id": 31414, "genre": "vocal", "formKey": "choral", "scoring": "혼성 합창과 관현악", "confidence": "medium", "evidence": "림스키코르사코프 Op.20 '알렉세이에 관한 시'는 합창과 관현악곡으로 알고 있음(러시아 영적 시 바탕)", "keep": null}
+{"id": 31479, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "제목 Allegretto C장조와 연도뿐, 편성을 알 근거가 없음", "keep": "모름"}
+{"id": 31516, "genre": "piano", "formKey": "waltz", "scoring": "피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: 푸치니 피아노곡 Piccolo valzer(1894), 뒤에 무제타의 왈츠로 쓰임", "keep": null}
+{"id": 31914, "genre": "vocal", "formKey": "vocal_other", "scoring": "테너 2", "confidence": "medium", "evidence": "1947년 나디아 불랑제 축하용 작은 카논, 두 테너용으로 알고 있음. 성악 카논 규칙", "keep": null}
+{"id": 31939, "genre": "orchestral", "formKey": "orchestral_other", "scoring": "관현악", "confidence": "high", "evidence": "MB 가사 없음. 이 작품을 알고 있음: 1965년 몽퇴 추모 관현악 카논(불새 피날레 민요 선율)", "keep": null}
+{"id": 31944, "genre": "piano", "formKey": "character", "scoring": "피아노", "confidence": "medium", "evidence": "버르토크 어린 시절(1891) 피아노 묘사곡 A Duna folyása로 알고 있음", "keep": null}
+{"id": 31961, "genre": "piano", "formKey": "piano_other", "scoring": "피아노", "confidence": "high", "evidence": "MB 가사 없음, Sz.35a는 피아노 원판. 음반은 클라리넷 편곡판이라 원판 편성 따름", "keep": null}
+{"id": 31999, "genre": "vocal", "formKey": "choral", "scoring": "여성 합창과 관현악", "confidence": "high", "evidence": "MB 설명 'for a small choir of four to eight female voices and orchestra', 헝가리어 가사", "keep": null}
+{"id": 32040, "genre": "concerto", "formKey": "concertante", "scoring": "바이올린과 관현악", "confidence": "high", "evidence": "MB 제목 'Le Streghe per violino e orchestra, op. 8'", "keep": null}
+{"id": 32041, "genre": "chamber", "formKey": "solo", "scoring": "무반주 바이올린", "confidence": "high", "evidence": "MB 제목 'God Save the King per violino solo, op. 9'", "keep": null}
+{"id": 32042, "genre": "concerto", "formKey": "concertante", "scoring": "바이올린과 관현악", "confidence": "medium", "evidence": "파가니니 베네치아의 사육제 Op.10은 바이올린과 관현악 변주곡으로 알고 있음(피아노 반주판도 흔함)", "keep": null}
+{"id": 32044, "genre": "concerto", "formKey": "concertante", "scoring": "바이올린과 관현악", "confidence": "medium", "evidence": "파가니니 Op.12 Non più mesta 변주곡은 바이올린과 관현악용으로 알고 있음", "keep": null}
+{"id": 32045, "genre": "concerto", "formKey": "concertante", "scoring": "바이올린과 관현악", "confidence": "high", "evidence": "MB 설명 'for violin and orchestra'", "keep": null}
+{"id": 32046, "genre": "chamber", "formKey": "chamber_other", "scoring": "바이올린과 기타", "confidence": "high", "evidence": "MB 제목 'Variazioni sul Barucabà per violino e chitarra'", "keep": null}
+{"id": 32047, "genre": "chamber", "formKey": "chamber_other", "scoring": "바이올린과 기타", "confidence": "medium", "evidence": "파가니니 초기 카르마뇰라 변주곡 MS 1은 바이올린과 기타용으로 알고 있음", "keep": null}
+{"id": 32064, "genre": "concerto", "formKey": "concertante", "scoring": "바이올린과 관현악", "confidence": "high", "evidence": "MB 제목 'Polacca con variazioni per violino e orchestra'", "keep": null}
+{"id": 32066, "genre": "concerto", "formKey": "concertante", "scoring": "바이올린(G현)과 관현악", "confidence": "high", "evidence": "이 작품을 알고 있음: 모세 환상곡은 G현 바이올린과 관현악 변주곡. MB 태그 orchestral", "keep": null}
+{"id": 32079, "genre": "concerto", "formKey": "concertante", "scoring": "바이올린과 관현악(추정)", "confidence": "low", "evidence": "파가니니 MS 47 바이글 주제 변주 소나타, 바이올린과 관현악으로 기억하나 불확실", "keep": null}
+{"id": 32085, "genre": "concerto", "formKey": "concertante", "scoring": "바이올린과 관현악", "confidence": "medium", "evidence": "파가니니 바르샤바 소나타(1829, 엘스너 주제 변주)는 바이올린과 관현악용으로 알고 있음", "keep": null}
+{"id": 32095, "genre": "concerto", "formKey": "concertante", "scoring": "바이올린과 관현악(추정)", "confidence": "low", "evidence": "MS 74 변주곡, 파가니니 변주 소나타 다수가 바이올린+관현악이라 추측", "keep": null}
+{"id": 32101, "genre": "chamber", "formKey": "solo", "scoring": "바이올린(반주 여부 불확실)", "confidence": "low", "evidence": "MB 제목 'Inno patriottico per violino'만 있음, 반주 유무 불분명", "keep": null}
+{"id": 32102, "genre": "chamber", "formKey": "solo", "scoring": "바이올린(반주 여부 불확실)", "confidence": "low", "evidence": "MB 제목 'Tema variato per violino'만 있음, 반주 유무 불분명", "keep": null}
+{"id": 32247, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "4성 무한 카논 BWV 1073, MB 가사 없음. 악기 지정 없는 수수께끼 카논", "keep": "편성 자유"}
+{"id": 32248, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "4성 카논 BWV 1074, MB 가사 없음. 악기 지정 없는 카논(Getreue Music-Meister 수록)", "keep": "편성 자유"}
+{"id": 32262, "genre": "vocal", "formKey": "sacred", "scoring": "합창과 관현악", "confidence": "high", "evidence": "제목 'Offertory Tres sunt'(봉헌송). 이 작품을 알고 있음: D. 181은 합창·관현악용 교회음악", "keep": null}
+{"id": 32327, "genre": "piano", "formKey": "waltz", "scoring": "피아노 독주", "confidence": "high", "evidence": "제목 '12 Valses nobles', MB 태그 keyboard, 음반 '99 walzer'. D. 969는 피아노 왈츠집", "keep": null}
+{"id": 32353, "genre": "vocal", "formKey": "song", "scoring": "독창과 피아노(추정)", "confidence": "low", "evidence": "제목이 가사 첫 줄인 '나폴리 칸초네타'. 편성은 입력에 없음, 노래로 추정", "keep": null}
+{"id": 32354, "genre": "vocal", "formKey": "vocal_other", "scoring": "성악(편성 미상)", "confidence": "low", "evidence": "제목이 가사 첫 줄 'Doch was hör ich?'(아포리즘). 편성 근거 없음, 성악 소품으로 추정", "keep": null}
+{"id": 32723, "genre": "vocal", "formKey": "song", "scoring": "노래(독창·합창과 피아노 추정)", "confidence": "low", "evidence": "1941년 전시 애국가 제목. 쇼스타코비치가 그해 쓴 대중가요 계열로 추정", "keep": null}
+{"id": 32724, "genre": "vocal", "formKey": "song", "scoring": "베이스, 합창과 피아노", "confidence": "medium", "evidence": "이 작품을 알고 있음: 1941년 '인민위원에게 바치는 맹세'는 베이스·합창·피아노용 애국가", "keep": null}
+{"id": 32727, "genre": "vocal", "formKey": "song", "scoring": "노래(독창과 피아노 추정)", "confidence": "low", "evidence": "1944년 '조국을 위한 건배' 애국가 제목. 편성은 입력에 없음", "keep": null}
+{"id": 32728, "genre": "vocal", "formKey": "song", "scoring": "베이스, 남성 합창과 피아노(추정)", "confidence": "medium", "evidence": "1944년 노래 '흑해'로 알려짐. 세부 편성은 기억 기반", "keep": null}
+{"id": 32729, "genre": "vocal", "formKey": "song", "scoring": "노래(합창 추정)", "confidence": "low", "evidence": "1945년 가사형 애국가 제목. 편성은 입력에 없음", "keep": null}
+{"id": 32737, "genre": "vocal", "formKey": "song", "scoring": "노래(독창과 피아노 추정)", "confidence": "low", "evidence": "1954년 '10월의 새벽' 가사형 제목. 같은 해 가곡을 쓴 시기, 편성 근거 없음", "keep": null}
+{"id": 32740, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "1971년 '인터비전'(동구권 방송망) 관련 곡으로 보이나 편성 근거 없음", "keep": "모름"}
+{"id": 32767, "genre": "orchestral", "formKey": "symphonic_poem", "scoring": "관현악", "confidence": "high", "evidence": "이 작품을 알고 있음: Op. 113 축전 시 '30년'은 관현악곡", "keep": null}
+{"id": 32959, "genre": "piano", "formKey": "piano_other", "scoring": "피아노 독주", "confidence": "high", "evidence": "이 작품을 알고 있음: 케이지 'Dream'(1948)은 커닝햄 무용을 위한 피아노곡", "keep": null}
+{"id": 32961, "genre": "piano", "formKey": "piano_other", "scoring": "피아노(또는 하프)", "confidence": "medium", "evidence": "이 작품을 알고 있음: 'In a Landscape'(1948)는 피아노 또는 하프용, MB 헌정 Louise Lippold", "keep": null}
+{"id": 32962, "genre": "piano", "formKey": "piano_other", "scoring": "피아노 독주", "confidence": "high", "evidence": "음반 'john cage early piano pieces', 악장 I~V. Metamorphosis(1938)는 피아노곡", "keep": null}
+{"id": 32963, "genre": "piano", "formKey": "piano_other", "scoring": "프리페어드 피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: 'Music for Marcel Duchamp'(1947)는 프리페어드 피아노곡", "keep": null}
+{"id": 32964, "genre": "piano", "formKey": "piano_other", "scoring": "피아노 독주", "confidence": "medium", "evidence": "이 작품을 알고 있음: 넘버 피스 'One'(1987)은 피아노 독주용, MB 가사 없음", "keep": null}
+{"id": 32966, "genre": "piano", "formKey": "piano_other", "scoring": "피아노 독주", "confidence": "medium", "evidence": "이 작품을 알고 있음: 'Soliloquy'(1945)는 피아노 독주곡", "keep": null}
+{"id": 32968, "genre": "piano", "formKey": "piano_other", "scoring": "프리페어드 피아노", "confidence": "high", "evidence": "이 작품을 알고 있음: 'Totem Ancestor'(1942)는 프리페어드 피아노곡", "keep": null}
+{"id": 32969, "genre": "piano", "formKey": "piano_other", "scoring": "프리페어드 피아노", "confidence": "high", "evidence": "MB 설명 'second version, for prepared piano'", "keep": null}
+{"id": 32973, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "medium", "evidence": "이 작품을 알고 있음: 사티 'Caresse'(1897)는 피아노 소품", "keep": null}
+{"id": 32975, "genre": "screen", "formKey": "soundtrack", "scoring": "관현악", "confidence": "medium", "evidence": "이 작품을 알고 있음: 'Cinéma'는 발레 Relâche 막간 영화 Entr'acte에 붙인 관현악 음악", "keep": null}
+{"id": 32976, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "MB 태그 keyboard·piano·solo, 음반 사티 피아노곡 모음", "keep": null}
+{"id": 32977, "genre": "piano", "formKey": "four_hands", "scoring": "피아노 네 손", "confidence": "high", "evidence": "MB 설명 'pour piano à quatre mains'", "keep": null}
+{"id": 32979, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "MB 태그 keyboard·piano·solo, 그노시엔느 4번", "keep": null}
+{"id": 32980, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "MB 태그 keyboard·piano·solo, 그노시엔느 5번", "keep": null}
+{"id": 32981, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "MB 태그 keyboard·piano·solo, 그노시엔느 6번", "keep": null}
+{"id": 32982, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "MB 태그 keyboard·piano·solo, 그노시엔느 7번", "keep": null}
+{"id": 32984, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "medium", "evidence": "음반 'jack in the box other piano favourites'. 원래 팬터마임용 피아노 악보(관현악은 미요 편곡)", "keep": null}
+{"id": 32988, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "1917년 가구 음악은 소편성 합주로 기억하나 음반은 피아노 전집이라 원판 편성 불확실", "keep": "모름"}
+{"id": 32993, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "MB 태그 keyboard·piano·solo", "keep": null}
+{"id": 32996, "genre": "vocal", "formKey": "song", "scoring": "독창과 피아노", "confidence": "medium", "evidence": "이 작품을 알고 있음: 'Tendrement'은 이스파 가사의 왈츠 노래. MB는 피아노판 태그", "keep": null}
+{"id": 32997, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "MB 태그 keyboard·piano·solo(Le bœuf angora)", "keep": null}
+{"id": 33008, "genre": "screen", "formKey": "soundtrack", "scoring": "영화 음악(합창·관현악)", "confidence": "high", "evidence": "MB 설명 'from Delicious', 부모 작품 Delicious(1931 영화)", "keep": null}
+{"id": 33020, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "이 작품을 알고 있음: 'Novelette in Fourths'(1919)는 거슈윈 피아노 소품", "keep": null}
+{"id": 33023, "genre": "piano", "formKey": "character", "scoring": "피아노 독주", "confidence": "high", "evidence": "이 작품을 알고 있음: 'Rialto Ripples'(1917)는 피아노 래그", "keep": null}
+{"id": 33030, "genre": "piano", "formKey": "dance", "scoring": "피아노 독주", "confidence": "medium", "evidence": "이 작품을 알고 있음: 거슈윈 초기 피아노 소품 'Tango'(1915경)", "keep": null}
+{"id": 33252, "genre": "stage", "formKey": "stage_excerpt", "scoring": "뮤지컬 넘버(노래·합주)", "confidence": "high", "evidence": "이 작품을 알고 있음: 'Cool'은 뮤지컬 웨스트사이드 스토리의 넘버", "keep": null}
+{"id": 33254, "genre": "screen", "formKey": "soundtrack", "scoring": "관현악(영화 음악)", "confidence": "high", "evidence": "MB 설명 'film score', 악장 이름이 영화 장면 큐(Cab and Bedroom, Love Theme)", "keep": null}
+{"id": 33360, "genre": "vocal", "formKey": "choral", "scoring": "무반주 혼성 합창", "confidence": "high", "evidence": "이 작품을 알고 있음: 베베른 Op. 2는 게오르게 시의 무반주 합창곡", "keep": null}
+{"id": 33361, "genre": "chamber", "formKey": "string_quartet", "scoring": "현악 사중주", "confidence": "high", "evidence": "MB 유형 Quartet, 가사 없음. 베베른 '느린 악장'(1905)은 현악 사중주", "keep": null}
+{"id": 33363, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "메시앙 'Andantino' 제목만 있음, 편성 근거 없음", "keep": "모름"}
+{"id": 33366, "genre": "vocal", "formKey": "song", "scoring": "소프라노와 피아노", "confidence": "medium", "evidence": "이 작품을 알고 있음: 메시앙 'Vocalise'(1935, Vocalise-étude)는 목소리와 피아노", "keep": null}
+{"id": 33852, "genre": "vocal", "formKey": "oratorio_passion", "scoring": "독창, 합창과 관현악", "confidence": "medium", "evidence": "제목 '극적 전설', 악장에 합창·노래. 연주회용 극적 전설로 오라토리오형", "keep": null}
+{"id": 33858, "genre": "chamber", "formKey": "chamber_other", "scoring": "금관 독주·금관과 피아노", "confidence": "high", "evidence": "악장 'Elegy for Mippy II'(트롬본), 'Waltz for Mippy III'(튜바와 피아노)", "keep": null}
+{"id": 33861, "genre": "stage", "formKey": "opera", "scoring": "오페라", "confidence": "high", "evidence": "이 작품을 알고 있음: 오르프 'Antigonae'(1949)는 오페라, 악장에 배역 대사", "keep": null}
+{"id": 33864, "genre": "stage", "formKey": "stage_excerpt", "scoring": "관현악", "confidence": "high", "evidence": "제목 'Prelude and Dances, op. 57b', 발레 '탑의 왕자' 발췌 모음", "keep": null}

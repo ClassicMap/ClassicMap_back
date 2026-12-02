@@ -1,0 +1,43 @@
+갈래 정확도 (자신감별, clean = 남은 칸에 편성 낱말 없음)
+  high           133/135 =  98.5%
+  high/clean      79/ 80 =  98.8%
+  high/leak       54/ 55 =  98.2%
+  medium          41/ 43 =  95.3%
+  medium/clean    37/ 38 =  97.4%
+  medium/leak      4/  5 =  80.0%
+  low             13/ 13 = 100.0%
+  unknown          0/  9 =   0.0%
+  all            187/200 =  93.5%
+형식(갈래 맞은 줄): {'같음': 140, '답안지가 거침(같은 갈래 안 구체 형식)': 41, '다름': 6}
+틀린 줄
+   high | 26885 | <Die schöne Schusterin>을 위한 아리아 2곡 | 답 vocal/concert_aria | LLM stage/stage_excerpt | MB 제목 'Two Insertion Arias for ... Singspiel'. 징슈필에 끼워 넣은 아리아
+   high | 26892 | <Es ist vollbracht> (<Die Ehrenpforten> 피날레) | 답 vocal/choral | LLM stage/stage_excerpt | MB '징슈필 Die Ehrenpforten 피날레, for Bass, Chorus, and Orchestra'
+   medium | 31874 | 관악기를 위한 교향곡 | 답 chamber/wind_chamber | LLM orchestral/orchestral_other | 제목 'Symphonies of Wind Instruments'. 관악기 20여 명 합주, 교향곡 형식은 아님
+   medium | 32479 | <리스본의 밤> E♭장조 | 답 orchestral/orchestral_other | LLM piano/character | 이 작품을 알고 있음: 피아노 뱃노래 Op. 63, 관현악판은 뒤에 작곡가가 편곡
+대조군
+  OK  1005 Mixtur, Nr. 16 기대 keep → keep -
+  BAD 19674 Venetian Journal 기대 keep → vocal medium
+  OK  10707 Thema (Omaggio a Joyce) 기대 keep → keep -
+  OK  18101 Vision and Prayer 기대 keep → keep -
+  BAD 9897 Altra voce 기대 keep → vocal medium
+  OK  407 소년의 노래 기대 keep → keep -
+  OK  422 원색의 향연 기대 keep → keep -
+  OK  19478 Composition for Synthesizer 기대 keep → keep -
+  OK  19842 Ensembles for Synthesizer 기대 keep → keep -
+  OK  33169 L’Histoire de Babar, le petit éléphant,  기대 keep → keep -
+  OK  9110 옥스퍼드 엘레지 기대 keep → keep -
+  OK  2552 The Heart of the Matter 기대 keep → keep -
+  OK  16989 Studi per "Il processo" di Franz Kafka 기대 keep → keep -
+  OK  28228 멜로드라마 <Lenore> 기대 keep → keep -
+  OK  28230 멜로드라마 <Der traurige Mönch> 기대 keep → keep -
+  OK  28232 멜로드라마 <Der blinde Sänger> 기대 keep → keep -
+  OK  10454 The Pilgrim’s Progress - A Bunyan Sequen 기대 keep → keep -
+  OK  31893 멜로드라마 <페르세포네> 기대 keep|stage → keep -
+  OK  2821 La La Lucille 기대 stage → stage high
+  OK  2064 Tip-Toes 기대 stage → stage high
+  OK  2382 George White's Scandals of 1924 기대 stage → stage high
+  OK  8305 The Shepherds of the Delectable Mountain 기대 stage → stage high
+  BAD 9323 Le Gendarme incompris, FP 20a 기대 stage → orchestral medium
+  OK  8278 The Bridal Day 기대 stage → stage high
+  OK  18729 Infinito nero 기대 stage → stage medium
+  OK  17366 The World’s Wife 기대 vocal → vocal low

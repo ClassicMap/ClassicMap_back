@@ -1,0 +1,59 @@
+ballade	piano	발라드
+ballet	stage	발레
+cantata	vocal	칸타타
+cello_concerto	concerto	첼로 협주곡
+chamber_other	chamber	그 밖의 실내악
+character	piano	소품
+choral	vocal	합창곡
+concert_aria	vocal	연주회용 아리아
+concertante	concerto	독주와 관현악
+concerto_grosso	concerto	합주 협주곡
+concerto_other	concerto	그 밖의 곡
+dance	piano	그 밖의 무곡
+dance_march	orchestral	무곡·행진곡
+duo_sonata	chamber	이중주 소나타
+etude	piano	연습곡
+fantasia	piano	환상곡·랩소디
+folk	vocal	민요 편곡
+four_hands	piano	네 손·두 대 피아노
+impromptu	piano	즉흥곡
+incidental	orchestral	부수음악
+keyboard_suite	piano	모음곡·파르티타
+mass_requiem	vocal	미사·레퀴엠
+mazurka	piano	마주르카
+nocturne	piano	녹턴
+opera	stage	오페라
+operetta	stage	오페레타·징슈필
+oratorio_passion	vocal	오라토리오·수난곡
+orch_suite	orchestral	모음곡
+orchestral_other	orchestral	그 밖의 관현악
+organ	piano	오르간
+other_concerto	concerto	그 밖의 협주곡
+overture	orchestral	서곡
+piano_chamber	chamber	피아노 3·4·5중주
+piano_concerto	concerto	피아노 협주곡
+piano_other	piano	그 밖의 곡
+polonaise	piano	폴로네즈
+prelude_fugue	piano	전주곡·푸가
+rondo	piano	론도
+sacred	vocal	모테트·종교곡
+scherzo	piano	스케르초
+serenade	orchestral	세레나데·디베르티멘토
+sinfonia	symphony	신포니아·신포니에타
+solo	chamber	무반주 독주
+sonata	piano	소나타
+song	vocal	가곡·연가곡
+soundtrack	screen	사운드트랙
+stage_excerpt	stage	서곡·발췌
+stage_other	stage	그 밖의 무대 음악
+string_ensemble	chamber	현악 3·5·6중주
+string_quartet	chamber	현악 4중주
+symphonic_poem	orchestral	교향시
+symphony	symphony	교향곡
+symphony_other	symphony	그 밖의 교향곡
+variations	piano	변주곡
+violin_concerto	concerto	바이올린 협주곡
+vocal_other	vocal	그 밖의 성악
+waltz	piano	왈츠
+wind_chamber	chamber	관악 실내악
+wind_concerto	concerto	관악 협주곡
