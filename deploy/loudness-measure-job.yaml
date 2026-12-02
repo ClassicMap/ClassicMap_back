@@ -36,7 +36,7 @@ spec:
       containers:
         - name: measure
           # 클리퍼 Deployment 와 같은 태그. 바꾸면 analyzer_version 도 올린다(ffmpeg 이 바뀔 수 있다)
-          image: ghcr.io/classicmap/classicmap-clipper:ytdlp-20260922-srccache2
+          image: ghcr.io/classicmap/classicmap-clipper:ytdlp-20261002-audiocheck
           imagePullPolicy: IfNotPresent
           command:
             - python3
@@ -61,9 +61,10 @@ spec:
               memory: 256Mi
       volumes:
         - name: clip-cache
-          persistentVolumeClaim:
-            claimName: clipper-cache
-            readOnly: true
+          # 클리퍼 Deployment 와 같은 호스트 경로다(2026-12 기준 PVC 가 아니다)
+          hostPath:
+            path: /mnt/gonghunt-garage/clipper-cache
+            type: Directory
         - name: work
           configMap:
             name: loudness-measure-__RUN__
