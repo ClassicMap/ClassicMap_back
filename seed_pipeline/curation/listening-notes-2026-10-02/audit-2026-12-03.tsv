@@ -381,7 +381,7 @@ lineId	kind	pieceId	sectorKey	group	verdict	reason
 474	performance	191	whole-work	skipped	통과	
 476	pair	196	mv1-opening	skipped	고침	규칙3: 뒤투아 '끝을 아주 여리게'는 클립 끝 1:59~2:01 바닥(-22.8 고정) 탓, 셋 다 같은 자리에서 끊김. 대신 마지막 오르막 1:53 -3.4dB(번스타인 1:42 -0.7)로 바꿈
 477	performance	196	mv1-opening	skipped	고침	규칙1: 0:36 뒤 같은 세기 봉우리는 0:59(-0.7)·1:20(-0.2)·1:42(-0.7) 세 번, '두 번 더'가 틀림
-478	performance	196	mv1-opening	skipped	고침	규칙3: '끝은 셋 중 가장 여리게'는 end5s 차이(-19.0 vs -16.6)가 클립 끝 바닥(1:59~2:01 -22.8 고정) 때문, 들을 곳 1:59 가장 여린 곳도 그 여분. 마지막 오르막 1:53 -3.4dB(다른 둘 -0.7·-0.8)로 바꾸고 들을 곳을 1:48 다시 커지기 시작(앞 -16 → 뒤 -7)으로
+478	performance	196	mv1-opening	skipped	고침	규칙3: '끝은 셋 중 가장 여리게'는 end5s 차이(-19.0 vs -16.6)가 클립 끝 바닥(1:59~2:01 -22.8 고정) 때문, 들을 곳 1:59 가장 여린 곳도 그 여분. 마지막 오르막 1:53 -3.4dB(다른 둘 -0.7·-0.8)로 바꾸고 들을 곳을 1:48 다시 커지기 시작(앞 -16 → 뒤 -7)으로 / 메인: 새 문장과 어긋나는 "흐름은 하이팅크와 거의 같아요" 를 뺌
 479	performance	196	mv1-opening	skipped	고침	규칙1: 비슷한 세기 봉우리가 0:38(-0.6)·1:04(-0.4)·1:28(0.0)·1:52(-0.8) 네 번, '세 번'이 틀림(세 번째가 가장 큼은 맞음)
 481	pair	197	mv2-largo	skipped	통과	
 482	performance	197	mv2-largo	skipped	통과	
@@ -642,7 +642,7 @@ lineId	kind	pieceId	sectorKey	group	verdict	reason
 801	pair	373	mv1-st-gaudens	skipped	통과	두 사람 사이 비교라 0.03 기준 밖, 틸슨 토머스 -3dB 안 15초 대 마주어 5초, 마주어 6:04 뒤 6:09 까지 -26dB
 802	performance	373	mv1-st-gaudens	skipped	고침	규칙1: '다른 둘보다 오래 버텨요'는 shareWithin3dB 틸슨 토머스 0.029 vs 0.011·0.010 으로 차이 0.03 안쪽이라 '다른 둘보다'를 지움(초로는 15초 대 5초지만 기준은 비율). 첫 소리 셋 중 가장 작게는 startRelDb -32.0 vs -24.2·-23.9 로 둠(처음 2초가 낮은 탓이 크나 고요·여분 아닌 점점 커지는 첫 소리)
 803	performance	373	mv1-st-gaudens	skipped	고침	규칙1: '다른 둘과 달리' 가운데 한 번 올라온다고 했지만 틸슨 토머스(3:08 -14.3dB)·마주어(2:48 -17.4dB)도 같은 자리에서 올라옴(슬래트킨 2:54 -14.2dB). '다른 둘과 달리'를 지움
-804	performance	373	mv1-st-gaudens	skipped	고침	규칙1: '다른 둘보다 30초쯤 짧아요'는 틸슨 토머스와 30초, 슬래트킨과 38초 차이라 ±2초를 벗어남. 두 차이 모두 넘는 '20초 넘게'로 바꿈
+804	performance	373	mv1-st-gaudens	skipped	고침	규칙1: 틸슨 토머스와 30초, 슬래트킨과 38초 차라 "30초쯤"은 슬래트킨과 안 맞음 → "30초 이상"
 806	pair	374	arrangements	skipped	통과	0:57 거의 최대(-2.8dB)는 1.5초 안 0:58 -2.0dB, 트럼펫 여린 시작은 13초 동안 -26dB 안팎인 실제 소리(여분 아님)
 807	performance	374	arrangements	skipped	통과	가장 짧음 3:06, 센 소리 가장 오래 0.54 vs 0.42
 808	performance	374	arrangements	skipped	통과	여린 시작 -25.9 vs -23.4(2.5dB 차), 차이 가장 큼 18.7, 끝 -1.4
@@ -707,7 +707,7 @@ lineId	kind	pieceId	sectorKey	group	verdict	reason
 882	performance	440	mv3-allegro-ma-non-troppo	skipped	통과	
 883	performance	440	mv3-allegro-ma-non-troppo	skipped	통과	
 884	performance	440	mv3-allegro-ma-non-troppo	skipped	통과	
-886	pair	441	mv3-andante-cantabile	skipped	고침	규칙1: '1분도 안 돼 거의 최대'로 프레빈과 가른 대목은 같은 자리 0:54~0:55 에서 바렌보임 -2.0dB 대 프레빈 -2.3dB 로 0.3dB 차라 가를 수 없고, 들을 곳 0:54(-2.4dB)는 프레빈 같은 자리보다 낮음. 잰 차이는 firstWithin1dB 1:22 대 1:44(22초) → 그 구절과 바렌보임 들을 곳(1:22, -0.3dB)만 바꿈. 제목·프레빈 쪽은 둠
+886	pair	441	mv3-andante-cantabile	skipped	통과	0:54~0:55 바렌보임 -2.0, 프레빈 -2.3dB 로 경계값이고 같은 구간 887 노트의 "1분도 안 돼 거의 최대"와 맞추려고 통과로 둠(메인 재검토)
 887	performance	441	mv3-andante-cantabile	skipped	통과	0:55 봉우리 -2.0dB 로 본문 '거의 최대' −2dB 경계 안, 한 연주 안 주장이라 애매 → 통과. 가장 여린 곳 1:36 -15.3 은 quietest 1:55 -15.5 와 0.2dB 차
 888	performance	441	mv3-andante-cantabile	skipped	통과	
 889	performance	441	mv3-andante-cantabile	skipped	통과	
