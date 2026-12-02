@@ -231,7 +231,7 @@ THUMBS = json.loads((HERE / "thumbs.json").read_text()) if (HERE / "thumbs.json"
 #  "clip": 조사 때 없던 공식 장면 클립을 새로 찾았으면 그 클립, "source": 확인 표·추천})
 SCENES_PATH = HERE / "scene-frames.json"
 SCENE_FRAMES = json.loads(SCENES_PATH.read_text()) if SCENES_PATH.exists() else {}
-# 클립이 그 장면을 그대로 담았는지(scene) 관련 영상인지(related). 에이전트가 채널·설명·시작 초로 판정
+# 클립이 그 장면을 그대로 담았는지(scene) 관련 영상인지(related). 에이전트가 채널·설명으로 판정
 # ("<slug>/<cue key>" → {"match": scene·related, "why": 이유}).
 # apply_clip_match.py 도 같은 파일을 쓴다
 CLIP_MATCH = (
