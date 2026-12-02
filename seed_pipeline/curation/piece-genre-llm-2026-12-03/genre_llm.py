@@ -264,6 +264,7 @@ def cmd_collect(args: argparse.Namespace) -> None:
     )
     reject = {int(k) for k in json.loads((INPUTS / "reject_1117.json").read_text())}
     inp, out, dup = load_batches(Path(args.dir))
+    current = load_dump(Path(args.dump_current)) if args.dump_current else {}
     ids = [r["id"] for r in inp]
     missing = [i for i in ids if i not in out]
     extra = [i for i in out if i not in set(ids)]
@@ -286,6 +287,10 @@ def cmd_collect(args: argparse.Namespace) -> None:
             route = "review"
         if args.all_review and route == "apply":
             route = "review"
+        if args.dump_current:
+            p = current[d["id"]]
+            if null(p["genre"]):
+                o = {**o, "current": {"genre": p["genre"], "formKey": p["form_key"], "formName": None}}
         res.append({**o, "confidence": conf, "route": route, "flags": flags,
                     "title": d["title"], "titleEn": d.get("titleEn"), "composer": d["composer"]})
     print("빠짐", missing, "중복", dup, "남음", extra, "쌍 어긋남", bad)
@@ -305,11 +310,18 @@ def cmd_migration(args: argparse.Namespace) -> None:
     rows = load_dump(Path(args.dump))
     res = read_jsonl(Path(args.results))
     if args.decisions:
-        # 확인표 결정: {pieceId: {"verdict": "ok"|"wrong"|"unknown", "genre"?, "formKey"?}}
-        dec = {int(k): v for k, v in json.loads(Path(args.decisions).read_text()).items()}
+        # 확인표 내보내기: {"done": bool, "reviews": {pieceId: {"verdict": "ok"|"wrong"|"unknown", "genre"?, "formKey"?}}}
+        # 사용자가 '다 봤어요'를 누른 뒤에만 만든다. 문서 없는 줄은 '맞음'(기본값)이지만,
+        # 표시 줄(canon·rejected1117)은 기본값이 없어 명시 결정이 있을 때만 넣는다.
+        exported = json.loads(Path(args.decisions).read_text())
+        if not exported.get("done"):
+            raise SystemExit("확인표가 '다 봤어요' 상태가 아니에요(meta/status.done)")
+        dec = {int(k): v for k, v in exported["reviews"].items()}
         items = []
         for r in res:
             if r["route"] != "review":
+                continue
+            if r["flags"] and r["id"] not in dec:
                 continue
             v = dec.get(r["id"], {"verdict": "ok"})
             if v["verdict"] == "ok":
@@ -360,6 +372,7 @@ def main() -> None:
     p.add_argument("dir")
     p.add_argument("out")
     p.add_argument("--all-review", action="store_true", help="모든 줄을 확인표로(피아졸라처럼 값을 바꾸는 줄)")
+    p.add_argument("--dump-current", help="pieces.tsv: 지금 갈래를 결과에 남긴다(값을 바꾸는 줄)")
     p.set_defaults(fn=cmd_collect)
     p = sub.add_parser("migration")
     p.add_argument("results")
