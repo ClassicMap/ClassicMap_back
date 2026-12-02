@@ -38,13 +38,12 @@ F9(전자 음악 11곡)는 추천대로 '기타'에 두어서 바꾼 것이 없�
 | 성악 → 실내악(그 밖의 실내악) | 57 | 「가곡 <…>」을 떼고 원제로. MB zxx 45, MB 언어가 비어 위키·Summit 근거로 정한 곡 12(「Concierto para quinteto」·「Kicho」·「Summit」 등) |
 | 성악 그대로 | 23 | 작사가·가사 언어가 있는 노래(보르헤스·페레르 등) |
 | 성악 그대로(판정 보류) | 2 | 「Romanza del duende」(MB zxx 와 페레르 시 낭송곡이라는 기억이 엇갈림), 「Soledad」(근거 없음) |
-| 중복 숨김 | 1 | 「가곡 <Homenaje a Lieja>」(1245): 「Hommage à Liège」 이중 협주곡(1526)과 악장 셋이 같아요. MB 에 같은 곡이 작품 두 개로 있어요. 협주곡으로 고치고 `duplicate` 로 숨겨요 |
-| 빈 갈래 → 실내악 | 109 | F7 추천(자기 5중주·8중주로 쓴 탱고) |
+| 중복 숨김 | 1 | 「가곡 <Homenaje a Lieja>」(1245): 「Hommage à Liège」 이중 협주곡(1526)과 악장 셋이 같아요. 근거는 악장 이름이 같다는 것이에요(MB 에서 1245 의 작품과 1526 의 「other version」 작품은 서로 다른 MBID 라 같은 곡이 작품 셋으로 흩어져 있어요). 협주곡으로 고치고 `duplicate` 로 숨겨요 |
+| 빈 갈래 → 실내악 | 109 | 그 밖의 실내악 107(F7 추천: 자기 5중주·8중주로 쓴 탱고), 「Four for Tango」 현악 4중주, 「5개의 소품」 무반주 독주(기타를 위한 Cinco piezas) |
 | 빈 갈래 → 성악 | 13 | 노래 12(작사 Pierre Philippe 10·페레르 1, es 위키 「Tango canción」 1), 「El tango」는 보르헤스 시 낭독이라 낭독과 음악 |
 | 빈 갈래 → 관현악 | 2 | 「Tangazo」·「Tres movimientos tanguísticos porteños」(es 위키 「Música para orquesta」) |
 | 빈 갈래 → 협주곡(독주와 관현악) | 1 | 「Tres tangos」: MB 악장 녹음 제목이 「Tres tangos para bandoneón y orquesta」 |
 | 빈 갈래 → 피아노 | 2 | 「Tardecita pampeana」(소품)·「전주곡 1953」(es 위키 「Piano」) |
-| 빈 갈래 → 실내악 형식 | 2 | 「Four for Tango」 현악 4중주, 「5개의 소품」 무반주 독주(기타를 위한 Cinco piezas) |
 | 빈 갈래 그대로(판정 보류) | 15 | 노래·영화음악일 수 있는데 근거를 못 찾은 곡(포르투갈어·프랑스어 제목 등, 「Enrico IV」). F10 LLM 확인으로 넘겨요 |
 
 결과(시험 DB, 브랜치 백엔드 `/api/composers/99/catalog`): 보이는 작품 260 → 259, 실내악 8 → 174, 성악 84 → 39(노래 37·낭독과 음악 1·종교곡 1), 관현악 12 → 14, 피아노 7 → 9, 협주곡 3 → 4, '기타' 142 → 15.
