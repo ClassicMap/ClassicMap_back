@@ -1,6 +1,7 @@
 use super::model::{
     ComposerCatalog, ComposerHighlight, ComposerPiece, ComposerPieceQuery, ComposerPieceSort,
-    CreatePiece, GenreFilter, Piece, PiecePart, PieceSearchResult, UpdatePiece, GENRE_ORDER,
+    CreatePiece, GenreFilter, PeriodFilter, Piece, PiecePart, PieceSearchResult, UpdatePiece,
+    GENRE_ORDER,
 };
 use super::repository::PieceRepository;
 use crate::db::DbPool;
@@ -37,7 +38,7 @@ impl PieceListRange {
 }
 
 impl ComposerPieceQuery {
-    /// `/composers/<id>/pieces` 의 쿼리 값. 모르는 갈래·정렬·형식 이름은 거절한다.
+    /// `/composers/<id>/pieces` 의 쿼리 값. 모르는 갈래·정렬·형식·시기 값은 거절한다.
     pub fn parse(
         genre: Option<&str>,
         form: Option<&str>,
@@ -45,6 +46,26 @@ impl ComposerPieceQuery {
         q: Option<&str>,
         notable: Option<&str>,
     ) -> Result<Self, String> {
+        Self::parse_with_period(genre, form, sort, q, notable, None)
+    }
+
+    /// `parse` 에 생애 시기(`period`: 순서 1~ 또는 `unknown`)를 더한다.
+    pub fn parse_with_period(
+        genre: Option<&str>,
+        form: Option<&str>,
+        sort: Option<&str>,
+        q: Option<&str>,
+        notable: Option<&str>,
+        period: Option<&str>,
+    ) -> Result<Self, String> {
+        let period = match period.map(str::trim).filter(|value| !value.is_empty()) {
+            None => PeriodFilter::Any,
+            Some("unknown") => PeriodFilter::Unknown,
+            Some(value) => match value.parse::<u8>() {
+                Ok(ordinal) if ordinal >= 1 => PeriodFilter::Ordinal(ordinal),
+                _ => return Err(format!("모르는 시기예요: {value}")),
+            },
+        };
         let genre = match genre.map(str::trim).filter(|value| !value.is_empty()) {
             None => GenreFilter::Any,
             Some("unclassified") => GenreFilter::Unclassified,
@@ -82,6 +103,7 @@ impl ComposerPieceQuery {
             search_patterns,
             search_tokens,
             notable_only,
+            period,
         })
     }
 }
@@ -115,7 +137,8 @@ impl PieceService {
             .map_err(|e| e.to_string())
     }
 
-    /// 갈래·형식별 개수와 「처음 듣는다면」. 검색어로 세는 호출(검색 중 갈래 칩)에는 「처음 듣는다면」을 싣지 않는다.
+    /// 갈래·형식별 개수, 생애 시기별 개수와 「처음 듣는다면」.
+    /// 검색어로 세는 호출(검색 중 갈래·시기 칩)에는 「처음 듣는다면」을 싣지 않는다.
     pub async fn get_composer_catalog(
         pool: &DbPool,
         composer_id: i32,
@@ -125,6 +148,11 @@ impl PieceService {
             .await
             .map_err(|e| e.to_string())?;
         let mut catalog = ComposerCatalog::from_rows(rows);
+        catalog.set_periods(
+            PieceRepository::composer_periods(pool, composer_id, query)
+                .await
+                .map_err(|e| e.to_string())?,
+        );
         if query.search_tokens.is_empty() {
             catalog.highlights = PieceRepository::composer_highlights(pool, composer_id)
                 .await
@@ -175,7 +203,7 @@ impl PieceService {
 #[cfg(test)]
 mod tests {
     use super::PieceListRange;
-    use crate::piece::model::{ComposerPieceQuery, ComposerPieceSort, GenreFilter};
+    use crate::piece::model::{ComposerPieceQuery, ComposerPieceSort, GenreFilter, PeriodFilter};
     use crate::search_terms::normalize_opus;
 
     #[test]
@@ -221,6 +249,32 @@ mod tests {
             ComposerPieceQuery::parse(Some("screen"), None, None, None, None).expect("사운드트랙");
         assert_eq!(screen.genre, GenreFilter::Genre("screen".to_string()));
         assert_eq!(other.search_patterns, vec!["%op10%", "%Op. 10%"]);
+    }
+
+    #[test]
+    fn composer_piece_query_reads_period() {
+        let parse = |period: Option<&str>| {
+            ComposerPieceQuery::parse_with_period(None, None, None, None, None, period)
+        };
+        assert_eq!(parse(None).expect("없음").period, PeriodFilter::Any);
+        assert_eq!(parse(Some(" ")).expect("빈 값").period, PeriodFilter::Any);
+        assert_eq!(
+            parse(Some("2")).expect("순서").period,
+            PeriodFilter::Ordinal(2)
+        );
+        assert_eq!(
+            parse(Some("unknown")).expect("미상").period,
+            PeriodFilter::Unknown
+        );
+        for bad in ["0", "-1", "300", "early", "1.5"] {
+            assert!(parse(Some(bad)).is_err(), "{bad}");
+        }
+        assert_eq!(
+            ComposerPieceQuery::parse(None, None, None, None, None)
+                .expect("기본값")
+                .period,
+            PeriodFilter::Any
+        );
     }
 
     #[test]
