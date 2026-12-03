@@ -1,7 +1,7 @@
 use super::model::{
     order_part_tree, CatalogRow, ComposerPieceQuery, ComposerPieceRow, ComposerPieceSort,
-    CreatePiece, GenreFilter, HighlightRow, Piece, PiecePart, PiecePartRow, PieceSearchResult,
-    UpdatePiece,
+    CreatePiece, GenreFilter, HighlightRow, PeriodFilter, PeriodRow, Piece, PiecePart,
+    PiecePartRow, PieceSearchResult, UpdatePiece,
 };
 use crate::db::DbPool;
 use crate::search::SearchText;
@@ -186,6 +186,11 @@ fn notable_condition() -> String {
     )
 }
 
+/// 작품(`piece`)의 작곡 연도가 드는 그 작곡가의 생애 시기. 한 작곡가의 시기는 겹치지 않는다.
+const LIFE_PERIOD_OF_PIECE: &str = "SELECT 1 FROM composer_life_periods life_period
+             WHERE life_period.composer_id = piece.composer_id
+               AND piece.composition_year BETWEEN life_period.start_year AND life_period.end_year";
+
 /// 정렬 절과 그 바인드 값(관련도 정렬만 검색어를 바인드한다).
 fn composer_pieces_order(query: &ComposerPieceQuery) -> (String, Vec<String>) {
     let catalogue = catalogue_order_terms();
@@ -286,6 +291,17 @@ fn composer_piece_filters(query: &ComposerPieceQuery) -> (String, Vec<String>) {
     }
     if query.notable_only {
         sql.push_str(&format!(" AND {}", notable_condition()));
+    }
+    match query.period {
+        PeriodFilter::Any => {}
+        PeriodFilter::Ordinal(ordinal) => {
+            sql.push_str(&format!(
+                " AND EXISTS ({LIFE_PERIOD_OF_PIECE} AND life_period.ordinal = ?)"
+            ));
+            binds.push(ordinal.to_string());
+        }
+        // 연도가 NULL 이면 BETWEEN 이 참이 아니어서 시기 미상에 든다
+        PeriodFilter::Unknown => sql.push_str(&format!(" AND NOT EXISTS ({LIFE_PERIOD_OF_PIECE})")),
     }
     // 낱말마다(AND) 그 낱말의 변형 중 하나(OR)가 어느 칸에든 맞아야 한다
     for variants in &query.search_tokens {
@@ -469,6 +485,87 @@ impl PieceRepository {
             statement = statement.bind(value);
         }
         statement.fetch_all(pool).await
+    }
+
+    /// 작곡가의 생애 시기(순서대로)와 시기마다 작품 수·대표곡 수, 시기 미상 작품 수.
+    /// 작품은 갈래 개수(`composer_catalog`)와 같은 최상위·숨김·검색 조건으로 센다.
+    /// 시기 미상은 `period=unknown` 목록과 같은 조건(`LIFE_PERIOD_OF_PIECE` 가 없음)으로 센다.
+    /// 시기가 없는 작곡가는 작품을 훑지 않고 빈 목록과 0 을 준다.
+    pub async fn composer_periods(
+        pool: &DbPool,
+        composer_id: i32,
+        query: &ComposerPieceQuery,
+    ) -> Result<(Vec<PeriodRow>, i64), Error> {
+        // MySQL 의 EXISTS 는 BIGINT 라 bool 이 아니라 수로 받는다
+        let has_periods: i64 = sqlx::query_scalar(
+            "SELECT EXISTS(SELECT 1 FROM composer_life_periods WHERE composer_id = ?)",
+        )
+        .bind(composer_id)
+        .fetch_one(pool)
+        .await?;
+        if has_periods == 0 {
+            return Ok((Vec::new(), 0));
+        }
+        let rows = Self::composer_period_rows(pool, composer_id, query).await?;
+        let unknown = ComposerPieceQuery {
+            period: PeriodFilter::Unknown,
+            ..query.clone()
+        };
+        let (filters, filter_binds) = composer_piece_filters(&unknown);
+        let sql = format!(
+            "SELECT COUNT(*)
+             FROM pieces piece
+             WHERE piece.composer_id = ?
+               AND {listed}
+               AND {top_level}{filters}",
+            listed = listed_condition("piece"),
+            top_level = top_level_piece_condition("piece"),
+        );
+        let mut statement = sqlx::query_scalar::<_, i64>(&sql).bind(composer_id);
+        for value in filter_binds {
+            statement = statement.bind(value);
+        }
+        let unknown_count = statement.fetch_one(pool).await?;
+        Ok((rows, unknown_count))
+    }
+
+    async fn composer_period_rows(
+        pool: &DbPool,
+        composer_id: i32,
+        query: &ComposerPieceQuery,
+    ) -> Result<Vec<PeriodRow>, Error> {
+        let (filters, filter_binds) = composer_piece_filters(query);
+        let sql = format!(
+            "SELECT life_period.ordinal,
+                    life_period.start_year,
+                    life_period.end_year,
+                    life_period.name_ko,
+                    life_period.name_en,
+                    life_period.summary_ko,
+                    life_period.summary_en,
+                    COUNT(piece.id) AS piece_count,
+                    CAST(COALESCE(SUM(CASE WHEN piece.id IS NOT NULL AND {notable} THEN 1 ELSE 0 END), 0)
+                         AS SIGNED) AS notable_count
+             FROM composer_life_periods life_period
+             LEFT JOIN pieces piece
+               ON piece.composer_id = life_period.composer_id
+              AND piece.composition_year BETWEEN life_period.start_year AND life_period.end_year
+              AND {listed}
+              AND {top_level}{filters}
+             WHERE life_period.composer_id = ?
+             GROUP BY life_period.id, life_period.ordinal, life_period.start_year, life_period.end_year,
+                      life_period.name_ko, life_period.name_en, life_period.summary_ko,
+                      life_period.summary_en
+             ORDER BY life_period.ordinal",
+            notable = notable_condition(),
+            listed = listed_condition("piece"),
+            top_level = top_level_piece_condition("piece"),
+        );
+        let mut statement = sqlx::query_as::<_, PeriodRow>(&sql);
+        for value in filter_binds {
+            statement = statement.bind(value);
+        }
+        statement.bind(composer_id).fetch_all(pool).await
     }
 
     /// 「처음 듣는다면」: 공개한(PUBLISHED) 줄을 순서대로 `MAX_HIGHLIGHTS` 곡까지 준다.

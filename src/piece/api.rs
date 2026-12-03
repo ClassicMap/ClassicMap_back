@@ -74,10 +74,12 @@ pub async fn get_piece_parts(
 
 /// 다른 작품의 part 로 이어진 작품은 묶음 안에서 보이므로 빼고 준다.
 /// offset·limit이 없으면 전체를 준다(기존 호출 호환). 하나라도 있으면 페이지로 준다.
-/// genre(장르 7종, other 는 장르 없음)·form(형식 키)·notable=1 로 거르고, sort 는
-/// listening(기본)·catalogue·year·notable 이다. q 는 제목·작품번호·별칭·세트 안 곡 이름을 찾는다.
+/// genre(장르 7종, other 는 장르 없음)·form(형식 키)·notable=1·period(생애 시기 순서, unknown 은 시기 미상)로
+/// 거르고, sort 는 listening(기본)·catalogue·year·notable 이다. q 는 제목·작품번호·별칭·세트 안 곡 이름을 찾는다.
 #[allow(clippy::too_many_arguments)]
-#[get("/composers/<composer_id>/pieces?<offset>&<limit>&<genre>&<form>&<sort>&<q>&<notable>")]
+#[get(
+    "/composers/<composer_id>/pieces?<offset>&<limit>&<genre>&<form>&<sort>&<q>&<notable>&<period>"
+)]
 pub async fn get_pieces_by_composer(
     pool: &State<DbPool>,
     composer_id: i32,
@@ -88,10 +90,11 @@ pub async fn get_pieces_by_composer(
     sort: Option<&str>,
     q: Option<&str>,
     notable: Option<&str>,
+    period: Option<&str>,
 ) -> Result<Json<Vec<ComposerPiece>>, Status> {
     let range = PieceListRange::parse(offset, limit).map_err(|_| Status::BadRequest)?;
-    let query =
-        ComposerPieceQuery::parse(genre, form, sort, q, notable).map_err(|_| Status::BadRequest)?;
+    let query = ComposerPieceQuery::parse_with_period(genre, form, sort, q, notable, period)
+        .map_err(|_| Status::BadRequest)?;
 
     match PieceService::get_pieces_by_composer(pool, composer_id, range, &query).await {
         Ok(pieces) => Ok(Json(pieces)),
@@ -105,8 +108,8 @@ pub async fn get_pieces_by_composer(
     }
 }
 
-/// 작곡가 작품의 갈래·형식별 개수와 「처음 듣는다면」(`highlights`). 작곡가 화면의 갈래 칩, 형식 머리,
-/// 머리 아래 고른 작품 칸을 그린다.
+/// 작곡가 작품의 갈래·형식별 개수, 생애 시기(`periods`, 시기를 둔 작곡가만)와 「처음 듣는다면」(`highlights`).
+/// 작곡가 화면의 갈래·시기 칩, 형식·시기 머리, 머리 아래 고른 작품 칸을 그린다.
 /// q 가 있으면 `/composers/<id>/pieces?q=` 와 같은 검색에 걸린 작품만 세고(갈래와 상관없이) `highlights` 는 비운다.
 #[get("/composers/<composer_id>/catalog?<q>")]
 pub async fn get_composer_catalog(

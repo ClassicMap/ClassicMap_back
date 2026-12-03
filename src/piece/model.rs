@@ -77,6 +77,16 @@ pub enum GenreFilter {
     Genre(String),
 }
 
+/// 작곡가 작품 목록의 생애 시기 거르기. 작품의 시기는 `composition_year` 가 드는 `composer_life_periods` 행이다.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PeriodFilter {
+    Any,
+    /// 그 작곡가의 시기 순서(1부터)
+    Ordinal(u8),
+    /// 연도가 없거나 어느 시기에도 들지 않는 작품(화면의 「시기 미상」, 쿼리 `unknown`)
+    Unknown,
+}
+
 /// `/composers/<id>/pieces` 의 거르기·정렬·검색. 검색은 LIKE 패턴(별칭을 고친 것 포함)이다.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ComposerPieceQuery {
@@ -88,6 +98,7 @@ pub struct ComposerPieceQuery {
     /// 띄어 쓴 낱말마다의 LIKE 패턴들. 모든 낱말이 맞아야 걸린다(「소나타 열정」)
     pub search_tokens: Vec<Vec<String>>,
     pub notable_only: bool,
+    pub period: PeriodFilter,
 }
 
 impl ComposerPieceQuery {
@@ -100,6 +111,7 @@ impl ComposerPieceQuery {
             search_patterns: Vec::new(),
             search_tokens: Vec::new(),
             notable_only: false,
+            period: PeriodFilter::Any,
         }
     }
 }
@@ -191,6 +203,59 @@ pub struct ComposerCatalog {
     /// 「처음 듣는다면」: 사람이 확인해 공개한(PUBLISHED) 작품을 순서대로 최대 10곡.
     /// 숨긴 작품은 빼고, 검색어(q)로 센 응답에는 싣지 않아 빈 목록이다
     pub highlights: Vec<ComposerHighlight>,
+    /// 생애 시기(순서대로)와 시기마다 작품 수. 시기를 둔 작곡가만 있고 나머지는 빈 목록이다.
+    /// 수는 `genres` 와 같은 조건(검색어 포함)으로 센다
+    pub periods: Vec<CatalogPeriod>,
+    /// 연도가 없거나 어느 시기에도 들지 않는 작품 수(화면의 「시기 미상」). 시기가 없는 작곡가는 0
+    pub unknown_period_count: i64,
+}
+
+/// 작곡가 생애 시기 하나와 그 시기의 작품 수.
+#[derive(Debug, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct CatalogPeriod {
+    /// 순서(1부터). 작품 목록 `period=` 에 그대로 쓴다
+    pub ordinal: u8,
+    /// 양 끝을 포함하는 연도 범위
+    pub start_year: i32,
+    pub end_year: i32,
+    pub name: String,
+    pub name_en: String,
+    /// 그 시기의 사실 한 줄
+    pub summary: String,
+    pub summary_en: String,
+    pub count: i64,
+    pub notable_count: i64,
+}
+
+/// `composer_life_periods` 행과 그 시기의 작품 수.
+#[derive(Debug, FromRow)]
+pub struct PeriodRow {
+    pub ordinal: u8,
+    pub start_year: i32,
+    pub end_year: i32,
+    pub name_ko: String,
+    pub name_en: String,
+    pub summary_ko: String,
+    pub summary_en: String,
+    pub piece_count: i64,
+    pub notable_count: i64,
+}
+
+impl From<PeriodRow> for CatalogPeriod {
+    fn from(row: PeriodRow) -> Self {
+        Self {
+            ordinal: row.ordinal,
+            start_year: row.start_year,
+            end_year: row.end_year,
+            name: row.name_ko,
+            name_en: row.name_en,
+            summary: row.summary_ko,
+            summary_en: row.summary_en,
+            count: row.piece_count,
+            notable_count: row.notable_count,
+        }
+    }
 }
 
 /// 「처음 듣는다면」 한 곡. 작곡가 화면 작품 목록 한 줄(최상위 작품)을 가리킨다.
@@ -365,7 +430,20 @@ impl ComposerCatalog {
             notable_total: genres.iter().map(|genre| genre.notable_count).sum(),
             genres,
             highlights: Vec::new(),
+            periods: Vec::new(),
+            unknown_period_count: 0,
         }
+    }
+
+    /// 생애 시기와 시기 미상 수(`period=unknown` 과 같은 조건으로 센 것)를 싣는다.
+    /// 시기가 없는 작곡가는 시기 미상도 0 이다.
+    pub fn set_periods(&mut self, rows: Vec<PeriodRow>, unknown_count: i64) {
+        self.periods = rows.into_iter().map(CatalogPeriod::from).collect();
+        self.unknown_period_count = if self.periods.is_empty() {
+            0
+        } else {
+            unknown_count
+        };
     }
 }
 
@@ -538,8 +616,8 @@ pub struct UpdatePiece {
 #[cfg(test)]
 mod tests {
     use super::{
-        order_part_tree, ComposerCatalog, ComposerHighlight, HighlightPart, HighlightRow,
-        LinkedPiece, PiecePart, PiecePartRow,
+        order_part_tree, CatalogRow, ComposerCatalog, ComposerHighlight, HighlightPart,
+        HighlightRow, LinkedPiece, PeriodRow, PiecePart, PiecePartRow,
     };
 
     fn highlight_row(piece_id: i32) -> HighlightRow {
@@ -637,6 +715,49 @@ mod tests {
         assert!(catalog.highlights.is_empty());
         let json = serde_json::to_value(&catalog).expect("직렬화");
         assert_eq!(json["highlights"], serde_json::json!([]));
+        assert_eq!(json["periods"], serde_json::json!([]));
+        assert_eq!(json["unknownPeriodCount"], 0);
+    }
+
+    fn period_row(ordinal: u8, start_year: i32, end_year: i32, piece_count: i64) -> PeriodRow {
+        PeriodRow {
+            ordinal,
+            start_year,
+            end_year,
+            name_ko: format!("{ordinal} 시기"),
+            name_en: format!("Period {ordinal}"),
+            summary_ko: "사실 한 줄이에요.".to_string(),
+            summary_en: "One fact.".to_string(),
+            piece_count,
+            notable_count: 0,
+        }
+    }
+
+    #[test]
+    fn periods_carry_counted_unknown() {
+        let mut catalog = ComposerCatalog::from_rows(vec![CatalogRow {
+            genre: Some("piano".to_string()),
+            form_key: None,
+            form_name: None,
+            form_order: None,
+            piece_count: 10,
+            notable_count: 1,
+        }]);
+        catalog.set_periods(
+            vec![period_row(1, 1756, 1780, 4), period_row(2, 1781, 1791, 3)],
+            3,
+        );
+        assert_eq!(catalog.unknown_period_count, 3);
+        let json = serde_json::to_value(&catalog).expect("직렬화");
+        assert_eq!(json["periods"][1]["ordinal"], 2);
+        assert_eq!(json["periods"][1]["startYear"], 1781);
+        assert_eq!(json["periods"][1]["nameEn"], "Period 2");
+        assert_eq!(json["periods"][1]["summaryEn"], "One fact.");
+        assert_eq!(json["unknownPeriodCount"], 3);
+
+        // 시기가 없는 작곡가는 시기 미상도 세지 않는다
+        catalog.set_periods(Vec::new(), 5);
+        assert_eq!(catalog.unknown_period_count, 0);
     }
 
     fn row(id: u64, parent: Option<u64>, sequence: i32) -> PiecePartRow {
