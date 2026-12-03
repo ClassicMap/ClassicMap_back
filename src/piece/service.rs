@@ -38,7 +38,7 @@ impl PieceListRange {
 }
 
 impl ComposerPieceQuery {
-    /// `/composers/<id>/pieces` 의 쿼리 값. 모르는 갈래·정렬·형식·시기 값은 거절한다.
+    /// `/composers/<id>/pieces` 의 쿼리 값. 모르는 갈래·정렬·형식 이름은 거절한다.
     pub fn parse(
         genre: Option<&str>,
         form: Option<&str>,
@@ -49,7 +49,7 @@ impl ComposerPieceQuery {
         Self::parse_with_period(genre, form, sort, q, notable, None)
     }
 
-    /// `parse` 에 생애 시기(`period`: 순서 1~ 또는 `unknown`)를 더한다.
+    /// `parse` 에 생애 시기(`period`: 순서 1~ 또는 `unknown`)를 더한다. 모르는 시기 값도 거절한다.
     pub fn parse_with_period(
         genre: Option<&str>,
         form: Option<&str>,
