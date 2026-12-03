@@ -93,8 +93,9 @@ def main() -> None:
     periods = read_periods()
     check(periods)
     out = sys.stdout
+    composers = len({period.composer_id for period in periods})
     out.write(
-        "-- 작곡가 생애 시기 18명 51개. 원본과 근거 문장: "
+        f"-- 작곡가 생애 시기 {composers}명 {len(periods)}개. 원본과 근거 문장: "
         "seed_pipeline/curation/composer-life-periods-2026-12-04/\n"
         "-- (life-periods.tsv, 경계 연도는 composition-years-2026-12-03/periods.tsv 그대로).\n"
         "-- 설명은 위키백과 문장에 있는 사실만 한 문장으로 적었다.\n"
