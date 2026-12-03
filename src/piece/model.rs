@@ -435,14 +435,14 @@ impl ComposerCatalog {
         }
     }
 
-    /// 생애 시기를 싣는다. 시기는 겹치지 않으므로 시기 미상은 전체에서 시기마다의 수를 뺀 것이다.
-    pub fn set_periods(&mut self, rows: Vec<PeriodRow>) {
+    /// 생애 시기와 시기 미상 수(`period=unknown` 과 같은 조건으로 센 것)를 싣는다.
+    /// 시기가 없는 작곡가는 시기 미상도 0 이다.
+    pub fn set_periods(&mut self, rows: Vec<PeriodRow>, unknown_count: i64) {
         self.periods = rows.into_iter().map(CatalogPeriod::from).collect();
         self.unknown_period_count = if self.periods.is_empty() {
             0
         } else {
-            let dated: i64 = self.periods.iter().map(|period| period.count).sum();
-            (self.total - dated).max(0)
+            unknown_count
         };
     }
 }
@@ -734,7 +734,7 @@ mod tests {
     }
 
     #[test]
-    fn periods_leave_the_rest_unknown() {
+    fn periods_carry_counted_unknown() {
         let mut catalog = ComposerCatalog::from_rows(vec![CatalogRow {
             genre: Some("piano".to_string()),
             form_key: None,
@@ -743,10 +743,10 @@ mod tests {
             piece_count: 10,
             notable_count: 1,
         }]);
-        catalog.set_periods(vec![
-            period_row(1, 1756, 1780, 4),
-            period_row(2, 1781, 1791, 3),
-        ]);
+        catalog.set_periods(
+            vec![period_row(1, 1756, 1780, 4), period_row(2, 1781, 1791, 3)],
+            3,
+        );
         assert_eq!(catalog.unknown_period_count, 3);
         let json = serde_json::to_value(&catalog).expect("직렬화");
         assert_eq!(json["periods"][1]["ordinal"], 2);
@@ -756,7 +756,7 @@ mod tests {
         assert_eq!(json["unknownPeriodCount"], 3);
 
         // 시기가 없는 작곡가는 시기 미상도 세지 않는다
-        catalog.set_periods(Vec::new());
+        catalog.set_periods(Vec::new(), 5);
         assert_eq!(catalog.unknown_period_count, 0);
     }
 

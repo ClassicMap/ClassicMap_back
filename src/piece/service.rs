@@ -148,11 +148,10 @@ impl PieceService {
             .await
             .map_err(|e| e.to_string())?;
         let mut catalog = ComposerCatalog::from_rows(rows);
-        catalog.set_periods(
-            PieceRepository::composer_periods(pool, composer_id, query)
-                .await
-                .map_err(|e| e.to_string())?,
-        );
+        let (periods, unknown_count) = PieceRepository::composer_periods(pool, composer_id, query)
+            .await
+            .map_err(|e| e.to_string())?;
+        catalog.set_periods(periods, unknown_count);
         if query.search_tokens.is_empty() {
             catalog.highlights = PieceRepository::composer_highlights(pool, composer_id)
                 .await

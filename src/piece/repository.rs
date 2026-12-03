@@ -487,9 +487,49 @@ impl PieceRepository {
         statement.fetch_all(pool).await
     }
 
-    /// 작곡가의 생애 시기(순서대로)와 시기마다 작품 수·대표곡 수. 시기가 없는 작곡가는 빈 목록이다.
+    /// 작곡가의 생애 시기(순서대로)와 시기마다 작품 수·대표곡 수, 시기 미상 작품 수.
     /// 작품은 갈래 개수(`composer_catalog`)와 같은 최상위·숨김·검색 조건으로 센다.
+    /// 시기 미상은 `period=unknown` 목록과 같은 조건(`LIFE_PERIOD_OF_PIECE` 가 없음)으로 센다.
+    /// 시기가 없는 작곡가는 작품을 훑지 않고 빈 목록과 0 을 준다.
     pub async fn composer_periods(
+        pool: &DbPool,
+        composer_id: i32,
+        query: &ComposerPieceQuery,
+    ) -> Result<(Vec<PeriodRow>, i64), Error> {
+        // MySQL 의 EXISTS 는 BIGINT 라 bool 이 아니라 수로 받는다
+        let has_periods: i64 = sqlx::query_scalar(
+            "SELECT EXISTS(SELECT 1 FROM composer_life_periods WHERE composer_id = ?)",
+        )
+        .bind(composer_id)
+        .fetch_one(pool)
+        .await?;
+        if has_periods == 0 {
+            return Ok((Vec::new(), 0));
+        }
+        let rows = Self::composer_period_rows(pool, composer_id, query).await?;
+        let unknown = ComposerPieceQuery {
+            period: PeriodFilter::Unknown,
+            ..query.clone()
+        };
+        let (filters, filter_binds) = composer_piece_filters(&unknown);
+        let sql = format!(
+            "SELECT COUNT(*)
+             FROM pieces piece
+             WHERE piece.composer_id = ?
+               AND {listed}
+               AND {top_level}{filters}",
+            listed = listed_condition("piece"),
+            top_level = top_level_piece_condition("piece"),
+        );
+        let mut statement = sqlx::query_scalar::<_, i64>(&sql).bind(composer_id);
+        for value in filter_binds {
+            statement = statement.bind(value);
+        }
+        let unknown_count = statement.fetch_one(pool).await?;
+        Ok((rows, unknown_count))
+    }
+
+    async fn composer_period_rows(
         pool: &DbPool,
         composer_id: i32,
         query: &ComposerPieceQuery,
