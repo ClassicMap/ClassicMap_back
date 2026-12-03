@@ -1,0 +1,17 @@
+{"id": 2394, "genre": "vocal", "formKey": "song", "scoring": "노래와 반도네온·악단", "confidence": "medium", "evidence": "이 작품을 알고 있음: 피아졸라-오라시오 페레르(작사) 노래로 기억함. 입력엔 편성 정보 없음", "keep": null}
+{"id": 653, "genre": "chamber", "formKey": "chamber_other", "scoring": "탱고 5중주(반도네온·바이올린·피아노·기타·베이스)", "confidence": "medium", "evidence": "이 작품을 알고 있음: 피아졸라 「Soledad」(1969 무렵)는 5중주 기악 탱고로 기억함. 가르델의 동명 노래와 다름", "keep": null}
+{"id": 1404, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "입력은 제목뿐. 'Canción'이지만 피아졸라는 기악곡에도 씀. 이 작품의 편성을 모름", "keep": "모름"}
+{"id": 2419, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "입력은 제목뿐. 영화음악 곡인지 기악 탱고인지 노래인지 확실히 모름", "keep": "모름"}
+{"id": 2517, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "입력은 제목뿐. 이 작품의 편성을 모름", "keep": "모름"}
+{"id": 1481, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "입력은 제목뿐. 이 작품의 편성·가사 여부를 모름", "keep": "모름"}
+{"id": 1724, "genre": "vocal", "formKey": "song", "scoring": "노래와 악단", "confidence": "medium", "evidence": "이 작품을 알고 있음: 알비노 고메스 작사, 아멜리타 발타르가 부른 노래로 기억함", "keep": null}
+{"id": 1702, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "MB 설명 'Tango by A. Piazzolla'뿐. 프랑스어 노래인지 기악 탱고인지 모름", "keep": "모름"}
+{"id": 2755, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "입력은 프랑스어 제목뿐. 노래 판일 수 있으나 원판 편성을 모름", "keep": "모름"}
+{"id": 1323, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "입력은 이탈리아어 제목뿐. 노래 판일 수 있으나 원판 편성을 모름", "keep": "모름"}
+{"id": 1700, "genre": "vocal", "formKey": "song", "scoring": "노래와 반주", "confidence": "low", "evidence": "포르투갈어 제목. 제랄두 카르네이루 작사 브라질 노래로 어렴풋이 기억함, 확실하지 않음", "keep": null}
+{"id": 2181, "genre": "vocal", "formKey": "song", "scoring": "노래와 반주", "confidence": "low", "evidence": "포르투갈어 제목. 제랄두 카르네이루 작사 노래로 어렴풋이 기억함, 확실하지 않음", "keep": null}
+{"id": 32896, "genre": null, "formKey": null, "scoring": null, "confidence": "unknown", "evidence": "입력은 프랑스어 제목뿐. 이 작품의 편성을 모름", "keep": "모름"}
+{"id": 2259, "genre": "vocal", "formKey": "song", "scoring": "노래와 악단", "confidence": "medium", "evidence": "이 작품을 알고 있음: 트로일로에게 바친 페레르 작사 노래, 고예네체가 부름", "keep": null}
+{"id": 1999, "genre": "vocal", "formKey": "song", "scoring": "노래와 악단", "confidence": "medium", "evidence": "이 작품을 알고 있음: 페레르 작사 노래(아멜리타 발타르). MB 관계에 피아졸라 편곡자", "keep": null}
+{"id": 2281, "genre": "vocal", "formKey": "song", "scoring": "노래와 악단", "confidence": "medium", "evidence": "이 작품을 알고 있음: 피아졸라-페레르 노래(아멜리타 발타르가 부름)", "keep": null}
+{"id": 2643, "genre": "screen", "formKey": "soundtrack", "scoring": "영화음악", "confidence": "medium", "evidence": "이 작품을 알고 있음: 벨로키오 감독 영화 「엔리코 4세」(1984) 음악을 피아졸라가 맡음", "keep": null}
