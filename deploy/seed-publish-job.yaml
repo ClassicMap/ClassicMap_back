@@ -83,5 +83,7 @@ spec:
               memory: 256Mi
       volumes:
         - name: clip-cache
-          persistentVolumeClaim:
-            claimName: clipper-cache
+          # 클리퍼 Deployment 와 같은 호스트 경로다(2026-12 기준 PVC 가 아니다)
+          hostPath:
+            path: /mnt/gonghunt-garage/clipper-cache
+            type: Directory

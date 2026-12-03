@@ -90,6 +90,9 @@ STRAUSS = {42, 54}
 BACH = 4
 # 작품 대부분이 피아노곡인 작곡가: 못 나눈 곡과 무곡은 피아노로 본다(쇼팽)
 PIANO_COMPOSERS = {28}
+# MusicBrainz 가 탱고 기악곡까지 work type 'Song' 으로 적어 둔 작곡가(피아졸라).
+# 이 유형으로 성악을 붙이면 기악곡이 「가곡」이 된다(12/3 고침, curation/genre-fixes-2026-12-03).
+SONG_TYPE_UNRELIABLE = {99}
 
 # 제목만으로 못 가리는 작품(편성이 제목에 없음). 작품 id → 형식
 OVERRIDES: dict[int, str] = {
@@ -925,6 +928,8 @@ def classify_text(row: Row, stage_names: set[str]) -> tuple[str | None, str]:
         "Serenade": "serenade",
         "Chanson": "song",
     }
+    if row.work_type == "Song" and row.composer_id in SONG_TYPE_UNRELIABLE:
+        return None, "none"
     if row.work_type in by_type:
         return by_type[row.work_type], "mb-type"
     return None, "none"
