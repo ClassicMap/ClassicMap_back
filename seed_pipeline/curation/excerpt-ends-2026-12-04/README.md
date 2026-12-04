@@ -94,3 +94,118 @@ back CLAUDE.md 의 권장 길이는 30~120초(상한 600초)다. 위 다섯 가�
 들을 곳(atMs)은 원본 영상 기준이고 새 범위가 옛 범위를 모두 품어 범위 밖으로 나가는 것은 없다.
 다만 다섯 구간의 구간 안내·추천 비교·연주 노트는 옛 클립이 끊긴 모양(「세 연주 모두 끝에서 가장 크고」,
 길이 비교 등)에 기대어 있어 새 클립에서는 틀린다. 새 곡선으로 다시 써서 영어 마이그레이션과 함께 넣는다.
+
+## 2차 16구간
+
+1차와 같은 법으로 남은 16구간(218 포레·234 볼레로 포함)을 잡았다. 이 가운데 14구간이
+`migrations/202612049102_refix_excerpt_ends_batch2.sql` 과 번들 `clip-assets-batch2.jsonl`(39줄)에 들어 있다.
+215·239 는 원본 형식 불일치 때문에 아래처럼 미룬다.
+끝은 0.05초 단위로 두었다(소수 초 구간은 이번이 처음이다. 클리퍼·적재기·API·앱 모두 소수 초를 받는 것을 코드로 확인했다).
+
+| 구간 | 새 끝 | 까닭 | 교차 비용 옛 → 새 |
+|---|---|---|---|
+| 114 리스트 전주곡 | 관현악이 처음 크게 맺고 잦아든 쉼 | 옛 끝은 첫 절정으로 쌓아 가는 도중이다. 그 절정이 끝나고 세 연주 모두 −32~−36dB 로 1초 넘게 꺼지는 곳(옛 끝 +61~73초) | 0.0944/0.0885/0.0535 → 0.0793/0.0847/0.0472 |
+| 115 파리의 미국인 | 처음으로 소리가 거의 멈추는 쉼 | 옛 끝 20초 **앞**에 세 연주 모두 −40~−49dB 로 1초 넘게 멈추는 곳이 있다(「1분쯤 크게 치고 곧 확 줄이는」 그 자리). 옛 끝은 다음 악구 도중이다. 끝을 당겼다 | 0.0582/0.0514/0.0451 → 0.0577/0.0471/0.0354 |
+| 163 정화된 밤 | 절정이 가라앉아 여린 대목으로 넘어가는 곳 | 옛 끝은 기준 연주에서는 다음 악구 직전이지만 메타·바렌보임에서는 이미 커지는 도중(−14~−21dB)이다. 세 연주 모두 −27~−30dB 로 내려오는 절정 뒤로 당겼다(12초 앞) | 0.0920/0.0787/0.0926 → 0.0920/0.0766/0.0917 |
+| 164 웨스트 사이드 스토리 | 절정의 총주가 끊긴 직후 | 옛 끝은 총주가 뚝 끊긴 뒤 이어지는 여린 대목 8초 안이다. 끊긴 직후(−33~−43dB, 다음 어택 0.5~0.75초 전)로 당겼다 | 0.0854/0.0562/0.0785 → 0.0868/0.0566/0.0793 |
+| 180 이상한 만다린 | 소음이 잦아들어 여린 대목으로 넘어가는 곳 | 옛 끝은 소음이 한창인 도중이고 셋의 끝 자리도 19초 어긋나 있었다(솔티만 늦음). 소음이 다 가라앉아 바닥(−35~−37dB)에 닿는 곳. 뒤투아 영상은 그 자리 직전에서 영상이 끝나(179.6초) 영상 끝까지 | 0.0574/0.0673/0.0638 → 0.0953/0.0742/0.0898 |
+| 182 트리스탄 전주곡 | 처음 크게 일어난 화음이 잦아드는 곳 | 쉼이 없는 곡이다. 옛 끝은 셋 중 둘이 그 화음 한가운데(−6~−9dB)다. 화음이 −13~−17dB 로 잦아드는 곳까지 1~4초 늘렸다. 첼로가 곧 이어 들어와 꺼지는 곳은 아니다 | 0.0573/0.0872/0.0746 → 0.0565/0.0857/0.0741 |
+| 213 대지의 노래 1악장 | 여린 대목이 끝나고 관현악이 다시 세게 들어오기 직전 | 쉼이 없다. 옛 끝은 센 대목이 시작되는 곳이다. 그 센 대목이 끝나고 5초쯤 여려졌다가(−23dB) 관현악이 다시 치고 들어오기 직전(옛 끝 +63~72초). 근거가 약한 편이다 | 0.0426/0.0527/0.0528 → 0.0419/0.0512/0.0502 |
+| 214 빈 숲 속의 이야기 | 소리가 거의 멈추는 긴 쉼 | 옛 끝 뒤 21~25초에 세 연주 모두 −45~−48dB 로 멈춘다 | 0.0546/0.0375/0.0550 → 0.0563/0.0398/0.0566 |
+| 215 아름답고 푸른 도나우 | 첫 왈츠의 센 마무리가 끝난 곳 | 옛 끝은 첫 왈츠 도중이다. 세 연주 모두 20dB 넘게 뚝 내려가는 곳(첫 왈츠 앞부분의 맺음)으로 늘렸다. **시작도 고쳤다** — 세 연주 모두 시작이 호른(4초)이라 그 앞 3~4초의 여린 트레몰로가 빠져 있었다. start_cue 를 「현의 여린 트레몰로 첫 소리」로 바꿨다 | 0.0587/0.0641/0.0959 → 0.0548/0.0645/0.0922 |
+| 218 포레 Pie Jesu | 곡 끝 화음이 잦아든 곳 | 한 곡 전체다. 데이비스 영상은 마지막 화음이 울리는 도중에 영상이 끝나 영상 끝(259초)까지 1초 늘렸다. 뒤투아는 1.5초 늘려 화음이 −40dB 아래로 사라지게 했다. 바렌보임은 이미 꺼진 뒤라 그대로 | 0.0732/0.0766/0.0840 → 0.0738/0.0769/0.0843 |
+| 234 볼레로 | 클라리넷이 첫 주제를 마치고 바순이 둘째 주제를 시작하기 직전 | 아래 「볼레로」 | 0.0872/0.0976/0.0879 → 0.0892/0.1003/0.0895 |
+| 239 다프니스와 클로에 「동트기」 | 첫 물결이 가라앉는 곳 | 쉼이 없다. 옛 끝 6~10초 뒤 세 연주가 함께 가장 낮아지는 곳(−21~−31dB). 근거가 약하다 | 0.0500/0.0468/0.0416 → 0.0502/0.0484/0.0416 |
+| 240 치간느 | 카덴차가 길게 쉬는 곳 | 옛 끝은 쉼 뒤 다음 악구 5초 안이다. 그 앞의 쉼(−31~−46dB, 1.5~2.5초)으로 당겼다 | 0.0682/0.0632/0.0760 → 0.0680/0.0637/0.0770 |
+| 245 전쟁 레퀴엠 | 첫 절정 뒤 합창이 가장 여리게 가라앉은 곳 | 옛 끝은 절정에서 내려오는 도중(−12dB)이다. 내려온 바닥(−24~−35dB)으로 늘렸다. 그 뒤로도 여린 합창이 이어져 꺼지는 곳은 아니다 | 0.0571/0.0645/0.0589 → 0.0553/0.0629/0.0578 |
+| 246 청소년을 위한 관현악 입문 | 마지막 총주가 끝나고 변주가 시작하기 전의 쉼 | 옛 끝 셋이 서로 달랐다(하나는 총주 도중, 하나는 이미 변주 6초 안). 총주가 끝난 쉼(−35~−40dB)으로 맞췄다 | 0.0664/0.0929/0.0765 → 0.0560/0.0916/0.0627 |
+| 380 방황하는 네덜란드인 | 점점 여려진 뒤 멈추는 쉼 | 둘은 이미 쉼 안에서 끝난다. 한 연주(eQNp)만 다음 어택 0.1~0.25초가 들어가 있어 0.5초 당겼다 | 그대로 |
+
+시작을 당긴 연주(첫 소리가 시작 0.05~1초 앞에서 이미 오르던 것): 163 하나(0.5초), 164 하나(0.5), 180 하나(0.5),
+215 셋(4·4·3.75), 239 하나(0.5), 240 하나(0.5), 245 둘(0.5·1.5), 246 하나(0.5). 노트 원본(notes.jsonl)을 다시 적재할 때는
+그 연주의 offsetMs 를 이만큼 늘려야 한다.
+
+### 볼레로(234)
+
+되풀이 때문에 전곡 단위로는 비용이 자리를 못 가리지만, 시작을 고정한 첫 2분 안에서는 세 연주가 같은 순서(플루트 A →
+클라리넷 A → 바순 B)라 DTW 가 서로 0.2초 안에서 닫힌다. 바순이 둘째 주제를 시작하는 곳을 세 가지로 맞춰 봤다.
+
+- 작은북 리듬의 자기상관으로 잰 한 마디(2.58~2.66초) × 40마디(41마디째 머리)
+- DTW 로 옮긴 자리
+- 둘째 주제에 많은 내림음(D♭·E♭·A♭·B♭)의 크로마 비율이 뛰는 곳
+
+아바도 107.2초, 솔티 110.6초, 다른 하나 111.9초에서 셋이 0.5초 안으로 맞는다. 그 0.25~0.3초 앞에서 끝낸다.
+작은북이 쉬지 않아 꺼지는 곳은 없다. 옛 끝은 바순 주제 4마디쯤 안이었다. 끝을 당겨 들을 곳 둘이 범위 밖으로 나간다
+(아바도 노트 「절정」 1:54, 추천 비교 「거의 최대」 1:52). 바순 주제 끝(59마디째, 155초 안팎)까지 늘리는 안도 있다.
+
+### 원본 형식 불일치 2개
+
+215 의 `uZM5scZkm_Y`, 239 의 `OiVOvVao2v4` 는 다시 받은 원본의 화면 크기가 옛 것과 달라
+`staging/mismatch/` 에 있다(소리는 옛 클립과 같다 — 대조 점수 1.0, 차이 0ms). 분석은 그 파일로 했지만 이 둘의
+**새 클립은 아직 자르지 않았다**. 한 구간의 세 연주가 같이 바뀌어야 해서 215·239 는 이번 마이그레이션·번들에서 통째로
+뺐다(나머지 네 클립은 잘라 두었다). 원본을 어떻게 쓸지 정한 뒤 다음 마이그레이션으로 넣는다.
+
+### 범위 밖 들을 곳
+
+셋이다. 164 데이비스(PG09) 노트 「가장 여린 곳」 2:04(끊긴 뒤 여린 대목), 234 위 둘. 노트를 다시 쓸 때 고친다.
+
+### 앱 끝 페이드와 겹치는 곳
+
+앱은 이어 듣기(자동 재생·전체 화면·미니 플레이어)에서 클립 끝 2초를 줄인다(front `lib/player/end-fade.ts`, 남은 비율 제곱).
+끊긴 직후에서 끝나는 구간(1차 105, 2차 164·215·246)은 마지막 큰 소리가 그 2초 안에 들어 조금 줄어 들린다.
+끝이 맺는 자리로 바뀐 클립은 페이드를 짧게 하거나 빼는 것을 front 에서 따로 정할 일이다.
+
+### 전후 비교(2차)
+
+| 구간 | 연주자 | 옛 범위(초) | 새 범위(초) | 길이 옛→새 | 옛 클립 | 새 클립 |
+|---|---|---|---|---|---|---|
+| 114 리스트 교향시 <전주곡> · 도입 | 리카르도 무티 | 0~124 | 0~185.5 | 124→185.5 | [옛](https://kang1027.com/classicmap/clips/AQOWJruw81A?end=124&profile=v1-copy&start=0) | [새](https://kang1027.com/classicmap/clips/AQOWJruw81A?end=185.5&profile=v1-copy&start=0) |
+| 114 리스트 교향시 <전주곡> · 도입 | 헤르베르트 폰 카라얀 | 8~129 | 8~202 | 121→194 | [옛](https://kang1027.com/classicmap/clips/BEe-lgzUv1g?end=129&profile=v1-copy&start=8) | [새](https://kang1027.com/classicmap/clips/BEe-lgzUv1g?end=202&profile=v1-copy&start=8) |
+| 114 리스트 교향시 <전주곡> · 도입 | 쿠르트 마주어 | 1~114 | 1~179 | 113→178 | [옛](https://kang1027.com/classicmap/clips/SLFi3k3KGIc?end=114&profile=v1-copy&start=1) | [새](https://kang1027.com/classicmap/clips/SLFi3k3KGIc?end=179&profile=v1-copy&start=1) |
+| 115 거슈윈 파리의 미국인 · 도입 (산책 주제) | 레너드 번스타인 | 0~91 | 0~69 | 91→69 | [옛](https://kang1027.com/classicmap/clips/SxX0MxGCzKQ?end=91&profile=v1-copy&start=0) | [새](https://kang1027.com/classicmap/clips/SxX0MxGCzKQ?end=69&profile=v1-copy&start=0) |
+| 115 거슈윈 파리의 미국인 · 도입 (산책 주제) | 리카르도 샤이 | 8~97 | 8~76.5 | 89→68.5 | [옛](https://kang1027.com/classicmap/clips/YuS3Vwsl4fo?end=97&profile=v1-copy&start=8) | [새](https://kang1027.com/classicmap/clips/YuS3Vwsl4fo?end=76.5&profile=v1-copy&start=8) |
+| 115 거슈윈 파리의 미국인 · 도입 (산책 주제) | 주빈 메타 | 1~89 | 1~69 | 88→68 | [옛](https://kang1027.com/classicmap/clips/xQ8wULjf3x0?end=89&profile=v1-copy&start=1) | [새](https://kang1027.com/classicmap/clips/xQ8wULjf3x0?end=69&profile=v1-copy&start=1) |
+| 163 쇤베르크 정화된 밤 · 도입 (두 사람이 걷는 달밤) | 다니엘 바렌보임 | 2~123 | 2~111 | 121→109 | [옛](https://kang1027.com/classicmap/clips/5Bgv0Iye6-s?end=123&profile=v1-copy&start=2) | [새](https://kang1027.com/classicmap/clips/5Bgv0Iye6-s?end=111&profile=v1-copy&start=2) |
+| 163 쇤베르크 정화된 밤 · 도입 (두 사람이 걷는 달밤) | 헤르베르트 폰 카라얀 | 1~130 | 0.5~119 | 129→118.5 | [옛](https://kang1027.com/classicmap/clips/6qKOrTNx6ek?end=130&profile=v1-copy&start=1) | [새](https://kang1027.com/classicmap/clips/6qKOrTNx6ek?end=119&profile=v1-copy&start=0.5) |
+| 163 쇤베르크 정화된 밤 · 도입 (두 사람이 걷는 달밤) | 주빈 메타 | 1~155 | 1~143 | 154→142 | [옛](https://kang1027.com/classicmap/clips/8RsX5Wv6rVI?end=155&profile=v1-copy&start=1) | [새](https://kang1027.com/classicmap/clips/8RsX5Wv6rVI?end=143&profile=v1-copy&start=1) |
+| 164 번스타인 <웨스트 사이드 스토리> 중 "심포닉 댄스" · Prologue 도입 (손가락 튕김과 3온음 동기) | 칼 데이비스 | 4~134 | 3.5~126 | 130→122.5 | [옛](https://kang1027.com/classicmap/clips/IgXVHd-d45E?end=134&profile=v1-copy&start=4) | [새](https://kang1027.com/classicmap/clips/IgXVHd-d45E?end=126&profile=v1-copy&start=3.5) |
+| 164 번스타인 <웨스트 사이드 스토리> 중 "심포닉 댄스" · Prologue 도입 (손가락 튕김과 3온음 동기) | 레너드 번스타인 | 0~129 | 0~121 | 129→121 | [옛](https://kang1027.com/classicmap/clips/PG09Sv94tZU?end=129&profile=v1-copy&start=0) | [새](https://kang1027.com/classicmap/clips/PG09Sv94tZU?end=121&profile=v1-copy&start=0) |
+| 164 번스타인 <웨스트 사이드 스토리> 중 "심포닉 댄스" · Prologue 도입 (손가락 튕김과 3온음 동기) | 마이클 틸슨 토머스 | 1~122 | 1~114 | 121→113 | [옛](https://kang1027.com/classicmap/clips/cyBcpCrOuQg?end=122&profile=v1-copy&start=1) | [새](https://kang1027.com/classicmap/clips/cyBcpCrOuQg?end=114&profile=v1-copy&start=1) |
+| 180 버르토크 발레 <이상한 만다린> · 도입 (대도시의 소음) | 오자와 세이지 | 2~106 | 2~158.5 | 104→156.5 | [옛](https://kang1027.com/classicmap/clips/MY0vhhR7wCg?end=106&profile=v1-copy&start=2) | [새](https://kang1027.com/classicmap/clips/MY0vhhR7wCg?end=158.5&profile=v1-copy&start=2) |
+| 180 버르토크 발레 <이상한 만다린> · 도입 (대도시의 소음) | 샤를 뒤투아 | 1~98 | 0.5~179.5 | 97→179 | [옛](https://kang1027.com/classicmap/clips/j7RoUbDhIj4?end=98&profile=v1-copy&start=1) | [새](https://kang1027.com/classicmap/clips/j7RoUbDhIj4?end=179.5&profile=v1-copy&start=0.5) |
+| 180 버르토크 발레 <이상한 만다린> · 도입 (대도시의 소음) | 게오르그 솔티 | 1~122 | 1~152.5 | 121→151.5 | [옛](https://kang1027.com/classicmap/clips/yrWvTD_aDhg?end=122&profile=v1-copy&start=1) | [새](https://kang1027.com/classicmap/clips/yrWvTD_aDhg?end=152.5&profile=v1-copy&start=1) |
+| 182 바그너 오페라 <트리스탄과 이졸데> · 1막 전주곡 도입 (트리스탄 화음) | 마리스 얀손스 | 0~97 | 0~98 | 97→98 | [옛](https://kang1027.com/classicmap/clips/fnku4qbHJog?end=97&profile=v1-copy&start=0) | [새](https://kang1027.com/classicmap/clips/fnku4qbHJog?end=98&profile=v1-copy&start=0) |
+| 182 바그너 오페라 <트리스탄과 이졸데> · 1막 전주곡 도입 (트리스탄 화음) | 헤르베르트 폰 카라얀 | 1~122 | 1~125 | 121→124 | [옛](https://kang1027.com/classicmap/clips/iTKTV0c7Cno?end=122&profile=v1-copy&start=1) | [새](https://kang1027.com/classicmap/clips/iTKTV0c7Cno?end=125&profile=v1-copy&start=1) |
+| 182 바그너 오페라 <트리스탄과 이졸데> · 1막 전주곡 도입 (트리스탄 화음) | 게오르그 솔티 | 0~126 | 0~130 | 126→130 | [옛](https://kang1027.com/classicmap/clips/mf9upCNqyMQ?end=126&profile=v1-copy&start=0) | [새](https://kang1027.com/classicmap/clips/mf9upCNqyMQ?end=130&profile=v1-copy&start=0) |
+| 213 말러 대지의 노래 · 1악장 “Das Trinklied vom Jammer der Erde” 도입 | 헤르베르트 폰 카라얀 | 4~125 | 4~196.5 | 121→192.5 | [옛](https://kang1027.com/classicmap/clips/HcXodVXXreE?end=125&profile=v1-copy&start=4) | [새](https://kang1027.com/classicmap/clips/HcXodVXXreE?end=196.5&profile=v1-copy&start=4) |
+| 213 말러 대지의 노래 · 1악장 “Das Trinklied vom Jammer der Erde” 도입 | 게오르그 솔티 | 1~119 | 1~188.25 | 118→187.25 | [옛](https://kang1027.com/classicmap/clips/HoZ2uPNyUHw?end=119&profile=v1-copy&start=1) | [새](https://kang1027.com/classicmap/clips/HoZ2uPNyUHw?end=188.25&profile=v1-copy&start=1) |
+| 213 말러 대지의 노래 · 1악장 “Das Trinklied vom Jammer der Erde” 도입 | 레너드 번스타인 | 7~121 | 7~184.5 | 114→177.5 | [옛](https://kang1027.com/classicmap/clips/q5APtY9c_lM?end=121&profile=v1-copy&start=7) | [새](https://kang1027.com/classicmap/clips/q5APtY9c_lM?end=184.5&profile=v1-copy&start=7) |
+| 214 요한 슈트라우스 2세 왈츠 <빈 숲 속의 이야기> · 서주와 첫 왈츠 머리 | 로린 마젤 | 0~121 | 0~145.5 | 121→145.5 | [옛](https://kang1027.com/classicmap/clips/BBy8gWDE2nQ?end=121&profile=v1-copy&start=0) | [새](https://kang1027.com/classicmap/clips/BBy8gWDE2nQ?end=145.5&profile=v1-copy&start=0) |
+| 214 요한 슈트라우스 2세 왈츠 <빈 숲 속의 이야기> · 서주와 첫 왈츠 머리 | 헤르베르트 폰 카라얀 | 5~111 | 5~134.5 | 106→129.5 | [옛](https://kang1027.com/classicmap/clips/Yg_5gR9YZT8?end=111&profile=v1-copy&start=5) | [새](https://kang1027.com/classicmap/clips/Yg_5gR9YZT8?end=134.5&profile=v1-copy&start=5) |
+| 214 요한 슈트라우스 2세 왈츠 <빈 숲 속의 이야기> · 서주와 첫 왈츠 머리 | 리카르도 무티 | 0~121 | 0~146 | 121→146 | [옛](https://kang1027.com/classicmap/clips/iZX7RyQ9GNY?end=121&profile=v1-copy&start=0) | [새](https://kang1027.com/classicmap/clips/iZX7RyQ9GNY?end=146&profile=v1-copy&start=0) |
+| 215 요한 슈트라우스 2세 왈츠 <아름답고 푸른 도나우> · 서주와 첫 왈츠 머리 | 로린 마젤 | 4~120 | 0~140.55 | 116→140.55 | [옛](https://kang1027.com/classicmap/clips/GCpSbBZ_dyI?end=120&profile=v1-copy&start=4) | [새](https://kang1027.com/classicmap/clips/GCpSbBZ_dyI?end=140.55&profile=v1-copy&start=0) |
+| 215 요한 슈트라우스 2세 왈츠 <아름답고 푸른 도나우> · 서주와 첫 왈츠 머리 | 헤르베르트 폰 카라얀 | 4~113 | 0~134.05 | 109→134.05 | [옛](https://kang1027.com/classicmap/clips/iyG2iBRDSVI?end=113&profile=v1-copy&start=4) | [새](https://kang1027.com/classicmap/clips/iyG2iBRDSVI?end=134.05&profile=v1-copy&start=0) |
+| 215 요한 슈트라우스 2세 왈츠 <아름답고 푸른 도나우> · 서주와 첫 왈츠 머리 | 레너드 번스타인 | 4~125 | 0.25~146.95 | 121→146.7 | [옛](https://kang1027.com/classicmap/clips/uZM5scZkm_Y?end=125&profile=v1-copy&start=4) | 아직 안 자름(원본 형식 불일치) |
+| 218 포레 레퀴엠 · 4곡 “Pie Jesu” | 콜린 데이비스 | 1~258 | 1~259 | 257→258 | [옛](https://kang1027.com/classicmap/clips/bju1nDX9_rc?end=258&profile=v1-copy&start=1) | [새](https://kang1027.com/classicmap/clips/bju1nDX9_rc?end=259&profile=v1-copy&start=1) |
+| 218 포레 레퀴엠 · 4곡 “Pie Jesu” | 샤를 뒤투아 | 0~220 | 0~221.5 | 220→221.5 | [옛](https://kang1027.com/classicmap/clips/ygsksBdffJI?end=220&profile=v1-copy&start=0) | [새](https://kang1027.com/classicmap/clips/ygsksBdffJI?end=221.5&profile=v1-copy&start=0) |
+| 234 라벨 볼레로 · 도입 (작은북 오스티나토와 플루트 첫 주제) | 게오르그 솔티 | 0~117 | 0~107 | 117→107 | [옛](https://kang1027.com/classicmap/clips/BV-nm2OIEzM?end=117&profile=v1-copy&start=0) | [새](https://kang1027.com/classicmap/clips/BV-nm2OIEzM?end=107&profile=v1-copy&start=0) |
+| 234 라벨 볼레로 · 도입 (작은북 오스티나토와 플루트 첫 주제) | 클라우디오 아바도 | 6~120 | 6~110.3 | 114→104.3 | [옛](https://kang1027.com/classicmap/clips/pFFigPdKPg4?end=120&profile=v1-copy&start=6) | [새](https://kang1027.com/classicmap/clips/pFFigPdKPg4?end=110.3&profile=v1-copy&start=6) |
+| 234 라벨 볼레로 · 도입 (작은북 오스티나토와 플루트 첫 주제) | 헤르베르트 폰 카라얀 | 2~123 | 2~111.6 | 121→109.6 | [옛](https://kang1027.com/classicmap/clips/zfwcuz0W3d4?end=123&profile=v1-copy&start=2) | [새](https://kang1027.com/classicmap/clips/zfwcuz0W3d4?end=111.6&profile=v1-copy&start=2) |
+| 239 라벨 발레 <다프니스와 클로에> 모음곡 2번 · 1곡 “동트기(Lever du jour)” 도입 | 리카르도 무티 | 3~123 | 2.5~133 | 120→130.5 | [옛](https://kang1027.com/classicmap/clips/92TSV_kL_p4?end=123&profile=v1-copy&start=3) | [새](https://kang1027.com/classicmap/clips/92TSV_kL_p4?end=133&profile=v1-copy&start=2.5) |
+| 239 라벨 발레 <다프니스와 클로에> 모음곡 2번 · 1곡 “동트기(Lever du jour)” 도입 | 클라우디오 아바도 | 0~88 | 0~94 | 88→94 | [옛](https://kang1027.com/classicmap/clips/Gfujg6ECsz8?end=88&profile=v1-copy&start=0) | [새](https://kang1027.com/classicmap/clips/Gfujg6ECsz8?end=94&profile=v1-copy&start=0) |
+| 239 라벨 발레 <다프니스와 클로에> 모음곡 2번 · 1곡 “동트기(Lever du jour)” 도입 | 샤를 뒤투아 | 24~117 | 24~124.5 | 93→100.5 | [옛](https://kang1027.com/classicmap/clips/OiVOvVao2v4?end=117&profile=v1-copy&start=24) | 아직 안 자름(원본 형식 불일치) |
+| 240 라벨 치간느 · 도입 (무반주 바이올린 카덴차) | 정경화 | 0~121 | 0~116 | 121→116 | [옛](https://kang1027.com/classicmap/clips/9Ho2xgkmaSc?end=121&profile=v1-copy&start=0) | [새](https://kang1027.com/classicmap/clips/9Ho2xgkmaSc?end=116&profile=v1-copy&start=0) |
+| 240 라벨 치간느 · 도입 (무반주 바이올린 카덴차) | 이츠하크 펄만 | 9~130 | 8.5~125.3 | 121→116.8 | [옛](https://kang1027.com/classicmap/clips/N0S7XTFPFAs?end=130&profile=v1-copy&start=9) | [새](https://kang1027.com/classicmap/clips/N0S7XTFPFAs?end=125.3&profile=v1-copy&start=8.5) |
+| 240 라벨 치간느 · 도입 (무반주 바이올린 카덴차) | 살바토레 아카르도 | 1~129 | 1~125 | 128→124 | [옛](https://kang1027.com/classicmap/clips/fO7UkB6btLo?end=129&profile=v1-copy&start=1) | [새](https://kang1027.com/classicmap/clips/fO7UkB6btLo?end=125&profile=v1-copy&start=1) |
+| 245 브리튼 전쟁 레퀴엠 · 1곡 “Requiem aeternam” 도입 | 마리스 얀손스 | 1~122 | 0.5~140.6 | 121→140.1 | [옛](https://kang1027.com/classicmap/clips/4eS8SQzuO0s?end=122&profile=v1-copy&start=1) | [새](https://kang1027.com/classicmap/clips/4eS8SQzuO0s?end=140.6&profile=v1-copy&start=0.5) |
+| 245 브리튼 전쟁 레퀴엠 · 1곡 “Requiem aeternam” 도입 | 사이먼 래틀 | 2~145 | 2~167.8 | 143→165.8 | [옛](https://kang1027.com/classicmap/clips/jpOnq_Egjp8?end=145&profile=v1-copy&start=2) | [새](https://kang1027.com/classicmap/clips/jpOnq_Egjp8?end=167.8&profile=v1-copy&start=2) |
+| 245 브리튼 전쟁 레퀴엠 · 1곡 “Requiem aeternam” 도입 | 잔안드레아 노세다 | 3~159 | 1.5~185.3 | 156→183.8 | [옛](https://kang1027.com/classicmap/clips/oW9RnGEfs7w?end=159&profile=v1-copy&start=3) | [새](https://kang1027.com/classicmap/clips/oW9RnGEfs7w?end=185.3&profile=v1-copy&start=1.5) |
+| 246 브리튼 청소년을 위한 관현악 입문 · 퍼셀 주제 전 관현악 총주 제시 | 앙드레 프레빈 | 0~121 | 0~127.6 | 121→127.6 | [옛](https://kang1027.com/classicmap/clips/CBdltQz5eQM?end=121&profile=v1-copy&start=0) | [새](https://kang1027.com/classicmap/clips/CBdltQz5eQM?end=127.6&profile=v1-copy&start=0) |
+| 246 브리튼 청소년을 위한 관현악 입문 · 퍼셀 주제 전 관현악 총주 제시 | 레너드 슬래트킨 | 1~121 | 0.5~115.75 | 120→115.25 | [옛](https://kang1027.com/classicmap/clips/QcfXhTN3mg4?end=121&profile=v1-copy&start=1) | [새](https://kang1027.com/classicmap/clips/QcfXhTN3mg4?end=115.75&profile=v1-copy&start=0.5) |
+| 246 브리튼 청소년을 위한 관현악 입문 · 퍼셀 주제 전 관현악 총주 제시 | 유진 오르만디 | 1~122 | 1~142.5 | 121→141.5 | [옛](https://kang1027.com/classicmap/clips/eLvdpwvI0sU?end=122&profile=v1-copy&start=1) | [새](https://kang1027.com/classicmap/clips/eLvdpwvI0sU?end=142.5&profile=v1-copy&start=1) |
+| 380 바그너 오페라 <방황하는 네덜란드인> · 서곡 도입 (폭풍과 네덜란드인 동기) | 안드리스 넬손스 | 1~92 | 1~91.5 | 91→90.5 | [옛](https://kang1027.com/classicmap/clips/eQNpcTSWKio?end=92&profile=v1-copy&start=1) | [새](https://kang1027.com/classicmap/clips/eQNpcTSWKio?end=91.5&profile=v1-copy&start=1) |
+
+클립 43개(번들 39 + 미룬 215·239 의 넷)는 클리퍼가 `originals/` 의 원본으로 잘랐다(yt-dlp 를 부르지 않음). 오디오 길이는 요청 길이와 0.02초 안,
+원본과 파형으로 맞춘 시작 차이는 0.055초 안이다. 공개 주소 넷을 골라 206 을 확인했다.
+
+등록 순서는 1차와 같다: 배포(202612049102) → `clip-assets-batch2.jsonl` dry-run(삽입 39, retired 39) → 적재 → dry-run(0).
