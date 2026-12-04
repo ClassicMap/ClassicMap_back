@@ -10,6 +10,7 @@ pub mod boxoffice;
 pub mod clip_alignment_loader;
 pub mod clip_asset_loader;
 pub mod clip_bundle_builder;
+pub mod clip_storage_audit;
 pub mod comparison;
 pub mod comparison_seed_loader;
 pub mod composer;
