@@ -1,0 +1,26 @@
+# audit_clip_storage 가 행이 없어도 어긋남으로 보지 않는 클립 키. 한 줄에 키 하나, # 뒤는 주석.
+# 지우지 않고 두는 까닭: 옛 앱 세션이 예전 클립 주소를 들고 있을 수 있다(응답 Cache-Control 30일, immutable).
+#
+# 2026-09-16 파일 18개: 같은 영상 9개의 두 구간씩. 공개된 행은 경계를 초 단위로 맞춘 키(예 14000-89000)를 가리키고,
+# 이것들은 그 전 소수점 경계로 만든 키(예 14240-88040)다. Ybg2BEy_pu0 두 개는 원본 계정이 해지된 영상의 클립이다.
+0FbQZCsYXVg-17500-59500-v1-copy.mp4
+0FbQZCsYXVg-236500-21800-v1-copy.mp4
+2DmfJu3oNDM-1981500-71500-v1-copy.mp4
+2DmfJu3oNDM-20300-89700-v1-copy.mp4
+NWWbA5H5pEs-1367410-63570-v1-copy.mp4
+NWWbA5H5pEs-9560-57320-v1-copy.mp4
+PPl8nIbzMj0-1351500-63500-v1-copy.mp4
+PPl8nIbzMj0-2100-59900-v1-copy.mp4
+Ybg2BEy_pu0-14240-88040-v1-copy.mp4
+Ybg2BEy_pu0-2063090-65000-v1-copy.mp4
+cIxGUAnj46U-243400-22860-v1-copy.mp4
+cIxGUAnj46U-7000-64290-v1-copy.mp4
+kkq_3CrvFUM-247040-24550-v1-copy.mp4
+kkq_3CrvFUM-6600-63030-v1-copy.mp4
+q_kw904K2bw-1510180-57440-v1-copy.mp4
+q_kw904K2bw-50600-58850-v1-copy.mp4
+w2xGStX7ppU-2088890-75990-v1-copy.mp4
+w2xGStX7ppU-71900-90070-v1-copy.mp4
+#
+# 2026-12-03 파일 1개: 클리퍼 이미지(ytdlp-20261202)를 바꾼 뒤 캐시에 없는 구간이 받아지는지 확인하려고 만든 클립.
+u92AG9B9y20-10000-30000-v1-copy.mp4

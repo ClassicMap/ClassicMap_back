@@ -3,17 +3,25 @@
 //! 클립 파일은 클리퍼 캐시 맨 위에 `{videoId}-{startMs}-{durationMs}-{profile}.mp4` 와 사이드카
 //! `.metadata.json` 으로 있다. DB 의 `storage_path` 는 적재한 기계의 절대 경로라(옛 행은 맥 scratchpad
 //! 경로다) 파일 이름만 비교한다. 하위 폴더(originals·sources·align 등)는 클립이 아니라 따로 센다.
+//!
+//! DB 를 먼저 읽고 파일을 나중에 훑는다. 그 사이에 클리퍼가 만들거나 적재 Job 이 바꾼 것은 최근 창
+//! (기본 24시간) 안에 들어 어긋남에서 빠진다.
 
 use serde::Serialize;
 use sqlx::{MySql, Pool, Row};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
+use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use std::time::{SystemTime, UNIX_EPOCH};
 
 pub const DEFAULT_CACHE_DIR: &str = "/var/cache/classicmap-video-clips";
 pub const ORIGINALS_DIR: &str = "originals";
 const LIST_LIMIT: usize = 200;
+
+/// 행이 없어도 어긋남으로 보지 않는 클립 키. 이유는 파일 안 주석에 있다.
+pub const BUILTIN_ALLOWLIST: &str = include_str!("clip_storage_audit_allowlist.txt");
 
 #[derive(Debug, Clone)]
 pub struct DbClip {
@@ -25,12 +33,19 @@ pub struct DbClip {
     pub file_size: Option<u64>,
     pub sha256: Option<String>,
     pub video_id: Option<String>,
+    pub updated_at_epoch: i64,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ClipFile {
+    pub size: u64,
+    pub modified_epoch: i64,
 }
 
 #[derive(Debug, Clone, Default)]
 pub struct CacheListing {
-    /// 맨 위 클립 파일 이름 → 크기
-    pub clips: BTreeMap<String, u64>,
+    /// 맨 위 클립 파일 이름 → 크기·수정 시각
+    pub clips: BTreeMap<String, ClipFile>,
     /// 맨 위 사이드카 파일 이름 → (sha256, fileSize)
     pub sidecars: BTreeMap<String, Option<(String, u64)>>,
     /// 맨 위의 받다 만 임시 파일 수
@@ -39,6 +54,19 @@ pub struct CacheListing {
     pub directories: BTreeMap<String, (usize, u64)>,
     /// originals/ 의 원본 파일 이름
     pub originals: BTreeSet<String>,
+    /// 훑는 동안 사라진 항목 수(클리퍼가 임시 파일을 옮기거나 지움)
+    pub vanished: usize,
+}
+
+#[derive(Debug, Clone)]
+pub struct AuditOptions {
+    pub now_epoch: i64,
+    /// 이 안에 바뀐 행·파일은 어긋남에서 뺀다
+    pub recent_secs: i64,
+    /// 행 없는 파일은 이보다 오래돼야 어긋남으로 본다. 시드 배치는 클립을 먼저 만들고 며칠 뒤 적재한다.
+    pub orphan_grace_secs: i64,
+    pub min_free_bytes: u64,
+    pub allowlist: BTreeSet<String>,
 }
 
 #[derive(Debug, Serialize, PartialEq, Eq)]
@@ -72,18 +100,25 @@ pub struct AuditReport {
     pub clip_bytes: u64,
     pub sidecar_files: usize,
     pub temp_files: usize,
+    pub vanished_during_scan: usize,
     pub orphan_files: usize,
     pub orphan_bytes: u64,
+    pub orphan_allowed: usize,
+    pub orphan_in_grace: usize,
     pub missing_files: usize,
     pub size_mismatches: usize,
     pub sidecar_problems: usize,
+    pub recent_skipped: usize,
+    /// 공개 행이 가리키지 않고 은퇴 행만 가리키는 파일 수
     pub retired_files_present: usize,
     pub live_videos: usize,
+    /// 정보용. 원본 다시 받기가 끝나기 전에는 실패 조건이 아니다.
     pub live_videos_without_original: usize,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub available_bytes: Option<u64>,
     pub min_free_bytes: u64,
     pub low_disk: bool,
+    pub disk_unknown: bool,
     pub directories: Vec<DirectorySummary>,
     /// 문제 항목. 종류마다 앞 200개까지만 싣는다.
     pub findings: Vec<Finding>,
@@ -120,60 +155,90 @@ pub fn has_original(originals: &BTreeSet<String>, video_id: &str) -> bool {
     })
 }
 
+/// 한 줄에 키 하나. `#` 뒤는 주석이다.
+pub fn parse_allowlist(text: &str) -> BTreeSet<String> {
+    text.lines()
+        .map(|line| line.split('#').next().unwrap_or("").trim())
+        .filter(|key| !key.is_empty())
+        .map(str::to_string)
+        .collect()
+}
+
+pub fn now_epoch() -> i64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|duration| duration.as_secs() as i64)
+        .unwrap_or(0)
+}
+
+struct FindingSink {
+    findings: Vec<Finding>,
+    counts: BTreeMap<&'static str, usize>,
+}
+
+impl FindingSink {
+    fn push(&mut self, finding: Finding) {
+        let count = self.counts.entry(finding.kind).or_default();
+        *count += 1;
+        if *count <= LIST_LIMIT {
+            self.findings.push(finding);
+        }
+    }
+
+    fn count(&self, kind: &str) -> usize {
+        self.counts.get(kind).copied().unwrap_or(0)
+    }
+}
+
 pub fn audit(
     cache_dir: &Path,
     rows: &[DbClip],
     listing: &CacheListing,
     available_bytes: Option<u64>,
-    min_free_bytes: u64,
+    options: &AuditOptions,
 ) -> AuditReport {
-    let mut findings = Vec::new();
-    let mut counts: BTreeMap<&'static str, usize> = BTreeMap::new();
-    let mut push = |finding: Finding, findings: &mut Vec<Finding>| {
-        let count = counts.entry(finding.kind).or_default();
-        *count += 1;
-        if *count <= LIST_LIMIT {
-            findings.push(finding);
-        }
+    let mut sink = FindingSink {
+        findings: Vec::new(),
+        counts: BTreeMap::new(),
     };
+    let is_recent = |epoch: i64| options.now_epoch - epoch < options.recent_secs;
 
     let referenced: BTreeSet<&str> = rows.iter().map(|row| row.storage_key.as_str()).collect();
-    let mut retired_files_present = 0;
+    let live_keys: BTreeSet<&str> = rows
+        .iter()
+        .filter(|row| is_live(row))
+        .map(|row| row.storage_key.as_str())
+        .collect();
+    let mut recent_skipped = 0;
     let mut live_videos = BTreeSet::new();
 
-    for row in rows {
-        let present = listing.clips.get(&row.storage_key);
-        if !is_live(row) {
-            if present.is_some() {
-                retired_files_present += 1;
-            }
-            continue;
-        }
+    for row in rows.iter().filter(|row| is_live(row)) {
         if let Some(video_id) = &row.video_id {
             live_videos.insert(video_id.clone());
         }
-        let Some(size) = present else {
-            push(
-                Finding {
-                    kind: "missingFile",
-                    storage_key: row.storage_key.clone(),
-                    clip_id: Some(row.id),
-                    detail: Some(format!("performance {}", row.performance_id)),
-                },
-                &mut findings,
-            );
+        let file = listing.clips.get(&row.storage_key);
+        if is_recent(row.updated_at_epoch)
+            || file.is_some_and(|file| is_recent(file.modified_epoch))
+        {
+            recent_skipped += 1;
+            continue;
+        }
+        let Some(file) = file else {
+            sink.push(Finding {
+                kind: "missingFile",
+                storage_key: row.storage_key.clone(),
+                clip_id: Some(row.id),
+                detail: Some(format!("performance {}", row.performance_id)),
+            });
             continue;
         };
-        if row.file_size.is_some_and(|expected| expected != *size) {
-            push(
-                Finding {
-                    kind: "sizeMismatch",
-                    storage_key: row.storage_key.clone(),
-                    clip_id: Some(row.id),
-                    detail: Some(format!("db {:?}, file {size}", row.file_size)),
-                },
-                &mut findings,
-            );
+        if row.file_size.is_some_and(|expected| expected != file.size) {
+            sink.push(Finding {
+                kind: "sizeMismatch",
+                storage_key: row.storage_key.clone(),
+                clip_id: Some(row.id),
+                detail: Some(format!("db {:?}, file {}", row.file_size, file.size)),
+            });
         }
         let sidecar = sidecar_key_of(&row.storage_key).and_then(|key| listing.sidecars.get(&key));
         let problem = match sidecar {
@@ -186,57 +251,81 @@ pub fn audit(
                     .is_some_and(|expected| expected != sha)
                 {
                     Some("sha256 이 DB 와 다름".to_string())
-                } else if *sidecar_size != *size {
-                    Some(format!("사이드카 fileSize {sidecar_size}, 파일 {size}"))
+                } else if *sidecar_size != file.size {
+                    Some(format!(
+                        "사이드카 fileSize {sidecar_size}, 파일 {}",
+                        file.size
+                    ))
                 } else {
                     None
                 }
             }
         };
         if let Some(detail) = problem {
-            push(
-                Finding {
-                    kind: "sidecarProblem",
-                    storage_key: row.storage_key.clone(),
-                    clip_id: Some(row.id),
-                    detail: Some(detail),
-                },
-                &mut findings,
-            );
+            sink.push(Finding {
+                kind: "sidecarProblem",
+                storage_key: row.storage_key.clone(),
+                clip_id: Some(row.id),
+                detail: Some(detail),
+            });
         }
     }
 
+    let retired_files_present = rows
+        .iter()
+        .filter(|row| !is_live(row))
+        .map(|row| row.storage_key.as_str())
+        .filter(|key| !live_keys.contains(key) && listing.clips.contains_key(*key))
+        .collect::<BTreeSet<_>>()
+        .len();
+
     let mut orphan_bytes = 0;
-    for (key, size) in &listing.clips {
-        if !referenced.contains(key.as_str()) {
-            orphan_bytes += size;
-            push(
-                Finding {
-                    kind: "orphanFile",
-                    storage_key: key.clone(),
-                    clip_id: None,
-                    detail: Some(format!("{size} bytes")),
-                },
-                &mut findings,
-            );
+    let mut orphan_allowed = 0;
+    let mut orphan_in_grace = 0;
+    for (key, file) in &listing.clips {
+        if referenced.contains(key.as_str()) {
+            continue;
+        }
+        if options.allowlist.contains(key) {
+            orphan_allowed += 1;
+        } else if options.now_epoch - file.modified_epoch < options.orphan_grace_secs {
+            orphan_in_grace += 1;
+        } else {
+            orphan_bytes += file.size;
+            sink.push(Finding {
+                kind: "orphanFile",
+                storage_key: key.clone(),
+                clip_id: None,
+                detail: Some(format!("{} bytes", file.size)),
+            });
         }
     }
+
+    let disk_unknown = available_bytes.is_none();
+    if disk_unknown {
+        sink.push(Finding {
+            kind: "diskUnknown",
+            storage_key: String::new(),
+            clip_id: None,
+            detail: Some("df 로 남은 공간을 읽지 못함".to_string()),
+        });
+    }
+    let low_disk = available_bytes.is_some_and(|available| available < options.min_free_bytes);
 
     let videos_without_original: Vec<String> = live_videos
         .iter()
         .filter(|video_id| !has_original(&listing.originals, video_id))
         .cloned()
         .collect();
-    let low_disk = available_bytes.is_some_and(|available| available < min_free_bytes);
-    let count = |kind: &str| counts.get(kind).copied().unwrap_or(0);
-    let has_findings = count("missingFile")
-        + count("sizeMismatch")
-        + count("sidecarProblem")
-        + count("orphanFile")
+    let failing = sink.count("missingFile")
+        + sink.count("sizeMismatch")
+        + sink.count("sidecarProblem")
+        + sink.count("orphanFile")
+        + sink.count("diskUnknown")
         > 0;
 
     AuditReport {
-        status: if has_findings || low_disk {
+        status: if failing || low_disk {
             "findings"
         } else {
             "ok"
@@ -246,20 +335,25 @@ pub fn audit(
         db_live_rows: rows.iter().filter(|row| is_live(row)).count(),
         db_retired_rows: rows.iter().filter(|row| row.status == "RETIRED").count(),
         clip_files: listing.clips.len(),
-        clip_bytes: listing.clips.values().sum(),
+        clip_bytes: listing.clips.values().map(|file| file.size).sum(),
         sidecar_files: listing.sidecars.len(),
         temp_files: listing.temp_files,
-        orphan_files: count("orphanFile"),
+        vanished_during_scan: listing.vanished,
+        orphan_files: sink.count("orphanFile"),
         orphan_bytes,
-        missing_files: count("missingFile"),
-        size_mismatches: count("sizeMismatch"),
-        sidecar_problems: count("sidecarProblem"),
+        orphan_allowed,
+        orphan_in_grace,
+        missing_files: sink.count("missingFile"),
+        size_mismatches: sink.count("sizeMismatch"),
+        sidecar_problems: sink.count("sidecarProblem"),
+        recent_skipped,
         retired_files_present,
         live_videos: live_videos.len(),
         live_videos_without_original: videos_without_original.len(),
         available_bytes,
-        min_free_bytes,
+        min_free_bytes: options.min_free_bytes,
         low_disk,
+        disk_unknown,
         directories: listing
             .directories
             .iter()
@@ -269,12 +363,34 @@ pub fn audit(
                 bytes: *bytes,
             })
             .collect(),
-        findings,
+        findings: sink.findings,
         videos_without_original: videos_without_original
             .into_iter()
             .take(LIST_LIMIT)
             .collect(),
     }
+}
+
+/// 사람이 읽을 한 줄 요약(Slack 알림에 쓴다)
+pub fn summary_lines(report: &AuditReport) -> Vec<String> {
+    let mut lines = vec![
+        format!("없는 파일: {}", report.missing_files),
+        format!("크기 다름: {}", report.size_mismatches),
+        format!("사이드카 문제: {}", report.sidecar_problems),
+        format!(
+            "행 없는 파일: {} ({} bytes)",
+            report.orphan_files, report.orphan_bytes
+        ),
+    ];
+    match report.available_bytes {
+        Some(bytes) => lines.push(format!(
+            "남은 공간: {:.1}GB (하한 {:.1}GB)",
+            bytes as f64 / 1e9,
+            report.min_free_bytes as f64 / 1e9
+        )),
+        None => lines.push("남은 공간: 읽지 못함".to_string()),
+    }
+    lines
 }
 
 fn read_sidecar(path: &Path) -> Option<(String, u64)> {
@@ -285,14 +401,43 @@ fn read_sidecar(path: &Path) -> Option<(String, u64)> {
     ))
 }
 
-fn directory_totals(path: &Path) -> std::io::Result<(usize, u64)> {
+fn modified_epoch(metadata: &fs::Metadata) -> i64 {
+    metadata
+        .modified()
+        .ok()
+        .and_then(|time| time.duration_since(UNIX_EPOCH).ok())
+        .map(|duration| duration.as_secs() as i64)
+        .unwrap_or(0)
+}
+
+/// 훑는 동안 클리퍼가 파일을 옮기거나 지울 수 있다. 그런 항목은 None 으로 건너뛴다.
+fn metadata_or_vanished(entry: &fs::DirEntry) -> std::io::Result<Option<fs::Metadata>> {
+    match entry.metadata() {
+        Ok(metadata) => Ok(Some(metadata)),
+        Err(error) if error.kind() == ErrorKind::NotFound => Ok(None),
+        Err(error) => Err(error),
+    }
+}
+
+fn directory_totals(path: &Path, vanished: &mut usize) -> std::io::Result<(usize, u64)> {
     let mut files = 0;
     let mut bytes = 0;
-    for entry in fs::read_dir(path)? {
+    let entries = match fs::read_dir(path) {
+        Ok(entries) => entries,
+        Err(error) if error.kind() == ErrorKind::NotFound => {
+            *vanished += 1;
+            return Ok((0, 0));
+        }
+        Err(error) => return Err(error),
+    };
+    for entry in entries {
         let entry = entry?;
-        let metadata = entry.metadata()?;
+        let Some(metadata) = metadata_or_vanished(&entry)? else {
+            *vanished += 1;
+            continue;
+        };
         if metadata.is_dir() {
-            let (inner_files, inner_bytes) = directory_totals(&entry.path())?;
+            let (inner_files, inner_bytes) = directory_totals(&entry.path(), vanished)?;
             files += inner_files;
             bytes += inner_bytes;
         } else if metadata.is_file() {
@@ -308,17 +453,21 @@ pub fn scan_cache(cache_dir: &Path) -> std::io::Result<CacheListing> {
     for entry in fs::read_dir(cache_dir)? {
         let entry = entry?;
         let name = entry.file_name().to_string_lossy().into_owned();
-        let metadata = entry.metadata()?;
+        let Some(metadata) = metadata_or_vanished(&entry)? else {
+            listing.vanished += 1;
+            continue;
+        };
         if metadata.is_dir() {
             let path = entry.path();
-            listing
-                .directories
-                .insert(name.clone(), directory_totals(&path)?);
+            let totals = directory_totals(&path, &mut listing.vanished)?;
+            listing.directories.insert(name.clone(), totals);
             if name == ORIGINALS_DIR {
-                for original in fs::read_dir(&path)? {
-                    listing
-                        .originals
-                        .insert(original?.file_name().to_string_lossy().into_owned());
+                if let Ok(originals) = fs::read_dir(&path) {
+                    for original in originals.flatten() {
+                        listing
+                            .originals
+                            .insert(original.file_name().to_string_lossy().into_owned());
+                    }
                 }
             }
             continue;
@@ -332,22 +481,30 @@ pub fn scan_cache(cache_dir: &Path) -> std::io::Result<CacheListing> {
             let sidecar = read_sidecar(&entry.path());
             listing.sidecars.insert(name, sidecar);
         } else if name.ends_with(".mp4") {
-            listing.clips.insert(name, metadata.len());
+            listing.clips.insert(
+                name,
+                ClipFile {
+                    size: metadata.len(),
+                    modified_epoch: modified_epoch(&metadata),
+                },
+            );
         }
     }
     Ok(listing)
 }
 
 /// node·Rust 의 statfs 는 f_bsize 로 곱해 lima virtiofs 마운트에서 256배 크게 읽는다. df 는 f_frsize 를 쓴다.
+/// POSIX 형식 「파일시스템 1024-blocks Used Available Capacity 마운트지점」의 앞에서 넷째 칸을 읽는다.
 pub fn parse_df_available_bytes(stdout: &str) -> Option<u64> {
-    let fields: Vec<&str> = stdout.trim().lines().last()?.split_whitespace().collect();
+    let lines: Vec<&str> = stdout.trim().lines().collect();
+    if lines.len() < 2 {
+        return None;
+    }
+    let fields: Vec<&str> = lines.last()?.split_whitespace().collect();
     if fields.len() < 6 {
         return None;
     }
-    fields[fields.len() - 3]
-        .parse::<u64>()
-        .ok()
-        .map(|kib| kib * 1024)
+    fields[3].parse::<u64>().ok().map(|kib| kib * 1024)
 }
 
 pub fn available_bytes(cache_dir: &Path) -> Option<u64> {
@@ -365,7 +522,8 @@ pub async fn load_db_clips(pool: &Pool<MySql>) -> Result<Vec<DbClip>, sqlx::Erro
         "SELECT c.id, c.performance_id, c.status, c.is_current, \
                 CAST(c.storage_path AS CHAR CHARACTER SET utf8mb4) AS storage_path, c.file_size, \
                 CAST(c.sha256 AS CHAR CHARACTER SET utf8mb4) AS sha256, \
-                CAST(ps.provider_video_id AS CHAR CHARACTER SET utf8mb4) AS provider_video_id \
+                CAST(ps.provider_video_id AS CHAR CHARACTER SET utf8mb4) AS provider_video_id, \
+                CAST(UNIX_TIMESTAMP(c.updated_at) AS SIGNED) AS updated_epoch \
          FROM clip_assets c \
          JOIN performances p ON p.id = c.performance_id \
          LEFT JOIN performance_sources ps ON ps.id = p.performance_source_id \
@@ -387,6 +545,7 @@ pub async fn load_db_clips(pool: &Pool<MySql>) -> Result<Vec<DbClip>, sqlx::Erro
                 file_size: row.try_get("file_size")?,
                 sha256: row.try_get("sha256")?,
                 video_id: row.try_get("provider_video_id")?,
+                updated_at_epoch: row.try_get("updated_epoch")?,
             })
         })
         .collect()
@@ -404,6 +563,9 @@ pub fn default_cache_dir() -> PathBuf {
 mod tests {
     use super::*;
 
+    const NOW: i64 = 1_800_000_000;
+    const DAY: i64 = 86_400;
+
     fn clip(id: u64, key: &str, status: &str, current: bool, size: u64) -> DbClip {
         DbClip {
             id,
@@ -414,19 +576,36 @@ mod tests {
             file_size: Some(size),
             sha256: Some("a".repeat(64)),
             video_id: Some(key[..11].to_string()),
+            updated_at_epoch: NOW - 30 * DAY,
         }
     }
 
     fn listing(files: &[(&str, u64)]) -> CacheListing {
         let mut listing = CacheListing::default();
         for (name, size) in files {
-            listing.clips.insert(name.to_string(), *size);
+            listing.clips.insert(
+                name.to_string(),
+                ClipFile {
+                    size: *size,
+                    modified_epoch: NOW - 30 * DAY,
+                },
+            );
             let sidecar = sidecar_key_of(name).unwrap();
             listing
                 .sidecars
                 .insert(sidecar, Some(("a".repeat(64), *size)));
         }
         listing
+    }
+
+    fn options() -> AuditOptions {
+        AuditOptions {
+            now_epoch: NOW,
+            recent_secs: DAY,
+            orphan_grace_secs: 7 * DAY,
+            min_free_bytes: 50,
+            allowlist: BTreeSet::new(),
+        }
     }
 
     #[test]
@@ -451,7 +630,7 @@ mod tests {
         cache
             .originals
             .insert("abcdefghijk-4efd52176fa3.mp4".to_string());
-        let report = audit(Path::new("/c"), &rows, &cache, Some(100), 50);
+        let report = audit(Path::new("/c"), &rows, &cache, Some(100), &options());
         assert_eq!(report.status, "ok");
         assert_eq!(report.live_videos_without_original, 0);
     }
@@ -472,7 +651,7 @@ mod tests {
             "aaaaaaaaaaa-0-1000-v1-copy.metadata.json".to_string(),
             Some(("b".repeat(64), 11)),
         );
-        let report = audit(Path::new("/c"), &rows, &cache, Some(10), 50);
+        let report = audit(Path::new("/c"), &rows, &cache, Some(10), &options());
         assert_eq!(report.status, "findings");
         assert_eq!(report.missing_files, 1);
         assert_eq!(report.size_mismatches, 1);
@@ -482,6 +661,85 @@ mod tests {
         assert_eq!(report.retired_files_present, 1);
         assert!(report.low_disk);
         assert_eq!(report.videos_without_original.len(), 2);
+    }
+
+    #[test]
+    fn recent_rows_and_files_are_skipped() {
+        let mut fresh_row = clip(1, "aaaaaaaaaaa-0-1000-v1-copy.mp4", "PUBLISHED", true, 10);
+        fresh_row.updated_at_epoch = NOW - 3600;
+        let rows = [
+            fresh_row,
+            clip(2, "bbbbbbbbbbb-0-1000-v1-copy.mp4", "PUBLISHED", true, 10),
+        ];
+        let mut cache = listing(&[("bbbbbbbbbbb-0-1000-v1-copy.mp4", 11)]);
+        cache
+            .clips
+            .get_mut("bbbbbbbbbbb-0-1000-v1-copy.mp4")
+            .unwrap()
+            .modified_epoch = NOW - 60;
+        let report = audit(Path::new("/c"), &rows, &cache, Some(100), &options());
+        assert_eq!(report.recent_skipped, 2);
+        assert_eq!(report.missing_files, 0);
+        assert_eq!(report.size_mismatches, 0);
+        assert_eq!(report.status, "ok");
+    }
+
+    #[test]
+    fn orphans_in_allowlist_or_grace_are_not_findings() {
+        let mut cache = listing(&[
+            ("aaaaaaaaaaa-0-1000-v1-copy.mp4", 5),
+            ("bbbbbbbbbbb-0-1000-v1-copy.mp4", 5),
+            ("ccccccccccc-0-1000-v1-copy.mp4", 5),
+        ]);
+        cache
+            .clips
+            .get_mut("bbbbbbbbbbb-0-1000-v1-copy.mp4")
+            .unwrap()
+            .modified_epoch = NOW - 3 * DAY;
+        let mut options = options();
+        options.allowlist =
+            parse_allowlist("# 이유\naaaaaaaaaaa-0-1000-v1-copy.mp4  # 옛 경계\n\n");
+        let report = audit(Path::new("/c"), &[], &cache, Some(100), &options);
+        assert_eq!(report.orphan_allowed, 1);
+        assert_eq!(report.orphan_in_grace, 1);
+        assert_eq!(report.orphan_files, 1);
+    }
+
+    #[test]
+    fn retired_key_shared_with_live_row_is_not_counted() {
+        let key = "aaaaaaaaaaa-0-1000-v1-copy.mp4";
+        let rows = [
+            clip(1, key, "PUBLISHED", true, 10),
+            clip(2, key, "RETIRED", false, 10),
+        ];
+        let report = audit(
+            Path::new("/c"),
+            &rows,
+            &listing(&[(key, 10)]),
+            Some(100),
+            &options(),
+        );
+        assert_eq!(report.retired_files_present, 0);
+    }
+
+    #[test]
+    fn unknown_disk_space_is_a_finding() {
+        let report = audit(
+            Path::new("/c"),
+            &[],
+            &CacheListing::default(),
+            None,
+            &options(),
+        );
+        assert!(report.disk_unknown);
+        assert_eq!(report.status, "findings");
+    }
+
+    #[test]
+    fn builtin_allowlist_has_the_known_orphans() {
+        let allowlist = parse_allowlist(BUILTIN_ALLOWLIST);
+        assert_eq!(allowlist.len(), 19);
+        assert!(allowlist.contains("Ybg2BEy_pu0-14240-88040-v1-copy.mp4"));
     }
 
     #[test]
@@ -499,6 +757,9 @@ mod tests {
         let stdout = "Filesystem 1024-blocks Used Available Capacity Mounted on\n\
                       lima-dfce8de58eff8432 1000204592 213671876 786532716 21% /var/cache/classicmap-video-clips\n";
         assert_eq!(parse_df_available_bytes(stdout), Some(786_532_716 * 1024));
+        let spaced = "Filesystem 1024-blocks Used Available Capacity Mounted on\n\
+                      /dev/disk5s1 100 40 60 40% /Volumes/My Disk\n";
+        assert_eq!(parse_df_available_bytes(spaced), Some(60 * 1024));
         assert_eq!(parse_df_available_bytes("Filesystem\n"), None);
     }
 }
