@@ -404,7 +404,7 @@ struct StoredMediaFile {
     faststart_verified: bool,
     timeline_offset_ms: Option<i32>,
     timeline_check: Option<String>,
-    warmed_at: Option<NaiveDateTime>,
+    warmed_at: Option<DateTime<Utc>>,
 }
 
 fn parse_json(raw: &str) -> Option<Value> {
@@ -430,7 +430,8 @@ fn same_measurements(item: &ValidatedMediaFile, stored: &StoredMediaFile) -> boo
     let stored_check = stored.timeline_check.as_deref().and_then(parse_json);
     stored.timeline_offset_ms == item.record.timeline_offset_ms
         && stored_check == item.record.timeline_check
-        && (item.warmed_at.is_none() || stored.warmed_at == item.warmed_at)
+        && (item.warmed_at.is_none()
+            || stored.warmed_at.map(|value| value.naive_utc()) == item.warmed_at)
 }
 
 pub struct MediaFileLoader;

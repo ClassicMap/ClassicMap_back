@@ -537,7 +537,9 @@ async fn load_is_atomic_idempotent_and_rights_gated() {
     .await
     .expect("발행된 원본 스냅샷");
     let mut reuse_row = candidate(part_video, ARTIST_WIKIDATA_ID);
-    reuse_row["candidateKey"] = json!(format!("yt:{part_video}:reuse"));
+    // 같은 영상의 다른 범위(새 구간)다. candidateKey 는 영상·범위로 정해진다
+    reuse_row["clip"]["endSeconds"] = json!(36);
+    reuse_row["candidateKey"] = json!(format!("yt:{part_video}:0:36"));
     reuse_row["sectorCandidate"]["sectorKey"] = json!("reuse-whole-work");
     let reuse_bundle = write_bundle("comparison-reuse.jsonl", &[reuse_row.clone()]);
     let reuse = ComparisonSeedLoader::load(
@@ -588,7 +590,8 @@ async fn load_is_atomic_idempotent_and_rights_gated() {
     .await
     .expect("크레딧 변조");
     let mut conflict_row = reuse_row.clone();
-    conflict_row["candidateKey"] = json!(format!("yt:{part_video}:conflict"));
+    conflict_row["clip"]["endSeconds"] = json!(37);
+    conflict_row["candidateKey"] = json!(format!("yt:{part_video}:0:37"));
     conflict_row["sectorCandidate"]["sectorKey"] = json!("reuse-conflict");
     let conflict_bundle = write_bundle("comparison-reuse-conflict.jsonl", &[conflict_row]);
     let credit_conflict = ComparisonSeedLoader::load(
