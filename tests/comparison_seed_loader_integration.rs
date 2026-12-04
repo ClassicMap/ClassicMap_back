@@ -578,6 +578,24 @@ async fn load_is_atomic_idempotent_and_rights_gated() {
     .expect("재사용 두 번째 dry-run");
     assert_eq!(reuse_dry.planned_mutations.total, 0);
 
+    // 같은 구간에 그 원본의 연주가 이미 있으면 범위만 달라도 거부한다(같은 녹음이 두 번 들어감)
+    let mut shifted_row = reuse_row.clone();
+    shifted_row["clip"]["endSeconds"] = json!(38);
+    shifted_row["candidateKey"] = json!(format!("yt:{part_video}:0:38"));
+    let shifted_bundle = write_bundle("comparison-reuse-shifted.jsonl", &[shifted_row]);
+    let shifted = ComparisonSeedLoader::load(
+        &pool,
+        &options(
+            shifted_bundle.clone(),
+            "20000000-0000-4000-8000-000000000009",
+            true,
+        ),
+    )
+    .await
+    .expect_err("같은 구간 같은 원본 거부");
+    assert_eq!(shifted.code(), "SOURCE_ALREADY_IN_SECTOR");
+    fs::remove_file(shifted_bundle).expect("shifted bundle 삭제");
+
     // 크레딧이 다르면 발행된 원본을 다시 쓰지 않는다
     sqlx::query(
         "UPDATE performance_credits credit

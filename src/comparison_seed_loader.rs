@@ -593,7 +593,7 @@ async fn apply_candidates(
             .find_map(|(credit, artist_id)| credit.is_primary.then_some(*artist_id))
             .expect("입력 검증에서 primary 크레딧을 보장함");
 
-        let source_id =
+        let (source_id, reused_published) =
             ensure_source(transaction, candidate, &artist_ids, run_id, &mut counts).await?;
         let sector_id = ensure_sector(
             transaction,
@@ -604,6 +604,9 @@ async fn apply_candidates(
             &mut counts,
         )
         .await?;
+        if reused_published {
+            reject_same_recording_in_sector(transaction, candidate, sector_id, source_id).await?;
+        }
         ensure_candidate(
             transaction,
             candidate,
@@ -777,7 +780,7 @@ async fn ensure_source(
     artist_ids: &[i32],
     run_id: &str,
     counts: &mut ComparisonSeedMutationCounts,
-) -> Result<u64, ComparisonSeedLoadError> {
+) -> Result<(u64, bool), ComparisonSeedLoadError> {
     let existing = sqlx::query_as::<_, (u64, String, String, Option<String>, Option<u32>)>(
         "SELECT id,
                 CAST(availability_status AS CHAR CHARACTER SET utf8mb4),
@@ -796,7 +799,7 @@ async fn ensure_source(
             && source_url.as_deref() == Some(candidate.row.source.original_url.as_str())
             && source_duration_ms == candidate.row.source.duration_seconds.checked_mul(1000);
         if same_identity && rights_mode == "unknown" {
-            return Ok(id);
+            return Ok((id, false));
         }
         // 발행된 원본은 크레딧까지 같을 때만 그대로 다시 쓴다. 원본·크레딧 행은 손대지 않는다
         // (크레딧이 늘면 이미 공개된 연주의 주 연주자가 바뀐다)
@@ -804,7 +807,7 @@ async fn ensure_source(
             && REUSABLE_PUBLISHED_RIGHTS.contains(&rights_mode.as_str())
             && same_credits(transaction, id, candidate, artist_ids).await?
         {
-            return Ok(id);
+            return Ok((id, true));
         }
         return Err(ComparisonSeedLoadError::input(
             "SOURCE_STATE_CONFLICT",
@@ -852,7 +855,43 @@ async fn ensure_source(
     )
     .await?;
     counts.increment("performance_sources");
-    Ok(id)
+    Ok((id, false))
+}
+
+/// 발행된 원본을 다시 쓸 때, 같은 구간에 그 원본의 퇴역 안 된 다른 연주가 있으면 거부한다.
+/// 범위만 조금 달라도 같은 녹음이 한 구간에 두 번 들어가기 때문이다. 이 후보와 같은 연주
+/// (같은 범위의 시드 행)는 `ensure_performance` 가 다룬다
+async fn reject_same_recording_in_sector(
+    transaction: &mut Transaction<'_, MySql>,
+    candidate: &ValidatedCandidate,
+    sector_id: i32,
+    source_id: u64,
+) -> Result<(), ComparisonSeedLoadError> {
+    let other = sqlx::query_scalar::<_, i32>(
+        "SELECT id FROM performances
+         WHERE sector_id = ? AND performance_source_id = ?
+           AND publish_status <> 'RETIRED'
+           AND NOT (origin = 'seed' AND start_ms <=> ? AND end_ms <=> ?)
+         ORDER BY id
+         LIMIT 1
+         FOR UPDATE",
+    )
+    .bind(sector_id)
+    .bind(source_id)
+    .bind(candidate.start_ms)
+    .bind(candidate.end_ms)
+    .fetch_optional(&mut **transaction)
+    .await?;
+    if let Some(performance_id) = other {
+        return Err(ComparisonSeedLoadError::input(
+            "SOURCE_ALREADY_IN_SECTOR",
+            format!(
+                "구간 {sector_id} 에 같은 원본의 연주 {performance_id} 가 이미 있음. 범위를 바꾸려면 옛 연주를 먼저 퇴역할 것"
+            ),
+            Some(candidate.line),
+        ));
+    }
+    Ok(())
 }
 
 /// 기존 원본의 크레딧이 후보 크레딧과 정확히 같은지(빠진 것도 더한 것도 없음)
