@@ -1,0 +1,59 @@
+# 원본 파일(media-files.jsonl: 연주 원본 전체를 v2-fs720 으로 서빙하는 파일)을 넣는다.
+# 입력은 seed_pipeline/curation/<RUN>/media-files.jsonl 로 커밋돼 이미지의 /app/seed/<RUN>/ 에 들어 있다.
+# 파일은 미디어 빌드로 클리퍼 캐시 media/ 에 먼저 올려 두고, 데운 뒤(warm-media.mjs) --publish 로 공개한다.
+#
+#   RUN=fullperf-2026-12-04-75
+#   # 먼저 dry-run, 그다음 적재, 끝나면 dry-run 을 한 번 더 돌려 계획 변경 수가 0 인지 본다
+#   sed "s|__RUN__|$RUN|g; s|__MODE__|dry|g; s|__FLAGS__|--dry-run|g" deploy/media-files-load-job.yaml | kubectl apply -f -
+#   kubectl -n homeserver logs -f job/media-files-load-$RUN-dry
+#   sed "s|__RUN__|$RUN|g; s|__MODE__|apply|g; s|__FLAGS__||g" deploy/media-files-load-job.yaml | kubectl apply -f -
+#
+# 공개까지 하려면 __FLAGS__ 에 --publish 를 더한다(데우지 않았으면 적재기가 막는다).
+# 끝나면 지운다(하루 뒤 스스로 지워지기도 한다).
+#   kubectl -n homeserver delete job media-files-load-$RUN-dry media-files-load-$RUN-apply
+#
+# DB 자격증명은 seed-publish-job.yaml 과 같은 방식으로 부품만 받는다.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: media-files-load-__RUN__-__MODE__
+  namespace: homeserver
+  labels:
+    app: classicmap-media-files
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels:
+        app: classicmap-media-files
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: load
+          image: ghcr.io/classicmap/classicmap-back:latest
+          imagePullPolicy: Always
+          command:
+            - /bin/sh
+            - -c
+            - /app/load_media_files --input /app/seed/__RUN__/media-files.jsonl --public-base-url https://kang1027.com/classicmap/clips/media --run-id __RUN__ __FLAGS__
+          env:
+            - name: MYSQL_HOST
+              value: classicmap-mysql
+            - name: MYSQL_PORT
+              value: "3306"
+            - name: MYSQL_DATABASE
+              value: classicmap
+            - name: MYSQL_USER
+              value: root
+            - name: MYSQL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: db-credentials
+                  key: CLASSICMAP_MYSQL_ROOT_PASSWORD
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              memory: 256Mi
