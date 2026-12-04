@@ -11,7 +11,7 @@
 //! - 바꾼 뒤 건드린 구간마다 공개 주 연주자가 3명 이상인지 비교 API 와 같은 정의
 //!   (`PUBLIC_COMPARISON_CTE`)로 본다. 하나라도 모자라면 전체를 되돌린다. dry-run 도 같다.
 //! - 수동 데이터(`origin = 'manual'` 또는 `editor_locked`)는 줄에 `overrideEditorLock: true` 가
-//!   있을 때만 내린다.
+//!   있을 때만 내리고, 그렇게 내린 연주를 보고서 `editorLockOverrides` 에 따로 적는다.
 //! - 이미 같은 값으로 RETIRED 면 바꾸지 않는다(두 번째 계획 0).
 
 use serde::{Deserialize, Serialize};
@@ -99,6 +99,8 @@ pub struct RetirementReport {
     pub mutations: RetirementMutationCounts,
     pub planned_mutations: RetirementMutationCounts,
     pub sectors: Vec<SectorAfterRetirement>,
+    /// 수동 데이터(origin=manual 또는 editor_locked)라 overrideEditorLock 으로 내린 연주
+    pub editor_lock_overrides: Vec<i32>,
 }
 
 #[derive(Debug)]
@@ -219,6 +221,14 @@ struct StoredPerformance {
     superseded_by_performance_id: Option<i32>,
 }
 
+struct AppliedRetirement {
+    planned: RetirementMutationCounts,
+    unchanged: usize,
+    sectors: Vec<SectorAfterRetirement>,
+    /// overrideEditorLock 으로 내린 수동 데이터
+    editor_lock_overrides: Vec<i32>,
+}
+
 pub struct PerformanceRetirement;
 
 impl PerformanceRetirement {
@@ -236,15 +246,14 @@ impl PerformanceRetirement {
         let records = parse_records(&text, options.limit)?;
 
         let mut transaction = pool.begin().await?;
-        let (planned, unchanged, sectors) = match Self::apply_all(&mut transaction, &records).await
-        {
+        let applied = match Self::apply_all(&mut transaction, &records).await {
             Ok(value) => value,
             Err(error) => {
                 transaction.rollback().await?;
                 return Err(error);
             }
         };
-        let planned = planned.finish();
+        let planned = applied.planned.finish();
         let mutations = if options.dry_run {
             transaction.rollback().await?;
             RetirementMutationCounts::default()
@@ -259,24 +268,27 @@ impl PerformanceRetirement {
             row_count: records.len(),
             dry_run: options.dry_run,
             run_id: options.run_id.clone(),
-            unchanged,
+            unchanged: applied.unchanged,
             mutations,
             planned_mutations: planned,
-            sectors,
+            sectors: applied.sectors,
+            editor_lock_overrides: applied.editor_lock_overrides,
         })
     }
 
     async fn apply_all(
         transaction: &mut Transaction<'_, MySql>,
         records: &[(usize, RetirementRecord)],
-    ) -> Result<(RetirementMutationCounts, usize, Vec<SectorAfterRetirement>), RetirementError>
-    {
+    ) -> Result<AppliedRetirement, RetirementError> {
         let mut planned = RetirementMutationCounts::default();
         let mut unchanged = 0;
         let mut touched_sectors = BTreeSet::new();
+        let mut editor_lock_overrides = Vec::new();
         for (line, record) in records {
             let before = planned.performances_retired + planned.notes_retired;
-            Self::apply(transaction, *line, record, &mut planned).await?;
+            if Self::apply(transaction, *line, record, &mut planned).await? {
+                editor_lock_overrides.push(record.performance_id);
+            }
             if planned.performances_retired + planned.notes_retired == before {
                 unchanged += 1;
             }
@@ -300,7 +312,12 @@ impl PerformanceRetirement {
                 primary_artist_count,
             });
         }
-        Ok((planned, unchanged, sectors))
+        Ok(AppliedRetirement {
+            planned,
+            unchanged,
+            sectors,
+            editor_lock_overrides,
+        })
     }
 
     async fn apply(
@@ -308,7 +325,7 @@ impl PerformanceRetirement {
         line: usize,
         record: &RetirementRecord,
         planned: &mut RetirementMutationCounts,
-    ) -> Result<(), RetirementError> {
+    ) -> Result<bool, RetirementError> {
         let line = Some(line);
         let stored = sqlx::query_as::<_, StoredPerformance>(
             "SELECT sector_id,
@@ -339,7 +356,8 @@ impl PerformanceRetirement {
                 line,
             ));
         }
-        if (stored.origin == "manual" || stored.editor_locked) && !record.override_editor_lock {
+        let locked = stored.origin == "manual" || stored.editor_locked;
+        if locked && !record.override_editor_lock {
             return Err(RetirementError::input(
                 "EDITOR_LOCKED",
                 format!(
@@ -424,7 +442,7 @@ impl PerformanceRetirement {
         .await?
         .rows_affected();
         planned.notes_retired += notes;
-        Ok(())
+        Ok(locked)
     }
 
     /// 비교 API 와 같은 정의로 센 구간의 공개 주 연주자 수

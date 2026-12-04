@@ -11,12 +11,14 @@
 //!   - 그 원본·작품의 공개 연주 띠(`performances.start_ms~end_ms`)는 WORK 안에 있다. 구간에
 //!     악장이 적혀 있고 그 악장 줄이 있으면 띠는 그 악장 줄 안에 있다.
 //! - 「다악장은 악장마다 구간 1개 이상」은 아직 정하지 않은 규칙이라 경고로만 남긴다.
+//! - 다악장 작품의 모든 구간이 같은 원본 세트(3~6개)를 쓰는지도 경고로만 남긴다(전환 도중 섞일 수 있음).
+//! - 노트가 없는 구간의 공개는 막지 않는다. 공개 판단은 파이프라인이 한다.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use sqlx::{FromRow, MySql, Transaction};
 use std::{
-    collections::{BTreeSet, HashSet},
+    collections::{BTreeMap, BTreeSet, HashSet},
     fmt, fs,
     path::PathBuf,
 };
@@ -25,6 +27,9 @@ use crate::db::DbPool;
 
 /// 원본 길이는 초 단위 값 × 1000 이라 끝 경계가 이만큼까지 넘을 수 있다
 pub const SOURCE_END_TOLERANCE_MS: u32 = 1_000;
+/// 다악장 작품 한 곡의 연주자(원본) 수 범위(사용자 결정 2026-12-04)
+pub const MIN_SOURCE_SET: usize = 3;
+pub const MAX_SOURCE_SET: usize = 6;
 const METHODS: [&str; 5] = ["chapters", "onset", "manual", "detect", "whole"];
 const CONFIDENCES: [&str; 3] = ["high", "medium", "low"];
 
@@ -121,7 +126,9 @@ impl SegmentMutationCounts {
 #[serde(rename_all = "camelCase")]
 pub struct SegmentWarning {
     pub code: &'static str,
-    pub performance_source_id: u64,
+    /// 작품 단위 경고면 없다
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub performance_source_id: Option<u64>,
     pub piece_id: i32,
     pub message: String,
 }
@@ -350,8 +357,13 @@ impl SourceSegmentLoader {
             groups.insert((record.performance_source_id, record.piece_id));
         }
         let mut warnings = Vec::new();
+        let mut pieces = BTreeSet::new();
         for (source_id, piece_id) in groups {
             Self::check_group(transaction, source_id, piece_id, &mut warnings).await?;
+            pieces.insert(piece_id);
+        }
+        for piece_id in pieces {
+            Self::check_source_sets(transaction, piece_id, &mut warnings).await?;
         }
         Ok((planned, unchanged, warnings))
     }
@@ -527,6 +539,69 @@ impl SourceSegmentLoader {
         }
     }
 
+    /// 다악장 작품은 모든 구간이 같은 원본 세트(3~6개)를 쓴다(사용자 결정 2026-12-04).
+    /// 연주자 전환 도중에는 섞인 상태가 잠깐 있을 수 있어 경고로만 남긴다
+    async fn check_source_sets(
+        transaction: &mut Transaction<'_, MySql>,
+        piece_id: i32,
+        warnings: &mut Vec<SegmentWarning>,
+    ) -> Result<(), SegmentLoadError> {
+        let top_parts = sqlx::query_scalar::<_, i64>(
+            "SELECT COUNT(*) FROM piece_parts WHERE piece_id = ? AND parent_part_id IS NULL",
+        )
+        .bind(piece_id)
+        .fetch_one(&mut **transaction)
+        .await?;
+        if top_parts < 2 {
+            return Ok(());
+        }
+        let rows = sqlx::query_as::<_, (i32, u64)>(
+            "SELECT DISTINCT sector_id, performance_source_id
+             FROM performances
+             WHERE piece_id = ? AND publish_status = 'PUBLISHED'
+               AND performance_source_id IS NOT NULL
+             ORDER BY sector_id, performance_source_id",
+        )
+        .bind(piece_id)
+        .fetch_all(&mut **transaction)
+        .await?;
+        let mut sets: BTreeMap<i32, BTreeSet<u64>> = BTreeMap::new();
+        for (sector_id, source_id) in rows {
+            sets.entry(sector_id).or_default().insert(source_id);
+        }
+        let describe =
+            |set: &BTreeSet<u64>| set.iter().map(u64::to_string).collect::<Vec<_>>().join(",");
+        let distinct = sets.values().collect::<BTreeSet<_>>();
+        if distinct.len() > 1 {
+            let detail = sets
+                .iter()
+                .map(|(sector_id, set)| format!("구간 {sector_id}: [{}]", describe(set)))
+                .collect::<Vec<_>>()
+                .join("; ");
+            warnings.push(SegmentWarning {
+                code: "MIXED_SOURCE_SETS",
+                performance_source_id: None,
+                piece_id,
+                message: format!("구간마다 공개 연주의 원본 세트가 다름. {detail}"),
+            });
+        }
+        for set in distinct {
+            if !(MIN_SOURCE_SET..=MAX_SOURCE_SET).contains(&set.len()) {
+                warnings.push(SegmentWarning {
+                    code: "SOURCE_SET_SIZE",
+                    performance_source_id: None,
+                    piece_id,
+                    message: format!(
+                        "원본 세트 [{}] 가 {}개라 {MIN_SOURCE_SET}~{MAX_SOURCE_SET}개 밖임",
+                        describe(set),
+                        set.len()
+                    ),
+                });
+            }
+        }
+        Ok(())
+    }
+
     /// 쓴 뒤의 상태로 (원본, 작품) 하나를 검사한다
     async fn check_group(
         transaction: &mut Transaction<'_, MySql>,
@@ -631,7 +706,7 @@ impl SourceSegmentLoader {
                 }
                 (Some(part_id), None) if !parts.is_empty() => warnings.push(SegmentWarning {
                     code: "SECTOR_PART_WITHOUT_SEGMENT",
-                    performance_source_id: source_id,
+                    performance_source_id: Some(source_id),
                     piece_id,
                     message: format!(
                         "공개 연주 {} 의 구간 악장 {part_id} 에 악장 줄이 없음",
@@ -646,7 +721,7 @@ impl SourceSegmentLoader {
                 {
                     warnings.push(SegmentWarning {
                         code: "BAND_ACROSS_PARTS",
-                        performance_source_id: source_id,
+                        performance_source_id: Some(source_id),
                         piece_id,
                         message: format!(
                             "공개 연주 {} 의 띠가 한 악장 안에 들지 않음",
@@ -680,7 +755,7 @@ impl SourceSegmentLoader {
             if !missing_segments.is_empty() {
                 warnings.push(SegmentWarning {
                     code: "PARTS_WITHOUT_SEGMENT",
-                    performance_source_id: source_id,
+                    performance_source_id: Some(source_id),
                     piece_id,
                     message: format!("악장 줄이 없는 최상위 악장: {}", missing_segments.join(",")),
                 });
@@ -700,7 +775,7 @@ impl SourceSegmentLoader {
             if !missing_sectors.is_empty() {
                 warnings.push(SegmentWarning {
                     code: "PARTS_WITHOUT_SECTOR",
-                    performance_source_id: source_id,
+                    performance_source_id: Some(source_id),
                     piece_id,
                     message: format!(
                         "비교 구간이 걸리지 않은 최상위 악장: {}",

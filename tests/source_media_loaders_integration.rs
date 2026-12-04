@@ -11,7 +11,13 @@ use ClassicMap_back::{
 
 const BASE: &str = "https://media.example.test/classicmap/clips/media";
 const SOURCE_DURATION_MS: u32 = 600_000;
-const VIDEOS: [&str; 4] = ["vidAAAAAAA1", "vidBBBBBBB2", "vidCCCCCCC3", "vidDDDDDDD4"];
+const VIDEOS: [&str; 5] = [
+    "vidAAAAAAA1",
+    "vidBBBBBBB2",
+    "vidCCCCCCC3",
+    "vidDDDDDDD4",
+    "vidEEEEEEE5",
+];
 
 struct Fixture {
     piece_id: i32,
@@ -524,6 +530,46 @@ async fn media_segments_and_retirement_are_atomic_and_idempotent() {
         "실패한 적재는 전체가 되돌려짐"
     );
 
+    // 다악장 작품의 구간마다 원본 세트가 다르면 경고만 남긴다(전환 도중 섞일 수 있음)
+    assert!(!segments_again
+        .warnings
+        .iter()
+        .any(|warning| warning.code == "MIXED_SOURCE_SETS" || warning.code == "SOURCE_SET_SIZE"));
+    let other_sector = sqlx::query(
+        "INSERT INTO performance_sectors (piece_id, piece_part_id, sector_name, editorial_status)
+         VALUES (?, ?, '2악장 주제', 'EDITOR_REVIEWED')",
+    )
+    .bind(fixture.piece_id)
+    .bind(fixture.part_b)
+    .execute(&pool)
+    .await
+    .expect("2악장 구간")
+    .last_insert_id();
+    sqlx::query(
+        "INSERT INTO performances (piece_id, sector_id, artist_id, video_id, performance_source_id,
+                                   start_ms, end_ms, publish_status)
+         VALUES (?, ?, 2, ?, ?, 310000, 370000, 'PUBLISHED')",
+    )
+    .bind(fixture.piece_id)
+    .bind(other_sector)
+    .bind(VIDEOS[1])
+    .bind(fixture.sources[1])
+    .execute(&pool)
+    .await
+    .expect("2악장 연주");
+    let mixed = SourceSegmentLoader::load(&pool, &segment_options(segments.clone(), true, false))
+        .await
+        .expect("섞인 원본 세트는 경고만");
+    let codes = mixed
+        .warnings
+        .iter()
+        .map(|warning| warning.code)
+        .collect::<Vec<_>>();
+    assert!(codes.contains(&"MIXED_SOURCE_SETS"), "{codes:?}");
+    assert!(codes.contains(&"SOURCE_SET_SIZE"), "{codes:?}");
+    assert!(!codes.contains(&"PARTS_WITHOUT_SECTOR"), "{codes:?}");
+    assert_eq!(mixed.planned_mutations.total, 0);
+
     // ── 연주 퇴역 ──
     let [old, keep_b, keep_c] = [
         fixture.performances[0],
@@ -651,6 +697,16 @@ async fn media_segments_and_retirement_are_atomic_and_idempotent() {
         count(&pool, &format!("SELECT COUNT(*) FROM performances WHERE id IN ({keep_b}, {keep_c}) AND publish_status = 'PUBLISHED'")).await,
         2
     );
+
+    // 다른 연주자를 먼저 발행하면 override 로 수동 연주를 내리고 보고서에 따로 적는다
+    add_performance(&pool, &fixture, 4).await;
+    let overridden =
+        PerformanceRetirement::run(&pool, &retire_options(override_path.clone(), false))
+            .await
+            .expect("override 퇴역");
+    assert_eq!(overridden.mutations.performances_retired, 1);
+    assert_eq!(overridden.editor_lock_overrides, vec![keep_b]);
+    assert_eq!(overridden.sectors[0].primary_artist_count, 3);
 
     for path in [
         ready,
