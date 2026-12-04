@@ -593,7 +593,8 @@ async fn apply_candidates(
             .find_map(|(credit, artist_id)| credit.is_primary.then_some(*artist_id))
             .expect("입력 검증에서 primary 크레딧을 보장함");
 
-        let source_id = ensure_source(transaction, candidate, run_id, &mut counts).await?;
+        let source_id =
+            ensure_source(transaction, candidate, &artist_ids, run_id, &mut counts).await?;
         let sector_id = ensure_sector(
             transaction,
             candidate,
@@ -762,9 +763,18 @@ async fn resolve_artists(
     Ok(resolved)
 }
 
+/// 발행된 원본을 바꾸지 않고 다시 쓸 수 있는 권리 표기. 같은 전체 연주 영상에 새 악장 구간을
+/// 붙일 때 쓴다(소스 체계 재설계 0-3절). `youtube_embed_only` 는 받지 않는다
+const REUSABLE_PUBLISHED_RIGHTS: [&str; 3] = [
+    "licensed_self_hosted",
+    "permission_granted",
+    "public_domain",
+];
+
 async fn ensure_source(
     transaction: &mut Transaction<'_, MySql>,
     candidate: &ValidatedCandidate,
+    artist_ids: &[i32],
     run_id: &str,
     counts: &mut ComparisonSeedMutationCounts,
 ) -> Result<u64, ComparisonSeedLoadError> {
@@ -782,18 +792,25 @@ async fn ensure_source(
     .fetch_optional(&mut **transaction)
     .await?;
     if let Some((id, availability, rights_mode, source_url, source_duration_ms)) = existing {
-        if availability != "AVAILABLE"
-            || rights_mode != "unknown"
-            || source_url.as_deref() != Some(candidate.row.source.original_url.as_str())
-            || source_duration_ms != candidate.row.source.duration_seconds.checked_mul(1000)
-        {
-            return Err(ComparisonSeedLoadError::input(
-                "SOURCE_STATE_CONFLICT",
-                "기존 영상 source 상태가 후보 bundle과 다르므로 자동 변경하지 않음",
-                Some(candidate.line),
-            ));
+        let same_identity = availability == "AVAILABLE"
+            && source_url.as_deref() == Some(candidate.row.source.original_url.as_str())
+            && source_duration_ms == candidate.row.source.duration_seconds.checked_mul(1000);
+        if same_identity && rights_mode == "unknown" {
+            return Ok(id);
         }
-        return Ok(id);
+        // 발행된 원본은 크레딧까지 같을 때만 그대로 다시 쓴다. 원본·크레딧 행은 손대지 않는다
+        // (크레딧이 늘면 이미 공개된 연주의 주 연주자가 바뀐다)
+        if same_identity
+            && REUSABLE_PUBLISHED_RIGHTS.contains(&rights_mode.as_str())
+            && same_credits(transaction, id, candidate, artist_ids).await?
+        {
+            return Ok(id);
+        }
+        return Err(ComparisonSeedLoadError::input(
+            "SOURCE_STATE_CONFLICT",
+            "기존 영상 source 상태가 후보 bundle과 다르므로 자동 변경하지 않음",
+            Some(candidate.line),
+        ));
     }
 
     let source_duration_ms = candidate
@@ -836,6 +853,37 @@ async fn ensure_source(
     .await?;
     counts.increment("performance_sources");
     Ok(id)
+}
+
+/// 기존 원본의 크레딧이 후보 크레딧과 정확히 같은지(빠진 것도 더한 것도 없음)
+async fn same_credits(
+    transaction: &mut Transaction<'_, MySql>,
+    source_id: u64,
+    candidate: &ValidatedCandidate,
+    artist_ids: &[i32],
+) -> Result<bool, ComparisonSeedLoadError> {
+    let mut stored = sqlx::query_as::<_, (i32, String, bool, i32)>(
+        "SELECT artist_id, CAST(role_code AS CHAR CHARACTER SET utf8mb4), is_primary, display_order
+         FROM performance_credits
+         WHERE performance_source_id = ?
+         FOR UPDATE",
+    )
+    .bind(source_id)
+    .fetch_all(&mut **transaction)
+    .await?;
+    let mut expected = Vec::with_capacity(artist_ids.len());
+    for (credit, artist_id) in candidate.row.credits.iter().zip(artist_ids) {
+        let role = canonical_credit_role(&credit.role_code, candidate.line)?;
+        expected.push((
+            *artist_id,
+            role.to_string(),
+            credit.is_primary,
+            credit.display_order,
+        ));
+    }
+    stored.sort();
+    expected.sort();
+    Ok(stored == expected)
 }
 
 /// 후보 bundle 은 마디를 모르면 `unknown` 을 적는다. DB 에는 값이 없다는 뜻의 NULL 로 넣는다.
