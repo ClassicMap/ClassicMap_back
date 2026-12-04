@@ -428,6 +428,7 @@ impl ComparisonRepository {
                     .and_then(|part_id| parts.get(&part_id))
                     .map(|part| SectorPart {
                         part_id: part.id,
+                        ordinal: part.ordinal,
                         number: part.movement_number.clone(),
                         label: part.name_ko.clone(),
                         label_en: part.name_en.clone(),
@@ -994,6 +995,10 @@ impl ComparisonRepository {
         }
         let mut query = QueryBuilder::<MySql>::new(
             "SELECT id, parent_part_id,
+                    CASE WHEN parent_part_id IS NULL THEN CAST(ROW_NUMBER() OVER (
+                        PARTITION BY piece_id, parent_part_id IS NULL
+                        ORDER BY sequence_number, id
+                    ) AS UNSIGNED) END AS ordinal,
                     CAST(movement_number AS CHAR CHARACTER SET utf8mb4) AS movement_number,
                     name_ko, name_en
              FROM piece_parts

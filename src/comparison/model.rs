@@ -232,7 +232,9 @@ impl MediaRange {
 #[serde(rename_all = "camelCase")]
 pub struct MediaPart {
     pub part_id: u64,
-    /// 악장 번호(`piece_parts.movement_number`). 없으면 null
+    /// 작품의 최상위 악장 중 몇 번째인지(1부터, `sequence_number` 순). 화면이 「4악장」 표기를 만든다
+    pub ordinal: Option<u64>,
+    /// 악장 번호(`piece_parts.movement_number`) 그대로. 없으면 null
     pub number: Option<String>,
     pub label: Option<String>,
     pub label_en: Option<String>,
@@ -265,6 +267,8 @@ pub struct FeaturedPairFileMoment {
 #[serde(rename_all = "camelCase")]
 pub struct SectorPart {
     pub part_id: u64,
+    /// 작품의 최상위 악장 중 몇 번째인지(1부터)
+    pub ordinal: Option<u64>,
     pub number: Option<String>,
     pub label: Option<String>,
     pub label_en: Option<String>,
@@ -710,6 +714,8 @@ pub(crate) struct SourceSegmentRow {
 pub(crate) struct PiecePartRow {
     pub id: u64,
     pub parent_part_id: Option<u64>,
+    /// 최상위 악장이면 작품 안 순서(1부터), 하위 파트면 None
+    pub ordinal: Option<u64>,
     pub movement_number: Option<String>,
     pub name_ko: Option<String>,
     pub name_en: Option<String>,
@@ -773,6 +779,7 @@ pub(crate) fn build_media(
             let part = parts.get(&part_id);
             Some(MediaPart {
                 part_id,
+                ordinal: part.and_then(|part| part.ordinal),
                 number: part.and_then(|part| part.movement_number.clone()),
                 label: part.and_then(|part| part.name_ko.clone()),
                 label_en: part.and_then(|part| part.name_en.clone()),
@@ -936,17 +943,18 @@ mod tests {
 
     fn parts() -> HashMap<u64, PiecePartRow> {
         [
-            (4318, None, Some("1"), Some("1악장")),
-            (4321, None, Some("4"), Some("4악장")),
-            (9001, Some(4321), None, Some("4악장 코다")),
+            (4318, None, Some(1), Some("I"), Some("1악장")),
+            (4321, None, Some(4), Some("IV"), Some("4악장")),
+            (9001, Some(4321), None, None, Some("4악장 코다")),
         ]
         .into_iter()
-        .map(|(id, parent, number, label)| {
+        .map(|(id, parent, ordinal, number, label)| {
             (
                 id,
                 PiecePartRow {
                     id,
                     parent_part_id: parent,
+                    ordinal,
                     movement_number: number.map(str::to_string),
                     name_ko: label.map(str::to_string),
                     name_en: None,
@@ -989,7 +997,8 @@ mod tests {
         );
         let part = media.part.expect("하위 파트 구간은 최상위 악장으로");
         assert_eq!(part.part_id, 4321);
-        assert_eq!(part.number.as_deref(), Some("4"));
+        assert_eq!(part.number.as_deref(), Some("IV"));
+        assert_eq!(part.ordinal, Some(4));
         assert!(part.attacca_in);
 
         // 구간에 악장이 없으면 띠를 담는 악장 줄을 쓴다
@@ -1219,18 +1228,18 @@ mod tests {
                 "highlight": {"startMs": 1_367_000, "endMs": 1_431_000},
                 "work": {"startMs": 4_000, "endMs": 1_886_000},
                 "part": {
-                    "partId": 4321, "number": "4", "label": "4악장", "labelEn": null,
+                    "partId": 4321, "ordinal": 4, "number": "IV", "label": "4악장", "labelEn": null,
                     "startMs": 1_336_000, "endMs": 1_886_000,
                     "attaccaIn": true, "confidence": "high"
                 },
                 "parts": [
                     {
-                        "partId": 4318, "number": "1", "label": "1악장", "labelEn": null,
+                        "partId": 4318, "ordinal": 1, "number": "I", "label": "1악장", "labelEn": null,
                         "startMs": 4_000, "endMs": 470_000,
                         "attaccaIn": false, "confidence": "high"
                     },
                     {
-                        "partId": 4321, "number": "4", "label": "4악장", "labelEn": null,
+                        "partId": 4321, "ordinal": 4, "number": "IV", "label": "4악장", "labelEn": null,
                         "startMs": 1_336_000, "endMs": 1_886_000,
                         "attaccaIn": true, "confidence": "high"
                     }
