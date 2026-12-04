@@ -680,8 +680,17 @@ pub(crate) struct MediaFileRow {
     pub public_url: String,
     pub encoding_profile_version: String,
     pub source_start_ms: u32,
-    pub source_end_ms: u32,
+    /// 잰 파일 길이. 파일이 실제로 덮는 끝은 `source_start_ms + duration_ms` 다
+    pub duration_ms: u32,
     pub file_size: u64,
+}
+
+impl MediaFileRow {
+    /// 파일이 실제로 덮는 원본 끝. 적재기들이 원본 구간을 받는 기준과 같다
+    /// (`source_end_ms` 는 적은 값이라 잰 길이와 2초까지 어긋날 수 있다)
+    pub fn covered_end_ms(&self) -> u32 {
+        self.source_start_ms.saturating_add(self.duration_ms)
+    }
 }
 
 /// 공개된 원본 구간 한 줄. `piece_part_id` 가 없으면 WORK
@@ -776,20 +785,20 @@ pub(crate) fn build_media(
         .collect::<Vec<_>>();
     media_parts.sort_by_key(|part| (part.start_ms, part.part_id));
 
-    // 구간에 적힌 악장(하위 파트면 최상위)을 먼저, 없으면 띠를 담는 악장 줄을 쓴다
-    let sector_top = sector_part_id.and_then(|part_id| top_level_part(parts, part_id));
-    let part = sector_top
-        .and_then(|part_id| media_parts.iter().find(|part| part.part_id == part_id))
-        .or_else(|| {
-            media_parts.iter().find(|part| {
-                MediaRange {
-                    start_ms: part.start_ms,
-                    end_ms: part.end_ms,
-                }
-                .contains(target.band.start_ms, target.band.end_ms)
-            })
-        })
-        .cloned();
+    // 구간에 악장이 적혀 있으면 그 악장(하위 파트면 최상위) 줄만 쓴다. 그 줄이 아직 공개
+    // 전이면 null 이다(구간 part 와 어긋나지 않게). 악장이 없는 구간이면 띠를 담는 악장 줄을 쓴다
+    let part = match sector_part_id {
+        Some(part_id) => top_level_part(parts, part_id)
+            .and_then(|top| media_parts.iter().find(|part| part.part_id == top)),
+        None => media_parts.iter().find(|part| {
+            MediaRange {
+                start_ms: part.start_ms,
+                end_ms: part.end_ms,
+            }
+            .contains(target.band.start_ms, target.band.end_ms)
+        }),
+    }
+    .cloned();
 
     Some(PerformanceMedia {
         profile: first.encoding_profile_version.clone(),
@@ -798,7 +807,7 @@ pub(crate) fn build_media(
             .map(|file| MediaFileRef {
                 url: file.public_url.clone(),
                 source_start_ms: file.source_start_ms,
-                source_end_ms: file.source_end_ms,
+                source_end_ms: file.covered_end_ms(),
                 size_bytes: file.file_size,
             })
             .collect(),
@@ -816,7 +825,7 @@ fn covers(files: &[MediaFileRow], range: MediaRange) -> bool {
         if file.source_start_ms > reached {
             return false;
         }
-        reached = reached.max(file.source_end_ms);
+        reached = reached.max(file.covered_end_ms());
         if reached >= range.end_ms {
             return true;
         }
@@ -908,7 +917,7 @@ mod tests {
             public_url: format!("https://example.test/media/{start_ms}.mp4"),
             encoding_profile_version: profile.to_string(),
             source_start_ms: start_ms,
-            source_end_ms: end_ms,
+            duration_ms: end_ms - start_ms,
             file_size: 276_824_064,
         }
     }
@@ -987,6 +996,24 @@ mod tests {
         let by_band =
             build_media(target(), None, &files, &movement_segments(), &parts()).expect("media");
         assert_eq!(by_band.part.map(|part| part.part_id), Some(4321));
+        // 구간 악장의 줄이 공개 전이면 다른 악장으로 대신하지 않는다
+        let unpublished = build_media(
+            target(),
+            Some(4318),
+            &files,
+            &movement_segments()[..2],
+            &parts(),
+        )
+        .expect("media");
+        assert!(unpublished.part.is_none());
+
+        // 파일 끝은 잰 길이로 본다. 적은 끝(source_end_ms)과 달라도 적재기와 같은 기준이다
+        let mut measured = file(0, 1_884_000, "v2-fs720");
+        measured.duration_ms = 1_886_500;
+        let by_measured = build_media(target(), None, &[measured], &movement_segments(), &parts())
+            .expect("잰 길이가 WORK 를 덮음");
+        assert_eq!(by_measured.files[0].source_end_ms, 1_886_500);
+        assert!(by_measured.files[0].source_end_ms >= by_measured.work.end_ms);
 
         // 단악장: WORK 한 줄만 있으면 part 는 null, parts 는 빈 목록
         let single = build_media(

@@ -880,7 +880,7 @@ impl ComparisonRepository {
                     CAST(encoding_profile_version AS CHAR CHARACTER SET utf8mb4)
                         AS encoding_profile_version,
                     source_start_ms,
-                    source_end_ms,
+                    duration_ms,
                     file_size
              FROM media_files
              WHERE status = 'PUBLISHED'
