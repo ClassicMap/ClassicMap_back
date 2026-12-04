@@ -683,6 +683,64 @@ async fn media_segments_and_retirement_are_atomic_and_idempotent() {
         .await
         .expect("하위 파트 연주 내림");
 
+    // ── 원본 좌표 들을 곳 ──
+    // 띠(10000~70000) 밖이어도 WORK(0~600000) 안이면 받고, 원본 밖이면 그 줄을 건너뛴다
+    let note_line = |label_at: Vec<Value>| {
+        json!({
+            "kind": "performance",
+            "pieceId": fixture.piece_id,
+            "sectorKey": "mvt-1-theme",
+            "videoId": VIDEOS[0],
+            "headline": "처음부터 천둥처럼",
+            "note": "두세 문장.",
+            "moments": label_at,
+            "evidence": [{"kind": "listening", "status": "done"}],
+            "status": "PUBLISHED"
+        })
+    };
+    let note_options = |input_path: PathBuf| ListeningNoteLoadOptions {
+        input_path,
+        dry_run: false,
+        limit: None,
+        run_id: None,
+    };
+    let at_notes = write_jsonl(
+        "notes-at.jsonl",
+        &[note_line(vec![
+            json!({"offsetMs": 1000, "label": "띠 안(오프셋)"}),
+            json!({"atMs": 400000, "label": "띠 밖, 작품 안"}),
+        ])],
+    );
+    let at_report = ListeningNoteLoader::load(&pool, &note_options(at_notes.clone()))
+        .await
+        .expect("원본 좌표 노트 적재");
+    assert!(at_report.skipped.is_empty(), "{:?}", at_report.skipped);
+    let stored_moments = sqlx::query_scalar::<_, String>(
+        "SELECT CAST(moments AS CHAR) FROM performance_listening_notes WHERE performance_id = ?",
+    )
+    .bind(fixture.performances[0])
+    .fetch_one(&pool)
+    .await
+    .expect("저장된 들을 곳");
+    let stored_moments: Value = serde_json::from_str(&stored_moments).expect("들을 곳 JSON");
+    assert_eq!(stored_moments[0]["atMs"], 11000);
+    assert_eq!(stored_moments[1]["atMs"], 400000);
+    let again = ListeningNoteLoader::load(&pool, &note_options(at_notes.clone()))
+        .await
+        .expect("다시 적재");
+    assert_eq!(again.mutations.total, 0, "같은 입력은 바뀌는 것 없음");
+    fs::remove_file(at_notes).expect("입력 삭제");
+
+    let outside_notes = write_jsonl(
+        "notes-outside.jsonl",
+        &[note_line(vec![json!({"atMs": 700000, "label": "원본 밖"})])],
+    );
+    let outside_report = ListeningNoteLoader::load(&pool, &note_options(outside_notes.clone()))
+        .await
+        .expect("원본 밖 들을 곳은 건너뜀");
+    assert_eq!(outside_report.skipped[0].reason, "MOMENT_OUTSIDE_WORK");
+    fs::remove_file(outside_notes).expect("입력 삭제");
+
     // ── 연주 퇴역 ──
     let [old, keep_b, keep_c] = [
         fixture.performances[0],
