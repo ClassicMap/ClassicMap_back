@@ -330,6 +330,16 @@ async fn media_segments_and_retirement_are_atomic_and_idempotent() {
         .expect("공개 두 번째 dry-run");
     assert_eq!(publish_again.planned_mutations.total, 0);
 
+    let mut drifted = warmed_row.clone();
+    drifted["timelineOffsetMs"] = json!(80);
+    let drifted_path = write_jsonl("media-drifted.jsonl", &[drifted]);
+    let drifted_error =
+        MediaFileLoader::load(&pool, &media_options(drifted_path.clone(), false, false))
+            .await
+            .expect_err("공개된 파일의 오프셋을 오차 밖으로 바꾸기 거절");
+    assert_eq!(drifted_error.code(), "TIMELINE_OFFSET_EXCEEDED");
+    fs::remove_file(drifted_path).expect("입력 삭제");
+
     let mut changed = warmed_row.clone();
     changed["fileSize"] = json!(1234);
     let conflict_path = write_jsonl("media-conflict.jsonl", &[changed]);

@@ -294,6 +294,21 @@ impl From<sqlx::Error> for MediaFileLoadError {
     }
 }
 
+/// 공개 파일의 잰 시간축 어긋남이 있고 허용 오차 안인지
+fn check_timeline(offset: Option<i32>, max_ms: u32) -> Result<(), (&'static str, String)> {
+    match offset {
+        None => Err((
+            "TIMELINE_NOT_CHECKED",
+            "공개 파일은 timelineOffsetMs(잰 시간축 어긋남)가 있어야 함".to_string(),
+        )),
+        Some(offset) if offset.unsigned_abs() > max_ms => Err((
+            "TIMELINE_OFFSET_EXCEEDED",
+            format!("시간축 어긋남 {offset}ms 가 허용 오차 {max_ms}ms 를 넘음(--max-timeline-offset-ms)"),
+        )),
+        Some(_) => Ok(()),
+    }
+}
+
 /// JSONL 을 읽어 검증한다. 빈 줄은 건너뛴다
 fn parse_records(
     text: &str,
@@ -341,26 +356,9 @@ fn parse_records(
                     Some(line_number),
                 ));
             }
-            match record.timeline_offset_ms {
-                None => {
-                    return Err(MediaFileLoadError::input(
-                        "TIMELINE_NOT_CHECKED",
-                        "공개하려면 timelineOffsetMs(잰 시간축 어긋남)가 있어야 함",
-                        Some(line_number),
-                    ));
-                }
-                Some(offset) if offset.unsigned_abs() > options.max_timeline_offset_ms => {
-                    return Err(MediaFileLoadError::input(
-                        "TIMELINE_OFFSET_EXCEEDED",
-                        format!(
-                            "시간축 어긋남 {offset}ms 가 허용 오차 {}ms 를 넘음(--max-timeline-offset-ms)",
-                            options.max_timeline_offset_ms
-                        ),
-                        Some(line_number),
-                    ));
-                }
-                Some(_) => {}
-            }
+            check_timeline(record.timeline_offset_ms, options.max_timeline_offset_ms).map_err(
+                |(code, message)| MediaFileLoadError::input(code, message, Some(line_number)),
+            )?;
         }
         records.push(ValidatedMediaFile {
             line: line_number,
@@ -644,6 +642,13 @@ impl MediaFileLoader {
                         ));
                     }
                     return Ok(false);
+                }
+                // 이미 공개된 파일은 --publish 없이 다시 넣어도 잰 값이 허용 오차 안이어야 한다
+                if file.status == "PUBLISHED" {
+                    check_timeline(record.timeline_offset_ms, options.max_timeline_offset_ms)
+                        .map_err(|(code, message)| {
+                            MediaFileLoadError::input(code, message, line)
+                        })?;
                 }
                 let publish_now =
                     options.publish && (file.status != "PUBLISHED" || !file.is_current);
