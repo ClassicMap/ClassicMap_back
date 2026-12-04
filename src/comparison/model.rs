@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 use sqlx::FromRow;
-use std::{fmt, str::FromStr};
+use std::{collections::HashMap, fmt, str::FromStr};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
@@ -183,6 +183,91 @@ pub struct ComparisonPerformance {
     pub loudness: Option<LoudnessProfile>,
     /// 같은 구간 기준 연주에 맞춘 정렬 지도. 없거나 덜 맞으면 null(화면은 비율로 맞춘다)
     pub alignment: Option<ClipAlignment>,
+    /// 원본 파일로 작품 전체를 틀 수 있으면 그 파일과 범위. 아직 없으면 null(클립으로 튼다)
+    pub media: Option<PerformanceMedia>,
+}
+
+/// 원본 파일 재생 정보. 시각은 모두 원본 좌표이고, 파일 안 시각 = 원본 시각 - `source_start_ms` 다.
+/// 반쯤 채운 모양은 내보내지 않는다. 조건이 하나라도 빠지면 연주의 `media` 가 null 이다
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PerformanceMedia {
+    /// 인코딩 프로필(예: `v2-fs720`)
+    pub profile: String,
+    /// 원본 시각 순서대로. 지금은 원본 전체를 담은 파일 하나다
+    pub files: Vec<MediaFileRef>,
+    /// 하이라이트 띠. 연주의 `startMs`·`endMs` 와 같다
+    pub highlight: MediaRange,
+    /// 이 원본에서 이어 들을 수 있는 작품 범위(WORK)
+    pub work: MediaRange,
+    /// 띠가 든 최상위 악장. 악장 줄이 없으면(단악장 등) null
+    pub part: Option<MediaPart>,
+    /// 이 원본의 최상위 악장 범위. 시작 순
+    pub parts: Vec<MediaPart>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MediaFileRef {
+    pub url: String,
+    pub source_start_ms: u32,
+    pub source_end_ms: u32,
+    pub size_bytes: u64,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MediaRange {
+    pub start_ms: u32,
+    pub end_ms: u32,
+}
+
+impl MediaRange {
+    pub fn contains(self, start_ms: u32, end_ms: u32) -> bool {
+        self.start_ms <= start_ms && end_ms <= self.end_ms
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MediaPart {
+    pub part_id: u64,
+    /// 악장 번호(`piece_parts.movement_number`). 없으면 null
+    pub number: Option<String>,
+    pub label: Option<String>,
+    pub label_en: Option<String>,
+    pub start_ms: u32,
+    pub end_ms: u32,
+    /// 앞 악장에서 쉼 없이 들어온다. 화면은 경계를 「대략」으로 그린다
+    pub attacca_in: bool,
+    /// high | medium | low
+    pub confidence: String,
+}
+
+/// 원본 좌표의 들을 곳. 띠 밖이어도 원본 파일로 들을 수 있으면 나간다
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FileMoment {
+    pub at_ms: u32,
+    pub label: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FeaturedPairFileMoment {
+    pub performance_id: i32,
+    pub at_ms: u32,
+    pub label: String,
+}
+
+/// 구간이 걸린 최상위 악장. 화면이 구간을 악장별로 묶는 데 쓴다
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SectorPart {
+    pub part_id: u64,
+    pub number: Option<String>,
+    pub label: Option<String>,
+    pub label_en: Option<String>,
 }
 
 /// 정렬 지도. 기준 연주의 `step_ms` 마다 이 연주의 같은 지점(클립 안 ms)이다.
@@ -230,6 +315,8 @@ pub struct PerformanceListeningNote {
     pub facts_en: Option<Vec<String>>,
     pub moments: Vec<ListeningMoment>,
     pub facts: Vec<String>,
+    /// 원본 좌표의 들을 곳. 띠 안의 것과, `media` 가 있으면 작품 범위 안의 것까지
+    pub file_moments: Vec<FileMoment>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -251,6 +338,8 @@ pub struct FeaturedPair {
     pub title_en: Option<String>,
     pub note_en: Option<String>,
     pub moments: Vec<FeaturedPairMoment>,
+    /// 원본 좌표의 들을 곳. 규칙은 연주 노트의 `fileMoments` 와 같다
+    pub file_moments: Vec<FeaturedPairFileMoment>,
 }
 
 /// DB 에 적힌 들을 곳. `at_ms` 는 원본 영상 시각이다
@@ -261,6 +350,46 @@ pub(crate) struct StoredMoment {
     pub label: String,
     #[serde(default)]
     pub performance_id: Option<i32>,
+}
+
+/// 원본 좌표 들을 곳 중 들을 수 있는 범위 안의 것만 남긴다. 클립(띠) 안이면 늘 남기고,
+/// 원본 파일이 있으면 작품 범위(WORK) 안의 것도 남긴다
+pub(crate) fn playable_at(at_ms: u32, band: MediaRange, work: Option<MediaRange>) -> bool {
+    band.contains(at_ms, at_ms) || work.is_some_and(|work| work.contains(at_ms, at_ms))
+}
+
+pub(crate) fn note_file_moments(
+    stored: &[StoredMoment],
+    band: MediaRange,
+    work: Option<MediaRange>,
+) -> Vec<FileMoment> {
+    stored
+        .iter()
+        .filter(|moment| playable_at(moment.at_ms, band, work))
+        .map(|moment| FileMoment {
+            at_ms: moment.at_ms,
+            label: moment.label.clone(),
+        })
+        .collect()
+}
+
+/// 추천 비교의 원본 좌표 들을 곳. 두 연주가 아닌 것은 버린다
+pub(crate) fn pair_file_moments(
+    stored: &[StoredMoment],
+    bounds: [(i32, MediaRange, Option<MediaRange>); 2],
+) -> Vec<FeaturedPairFileMoment> {
+    stored
+        .iter()
+        .filter_map(|moment| {
+            let performance_id = moment.performance_id?;
+            let (_, band, work) = bounds.iter().find(|(id, _, _)| *id == performance_id)?;
+            playable_at(moment.at_ms, *band, *work).then(|| FeaturedPairFileMoment {
+                performance_id,
+                at_ms: moment.at_ms,
+                label: moment.label.clone(),
+            })
+        })
+        .collect()
 }
 
 /// 원본 영상 시각을 클립 처음부터의 오프셋으로 바꾼다. 클립 밖이면 버린다
@@ -340,6 +469,13 @@ pub struct ComparisonSector {
     /// 확정된 추천 비교. 없으면 null
     #[sqlx(skip)]
     pub featured_pair: Option<FeaturedPair>,
+    /// 구간이 걸린 최상위 악장. 악장이 없는 구간이면 null
+    #[sqlx(skip)]
+    pub part: Option<SectorPart>,
+    /// 구간에 적힌 악장(하위 파트일 수 있음). `part` 를 만드는 데만 쓴다
+    #[serde(skip)]
+    #[sqlx(default)]
+    pub piece_part_id: Option<u64>,
 }
 
 /// 작품 장르 키. `pieces.genre` 의 CHECK 제약과 같은 목록이다
@@ -537,6 +673,157 @@ pub(crate) struct ClipAlignmentRow {
     pub positions_ms: String,
 }
 
+/// 지금 공개된 원본 파일 한 줄
+#[derive(Debug, Clone, FromRow)]
+pub(crate) struct MediaFileRow {
+    pub performance_source_id: u64,
+    pub public_url: String,
+    pub encoding_profile_version: String,
+    pub source_start_ms: u32,
+    pub source_end_ms: u32,
+    pub file_size: u64,
+}
+
+/// 공개된 원본 구간 한 줄. `piece_part_id` 가 없으면 WORK
+#[derive(Debug, Clone, FromRow)]
+pub(crate) struct SourceSegmentRow {
+    pub performance_source_id: u64,
+    pub piece_id: i32,
+    pub piece_part_id: Option<u64>,
+    pub start_ms: u32,
+    pub end_ms: u32,
+    pub attacca_in: bool,
+    pub confidence: String,
+}
+
+/// 작품의 악장 한 줄. 하위 파트는 `parent_part_id` 로 최상위를 찾는다
+#[derive(Debug, Clone, FromRow)]
+pub(crate) struct PiecePartRow {
+    pub id: u64,
+    pub parent_part_id: Option<u64>,
+    pub movement_number: Option<String>,
+    pub name_ko: Option<String>,
+    pub name_en: Option<String>,
+}
+
+/// 원본 파일 정보를 만들 연주 한 줄
+#[derive(Debug, Clone, Copy)]
+pub(crate) struct MediaTarget {
+    pub performance_id: i32,
+    pub source_id: u64,
+    pub piece_id: i32,
+    pub sector_id: i32,
+    pub band: MediaRange,
+}
+
+/// 하위 파트면 `parent_part_id` 를 따라 최상위 악장을 찾는다. 고리나 끊긴 줄이면 None
+pub(crate) fn top_level_part(parts: &HashMap<u64, PiecePartRow>, part_id: u64) -> Option<u64> {
+    let mut current = part_id;
+    for _ in 0..16 {
+        let part = parts.get(&current)?;
+        match part.parent_part_id {
+            None => return Some(current),
+            Some(parent) => current = parent,
+        }
+    }
+    None
+}
+
+/// 공개된 파일·구간으로 연주의 `media` 를 만든다. 아래가 모두 맞을 때만 Some 이다
+/// - 지금 공개된 파일이 있고 프로필이 하나이며, 파일들이 이어져 WORK 를 덮는다
+/// - 그 원본·작품의 WORK 줄이 공개됐고 띠가 WORK 안이다
+pub(crate) fn build_media(
+    target: MediaTarget,
+    sector_part_id: Option<u64>,
+    files: &[MediaFileRow],
+    segments: &[SourceSegmentRow],
+    parts: &HashMap<u64, PiecePartRow>,
+) -> Option<PerformanceMedia> {
+    let first = files.first()?;
+    if files
+        .iter()
+        .any(|file| file.encoding_profile_version != first.encoding_profile_version)
+    {
+        return None;
+    }
+    let work = segments
+        .iter()
+        .find(|segment| segment.piece_part_id.is_none())
+        .map(|segment| MediaRange {
+            start_ms: segment.start_ms,
+            end_ms: segment.end_ms,
+        })?;
+    if !work.contains(target.band.start_ms, target.band.end_ms) || !covers(files, work) {
+        return None;
+    }
+
+    let mut media_parts = segments
+        .iter()
+        .filter_map(|segment| {
+            let part_id = segment.piece_part_id?;
+            let part = parts.get(&part_id);
+            Some(MediaPart {
+                part_id,
+                number: part.and_then(|part| part.movement_number.clone()),
+                label: part.and_then(|part| part.name_ko.clone()),
+                label_en: part.and_then(|part| part.name_en.clone()),
+                start_ms: segment.start_ms,
+                end_ms: segment.end_ms,
+                attacca_in: segment.attacca_in,
+                confidence: segment.confidence.clone(),
+            })
+        })
+        .collect::<Vec<_>>();
+    media_parts.sort_by_key(|part| (part.start_ms, part.part_id));
+
+    // 구간에 적힌 악장(하위 파트면 최상위)을 먼저, 없으면 띠를 담는 악장 줄을 쓴다
+    let sector_top = sector_part_id.and_then(|part_id| top_level_part(parts, part_id));
+    let part = sector_top
+        .and_then(|part_id| media_parts.iter().find(|part| part.part_id == part_id))
+        .or_else(|| {
+            media_parts.iter().find(|part| {
+                MediaRange {
+                    start_ms: part.start_ms,
+                    end_ms: part.end_ms,
+                }
+                .contains(target.band.start_ms, target.band.end_ms)
+            })
+        })
+        .cloned();
+
+    Some(PerformanceMedia {
+        profile: first.encoding_profile_version.clone(),
+        files: files
+            .iter()
+            .map(|file| MediaFileRef {
+                url: file.public_url.clone(),
+                source_start_ms: file.source_start_ms,
+                source_end_ms: file.source_end_ms,
+                size_bytes: file.file_size,
+            })
+            .collect(),
+        highlight: target.band,
+        work,
+        part,
+        parts: media_parts,
+    })
+}
+
+/// 시작 순 파일들이 틈 없이 `range` 를 덮는가
+fn covers(files: &[MediaFileRow], range: MediaRange) -> bool {
+    let mut reached = range.start_ms;
+    for file in files {
+        if file.source_start_ms > reached {
+            return false;
+        }
+        reached = reached.max(file.source_end_ms);
+        if reached >= range.end_ms {
+            return true;
+        }
+    }
+    false
+}
+
 #[derive(Debug, FromRow)]
 pub(crate) struct FeaturedPairRow {
     pub sector_id: i32,
@@ -553,6 +840,8 @@ pub(crate) struct FeaturedPairRow {
     pub a_end_ms: u32,
     pub b_start_ms: u32,
     pub b_end_ms: u32,
+    pub a_source_id: u64,
+    pub b_source_id: u64,
 }
 
 #[derive(Debug, FromRow)]
@@ -585,12 +874,347 @@ impl From<ComparisonCreditRow> for ComparisonCredit {
 #[cfg(test)]
 mod tests {
     use super::{
+        build_media, note_file_moments, pair_file_moments, top_level_part, ComparisonPerformance,
+        FeaturedPairFileMoment, FileMoment, MediaFileRow, MediaRange, MediaTarget, PiecePartRow,
+        SourceSegmentRow,
+    };
+    use super::{
         clip_offset, is_piece_genre, note_moments, pair_moments, parse_json_list, ClipStatus,
         ComparisonSector, EditorialStatus, FeaturedPairMoment, ListeningMoment,
         PerformancePublishStatus, StoredMoment, PIECE_GENRES,
     };
     use super::{summarize_genres, ComparisonGenrePieceRow};
-    use std::str::FromStr;
+    use serde_json::json;
+    use std::{collections::HashMap, str::FromStr};
+
+    const BAND: MediaRange = MediaRange {
+        start_ms: 1_367_000,
+        end_ms: 1_431_000,
+    };
+
+    fn target() -> MediaTarget {
+        MediaTarget {
+            performance_id: 96,
+            source_id: 31,
+            piece_id: 75,
+            sector_id: 40,
+            band: BAND,
+        }
+    }
+
+    fn file(start_ms: u32, end_ms: u32, profile: &str) -> MediaFileRow {
+        MediaFileRow {
+            performance_source_id: 31,
+            public_url: format!("https://example.test/media/{start_ms}.mp4"),
+            encoding_profile_version: profile.to_string(),
+            source_start_ms: start_ms,
+            source_end_ms: end_ms,
+            file_size: 276_824_064,
+        }
+    }
+
+    fn segment(part: Option<u64>, start_ms: u32, end_ms: u32) -> SourceSegmentRow {
+        SourceSegmentRow {
+            performance_source_id: 31,
+            piece_id: 75,
+            piece_part_id: part,
+            start_ms,
+            end_ms,
+            attacca_in: part == Some(4321),
+            confidence: "high".to_string(),
+        }
+    }
+
+    fn parts() -> HashMap<u64, PiecePartRow> {
+        [
+            (4318, None, Some("1"), Some("1악장")),
+            (4321, None, Some("4"), Some("4악장")),
+            (9001, Some(4321), None, Some("4악장 코다")),
+        ]
+        .into_iter()
+        .map(|(id, parent, number, label)| {
+            (
+                id,
+                PiecePartRow {
+                    id,
+                    parent_part_id: parent,
+                    movement_number: number.map(str::to_string),
+                    name_ko: label.map(str::to_string),
+                    name_en: None,
+                },
+            )
+        })
+        .collect()
+    }
+
+    fn movement_segments() -> Vec<SourceSegmentRow> {
+        vec![
+            segment(Some(4321), 1_336_000, 1_886_000),
+            segment(None, 4_000, 1_886_000),
+            segment(Some(4318), 4_000, 470_000),
+        ]
+    }
+
+    #[test]
+    fn media_is_built_only_when_file_and_work_cover_the_band() {
+        let files = [file(0, 1_899_000, "v2-fs720")];
+        let media = build_media(target(), Some(9001), &files, &movement_segments(), &parts())
+            .expect("파일과 WORK 가 있으면 media");
+        assert_eq!(media.profile, "v2-fs720");
+        assert_eq!(media.highlight, BAND);
+        assert_eq!(
+            media.work,
+            MediaRange {
+                start_ms: 4_000,
+                end_ms: 1_886_000
+            }
+        );
+        assert_eq!(
+            media
+                .parts
+                .iter()
+                .map(|part| part.part_id)
+                .collect::<Vec<_>>(),
+            vec![4318, 4321],
+            "악장은 시작 순"
+        );
+        let part = media.part.expect("하위 파트 구간은 최상위 악장으로");
+        assert_eq!(part.part_id, 4321);
+        assert_eq!(part.number.as_deref(), Some("4"));
+        assert!(part.attacca_in);
+
+        // 구간에 악장이 없으면 띠를 담는 악장 줄을 쓴다
+        let by_band =
+            build_media(target(), None, &files, &movement_segments(), &parts()).expect("media");
+        assert_eq!(by_band.part.map(|part| part.part_id), Some(4321));
+
+        // 단악장: WORK 한 줄만 있으면 part 는 null, parts 는 빈 목록
+        let single = build_media(
+            target(),
+            None,
+            &files,
+            &[segment(None, 4_000, 1_886_000)],
+            &parts(),
+        )
+        .expect("단악장 media");
+        assert!(single.part.is_none());
+        assert!(single.parts.is_empty());
+    }
+
+    #[test]
+    fn media_is_null_when_any_condition_is_missing() {
+        let files = [file(0, 1_899_000, "v2-fs720")];
+        assert!(
+            build_media(target(), None, &[], &movement_segments(), &parts()).is_none(),
+            "파일 없음"
+        );
+        assert!(
+            build_media(
+                target(),
+                None,
+                &files,
+                &[segment(Some(4321), 1_336_000, 1_886_000)],
+                &parts()
+            )
+            .is_none(),
+            "WORK 없음"
+        );
+        assert!(
+            build_media(
+                target(),
+                None,
+                &files,
+                &[segment(None, 1_400_000, 1_886_000)],
+                &parts()
+            )
+            .is_none(),
+            "띠가 WORK 밖"
+        );
+        assert!(
+            build_media(
+                target(),
+                None,
+                &[file(0, 1_000_000, "v2-fs720")],
+                &movement_segments(),
+                &parts()
+            )
+            .is_none(),
+            "파일이 WORK 를 덮지 않음"
+        );
+        assert!(
+            build_media(
+                target(),
+                None,
+                &[
+                    file(0, 1_000_000, "v2-fs720"),
+                    file(1_000_000, 1_899_000, "v1-copy")
+                ],
+                &movement_segments(),
+                &parts()
+            )
+            .is_none(),
+            "프로필이 섞임"
+        );
+        assert!(
+            build_media(
+                target(),
+                None,
+                &[
+                    file(0, 1_000_000, "v2-fs720"),
+                    file(1_000_500, 1_899_000, "v2-fs720")
+                ],
+                &movement_segments(),
+                &parts()
+            )
+            .is_none(),
+            "파일 사이에 틈"
+        );
+        assert!(
+            build_media(
+                target(),
+                None,
+                &[
+                    file(0, 1_000_000, "v2-fs720"),
+                    file(990_000, 1_899_000, "v2-fs720")
+                ],
+                &movement_segments(),
+                &parts()
+            )
+            .is_some(),
+            "이어진 두 파일은 덮음"
+        );
+    }
+
+    #[test]
+    fn top_level_part_follows_parents_and_stops_on_loops() {
+        let mut parts = parts();
+        assert_eq!(top_level_part(&parts, 9001), Some(4321));
+        assert_eq!(top_level_part(&parts, 4318), Some(4318));
+        assert_eq!(top_level_part(&parts, 1), None);
+        parts.get_mut(&4321).expect("4악장").parent_part_id = Some(9001);
+        assert_eq!(top_level_part(&parts, 9001), None, "고리");
+    }
+
+    #[test]
+    fn file_moments_keep_band_moments_and_work_moments_only_with_media() {
+        let stored: Vec<StoredMoment> = parse_json_list(Some(
+            r#"[{"atMs": 1369600, "label": "띠 안"}, {"atMs": 1500000, "label": "띠 밖"},
+                {"atMs": 1900000, "label": "작품 밖"}]"#,
+        ))
+        .expect("들을 곳 JSON");
+        let work = MediaRange {
+            start_ms: 4_000,
+            end_ms: 1_886_000,
+        };
+        let labels = |moments: Vec<FileMoment>| {
+            moments
+                .into_iter()
+                .map(|moment| moment.label)
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(
+            labels(note_file_moments(&stored, BAND, None)),
+            vec!["띠 안"]
+        );
+        assert_eq!(
+            labels(note_file_moments(&stored, BAND, Some(work))),
+            vec!["띠 안", "띠 밖"]
+        );
+
+        let pair_stored: Vec<StoredMoment> = parse_json_list(Some(
+            r#"[{"performanceId": 96, "atMs": 1500000, "label": "A 띠 밖"},
+                {"performanceId": 97, "atMs": 1500000, "label": "B 띠 밖"},
+                {"performanceId": 98, "atMs": 1369600, "label": "다른 연주"}]"#,
+        ))
+        .expect("추천 비교 JSON");
+        assert_eq!(
+            pair_file_moments(&pair_stored, [(96, BAND, Some(work)), (97, BAND, None)]),
+            vec![FeaturedPairFileMoment {
+                performance_id: 96,
+                at_ms: 1_500_000,
+                label: "A 띠 밖".to_string(),
+            }]
+        );
+    }
+
+    fn performance(media: Option<super::PerformanceMedia>) -> ComparisonPerformance {
+        ComparisonPerformance {
+            id: 96,
+            source_id: 31,
+            sector_id: 40,
+            piece_id: 75,
+            piece_title: "교향곡 5번".to_string(),
+            piece_title_en: None,
+            composer_id: 1,
+            composer_name: "베토벤".to_string(),
+            composer_name_en: None,
+            sector_name: "4악장 코다".to_string(),
+            sector_name_en: None,
+            start_ms: BAND.start_ms,
+            end_ms: BAND.end_ms,
+            clip_status: "ready".to_string(),
+            clip_url: Some("https://example.test/clip.mp4".to_string()),
+            video_id: Some("NWWbA5H5pEs".to_string()),
+            credits: Vec::new(),
+            note: None,
+            loudness: None,
+            alignment: None,
+            media,
+        }
+    }
+
+    #[test]
+    fn performance_serializes_media_as_null_or_full_shape() {
+        let value = serde_json::to_value(performance(None)).expect("연주 직렬화");
+        assert!(
+            value.get("media").is_some_and(serde_json::Value::is_null),
+            "파일이 없으면 media 키는 null"
+        );
+
+        let media = build_media(
+            target(),
+            Some(4321),
+            &[file(0, 1_899_000, "v2-fs720")],
+            &movement_segments(),
+            &parts(),
+        );
+        let value = serde_json::to_value(performance(media)).expect("연주 직렬화");
+        assert_eq!(
+            value["media"],
+            json!({
+                "profile": "v2-fs720",
+                "files": [{
+                    "url": "https://example.test/media/0.mp4",
+                    "sourceStartMs": 0,
+                    "sourceEndMs": 1_899_000,
+                    "sizeBytes": 276_824_064
+                }],
+                "highlight": {"startMs": 1_367_000, "endMs": 1_431_000},
+                "work": {"startMs": 4_000, "endMs": 1_886_000},
+                "part": {
+                    "partId": 4321, "number": "4", "label": "4악장", "labelEn": null,
+                    "startMs": 1_336_000, "endMs": 1_886_000,
+                    "attaccaIn": true, "confidence": "high"
+                },
+                "parts": [
+                    {
+                        "partId": 4318, "number": "1", "label": "1악장", "labelEn": null,
+                        "startMs": 4_000, "endMs": 470_000,
+                        "attaccaIn": false, "confidence": "high"
+                    },
+                    {
+                        "partId": 4321, "number": "4", "label": "4악장", "labelEn": null,
+                        "startMs": 1_336_000, "endMs": 1_886_000,
+                        "attaccaIn": true, "confidence": "high"
+                    }
+                ]
+            })
+        );
+        assert!(
+            value["media"].get("fullAlignment").is_none(),
+            "4단계 칸은 아직 없음"
+        );
+    }
 
     #[test]
     fn status_values_match_database_contract() {
@@ -618,9 +1242,15 @@ mod tests {
             ready_performance_count: 4,
             primary_artist_count: 3,
             featured_pair: None,
+            part: None,
+            piece_part_id: Some(4318),
         };
 
         let value = serde_json::to_value(sector).expect("섹터 직렬화");
+        assert!(
+            value.get("piecePartId").is_none(),
+            "내부 칸은 내보내지 않음"
+        );
         assert_eq!(value["sectorName"], "1악장 카덴차");
         assert_eq!(value["readyPerformanceCount"], 4);
         assert_eq!(value["primaryArtistCount"], 3);
@@ -631,6 +1261,7 @@ mod tests {
             "measureStart",
             "measureEnd",
             "featuredPair",
+            "part",
         ] {
             assert!(
                 value.get(key).is_some_and(serde_json::Value::is_null),

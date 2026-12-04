@@ -1,9 +1,11 @@
 use super::model::{
-    note_moments, pair_moments, parse_json_list, ClipAlignment, ClipAlignmentRow, ComparisonCredit,
-    ComparisonCreditRow, ComparisonGenrePieceRow, ComparisonPerformance, ComparisonPerformancePage,
+    build_media, note_file_moments, note_moments, pair_file_moments, pair_moments, parse_json_list,
+    top_level_part, ClipAlignment, ClipAlignmentRow, ComparisonCredit, ComparisonCreditRow,
+    ComparisonGenrePieceRow, ComparisonPerformance, ComparisonPerformancePage,
     ComparisonPerformanceRow, ComparisonPiece, ComparisonPiecePerformer, ComparisonSector,
     FeaturedPair, FeaturedPairRow, ListeningNoteRow, LoudnessProfile, LoudnessProfileRow,
-    PerformanceListeningNote, StoredMoment,
+    MediaFileRow, MediaRange, MediaTarget, PerformanceListeningNote, PerformanceMedia,
+    PiecePartRow, SectorPart, SourceSegmentRow, StoredMoment,
 };
 use crate::{db::DbPool, logger::Logger};
 use sqlx::{FromRow, MySql, QueryBuilder, Transaction};
@@ -397,7 +399,8 @@ impl ComparisonRepository {
                     sector.measure_start,
                     sector.measure_end,
                     public_sector.ready_performance_count,
-                    public_sector.primary_artist_count
+                    public_sector.primary_artist_count,
+                    sector.piece_part_id
              FROM public_sector
              JOIN performance_sectors sector ON sector.id = public_sector.sector_id
              WHERE sector.piece_id = ?
@@ -414,6 +417,22 @@ impl ComparisonRepository {
         let mut pairs = Self::find_published_pairs_by_piece(pool, piece_id).await?;
         for sector in &mut sectors {
             sector.featured_pair = pairs.remove(&sector.id);
+        }
+
+        if sectors.iter().any(|sector| sector.piece_part_id.is_some()) {
+            let parts = Self::find_piece_parts(pool, &[piece_id]).await?;
+            for sector in &mut sectors {
+                sector.part = sector
+                    .piece_part_id
+                    .and_then(|part_id| top_level_part(&parts, part_id))
+                    .and_then(|part_id| parts.get(&part_id))
+                    .map(|part| SectorPart {
+                        part_id: part.id,
+                        number: part.movement_number.clone(),
+                        label: part.name_ko.clone(),
+                        label_en: part.name_en.clone(),
+                    });
+            }
         }
 
         Ok(Some(sectors))
@@ -437,7 +456,9 @@ impl ComparisonRepository {
                     ready_a.start_ms AS a_start_ms,
                     ready_a.end_ms AS a_end_ms,
                     ready_b.start_ms AS b_start_ms,
-                    ready_b.end_ms AS b_end_ms
+                    ready_b.end_ms AS b_end_ms,
+                    ready_a.performance_source_id AS a_source_id,
+                    ready_b.performance_source_id AS b_source_id
              FROM sector_featured_pairs pair
              JOIN public_sector ON public_sector.sector_id = pair.sector_id
              JOIN ready_performance ready_a
@@ -454,6 +475,36 @@ impl ComparisonRepository {
             .bind(piece_id)
             .fetch_all(pool)
             .await?;
+        let targets = rows
+            .iter()
+            .flat_map(|row| {
+                [
+                    (
+                        row.performance_a_id,
+                        row.a_source_id,
+                        row.a_start_ms,
+                        row.a_end_ms,
+                    ),
+                    (
+                        row.performance_b_id,
+                        row.b_source_id,
+                        row.b_start_ms,
+                        row.b_end_ms,
+                    ),
+                ]
+                .map(
+                    |(performance_id, source_id, start_ms, end_ms)| MediaTarget {
+                        performance_id,
+                        source_id,
+                        piece_id,
+                        sector_id: row.sector_id,
+                        band: MediaRange { start_ms, end_ms },
+                    },
+                )
+            })
+            .collect::<Vec<_>>();
+        let media = Self::find_media(pool, &targets).await?;
+        let work_of = |performance_id: i32| media.get(&performance_id).map(|media| media.work);
 
         Ok(rows
             .into_iter()
@@ -469,6 +520,27 @@ impl ComparisonRepository {
                         );
                         Vec::new()
                     });
+                let file_moments = pair_file_moments(
+                    &stored,
+                    [
+                        (
+                            row.performance_a_id,
+                            MediaRange {
+                                start_ms: row.a_start_ms,
+                                end_ms: row.a_end_ms,
+                            },
+                            work_of(row.performance_a_id),
+                        ),
+                        (
+                            row.performance_b_id,
+                            MediaRange {
+                                start_ms: row.b_start_ms,
+                                end_ms: row.b_end_ms,
+                            },
+                            work_of(row.performance_b_id),
+                        ),
+                    ],
+                );
                 let moments = pair_moments(
                     stored,
                     [
@@ -485,6 +557,7 @@ impl ComparisonRepository {
                         title_en: row.title_en,
                         note_en: row.note_en,
                         moments,
+                        file_moments,
                     },
                 )
             })
@@ -531,6 +604,20 @@ impl ComparisonRepository {
         let mut notes = Self::find_published_notes(pool, &performance_ids).await?;
         let mut profiles = Self::find_current_loudness(pool, &performance_ids).await?;
         let mut alignments = Self::find_current_alignments(pool, &performance_ids).await?;
+        let targets = rows
+            .iter()
+            .map(|row| MediaTarget {
+                performance_id: row.id,
+                source_id: row.source_id,
+                piece_id: row.piece_id,
+                sector_id: row.sector_id,
+                band: MediaRange {
+                    start_ms: row.start_ms,
+                    end_ms: row.end_ms,
+                },
+            })
+            .collect::<Vec<_>>();
+        let mut media = Self::find_media(pool, &targets).await?;
 
         Ok(rows
             .into_iter()
@@ -539,9 +626,11 @@ impl ComparisonRepository {
                     .get(&row.source_id)
                     .cloned()
                     .unwrap_or_default();
+                let media = media.remove(&row.id);
+                let work = media.as_ref().map(|media| media.work);
                 let note = notes
                     .remove(&row.id)
-                    .map(|note| Self::note_for_clip(note, row.start_ms, row.end_ms));
+                    .map(|note| Self::note_for_clip(note, row.start_ms, row.end_ms, work));
 
                 ComparisonPerformance {
                     id: row.id,
@@ -564,6 +653,7 @@ impl ComparisonRepository {
                     note,
                     loudness: profiles.remove(&row.id),
                     alignment: alignments.remove(&row.id),
+                    media,
                 }
             })
             .collect())
@@ -741,6 +831,7 @@ impl ComparisonRepository {
         row: ListeningNoteRow,
         start_ms: u32,
         end_ms: u32,
+        work: Option<MediaRange>,
     ) -> PerformanceListeningNote {
         let warn = |field: &str, error: serde_json::Error| {
             Logger::warn(
@@ -769,9 +860,157 @@ impl ComparisonRepository {
                 .facts_en
                 .as_deref()
                 .and_then(|text| parse_json_list::<String>(Some(text)).ok()),
+            file_moments: note_file_moments(&moments, MediaRange { start_ms, end_ms }, work),
             moments: note_moments(moments, start_ms, end_ms),
             facts,
         }
+    }
+
+    /// 연주마다 원본 파일 정보. 공개된 지금 파일과 공개된 원본 구간이 있을 때만 들어간다
+    async fn find_media(
+        pool: &DbPool,
+        targets: &[MediaTarget],
+    ) -> Result<HashMap<i32, PerformanceMedia>, sqlx::Error> {
+        if targets.is_empty() {
+            return Ok(HashMap::new());
+        }
+        let mut files_query = QueryBuilder::<MySql>::new(
+            "SELECT performance_source_id,
+                    public_url,
+                    CAST(encoding_profile_version AS CHAR CHARACTER SET utf8mb4)
+                        AS encoding_profile_version,
+                    source_start_ms,
+                    source_end_ms,
+                    file_size
+             FROM media_files
+             WHERE status = 'PUBLISHED'
+               AND is_current = TRUE
+               AND performance_source_id IN (",
+        );
+        let mut separated = files_query.separated(", ");
+        for target in targets {
+            separated.push_bind(target.source_id);
+        }
+        files_query.push(") ORDER BY performance_source_id, source_start_ms, id");
+        let mut files: HashMap<u64, Vec<MediaFileRow>> = HashMap::new();
+        for file in files_query
+            .build_query_as::<MediaFileRow>()
+            .fetch_all(pool)
+            .await?
+        {
+            files
+                .entry(file.performance_source_id)
+                .or_default()
+                .push(file);
+        }
+        // 파일이 하나도 없으면(지금 운영) 쿼리를 더 하지 않는다
+        let targets = targets
+            .iter()
+            .filter(|target| files.contains_key(&target.source_id))
+            .copied()
+            .collect::<Vec<_>>();
+        if targets.is_empty() {
+            return Ok(HashMap::new());
+        }
+
+        let mut segments_query = QueryBuilder::<MySql>::new(
+            "SELECT performance_source_id,
+                    piece_id,
+                    piece_part_id,
+                    start_ms,
+                    end_ms,
+                    attacca_in,
+                    CAST(confidence AS CHAR CHARACTER SET utf8mb4) AS confidence
+             FROM source_segments
+             WHERE editorial_status = 'PUBLISHED'
+               AND (performance_source_id, piece_id) IN (",
+        );
+        let mut separated = segments_query.separated(", ");
+        for target in &targets {
+            separated.push("(");
+            separated.push_bind_unseparated(target.source_id);
+            separated.push_unseparated(", ");
+            separated.push_bind_unseparated(target.piece_id);
+            separated.push_unseparated(")");
+        }
+        segments_query.push(")");
+        let mut segments: HashMap<(u64, i32), Vec<SourceSegmentRow>> = HashMap::new();
+        for segment in segments_query
+            .build_query_as::<SourceSegmentRow>()
+            .fetch_all(pool)
+            .await?
+        {
+            segments
+                .entry((segment.performance_source_id, segment.piece_id))
+                .or_default()
+                .push(segment);
+        }
+
+        let mut piece_ids = targets
+            .iter()
+            .map(|target| target.piece_id)
+            .collect::<Vec<_>>();
+        piece_ids.sort_unstable();
+        piece_ids.dedup();
+        let parts = Self::find_piece_parts(pool, &piece_ids).await?;
+
+        let mut sectors_query = QueryBuilder::<MySql>::new(
+            "SELECT id, piece_part_id FROM performance_sectors WHERE id IN (",
+        );
+        let mut separated = sectors_query.separated(", ");
+        for target in &targets {
+            separated.push_bind(target.sector_id);
+        }
+        sectors_query.push(")");
+        let sector_parts: HashMap<i32, Option<u64>> = sectors_query
+            .build_query_as::<(i32, Option<u64>)>()
+            .fetch_all(pool)
+            .await?
+            .into_iter()
+            .collect();
+
+        Ok(targets
+            .iter()
+            .filter_map(|target| {
+                let media = build_media(
+                    *target,
+                    sector_parts.get(&target.sector_id).copied().flatten(),
+                    files.get(&target.source_id)?,
+                    segments.get(&(target.source_id, target.piece_id))?,
+                    &parts,
+                )?;
+                Some((target.performance_id, media))
+            })
+            .collect())
+    }
+
+    /// 작품들의 악장(하위 파트 포함)
+    async fn find_piece_parts(
+        pool: &DbPool,
+        piece_ids: &[i32],
+    ) -> Result<HashMap<u64, PiecePartRow>, sqlx::Error> {
+        if piece_ids.is_empty() {
+            return Ok(HashMap::new());
+        }
+        let mut query = QueryBuilder::<MySql>::new(
+            "SELECT id, parent_part_id,
+                    CAST(movement_number AS CHAR CHARACTER SET utf8mb4) AS movement_number,
+                    name_ko, name_en
+             FROM piece_parts
+             WHERE piece_id IN (",
+        );
+        let mut separated = query.separated(", ");
+        for piece_id in piece_ids {
+            separated.push_bind(piece_id);
+        }
+        query.push(")");
+        Ok(query
+            .build_query_as::<PiecePartRow>()
+            .fetch_all(pool)
+            .await?
+            .into_iter()
+            .map(|part| (part.id, part))
+            .collect())
     }
 
     async fn find_credits_by_source_ids(
