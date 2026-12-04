@@ -1,5 +1,8 @@
 # Build stage
-FROM rust:1.89 as builder
+# 런타임(debian:bookworm-slim, glibc 2.36)과 같은 배포판에서 빌드한다. 태그 없는 rust:1.89 는 trixie
+# (glibc 2.41)라서, audit_clip_storage 가 GLIBC_2.39 심볼에 묶여
+# 런타임에서 뜨지 못했다(2026-12-04).
+FROM rust:1.89-bookworm as builder
 
 # Set working directory
 WORKDIR /app
