@@ -313,7 +313,7 @@ async fn media_segments_and_retirement_are_atomic_and_idempotent() {
         &sha_one,
         json!({"warmedAt": "2026-12-04T03:00:00.123456Z", "timelineOffsetMs": -12}),
     );
-    let publish = write_jsonl("media-publish.jsonl", &[warmed_row.clone()]);
+    let publish = write_jsonl("media-publish.jsonl", std::slice::from_ref(&warmed_row));
     let published = MediaFileLoader::load(&pool, &media_options(publish.clone(), false, true))
         .await
         .expect("파일 공개");
@@ -622,7 +622,7 @@ async fn media_segments_and_retirement_are_atomic_and_idempotent() {
         .expect("수동 연주 fixture");
     let locked_row =
         json!({"performanceId": keep_b, "sectorId": fixture.sector_id, "reason": "source_dead"});
-    let locked_path = write_jsonl("retire-locked.jsonl", &[locked_row.clone()]);
+    let locked_path = write_jsonl("retire-locked.jsonl", std::slice::from_ref(&locked_row));
     let locked = PerformanceRetirement::run(&pool, &retire_options(locked_path.clone(), true))
         .await
         .expect_err("수동 연주 거절");
