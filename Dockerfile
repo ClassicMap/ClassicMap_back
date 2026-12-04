@@ -53,6 +53,7 @@ COPY --from=builder /app/target/release/load_listening_notes /app/load_listening
 COPY --from=builder /app/target/release/load_piece_reco_features /app/load_piece_reco_features
 COPY --from=builder /app/target/release/load_screen_music /app/load_screen_music
 COPY --from=builder /app/target/release/refresh_screen_images /app/refresh_screen_images
+COPY --from=builder /app/target/release/audit_clip_storage /app/audit_clip_storage
 COPY --from=builder /app/target/release/load_media_files /app/load_media_files
 COPY --from=builder /app/target/release/load_source_segments /app/load_source_segments
 COPY --from=builder /app/target/release/retire_performances /app/retire_performances
