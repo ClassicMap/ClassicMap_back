@@ -4,7 +4,8 @@
 -- chroma DTW 로 다른 연주에 옮긴 뒤, 연주마다 0.25초 음량으로 다시 확인했다.
 -- 잰 값과 까닭은 seed_pipeline/curation/excerpt-ends-2026-12-04/README.md 에 있다.
 --
--- 시작이 첫 음 뒤에 있던 연주는 시작도 당겼다(봄의 제전 둘, 탄호이저 셋, 마니피카트 하나, 목신 하나).
+-- 시작이 첫 음 뒤에 있던 연주(봄의 제전 둘, 목신 하나)와 첫 음 둘레가 1초 안에 붙어 있던 연주(탄호이저 셋,
+-- 마니피카트 하나)는 시작을 당겨 앞 여백을 두었다.
 -- 범위가 바뀌어 저장 키와 공개 주소(?start=&end=)가 함께 바뀐다. 클립은 이 마이그레이션 뒤에
 -- load_clip_assets 로 등록·발행하고, 옛 자산은 그때 retire 된다. 등록 전까지 API 는 옛 클립을 낸다.
 -- 듣기 노트의 moments(atMs)는 원본 영상 기준이라 옮기지 않는다. 새 범위가 옛 범위를 모두 품어
@@ -184,7 +185,7 @@ WHERE id = 105 AND sector_key = 'part1-introduction' AND origin = 'seed' AND edi
   AND end_cue = '발췌 구간의 끝' AND target_min_ms = 79000 AND target_max_ms = 96000;
 
 UPDATE performance_sectors
-SET end_cue = '모든 소리가 처음으로 함께 쉬는 곳 직전', target_min_ms = 96000, target_max_ms = 108000
+SET end_cue = '소리가 처음으로 모두 멈추는 쉼', target_min_ms = 96000, target_max_ms = 108000
 WHERE id = 111 AND sector_key = 'opening' AND piece_id = 332 AND origin = 'seed' AND editor_locked = FALSE
   AND end_cue = '발췌 구간의 끝' AND target_min_ms = 82000 AND target_max_ms = 101000;
 
