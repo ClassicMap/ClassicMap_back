@@ -5,7 +5,8 @@
 //! 빈 DB 에 시드를 다시 넣은 뒤에도 같은 내용이 만들어진다.
 //!
 //! - 들을 곳은 클립 기준 `offsetMs` 로 적고, 넣을 때 원본 영상 시각(`atMs`)으로 바꾼다
-//! - 상태(DRAFT/PUBLISHED/RETIRED)는 그대로 옮긴다. 구간 안내는 상태 열이 없어
+//! - 상태(DRAFT/PUBLISHED/RETIRED)는 그대로 옮긴다. 단, 퇴역한 연주의 노트는 늘 RETIRED 로 둔다.
+//!   구간 안내는 상태 열이 없어
 //!   PUBLISHED 만 `performance_sectors.description` 에 넣고, 시드 행이면서 잠기지 않은
 //!   구간만 바꾼다
 //! - 첫 SQL 전에 모든 줄을 검증하고 한 트랜잭션으로 넣는다. 같은 입력을 다시 넣으면
@@ -381,6 +382,8 @@ struct PerformanceRow {
     id: i32,
     start_ms: u32,
     end_ms: u32,
+    /// 퇴역한 연주면 1. 그 노트는 입력 상태와 상관없이 RETIRED 로 둔다
+    retired: i64,
 }
 
 #[derive(Debug, FromRow)]
@@ -539,7 +542,8 @@ impl ListeningNoteLoader {
         video_id: &str,
     ) -> Result<Result<Option<PerformanceRow>, &'static str>, sqlx::Error> {
         let rows = sqlx::query_as::<_, PerformanceRow>(
-            "SELECT performance.id, performance.start_ms, performance.end_ms
+            "SELECT performance.id, performance.start_ms, performance.end_ms,
+                    CAST(performance.publish_status = 'RETIRED' AS SIGNED) AS retired
              FROM performances performance
              JOIN performance_sources source ON source.id = performance.performance_source_id
              WHERE performance.sector_id = ?
@@ -730,6 +734,12 @@ impl ListeningNoteLoader {
             Ok(None) => return Ok(Outcome::Skipped("PERFORMANCE_NOT_FOUND")),
             Err(reason) => return Ok(Outcome::Skipped(reason)),
         };
+        // 퇴역한 연주의 노트를 다시 넣어도 공개로 되살리지 않는다
+        let status = if performance.retired != 0 {
+            "RETIRED"
+        } else {
+            status.as_str()
+        };
         let mut stored_moments = Vec::new();
         for moment in moments {
             let Some(at_ms) = source_time(performance, moment.offset_ms) else {
@@ -763,7 +773,7 @@ impl ListeningNoteLoader {
                 && parse_json(existing.moments.as_deref()) == moments_value
                 && stored_facts == facts_value
                 && parse_json(Some(&existing.evidence)) == evidence_value
-                && existing.editorial_status == *status
+                && existing.editorial_status == status
             {
                 return Ok(Outcome::Unchanged);
             }
@@ -853,6 +863,7 @@ mod tests {
             id: 93,
             start_ms: 236_000,
             end_ms: 259_000,
+            retired: 0,
         };
         assert_eq!(source_time(performance, 2_600), Some(238_600));
         assert_eq!(source_time(performance, 23_000), Some(259_000));

@@ -57,15 +57,18 @@ COPY --from=builder /app/target/release/load_piece_reco_features /app/load_piece
 COPY --from=builder /app/target/release/load_screen_music /app/load_screen_music
 COPY --from=builder /app/target/release/refresh_screen_images /app/refresh_screen_images
 COPY --from=builder /app/target/release/audit_clip_storage /app/audit_clip_storage
+COPY --from=builder /app/target/release/load_media_files /app/load_media_files
+COPY --from=builder /app/target/release/load_source_segments /app/load_source_segments
+COPY --from=builder /app/target/release/retire_performances /app/retire_performances
 
-# 시드 배치를 클러스터 안에서 발행하는 데 필요한 것. 후보·음량 곡선·정렬 지도·듣기 노트·추천 속성·영화 속 클래식 JSONL 만 넣는다 —
+# 시드 배치를 클러스터 안에서 발행하는 데 필요한 것. 후보·음량 곡선·정렬 지도·듣기 노트·추천 속성·영화 속 클래식·원본 파일·원본 구간·퇴역 목록 JSONL 만 넣는다 —
 # 검수 보고서와 클립 번들은 기록이지 실행에 쓰지 않는다.
 COPY scripts/seed_publish.sh /app/seed_publish.sh
 COPY seed_pipeline/curation /tmp/curation
 RUN mkdir -p /app/seed \
     && cd /tmp/curation \
     && for dir in */; do \
-         for file in candidates.jsonl loudness-profiles.jsonl alignment-maps.jsonl notes.jsonl features.jsonl titles.jsonl; do \
+         for file in candidates.jsonl loudness-profiles.jsonl alignment-maps.jsonl notes.jsonl features.jsonl titles.jsonl media-files.jsonl segments.jsonl retire.jsonl; do \
            if [ -f "$dir/$file" ]; then \
              mkdir -p "/app/seed/${dir%/}"; \
              cp "$dir/$file" "/app/seed/${dir%/}/$file"; \
