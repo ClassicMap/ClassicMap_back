@@ -715,6 +715,10 @@ async fn media_segments_and_retirement_are_atomic_and_idempotent() {
         .await
         .expect("원본 좌표 노트 적재");
     assert!(at_report.skipped.is_empty(), "{:?}", at_report.skipped);
+    assert_eq!(
+        at_report.hidden_file_moments, 0,
+        "WORK 와 파일이 공개된 원본은 숨김 없음"
+    );
     let stored_moments = sqlx::query_scalar::<_, String>(
         "SELECT CAST(moments AS CHAR) FROM performance_listening_notes WHERE performance_id = ?",
     )
@@ -740,6 +744,44 @@ async fn media_segments_and_retirement_are_atomic_and_idempotent() {
         .expect("원본 밖 들을 곳은 건너뜀");
     assert_eq!(outside_report.skipped[0].reason, "MOMENT_OUTSIDE_WORK");
     fs::remove_file(outside_notes).expect("입력 삭제");
+
+    // 원본 C 는 WORK 가 DRAFT 다. 띠 밖 atMs 는 저장하되 숨김으로 센다
+    let mut draft_line = note_line(vec![json!({"atMs": 400000, "label": "띠 밖, 공개 전"})]);
+    draft_line["videoId"] = json!(VIDEOS[2]);
+    let draft_notes = write_jsonl("notes-draft-work.jsonl", &[draft_line]);
+    let draft_report = ListeningNoteLoader::load(&pool, &note_options(draft_notes.clone()))
+        .await
+        .expect("공개 전 WORK 노트 적재");
+    assert!(
+        draft_report.skipped.is_empty(),
+        "{:?}",
+        draft_report.skipped
+    );
+    assert_eq!(draft_report.mutations.notes_inserted, 1);
+    assert_eq!(draft_report.hidden_file_moments, 1);
+
+    // WORK 줄이 없으면 띠 밖 atMs 는 WORK_SEGMENT_MISSING 으로 건너뛴다
+    sqlx::query(
+        "UPDATE source_segments SET editorial_status = 'RETIRED'
+         WHERE performance_source_id = ? AND piece_part_id IS NULL",
+    )
+    .bind(fixture.sources[2])
+    .execute(&pool)
+    .await
+    .expect("원본 C WORK 내림");
+    let missing_report = ListeningNoteLoader::load(&pool, &note_options(draft_notes.clone()))
+        .await
+        .expect("WORK 없는 노트는 건너뜀");
+    assert_eq!(missing_report.skipped[0].reason, "WORK_SEGMENT_MISSING");
+    sqlx::query(
+        "UPDATE source_segments SET editorial_status = 'DRAFT'
+         WHERE performance_source_id = ? AND piece_part_id IS NULL",
+    )
+    .bind(fixture.sources[2])
+    .execute(&pool)
+    .await
+    .expect("원본 C WORK 되돌림");
+    fs::remove_file(draft_notes).expect("입력 삭제");
 
     // ── 연주 퇴역 ──
     let [old, keep_b, keep_c] = [
