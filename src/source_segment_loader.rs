@@ -8,8 +8,11 @@
 //! - 쓴 뒤의 DB 상태로 건드린 (원본, 작품)마다 검사한다. 하나라도 어기면 전체를 되돌린다.
 //!   - WORK 줄(piece_part_id NULL)이 있다.
 //!   - 악장 줄은 WORK 안에 있고, 악장끼리 겹치지 않는다.
+//!   - 공개된 줄끼리만으로도 위가 맞고, 악장 줄이 공개면 WORK 줄도 공개다.
+//!   - 그 원본에 지금 공개된 파일이 있으면 줄은 한 파일 안에 든다.
 //!   - 그 원본·작품의 공개 연주 띠(`performances.start_ms~end_ms`)는 WORK 안에 있다. 구간에
-//!     악장이 적혀 있고 그 악장 줄이 있으면 띠는 그 악장 줄 안에 있다.
+//!     악장이 적혀 있고(하위 파트면 최상위 악장으로 올라감) 그 악장 줄이 있으면 띠는 그 안에 있다.
+//! - 이미 PUBLISHED 인 줄의 내용은 `--publish` 로만 바꾼다.
 //! - 「다악장은 악장마다 구간 1개 이상」은 아직 정하지 않은 규칙이라 경고로만 남긴다.
 //! - 다악장 작품의 모든 구간이 같은 원본 세트(3~6개)를 쓰는지도 경고로만 남긴다(전환 도중 섞일 수 있음).
 //! - 노트가 없는 구간의 공개는 막지 않는다. 공개 판단은 파이프라인이 한다.
@@ -18,15 +21,13 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use sqlx::{FromRow, MySql, Transaction};
 use std::{
-    collections::{BTreeMap, BTreeSet, HashSet},
+    collections::{BTreeMap, BTreeSet, HashMap, HashSet},
     fmt, fs,
     path::PathBuf,
 };
 
-use crate::db::DbPool;
+use crate::{db::DbPool, media_file_loader::DURATION_TOLERANCE_MS};
 
-/// 원본 길이는 초 단위 값 × 1000 이라 끝 경계가 이만큼까지 넘을 수 있다
-pub const SOURCE_END_TOLERANCE_MS: u32 = 1_000;
 /// 다악장 작품 한 곡의 연주자(원본) 수 범위(사용자 결정 2026-12-04)
 pub const MIN_SOURCE_SET: usize = 3;
 pub const MAX_SOURCE_SET: usize = 6;
@@ -275,11 +276,12 @@ fn same_as_stored(record: &SourceSegmentRecord, stored: &StoredSegment) -> bool 
             == Some(&record.evidence)
 }
 
-#[derive(Debug, Clone, Copy, FromRow)]
+#[derive(Debug, Clone, FromRow)]
 struct GroupSegment {
     piece_part_id: Option<u64>,
     start_ms: u32,
     end_ms: u32,
+    editorial_status: String,
 }
 
 #[derive(Debug, FromRow)]
@@ -292,6 +294,59 @@ struct PublicBand {
 
 fn contains(outer: &GroupSegment, start_ms: u32, end_ms: u32) -> bool {
     outer.start_ms <= start_ms && end_ms <= outer.end_ms
+}
+
+/// 악장 줄이 WORK 안에 있고 서로 겹치지 않는지. `parts` 는 시작 순이어야 한다
+fn check_parts(
+    group: &str,
+    work: &GroupSegment,
+    parts: &[GroupSegment],
+) -> Result<(), SegmentLoadError> {
+    for part in parts {
+        if !contains(work, part.start_ms, part.end_ms) {
+            return Err(SegmentLoadError::input(
+                "PART_OUTSIDE_WORK",
+                format!("{group}: 악장 {:?} 범위가 WORK 밖임", part.piece_part_id),
+                None,
+            ));
+        }
+    }
+    // 시작 순이므로 이웃끼리만 보면 된다. 맞닿는 것(끝 = 다음 시작)은 겹침이 아니다
+    for pair in parts.windows(2) {
+        if pair[1].start_ms < pair[0].end_ms {
+            return Err(SegmentLoadError::input(
+                "PARTS_OVERLAP",
+                format!(
+                    "{group}: 악장 {:?} 와 {:?} 가 겹침",
+                    pair[0].piece_part_id, pair[1].piece_part_id
+                ),
+                None,
+            ));
+        }
+    }
+    Ok(())
+}
+
+/// parent_part_id 를 따라 올라가 최상위 악장을 찾는다. 고리나 끊긴 줄이면 None
+async fn top_level_part(
+    transaction: &mut Transaction<'_, MySql>,
+    part_id: u64,
+) -> Result<Option<u64>, sqlx::Error> {
+    let mut current = part_id;
+    for _ in 0..16 {
+        let parent = sqlx::query_scalar::<_, Option<u64>>(
+            "SELECT parent_part_id FROM piece_parts WHERE id = ?",
+        )
+        .bind(current)
+        .fetch_optional(&mut **transaction)
+        .await?;
+        match parent {
+            None => return Ok(None),
+            Some(None) => return Ok(Some(current)),
+            Some(Some(next)) => current = next,
+        }
+    }
+    Ok(None)
 }
 
 pub struct SourceSegmentLoader;
@@ -411,7 +466,8 @@ impl SourceSegmentLoader {
                 line,
             )
         })?;
-        if record.end_ms > duration.saturating_add(SOURCE_END_TOLERANCE_MS) {
+        // 원본 길이는 초 단위 값 × 1000 이라 파일 적재기와 같은 오차만큼 끝을 넘어도 받는다
+        if record.end_ms > duration.saturating_add(DURATION_TOLERANCE_MS) {
             return Err(SegmentLoadError::input(
                 "SEGMENT_OUTSIDE_SOURCE",
                 format!("endMs({})가 원본 길이({duration})를 넘음", record.end_ms),
@@ -512,6 +568,17 @@ impl SourceSegmentLoader {
                 if !publish_now && same_as_stored(record, &segment) {
                     return Ok(false);
                 }
+                // 공개된 줄의 내용은 --publish 로 다시 공개할 때만 바꾼다
+                if segment.editorial_status == "PUBLISHED" && !publish {
+                    return Err(SegmentLoadError::input(
+                        "PUBLISHED_SEGMENT_CONFLICT",
+                        format!(
+                            "구간 {} 은 PUBLISHED 라 --publish 없이 내용을 바꾸지 않음",
+                            segment.id
+                        ),
+                        line,
+                    ));
+                }
                 sqlx::query(
                     "UPDATE source_segments
                      SET start_ms = ?, end_ms = ?, start_method = ?, end_method = ?,
@@ -610,7 +677,8 @@ impl SourceSegmentLoader {
         warnings: &mut Vec<SegmentWarning>,
     ) -> Result<(), SegmentLoadError> {
         let segments = sqlx::query_as::<_, GroupSegment>(
-            "SELECT piece_part_id, start_ms, end_ms
+            "SELECT piece_part_id, start_ms, end_ms,
+                    CAST(editorial_status AS CHAR CHARACTER SET utf8mb4) AS editorial_status
              FROM source_segments
              WHERE performance_source_id = ? AND piece_id = ? AND editorial_status <> 'RETIRED'
              ORDER BY start_ms, end_ms",
@@ -623,7 +691,7 @@ impl SourceSegmentLoader {
         let work = segments
             .iter()
             .find(|segment| segment.piece_part_id.is_none())
-            .copied()
+            .cloned()
             .ok_or_else(|| {
                 SegmentLoadError::input(
                     "WORK_SEGMENT_MISSING",
@@ -634,28 +702,50 @@ impl SourceSegmentLoader {
         let parts = segments
             .iter()
             .filter(|segment| segment.piece_part_id.is_some())
-            .copied()
+            .cloned()
             .collect::<Vec<_>>();
-        for part in &parts {
-            if !contains(&work, part.start_ms, part.end_ms) {
+        check_parts(&group, &work, &parts)?;
+        // 공개된 줄끼리만으로도 맞아야 한다. 악장 줄이 공개면 WORK 줄도 공개여야 한다
+        let published_parts = parts
+            .iter()
+            .filter(|part| part.editorial_status == "PUBLISHED")
+            .cloned()
+            .collect::<Vec<_>>();
+        if !published_parts.is_empty() {
+            if work.editorial_status != "PUBLISHED" {
                 return Err(SegmentLoadError::input(
-                    "PART_OUTSIDE_WORK",
-                    format!("{group}: 악장 {:?} 범위가 WORK 밖임", part.piece_part_id),
+                    "PUBLISHED_PART_WITHOUT_WORK",
+                    format!("{group}: 공개된 악장 줄이 있는데 WORK 줄이 공개가 아님"),
                     None,
                 ));
             }
+            check_parts(&group, &work, &published_parts)?;
         }
-        // 시작 순으로 읽었으므로 이웃끼리만 보면 된다. 맞닿는 것(끝 = 다음 시작)은 겹침이 아니다
-        for pair in parts.windows(2) {
-            if pair[1].start_ms < pair[0].end_ms {
-                return Err(SegmentLoadError::input(
-                    "PARTS_OVERLAP",
-                    format!(
-                        "{group}: 악장 {:?} 와 {:?} 가 겹침",
-                        pair[0].piece_part_id, pair[1].piece_part_id
-                    ),
-                    None,
-                ));
+
+        // 지금 공개된 파일이 있으면 줄은 한 파일 안에 들어야 한다
+        let files = sqlx::query_as::<_, (u32, u32)>(
+            "SELECT source_start_ms, source_start_ms + duration_ms
+             FROM media_files
+             WHERE performance_source_id = ? AND status = 'PUBLISHED' AND is_current = TRUE",
+        )
+        .bind(source_id)
+        .fetch_all(&mut **transaction)
+        .await?;
+        if !files.is_empty() {
+            for segment in &segments {
+                let inside = files
+                    .iter()
+                    .any(|(from, to)| *from <= segment.start_ms && segment.end_ms <= *to);
+                if !inside {
+                    return Err(SegmentLoadError::input(
+                        "SEGMENT_OUTSIDE_FILE",
+                        format!(
+                            "{group}: 줄({}~{})이 지금 공개된 파일 범위 밖임",
+                            segment.start_ms, segment.end_ms
+                        ),
+                        None,
+                    ));
+                }
             }
         }
 
@@ -677,6 +767,7 @@ impl SourceSegmentLoader {
         .bind(piece_id)
         .fetch_all(&mut **transaction)
         .await?;
+        let mut top_level_of: HashMap<u64, Option<u64>> = HashMap::new();
         for band in &bands {
             if !contains(&work, band.start_ms, band.end_ms) {
                 return Err(SegmentLoadError::input(
@@ -688,12 +779,24 @@ impl SourceSegmentLoader {
                     None,
                 ));
             }
-            let own_part = band.sector_part_id.and_then(|part_id| {
+            // 구간이 하위 파트에 걸려 있으면 최상위 악장으로 올라가서 본다
+            let sector_top_part = match band.sector_part_id {
+                None => None,
+                Some(part_id) => match top_level_of.get(&part_id) {
+                    Some(top) => *top,
+                    None => {
+                        let top = top_level_part(transaction, part_id).await?;
+                        top_level_of.insert(part_id, top);
+                        top
+                    }
+                },
+            };
+            let own_part = sector_top_part.and_then(|part_id| {
                 parts
                     .iter()
                     .find(|part| part.piece_part_id == Some(part_id))
             });
-            match (band.sector_part_id, own_part) {
+            match (sector_top_part, own_part) {
                 (Some(_), Some(part)) if !contains(part, band.start_ms, band.end_ms) => {
                     return Err(SegmentLoadError::input(
                         "BAND_OUTSIDE_PART",

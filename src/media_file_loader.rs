@@ -698,6 +698,31 @@ impl MediaFileLoader {
             .rows_affected();
             planned.demoted += demoted;
             changed |= demoted > 0;
+
+            // 이미 적재된 원본 구간은 공개할 파일 안에 들어야 한다(구간 적재기와 같은 규칙)
+            let file_end = record.source_start_ms.saturating_add(record.duration_ms);
+            let outside = sqlx::query_as::<_, (u32, u32)>(
+                "SELECT start_ms, end_ms FROM source_segments
+                 WHERE performance_source_id = ? AND editorial_status <> 'RETIRED'
+                   AND (start_ms < ? OR end_ms > ?)
+                 ORDER BY start_ms
+                 LIMIT 1",
+            )
+            .bind(record.performance_source_id)
+            .bind(record.source_start_ms)
+            .bind(file_end)
+            .fetch_optional(&mut **transaction)
+            .await?;
+            if let Some((start_ms, end_ms)) = outside {
+                return Err(MediaFileLoadError::input(
+                    "SEGMENT_OUTSIDE_FILE",
+                    format!(
+                        "원본 {} 의 구간({start_ms}~{end_ms})이 파일 범위({}~{file_end}) 밖임",
+                        record.performance_source_id, record.source_start_ms
+                    ),
+                    line,
+                ));
+            }
         }
         Ok(changed)
     }
