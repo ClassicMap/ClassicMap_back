@@ -17,6 +17,7 @@ fn parse_args(args: &[String]) -> Result<Option<CliOptions>, String> {
     let mut limit = None;
     let mut run_id = None;
     let mut json_report = None;
+    let mut allow_editor_lock_override = false;
     let mut index = 0;
 
     while index < args.len() {
@@ -45,6 +46,10 @@ fn parse_args(args: &[String]) -> Result<Option<CliOptions>, String> {
                 dry_run = true;
                 index += 1;
             }
+            "--allow-editor-lock-override" => {
+                allow_editor_lock_override = true;
+                index += 1;
+            }
             // 이미 같은 값으로 퇴역한 연주는 바꾸지 않으므로 이어 하기는 다시 돌리는 것과 같다
             "--resume" => index += 1,
             "--help" => return Ok(None),
@@ -59,6 +64,7 @@ fn parse_args(args: &[String]) -> Result<Option<CliOptions>, String> {
             dry_run,
             limit,
             run_id,
+            allow_editor_lock_override,
         },
         json_report,
     }))
@@ -66,7 +72,7 @@ fn parse_args(args: &[String]) -> Result<Option<CliOptions>, String> {
 
 fn print_help() {
     println!(
-        "사용법:\n  retire_performances --manifest <retire.jsonl> [옵션]\n\n한 줄: {{\"performanceId\":96,\"sectorId\":40,\"reason\":\"performer_swap\",\"supersededByPerformanceId\":1200}}\n  reason: performer_swap | source_dead | source_replaced\n  수동 데이터(origin=manual, editor_locked)는 \"overrideEditorLock\": true 가 있어야 내림\n퇴역 뒤 건드린 구간의 공개 주 연주자가 3명 미만이면 전체를 되돌리고 종료 코드 2.\n\n옵션:\n  --dry-run                DB 검증까지 하고 쓰지 않음\n  --limit <n>              입력이 n줄을 넘으면 적용하지 않음\n  --run-id <id>            보고서에 남길 실행 id\n  --resume                 다시 돌려도 결과가 같아 따로 하는 일이 없음\n  --json-report <path>     구조화 JSON 보고서 파일\n  --help                   도움말\n\n환경변수:\n  DATABASE_URL (또는 MYSQL_HOST·MYSQL_PASSWORD)"
+        "사용법:\n  retire_performances --manifest <retire.jsonl> [옵션]\n\n한 줄: {{\"performanceId\":96,\"sectorId\":40,\"reason\":\"performer_swap\",\"supersededByPerformanceId\":1200}}\n  reason: performer_swap | source_dead | source_replaced\n  수동 데이터(origin=manual, editor_locked)는 줄의 \"overrideEditorLock\": true 와 --allow-editor-lock-override 가 둘 다 있어야 내림\n퇴역 전 3명 이상이던 구간의 공개 주 연주자가 3명 미만이 되면 전체를 되돌리고 종료 코드 2.\n\n옵션:\n  --dry-run                DB 검증까지 하고 쓰지 않음\n  --allow-editor-lock-override  overrideEditorLock 이 적힌 수동 데이터 줄을 내림\n  --limit <n>              입력이 n줄을 넘으면 적용하지 않음\n  --run-id <id>            보고서에 남길 실행 id\n  --resume                 다시 돌려도 결과가 같아 따로 하는 일이 없음\n  --json-report <path>     구조화 JSON 보고서 파일\n  --help                   도움말\n\n환경변수:\n  DATABASE_URL (또는 MYSQL_HOST·MYSQL_PASSWORD)"
     );
 }
 
@@ -117,10 +123,12 @@ mod tests {
             "--run-id",
             "retire-2026-12-04",
             "--resume",
+            "--allow-editor-lock-override",
         ]
         .map(String::from);
         let options = parse_args(&args).expect("옵션").expect("실행 옵션");
         assert!(options.run.dry_run);
+        assert!(options.run.allow_editor_lock_override);
         assert_eq!(options.run.run_id.as_deref(), Some("retire-2026-12-04"));
         let input = ["--input", "retire.jsonl"].map(String::from);
         assert!(parse_args(&input).expect("옵션").is_some());

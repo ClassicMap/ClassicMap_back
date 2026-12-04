@@ -8,16 +8,18 @@
 //! - `performance_listening_notes`: `editorial_status = 'RETIRED'`
 //! - `clip_assets`, `sector_featured_pairs` 는 손대지 않는다. 저장된 세션이 옛 `clipUrl` 을 들고
 //!   있고, 추천 비교는 API 조인에서 저절로 빠진다.
-//! - 바꾼 뒤 건드린 구간마다 공개 주 연주자가 3명 이상인지 비교 API 와 같은 정의
-//!   (`PUBLIC_COMPARISON_CTE`)로 본다. 하나라도 모자라면 전체를 되돌린다. dry-run 도 같다.
-//! - 수동 데이터(`origin = 'manual'` 또는 `editor_locked`)는 줄에 `overrideEditorLock: true` 가
+//! - 건드린 구간마다 공개 주 연주자를 비교 API 와 같은 정의(`PUBLIC_COMPARISON_CTE`)로 퇴역
+//!   전후에 센다. 3명 이상이던 구간이 3명 밑으로 떨어지면 전체를 되돌린다. dry-run 도 같다.
+//!   원래 공개가 아니던 구간(초안, 숨김, 이미 3명 미만)은 막지 않는다.
+//! - 수동 데이터(`origin = 'manual'` 또는 `editor_locked`)는 줄의 `overrideEditorLock: true` 와 CLI 의
+//!   `--allow-editor-lock-override` 가 둘 다
 //!   있을 때만 내리고, 그렇게 내린 연주를 보고서 `editorLockOverrides` 에 따로 적는다.
 //! - 이미 같은 값으로 RETIRED 면 바꾸지 않는다(두 번째 계획 0).
 
 use serde::{Deserialize, Serialize};
 use sqlx::{FromRow, MySql, Transaction};
 use std::{
-    collections::{BTreeSet, HashSet},
+    collections::{btree_map::Entry, BTreeMap, BTreeSet, HashSet},
     fmt, fs,
     path::PathBuf,
 };
@@ -34,6 +36,8 @@ pub struct RetirementOptions {
     pub dry_run: bool,
     pub limit: Option<usize>,
     pub run_id: Option<String>,
+    /// 수동 데이터를 내리려면 줄의 overrideEditorLock 과 이 플래그(--allow-editor-lock-override)가 둘 다 있어야 한다
+    pub allow_editor_lock_override: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
@@ -83,6 +87,8 @@ impl RetirementMutationCounts {
 #[serde(rename_all = "camelCase")]
 pub struct SectorAfterRetirement {
     pub sector_id: i32,
+    /// 퇴역 전 공개 주 연주자 수
+    pub primary_artist_count_before: i64,
     pub primary_artist_count: i64,
 }
 
@@ -246,7 +252,13 @@ impl PerformanceRetirement {
         let records = parse_records(&text, options.limit)?;
 
         let mut transaction = pool.begin().await?;
-        let applied = match Self::apply_all(&mut transaction, &records).await {
+        let applied = match Self::apply_all(
+            &mut transaction,
+            &records,
+            options.allow_editor_lock_override,
+        )
+        .await
+        {
             Ok(value) => value,
             Err(error) => {
                 transaction.rollback().await?;
@@ -279,14 +291,21 @@ impl PerformanceRetirement {
     async fn apply_all(
         transaction: &mut Transaction<'_, MySql>,
         records: &[(usize, RetirementRecord)],
+        allow_override: bool,
     ) -> Result<AppliedRetirement, RetirementError> {
         let mut planned = RetirementMutationCounts::default();
         let mut unchanged = 0;
         let mut touched_sectors = BTreeSet::new();
         let mut editor_lock_overrides = Vec::new();
+        let mut counts_before = BTreeMap::new();
+        for (_, record) in records {
+            if let Entry::Vacant(entry) = counts_before.entry(record.sector_id) {
+                entry.insert(Self::public_primary_artists(transaction, record.sector_id).await?);
+            }
+        }
         for (line, record) in records {
             let before = planned.performances_retired + planned.notes_retired;
-            if Self::apply(transaction, *line, record, &mut planned).await? {
+            if Self::apply(transaction, *line, record, allow_override, &mut planned).await? {
                 editor_lock_overrides.push(record.performance_id);
             }
             if planned.performances_retired + planned.notes_retired == before {
@@ -297,18 +316,23 @@ impl PerformanceRetirement {
 
         let mut sectors = Vec::new();
         for sector_id in touched_sectors {
+            let primary_artist_count_before = counts_before.get(&sector_id).copied().unwrap_or(0);
             let primary_artist_count = Self::public_primary_artists(transaction, sector_id).await?;
-            if primary_artist_count < MIN_PRIMARY_ARTISTS {
+            // 원래 공개가 아니던 구간(초안, 숨김, 이미 3명 미만)은 막지 않는다. 죽은 원본도 내릴 수 있어야 한다
+            if primary_artist_count_before >= MIN_PRIMARY_ARTISTS
+                && primary_artist_count < MIN_PRIMARY_ARTISTS
+            {
                 return Err(RetirementError::input(
                     "SECTOR_BELOW_MINIMUM",
                     format!(
-                        "퇴역 뒤 구간 {sector_id} 의 공개 주 연주자가 {primary_artist_count}명이라 {MIN_PRIMARY_ARTISTS}명 미만임. 새 연주를 먼저 발행할 것. 전체를 되돌림"
+                        "퇴역 뒤 구간 {sector_id} 의 공개 주 연주자가 {primary_artist_count_before}명에서 {primary_artist_count}명이 되어 {MIN_PRIMARY_ARTISTS}명 미만임. 새 연주를 먼저 발행할 것. 전체를 되돌림"
                     ),
                     None,
                 ));
             }
             sectors.push(SectorAfterRetirement {
                 sector_id,
+                primary_artist_count_before,
                 primary_artist_count,
             });
         }
@@ -324,6 +348,7 @@ impl PerformanceRetirement {
         transaction: &mut Transaction<'_, MySql>,
         line: usize,
         record: &RetirementRecord,
+        allow_override: bool,
         planned: &mut RetirementMutationCounts,
     ) -> Result<bool, RetirementError> {
         let line = Some(line);
@@ -357,21 +382,29 @@ impl PerformanceRetirement {
             ));
         }
         let locked = stored.origin == "manual" || stored.editor_locked;
-        if locked && !record.override_editor_lock {
+        if locked && !(record.override_editor_lock && allow_override) {
             return Err(RetirementError::input(
                 "EDITOR_LOCKED",
                 format!(
-                    "연주 {} 은 수동 데이터(origin={}, editor_locked={})라 overrideEditorLock 없이 내리지 않음",
+                    "연주 {} 은 수동 데이터(origin={}, editor_locked={})라 줄의 overrideEditorLock 과 --allow-editor-lock-override 가 둘 다 있어야 내림",
                     record.performance_id, stored.origin, stored.editor_locked
                 ),
                 line,
             ));
         }
 
-        if let Some(successor) = record.superseded_by_performance_id {
+        let already_retired = stored.publish_status == "RETIRED"
+            && stored.retire_reason.as_deref() == Some(record.reason.as_str())
+            && stored.superseded_by_performance_id == record.superseded_by_performance_id;
+        // 이미 같은 값으로 퇴역한 줄은 후임이 그 뒤에 바뀌었어도 다시 보지 않는다(두 번째 계획 0)
+        let successor_to_check = record
+            .superseded_by_performance_id
+            .filter(|_| !already_retired);
+        if let Some(successor) = successor_to_check {
+            // 후임이 이 트랜잭션 동안 내려가지 않게 잠근다
             let successor_row = sqlx::query_as::<_, (i32, String)>(
                 "SELECT sector_id, CAST(publish_status AS CHAR CHARACTER SET utf8mb4)
-                 FROM performances WHERE id = ?",
+                 FROM performances WHERE id = ? FOR SHARE",
             )
             .bind(successor)
             .fetch_optional(&mut **transaction)
@@ -406,10 +439,7 @@ impl PerformanceRetirement {
                 .await?;
                 planned.performances_retired += 1;
             }
-            "RETIRED"
-                if stored.retire_reason.as_deref() == Some(record.reason.as_str())
-                    && stored.superseded_by_performance_id
-                        == record.superseded_by_performance_id => {}
+            "RETIRED" if already_retired => {}
             "RETIRED" => {
                 return Err(RetirementError::input(
                     "RETIREMENT_CONFLICT",
