@@ -1,6 +1,6 @@
 use super::model::{
     build_media, note_file_moments, note_moments, pair_file_moments, pair_moments, parse_json_list,
-    top_level_part, ClipAlignment, ClipAlignmentRow, ComparisonCredit, ComparisonCreditRow,
+    visible_top_level_part, ClipAlignment, ClipAlignmentRow, ComparisonCredit, ComparisonCreditRow,
     ComparisonGenrePieceRow, ComparisonPerformance, ComparisonPerformancePage,
     ComparisonPerformanceRow, ComparisonPiece, ComparisonPiecePerformer, ComparisonSector,
     FeaturedPair, FeaturedPairRow, ListeningNoteRow, LoudnessProfile, LoudnessProfileRow,
@@ -414,26 +414,21 @@ impl ComparisonRepository {
             return Ok(Some(sectors));
         }
 
-        let mut pairs = Self::find_published_pairs_by_piece(pool, piece_id).await?;
+        // 악장은 한 번 읽어 구간 part 와 추천 비교의 원본 파일 범위에 같이 쓴다
+        let parts = Self::find_piece_parts(pool, &[piece_id]).await?;
+        let mut pairs = Self::find_published_pairs_by_piece(pool, piece_id, &parts).await?;
         for sector in &mut sectors {
             sector.featured_pair = pairs.remove(&sector.id);
-        }
-
-        if sectors.iter().any(|sector| sector.piece_part_id.is_some()) {
-            let parts = Self::find_piece_parts(pool, &[piece_id]).await?;
-            for sector in &mut sectors {
-                sector.part = sector
-                    .piece_part_id
-                    .and_then(|part_id| top_level_part(&parts, part_id))
-                    .and_then(|part_id| parts.get(&part_id))
-                    .map(|part| SectorPart {
-                        part_id: part.id,
-                        ordinal: part.ordinal,
-                        number: part.movement_number.clone(),
-                        label: part.name_ko.clone(),
-                        label_en: part.name_en.clone(),
-                    });
-            }
+            sector.part = sector
+                .piece_part_id
+                .and_then(|part_id| visible_top_level_part(&parts, part_id))
+                .map(|part| SectorPart {
+                    part_id: part.id,
+                    ordinal: part.ordinal,
+                    number: part.movement_number.clone(),
+                    label: part.name_ko.clone(),
+                    label_en: part.name_en.clone(),
+                });
         }
 
         Ok(Some(sectors))
@@ -443,6 +438,7 @@ impl ComparisonRepository {
     async fn find_published_pairs_by_piece(
         pool: &DbPool,
         piece_id: i32,
+        parts: &HashMap<u64, PiecePartRow>,
     ) -> Result<HashMap<i32, FeaturedPair>, sqlx::Error> {
         let sql = format!(
             "{PUBLIC_COMPARISON_CTE}
@@ -504,7 +500,7 @@ impl ComparisonRepository {
                 )
             })
             .collect::<Vec<_>>();
-        let media = Self::find_media(pool, &targets).await?;
+        let media = Self::find_media(pool, &targets, Some(parts)).await?;
         let work_of = |performance_id: i32| media.get(&performance_id).map(|media| media.work);
 
         Ok(rows
@@ -618,7 +614,7 @@ impl ComparisonRepository {
                 },
             })
             .collect::<Vec<_>>();
-        let mut media = Self::find_media(pool, &targets).await?;
+        let mut media = Self::find_media(pool, &targets, None).await?;
 
         Ok(rows
             .into_iter()
@@ -868,9 +864,11 @@ impl ComparisonRepository {
     }
 
     /// 연주마다 원본 파일 정보. 공개된 지금 파일과 공개된 원본 구간이 있을 때만 들어간다
+    /// `parts` 를 이미 읽었으면 넘긴다. 없으면 대상 작품들의 악장을 읽는다
     async fn find_media(
         pool: &DbPool,
         targets: &[MediaTarget],
+        parts: Option<&HashMap<u64, PiecePartRow>>,
     ) -> Result<HashMap<i32, PerformanceMedia>, sqlx::Error> {
         if targets.is_empty() {
             return Ok(HashMap::new());
@@ -947,13 +945,20 @@ impl ComparisonRepository {
                 .push(segment);
         }
 
-        let mut piece_ids = targets
-            .iter()
-            .map(|target| target.piece_id)
-            .collect::<Vec<_>>();
-        piece_ids.sort_unstable();
-        piece_ids.dedup();
-        let parts = Self::find_piece_parts(pool, &piece_ids).await?;
+        let loaded;
+        let parts = match parts {
+            Some(parts) => parts,
+            None => {
+                let mut piece_ids = targets
+                    .iter()
+                    .map(|target| target.piece_id)
+                    .collect::<Vec<_>>();
+                piece_ids.sort_unstable();
+                piece_ids.dedup();
+                loaded = Self::find_piece_parts(pool, &piece_ids).await?;
+                &loaded
+            }
+        };
 
         let mut sectors_query = QueryBuilder::<MySql>::new(
             "SELECT id, piece_part_id FROM performance_sectors WHERE id IN (",
@@ -978,14 +983,15 @@ impl ComparisonRepository {
                     sector_parts.get(&target.sector_id).copied().flatten(),
                     files.get(&target.source_id)?,
                     segments.get(&(target.source_id, target.piece_id))?,
-                    &parts,
+                    parts,
                 )?;
                 Some((target.performance_id, media))
             })
             .collect())
     }
 
-    /// 작품들의 악장(하위 파트 포함)
+    /// 작품들의 악장(하위 파트·보이지 않는 악장 포함). 보이는지(VISIBLE_PART)와,
+    /// 보이는 최상위 악장의 순서를 같이 읽는다
     async fn find_piece_parts(
         pool: &DbPool,
         piece_ids: &[i32],
@@ -995,8 +1001,13 @@ impl ComparisonRepository {
         }
         let mut query = QueryBuilder::<MySql>::new(
             "SELECT id, parent_part_id,
-                    CASE WHEN parent_part_id IS NULL THEN CAST(ROW_NUMBER() OVER (
-                        PARTITION BY piece_id, parent_part_id IS NULL
+                    editorial_status IN ('EDITOR_REVIEWED', 'PUBLISHED') AS visible,
+                    CASE WHEN parent_part_id IS NULL
+                          AND editorial_status IN ('EDITOR_REVIEWED', 'PUBLISHED')
+                    THEN CAST(ROW_NUMBER() OVER (
+                        PARTITION BY piece_id,
+                                     parent_part_id IS NULL
+                                     AND editorial_status IN ('EDITOR_REVIEWED', 'PUBLISHED')
                         ORDER BY sequence_number, id
                     ) AS UNSIGNED) END AS ordinal,
                     CAST(movement_number AS CHAR CHARACTER SET utf8mb4) AS movement_number,

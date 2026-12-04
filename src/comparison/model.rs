@@ -714,11 +714,23 @@ pub(crate) struct SourceSegmentRow {
 pub(crate) struct PiecePartRow {
     pub id: u64,
     pub parent_part_id: Option<u64>,
-    /// 최상위 악장이면 작품 안 순서(1부터), 하위 파트면 None
+    /// 작품 화면에 보이는 악장인가(`piece::repository` 의 VISIBLE_PART 와 같은 규칙)
+    pub visible: bool,
+    /// 보이는 최상위 악장이면 그 중 몇 번째인지(1부터), 아니면 None
     pub ordinal: Option<u64>,
     pub movement_number: Option<String>,
     pub name_ko: Option<String>,
     pub name_en: Option<String>,
+}
+
+/// 최상위 악장을 찾아 보이는 것일 때만 돌려준다. 하위 파트는 보이지 않아도 따라 올라간다
+pub(crate) fn visible_top_level_part(
+    parts: &HashMap<u64, PiecePartRow>,
+    part_id: u64,
+) -> Option<&PiecePartRow> {
+    top_level_part(parts, part_id)
+        .and_then(|top| parts.get(&top))
+        .filter(|part| part.visible)
 }
 
 /// 원본 파일 정보를 만들 연주 한 줄
@@ -775,14 +787,16 @@ pub(crate) fn build_media(
     let mut media_parts = segments
         .iter()
         .filter_map(|segment| {
-            let part_id = segment.piece_part_id?;
-            let part = parts.get(&part_id);
+            // 보이는 최상위 악장 줄만 낸다
+            let part = parts
+                .get(&segment.piece_part_id?)
+                .filter(|part| part.visible && part.parent_part_id.is_none())?;
             Some(MediaPart {
-                part_id,
-                ordinal: part.and_then(|part| part.ordinal),
-                number: part.and_then(|part| part.movement_number.clone()),
-                label: part.and_then(|part| part.name_ko.clone()),
-                label_en: part.and_then(|part| part.name_en.clone()),
+                part_id: part.id,
+                ordinal: part.ordinal,
+                number: part.movement_number.clone(),
+                label: part.name_ko.clone(),
+                label_en: part.name_en.clone(),
                 start_ms: segment.start_ms,
                 end_ms: segment.end_ms,
                 attacca_in: segment.attacca_in,
@@ -795,8 +809,8 @@ pub(crate) fn build_media(
     // 구간에 악장이 적혀 있으면 그 악장(하위 파트면 최상위) 줄만 쓴다. 그 줄이 아직 공개
     // 전이면 null 이다(구간 part 와 어긋나지 않게). 악장이 없는 구간이면 띠를 담는 악장 줄을 쓴다
     let part = match sector_part_id {
-        Some(part_id) => top_level_part(parts, part_id)
-            .and_then(|top| media_parts.iter().find(|part| part.part_id == top)),
+        Some(part_id) => visible_top_level_part(parts, part_id)
+            .and_then(|top| media_parts.iter().find(|part| part.part_id == top.id)),
         None => media_parts.iter().find(|part| {
             MediaRange {
                 start_ms: part.start_ms,
@@ -954,6 +968,7 @@ mod tests {
                 PiecePartRow {
                     id,
                     parent_part_id: parent,
+                    visible: true,
                     ordinal,
                     movement_number: number.map(str::to_string),
                     name_ko: label.map(str::to_string),
@@ -1023,6 +1038,22 @@ mod tests {
             .expect("잰 길이가 WORK 를 덮음");
         assert_eq!(by_measured.files[0].source_end_ms, 1_886_500);
         assert!(by_measured.files[0].source_end_ms >= by_measured.work.end_ms);
+
+        // 보이지 않는 악장은 part 와 parts 에서 빠진다
+        let mut hidden = parts();
+        hidden.get_mut(&4321).expect("4악장").visible = false;
+        let without_hidden =
+            build_media(target(), Some(9001), &files, &movement_segments(), &hidden)
+                .expect("media");
+        assert!(without_hidden.part.is_none());
+        assert_eq!(
+            without_hidden
+                .parts
+                .iter()
+                .map(|part| part.part_id)
+                .collect::<Vec<_>>(),
+            vec![4318]
+        );
 
         // 단악장: WORK 한 줄만 있으면 part 는 null, parts 는 빈 목록
         let single = build_media(
