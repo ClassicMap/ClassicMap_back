@@ -51,7 +51,9 @@ impl PerformanceSectorRepository {
                 ps.display_order,
                 COALESCE(COUNT(p.id), 0) as performance_count
             FROM performance_sectors ps
-            LEFT JOIN performances p ON ps.id = p.sector_id
+            LEFT JOIN performances p
+              ON ps.id = p.sector_id
+             AND p.publish_status <> 'RETIRED'
             WHERE ps.piece_id = ?
             GROUP BY ps.id, ps.piece_id, ps.sector_name, ps.sector_type, ps.description, ps.display_order
             ORDER BY ps.display_order ASC, ps.id ASC
