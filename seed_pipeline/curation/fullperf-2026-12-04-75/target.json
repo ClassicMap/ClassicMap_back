@@ -1,0 +1,135 @@
+{
+ "pieceId": 75,
+ "title": "베토벤 교향곡 5번 C단조, Op. 67",
+ "readAt": "2026-12-04",
+ "readFrom": "운영 DB(읽기만)",
+ "parts": [
+  {
+   "id": 40501,
+   "number": "I",
+   "name": "Allegro con brio",
+   "mbid": "b6f9ecc3-24d1-38ed-b8a0-091f7cd0c6b2",
+   "status": "EDITOR_REVIEWED"
+  },
+  {
+   "id": 40502,
+   "number": "II",
+   "name": "Andante con moto",
+   "mbid": "3bc742da-f67b-36c9-b31e-6ed09fdbdadd",
+   "status": "EDITOR_REVIEWED"
+  },
+  {
+   "id": 40503,
+   "number": "III",
+   "name": "스케르초. Allegro",
+   "mbid": "5831439d-e776-3b0e-ad34-c1a112d96e6d",
+   "status": "EDITOR_REVIEWED"
+  },
+  {
+   "id": 40504,
+   "number": "IV",
+   "name": "Allegro",
+   "mbid": "7eacabfd-c702-3eb6-8738-322555d6a521",
+   "status": "EDITOR_REVIEWED"
+  }
+ ],
+ "sources": [
+  {
+   "id": 57,
+   "videoId": "NWWbA5H5pEs",
+   "artist": "정명훈(원코리아 오케스트라, 2017 롯데콘서트홀)",
+   "durationMs": 1899000,
+   "rightsMode": "licensed_self_hosted"
+  },
+  {
+   "id": 58,
+   "videoId": "PPl8nIbzMj0",
+   "artist": "카를로스 클라이버(빈 필, 1975)",
+   "durationMs": 2012000,
+   "rightsMode": "licensed_self_hosted"
+  },
+  {
+   "id": 62,
+   "videoId": "q_kw904K2bw",
+   "artist": "크리스티안 틸레만(빈 필, 2010)",
+   "durationMs": 2347000,
+   "rightsMode": "licensed_self_hosted"
+  }
+ ],
+ "creditsNote": "세 원본 모두 지휘자 한 줄(conductor, primary)뿐. 후보도 그대로 맞춤(원본 재사용 조건)",
+ "sectors": [
+  {
+   "id": 41,
+   "key": "mv1-fate",
+   "name": "1악장 운명 동기",
+   "piecePartId": null,
+   "performances": {
+    "97": [
+     57,
+     9000,
+     67000
+    ],
+    "99": [
+     58,
+     2000,
+     62000
+    ],
+    "107": [
+     62,
+     50000,
+     110000
+    ]
+   },
+   "featuredPair": [
+    97,
+    99
+   ]
+  },
+  {
+   "id": 40,
+   "key": "mv4-triumph",
+   "name": "4악장 개선 주제",
+   "piecePartId": null,
+   "performances": {
+    "96": [
+     57,
+     1367000,
+     1431000
+    ],
+    "98": [
+     58,
+     1351000,
+     1415000
+    ],
+    "106": [
+     62,
+     1510000,
+     1568000
+    ]
+   },
+   "featuredPair": [
+    98,
+    106
+   ]
+  }
+ ],
+ "clipAssets": {
+  "96": 35,
+  "98": 37,
+  "106": 45
+ },
+ "screenMusicCues": [
+  {
+   "id": 260,
+   "sectorId": 41,
+   "title": "판타지아 2000"
+  }
+ ],
+ "recoStartSector": {
+  "pieceId": 75,
+  "startSectorId": 41
+ },
+ "mediaFiles": 0,
+ "sourceSegments": 0,
+ "latestMigration": "202612049003"
+}
