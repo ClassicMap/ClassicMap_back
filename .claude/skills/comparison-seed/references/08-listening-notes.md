@@ -344,8 +344,22 @@
 
 - 구간은 `pieceId + sectorKey`, 연주는 그 구간 안의 **`videoId`** 로 찾는다. DB id 를
   쓰지 않으므로 빈 DB 에 시드를 다시 넣은 뒤 돌려도 같은 내용이 만들어진다
-- 들을 곳은 **클립 기준 `offsetMs`** 로 적는다. 적재기가 원본 영상 시각(`atMs`)으로
-  바꿔 넣고, API 가 다시 클립 기준으로 돌려준다. 클립 밖이면 그 줄을 건너뛴다
+- 들을 곳은 **클립 기준 `offsetMs`** 나 **원본 좌표 `atMs`** 중 **하나만** 적는다. 둘 다
+  적거나 둘 다 없으면 입력 오류다
+  - `offsetMs`: 클립(띠) 처음부터 잰 ms. 적재기가 원본 영상 시각으로 바꿔 넣는다. 클립
+    밖이면 그 줄을 건너뛴다(`MOMENT_OUTSIDE_CLIP`)
+  - `atMs`: 원본 영상 처음부터 잰 ms. 원본 파일로 작품 전체를 트는 연주(소스 체계 2단계)의
+    띠 밖 들을 곳을 적을 때 쓴다. `{"atMs":1600000,"label":"…"}`, 추천 비교는
+    `{"videoId":"…","atMs":1600000,"label":"…"}` 꼴이다
+- `atMs` 의 범위 규칙
+  - 띠 안이면 늘 받는다
+  - 띠 밖이면 그 원본·작품의 WORK 구간(`source_segments`, 악장 없는 줄, DRAFT 도 됨) 안일
+    때만 받는다. WORK 줄이 없으면 `WORK_SEGMENT_MISSING`, 밖이면 `MOMENT_OUTSIDE_WORK` 로 그
+    줄을 건너뛴다
+- **공개 전 숨김**: 띠 밖 `atMs` 는 WORK 줄이 PUBLISHED 이고 그 원본에 공개된 지금 파일이
+  있어야 화면(`fileMoments`)에 나온다. 그 전에 넣은 들을 곳은 저장되지만 숨는다. 보고서
+  `hiddenFileMoments` 가 그 수다. 옛 `moments`(클립 기준)에는 띠 안의 것만 나온다
+- API 는 옛 칸 `moments` 를 클립 기준으로, 새 칸 `fileMoments` 를 원본 좌표로 돌려준다
 - `status` 는 그대로 옮긴다. 들어 보고 확정한 줄만 `PUBLISHED` 로 둔다. 구간 안내는
   상태 열이 없어 `PUBLISHED` 만 넣고, 시드 행이면서 잠기지 않은 구간만 바꾼다
 - `evidence` 에 근거를 남긴다. `{"kind":"measured","key":"peakRatio","value":0.11}`,

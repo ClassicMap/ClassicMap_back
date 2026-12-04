@@ -4,7 +4,10 @@
 //! 구간은 `pieceId + sectorKey`, 연주는 그 구간 안의 `videoId` 다. DB id 는 쓰지 않으므로
 //! 빈 DB 에 시드를 다시 넣은 뒤에도 같은 내용이 만들어진다.
 //!
-//! - 들을 곳은 클립 기준 `offsetMs` 로 적고, 넣을 때 원본 영상 시각(`atMs`)으로 바꾼다
+//! - 들을 곳은 클립 기준 `offsetMs` 나 원본 좌표 `atMs` 중 하나로 적는다. `offsetMs` 는 넣을 때
+//!   원본 영상 시각으로 바꾼다. `atMs` 는 띠(클립) 밖이어도 그 원본의 WORK 구간 안이면 받는다.
+//!   WORK 줄이 없으면 `WORK_SEGMENT_MISSING`, 밖이면 `MOMENT_OUTSIDE_WORK` 로 그 줄을 건너뛴다.
+//!   WORK 가 공개 전이거나 공개된 파일이 없으면 저장하되 보고서 `hiddenFileMoments` 로 센다
 //! - 상태(DRAFT/PUBLISHED/RETIRED)는 그대로 옮긴다. 단, 퇴역한 연주의 노트는 늘 RETIRED 로 둔다.
 //!   구간 안내는 상태 열이 없어
 //!   PUBLISHED 만 `performance_sectors.description` 에 넣고, 시드 행이면서 잠기지 않은
@@ -34,7 +37,10 @@ pub struct ListeningNoteLoadOptions {
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct NoteMoment {
-    pub offset_ms: u32,
+    #[serde(default)]
+    pub offset_ms: Option<u32>,
+    #[serde(default)]
+    pub at_ms: Option<u32>,
     pub label: String,
 }
 
@@ -42,8 +48,38 @@ pub struct NoteMoment {
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct PairMoment {
     pub video_id: String,
-    pub offset_ms: u32,
+    #[serde(default)]
+    pub offset_ms: Option<u32>,
+    #[serde(default)]
+    pub at_ms: Option<u32>,
     pub label: String,
+}
+
+/// 들을 곳의 시각. 클립 기준 오프셋이거나 원본 좌표다
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum MomentTime {
+    Offset(u32),
+    Source(u32),
+}
+
+fn moment_time(offset_ms: Option<u32>, at_ms: Option<u32>) -> Result<MomentTime, String> {
+    match (offset_ms, at_ms) {
+        (Some(offset), None) => Ok(MomentTime::Offset(offset)),
+        (None, Some(at)) => Ok(MomentTime::Source(at)),
+        _ => Err("들을 곳은 offsetMs 와 atMs 중 하나만 적어야 함".to_string()),
+    }
+}
+
+impl NoteMoment {
+    fn time(&self) -> Result<MomentTime, String> {
+        moment_time(self.offset_ms, self.at_ms)
+    }
+}
+
+impl PairMoment {
+    fn time(&self) -> Result<MomentTime, String> {
+        moment_time(self.offset_ms, self.at_ms)
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Deserialize)]
@@ -174,6 +210,7 @@ impl NoteRecord {
                     if moment.video_id != *a && moment.video_id != *b {
                         return Err(format!("들을 곳 영상 {} 가 a·b 가 아님", moment.video_id));
                     }
+                    moment.time()?;
                     non_empty("moments.label", &moment.label)?;
                 }
                 Ok(())
@@ -194,6 +231,7 @@ impl NoteRecord {
                 short("headline", headline)?;
                 non_empty("note", note)?;
                 for moment in moments {
+                    moment.time()?;
                     non_empty("moments.label", &moment.label)?;
                 }
                 for fact in facts {
@@ -270,6 +308,9 @@ pub struct ListeningNoteLoadReport {
     pub mutations: NoteMutationCounts,
     pub planned_mutations: NoteMutationCounts,
     pub skipped: Vec<SkippedNote>,
+    /// 저장됐지만 지금 화면에는 숨는 들을 곳 수. 띠 밖 `atMs` 인데 WORK 구간이 공개 전이거나
+    /// 공개된 원본 파일이 없는 경우다. 구간·파일을 공개하면 보인다
+    pub hidden_file_moments: usize,
 }
 
 #[derive(Debug)]
@@ -380,6 +421,8 @@ struct SectorRow {
 #[derive(Debug, Clone, Copy, FromRow)]
 struct PerformanceRow {
     id: i32,
+    piece_id: i32,
+    source_id: u64,
     start_ms: u32,
     end_ms: u32,
     /// 퇴역한 연주면 1. 그 노트는 입력 상태와 상관없이 RETIRED 로 둔다
@@ -439,6 +482,13 @@ fn json_text(value: &Value) -> Option<String> {
     (!value.is_null()).then(|| value.to_string())
 }
 
+/// 원본 시각으로 바꾼 들을 곳. `hidden` 이면 저장은 하지만 지금 화면에는 나오지 않는다
+#[derive(Debug, Clone, Copy)]
+struct ResolvedMoment {
+    at_ms: u32,
+    hidden: bool,
+}
+
 enum Outcome {
     Unchanged,
     Skipped(&'static str),
@@ -469,13 +519,16 @@ impl ListeningNoteLoader {
         let mut planned = NoteMutationCounts::default();
         let mut unchanged = 0;
         let mut skipped = Vec::new();
+        let mut hidden_file_moments = 0;
 
         for (line, record) in &records {
             let outcome = match record {
                 NoteRecord::Sector { .. } => Self::apply_sector(&mut transaction, record).await?,
-                NoteRecord::Pair { .. } => Self::apply_pair(&mut transaction, record).await?,
+                NoteRecord::Pair { .. } => {
+                    Self::apply_pair(&mut transaction, record, &mut hidden_file_moments).await?
+                }
                 NoteRecord::Performance { .. } => {
-                    Self::apply_note(&mut transaction, record).await?
+                    Self::apply_note(&mut transaction, record, &mut hidden_file_moments).await?
                 }
             };
             match outcome {
@@ -512,6 +565,7 @@ impl ListeningNoteLoader {
             mutations,
             planned_mutations: planned,
             skipped,
+            hidden_file_moments,
         })
     }
 
@@ -542,7 +596,9 @@ impl ListeningNoteLoader {
         video_id: &str,
     ) -> Result<Result<Option<PerformanceRow>, &'static str>, sqlx::Error> {
         let rows = sqlx::query_as::<_, PerformanceRow>(
-            "SELECT performance.id, performance.start_ms, performance.end_ms,
+            "SELECT performance.id, performance.piece_id,
+                    performance.performance_source_id AS source_id,
+                    performance.start_ms, performance.end_ms,
                     CAST(performance.publish_status = 'RETIRED' AS SIGNED) AS retired
              FROM performances performance
              JOIN performance_sources source ON source.id = performance.performance_source_id
@@ -560,6 +616,64 @@ impl ListeningNoteLoader {
             [row] => Ok(Some(*row)),
             _ => Err("PERFORMANCE_AMBIGUOUS"),
         })
+    }
+
+    /// 들을 곳을 원본 시각으로. 오프셋은 띠 안이어야 하고, 원본 좌표는 띠 안이거나
+    /// 그 원본·작품의 WORK 구간(DRAFT 포함, RETIRED 제외) 안이어야 한다.
+    /// 띠 밖인데 WORK 가 공개 전이거나 공개된 지금 파일이 없으면 저장은 하되 `hidden` 이다
+    async fn resolve_moment(
+        transaction: &mut Transaction<'_, MySql>,
+        performance: PerformanceRow,
+        time: MomentTime,
+    ) -> Result<Result<ResolvedMoment, &'static str>, sqlx::Error> {
+        let at_ms = match time {
+            MomentTime::Offset(offset_ms) => {
+                return Ok(source_time(performance, offset_ms)
+                    .map(|at_ms| ResolvedMoment {
+                        at_ms,
+                        hidden: false,
+                    })
+                    .ok_or("MOMENT_OUTSIDE_CLIP"))
+            }
+            MomentTime::Source(at_ms) => at_ms,
+        };
+        if (performance.start_ms..=performance.end_ms).contains(&at_ms) {
+            return Ok(Ok(ResolvedMoment {
+                at_ms,
+                hidden: false,
+            }));
+        }
+        let work = sqlx::query_as::<_, (u32, u32, String)>(
+            "SELECT start_ms, end_ms,
+                    CAST(editorial_status AS CHAR CHARACTER SET utf8mb4) AS editorial_status
+             FROM source_segments
+             WHERE performance_source_id = ? AND piece_id = ? AND piece_part_id IS NULL
+               AND editorial_status <> 'RETIRED'",
+        )
+        .bind(performance.source_id)
+        .bind(performance.piece_id)
+        .fetch_optional(&mut **transaction)
+        .await?;
+        let Some((start_ms, end_ms, status)) = work else {
+            return Ok(Err("WORK_SEGMENT_MISSING"));
+        };
+        if !(start_ms..=end_ms).contains(&at_ms) {
+            return Ok(Err("MOMENT_OUTSIDE_WORK"));
+        }
+        let has_file = sqlx::query_scalar::<_, i64>(
+            "SELECT EXISTS(
+                 SELECT 1 FROM media_files
+                 WHERE performance_source_id = ? AND status = 'PUBLISHED' AND is_current = TRUE
+             )",
+        )
+        .bind(performance.source_id)
+        .fetch_one(&mut **transaction)
+        .await?
+            == 1;
+        Ok(Ok(ResolvedMoment {
+            at_ms,
+            hidden: status != "PUBLISHED" || !has_file,
+        }))
     }
 
     async fn apply_sector(
@@ -601,6 +715,7 @@ impl ListeningNoteLoader {
     async fn apply_pair(
         transaction: &mut Transaction<'_, MySql>,
         record: &NoteRecord,
+        hidden_file_moments: &mut usize,
     ) -> Result<Outcome, sqlx::Error> {
         let NoteRecord::Pair {
             piece_id,
@@ -630,21 +745,28 @@ impl ListeningNoteLoader {
             Err(reason) => return Ok(Outcome::Skipped(reason)),
         };
         let mut stored_moments = Vec::new();
+        let mut hidden = 0;
         for moment in moments {
             let performance = if moment.video_id == *a {
                 performance_a
             } else {
                 performance_b
             };
-            let Some(at_ms) = source_time(performance, moment.offset_ms) else {
-                return Ok(Outcome::Skipped("MOMENT_OUTSIDE_CLIP"));
+            let Ok(time) = moment.time() else {
+                return Ok(Outcome::Skipped("MOMENT_TIME_INVALID"));
             };
+            let resolved = match Self::resolve_moment(transaction, performance, time).await? {
+                Ok(resolved) => resolved,
+                Err(reason) => return Ok(Outcome::Skipped(reason)),
+            };
+            hidden += usize::from(resolved.hidden);
             stored_moments.push(json!({
                 "performanceId": performance.id,
-                "atMs": at_ms,
+                "atMs": resolved.at_ms,
                 "label": moment.label,
             }));
         }
+        *hidden_file_moments += hidden;
         let moments_value = optional_array(stored_moments);
         let evidence_value = optional_array(evidence.clone());
 
@@ -711,6 +833,7 @@ impl ListeningNoteLoader {
     async fn apply_note(
         transaction: &mut Transaction<'_, MySql>,
         record: &NoteRecord,
+        hidden_file_moments: &mut usize,
     ) -> Result<Outcome, sqlx::Error> {
         let NoteRecord::Performance {
             piece_id,
@@ -741,12 +864,19 @@ impl ListeningNoteLoader {
             status.as_str()
         };
         let mut stored_moments = Vec::new();
+        let mut hidden = 0;
         for moment in moments {
-            let Some(at_ms) = source_time(performance, moment.offset_ms) else {
-                return Ok(Outcome::Skipped("MOMENT_OUTSIDE_CLIP"));
+            let Ok(time) = moment.time() else {
+                return Ok(Outcome::Skipped("MOMENT_TIME_INVALID"));
             };
-            stored_moments.push(json!({ "atMs": at_ms, "label": moment.label }));
+            let resolved = match Self::resolve_moment(transaction, performance, time).await? {
+                Ok(resolved) => resolved,
+                Err(reason) => return Ok(Outcome::Skipped(reason)),
+            };
+            hidden += usize::from(resolved.hidden);
+            stored_moments.push(json!({ "atMs": resolved.at_ms, "label": moment.label }));
         }
+        *hidden_file_moments += hidden;
         let moments_value = optional_array(stored_moments);
         let facts_value = Value::Array(facts.iter().cloned().map(Value::String).collect());
         let evidence_value = Value::Array(evidence.clone());
@@ -844,10 +974,25 @@ mod tests {
                 ",\"evidence\":[{\"kind\":\"listening\",\"status\":\"done\"}]",
                 "",
             ),
+            PERFORMANCE.replace("\"offsetMs\":2600", "\"offsetMs\":2600,\"atMs\":238600"),
+            PERFORMANCE.replace("\"offsetMs\":2600,", ""),
+            PAIR.replace("\"offsetMs\":19000", "\"offsetMs\":19000,\"atMs\":262900"),
         ];
         for line in bad {
             assert!(parse_records(&line, None).is_err(), "{line}");
         }
+    }
+
+    #[test]
+    fn source_time_moments_are_accepted() {
+        let performance = PERFORMANCE.replace("\"offsetMs\":2600", "\"atMs\":1500000");
+        let pair = PAIR.replace("\"offsetMs\":19000", "\"atMs\":262900");
+        let records = parse_records(&format!("{performance}\n{pair}"), None).expect("원본 좌표");
+        let NoteRecord::Performance { moments, .. } = &records[0].1 else {
+            panic!("연주 노트");
+        };
+        assert_eq!(moments[0].at_ms, Some(1_500_000));
+        assert_eq!(moments[0].offset_ms, None);
     }
 
     #[test]
@@ -861,6 +1006,8 @@ mod tests {
     fn offsets_become_source_time_inside_clip() {
         let performance = PerformanceRow {
             id: 93,
+            piece_id: 140,
+            source_id: 1,
             start_ms: 236_000,
             end_ms: 259_000,
             retired: 0,
