@@ -4,6 +4,7 @@ use serde_json::{json, Value};
 use std::{fs, path::PathBuf, process::Command, time::SystemTime};
 use ClassicMap_back::{
     db,
+    listening_note_loader::{ListeningNoteLoadOptions, ListeningNoteLoader},
     media_file_loader::{MediaFileLoadOptions, MediaFileLoader, DEFAULT_MAX_FILE_SIZE_BYTES},
     performance_retirement::{PerformanceRetirement, RetirementOptions},
     source_segment_loader::{SegmentLoadOptions, SourceSegmentLoader},
@@ -152,8 +153,8 @@ async fn prepare(pool: &db::DbPool) -> Fixture {
         sources.push(source_id);
     }
     let sector_id = sqlx::query(
-        "INSERT INTO performance_sectors (piece_id, piece_part_id, sector_name, editorial_status)
-         VALUES (?, ?, '1악장 첫 주제', 'EDITOR_REVIEWED')",
+        "INSERT INTO performance_sectors (piece_id, piece_part_id, sector_key, sector_name, editorial_status)
+         VALUES (?, ?, 'mvt-1-theme', '1악장 첫 주제', 'EDITOR_REVIEWED')",
     )
     .bind(piece_id)
     .bind(part_a)
@@ -175,8 +176,8 @@ async fn prepare(pool: &db::DbPool) -> Fixture {
         fixture.performances.push(id);
     }
     sqlx::query(
-        "INSERT INTO performance_listening_notes (performance_id, headline, editorial_status)
-         VALUES (?, '처음부터 천둥처럼', 'PUBLISHED')",
+        "INSERT INTO performance_listening_notes (performance_id, headline, note, evidence, editorial_status)
+         VALUES (?, '처음부터 천둥처럼', '두세 문장.', JSON_ARRAY(), 'PUBLISHED')",
     )
     .bind(fixture.performances[0])
     .execute(pool)
@@ -261,6 +262,7 @@ fn retire_options(input_path: PathBuf, dry_run: bool) -> RetirementOptions {
         dry_run,
         limit: None,
         run_id: None,
+        allow_editor_lock_override: false,
     }
 }
 
@@ -439,6 +441,47 @@ async fn media_segments_and_retirement_are_atomic_and_idempotent() {
             .expect("공개 줄을 DRAFT 로 내리지 않음");
     assert_eq!(draft_reload.mutations.total, 0);
 
+    // 공개된 줄의 내용은 --publish 없이 바꾸지 않는다
+    let moved = write_jsonl(
+        "segments-moved.jsonl",
+        &[segment(source, video, fixture.piece_id, None, (0, 599_000))],
+    );
+    let moved_error =
+        SourceSegmentLoader::load(&pool, &segment_options(moved.clone(), true, false))
+            .await
+            .expect_err("공개 줄 내용 바꾸기 거절");
+    assert_eq!(moved_error.code(), "PUBLISHED_SEGMENT_CONFLICT");
+    fs::remove_file(moved).expect("입력 삭제");
+
+    // 줄은 지금 공개된 파일(0~600430) 안에 들어야 한다. 끝 오차는 파일 적재기와 같다
+    let past_file = write_jsonl(
+        "segments-past-file.jsonl",
+        &[segment(source, video, fixture.piece_id, None, (0, 600_500))],
+    );
+    let past_file_error =
+        SourceSegmentLoader::load(&pool, &segment_options(past_file.clone(), true, true))
+            .await
+            .expect_err("파일 밖 줄 거절");
+    assert_eq!(past_file_error.code(), "SEGMENT_OUTSIDE_FILE");
+    fs::remove_file(past_file).expect("입력 삭제");
+
+    // 파일을 공개할 때도 이미 있는 줄이 그 파일 안에 드는지 본다
+    let sha_three = format!("{}{}", "3".repeat(12), "c".repeat(52));
+    let short_file = write_jsonl(
+        "media-short.jsonl",
+        &[media_row(
+            source,
+            video,
+            &sha_three,
+            json!({"durationMs": 598_500, "warmedAt": "2026-12-04T05:00:00Z"}),
+        )],
+    );
+    let short_error = MediaFileLoader::load(&pool, &media_options(short_file.clone(), true, true))
+        .await
+        .expect_err("줄보다 짧은 파일 공개 거절");
+    assert_eq!(short_error.code(), "SEGMENT_OUTSIDE_FILE");
+    fs::remove_file(short_file).expect("입력 삭제");
+
     let (source_b, video_b) = (fixture.sources[1], VIDEOS[1]);
     let (source_c, video_c) = (fixture.sources[2], VIDEOS[2]);
     let piece = fixture.piece_id;
@@ -570,6 +613,76 @@ async fn media_segments_and_retirement_are_atomic_and_idempotent() {
     assert!(!codes.contains(&"PARTS_WITHOUT_SECTOR"), "{codes:?}");
     assert_eq!(mixed.planned_mutations.total, 0);
 
+    // 악장 줄이 공개면 WORK 줄도 공개여야 한다
+    let draft_c = write_jsonl(
+        "segments-c.jsonl",
+        &[
+            segment(source_c, video_c, fixture.piece_id, None, (0, 600_000)),
+            segment(
+                source_c,
+                video_c,
+                fixture.piece_id,
+                Some(fixture.part_a),
+                (0, 300_000),
+            ),
+        ],
+    );
+    SourceSegmentLoader::load(&pool, &segment_options(draft_c.clone(), false, false))
+        .await
+        .expect("원본 C 초안 적재");
+    let part_only = write_jsonl(
+        "segments-c-part.jsonl",
+        &[segment(
+            source_c,
+            video_c,
+            fixture.piece_id,
+            Some(fixture.part_a),
+            (0, 300_000),
+        )],
+    );
+    let part_only_error =
+        SourceSegmentLoader::load(&pool, &segment_options(part_only.clone(), true, true))
+            .await
+            .expect_err("WORK 없이 악장 공개 거절");
+    assert_eq!(part_only_error.code(), "PUBLISHED_PART_WITHOUT_WORK");
+    fs::remove_file(draft_c).expect("입력 삭제");
+    fs::remove_file(part_only).expect("입력 삭제");
+
+    // 구간이 하위 파트에 걸려 있으면 최상위 악장(1악장 0~300000)으로 올라가 띠를 본다
+    let child_sector = sqlx::query(
+        "INSERT INTO performance_sectors (piece_id, piece_part_id, sector_name, editorial_status)
+         VALUES (?, ?, '1악장 하위 대목', 'EDITOR_REVIEWED')",
+    )
+    .bind(fixture.piece_id)
+    .bind(fixture.child_part)
+    .execute(&pool)
+    .await
+    .expect("하위 파트 구간")
+    .last_insert_id();
+    let child_performance = sqlx::query(
+        "INSERT INTO performances (piece_id, sector_id, artist_id, video_id, performance_source_id,
+                                   start_ms, end_ms, publish_status)
+         VALUES (?, ?, 1, ?, ?, 310000, 370000, 'PUBLISHED')",
+    )
+    .bind(fixture.piece_id)
+    .bind(child_sector)
+    .bind(VIDEOS[0])
+    .bind(source)
+    .execute(&pool)
+    .await
+    .expect("하위 파트 연주")
+    .last_insert_id();
+    let child_error =
+        SourceSegmentLoader::load(&pool, &segment_options(segments.clone(), true, true))
+            .await
+            .expect_err("하위 파트 구간 띠가 최상위 악장 밖");
+    assert_eq!(child_error.code(), "BAND_OUTSIDE_PART");
+    sqlx::query("UPDATE performances SET publish_status = 'DRAFT' WHERE id = ?")
+        .bind(child_performance)
+        .execute(&pool)
+        .await
+        .expect("하위 파트 연주 내림");
+
     // ── 연주 퇴역 ──
     let [old, keep_b, keep_c] = [
         fixture.performances[0],
@@ -663,6 +776,96 @@ async fn media_segments_and_retirement_are_atomic_and_idempotent() {
     assert_eq!(report["plannedMutations"]["total"], 0);
     assert_eq!(report["unchanged"], 1);
 
+    // 이미 같은 값으로 퇴역한 줄은 후임이 그 뒤에 바뀌어도 다시 보지 않는다
+    sqlx::query("UPDATE performances SET publish_status = 'DRAFT' WHERE id = ?")
+        .bind(successor)
+        .execute(&pool)
+        .await
+        .expect("후임 내림");
+    let after_successor_change =
+        PerformanceRetirement::run(&pool, &retire_options(retire.clone(), true))
+            .await
+            .expect("후임이 바뀌어도 같은 퇴역은 그대로");
+    assert_eq!(after_successor_change.planned_mutations.total, 0);
+    sqlx::query("UPDATE performances SET publish_status = 'PUBLISHED' WHERE id = ?")
+        .bind(successor)
+        .execute(&pool)
+        .await
+        .expect("후임 되살림");
+
+    // 퇴역한 연주의 노트를 다시 넣어도 RETIRED 로 둔다
+    let notes = write_jsonl(
+        "notes.jsonl",
+        &[json!({
+            "kind": "performance",
+            "pieceId": fixture.piece_id,
+            "sectorKey": "mvt-1-theme",
+            "videoId": VIDEOS[0],
+            "headline": "처음부터 천둥처럼",
+            "note": "고친 두세 문장.",
+            "moments": [{"offsetMs": 1000, "label": "시작"}],
+            "evidence": [{"kind": "listening", "status": "done"}],
+            "status": "PUBLISHED"
+        })],
+    );
+    ListeningNoteLoader::load(
+        &pool,
+        &ListeningNoteLoadOptions {
+            input_path: notes.clone(),
+            dry_run: false,
+            limit: None,
+            run_id: None,
+        },
+    )
+    .await
+    .expect("노트 다시 적재");
+    let note_status = sqlx::query_scalar::<_, String>(
+        "SELECT CAST(editorial_status AS CHAR) FROM performance_listening_notes WHERE performance_id = ?",
+    )
+    .bind(old)
+    .fetch_one(&pool)
+    .await
+    .expect("노트 상태");
+    assert_eq!(note_status, "RETIRED");
+    fs::remove_file(notes).expect("입력 삭제");
+
+    // 원래 공개가 아니던 구간(초안)의 연주는 주 연주자 수와 상관없이 내릴 수 있다(죽은 원본)
+    let hidden_sector = sqlx::query(
+        "INSERT INTO performance_sectors (piece_id, piece_part_id, sector_name, editorial_status)
+         VALUES (?, ?, '2악장 초안 구간', 'DISCOVERED')",
+    )
+    .bind(fixture.piece_id)
+    .bind(fixture.part_b)
+    .execute(&pool)
+    .await
+    .expect("초안 구간")
+    .last_insert_id();
+    let hidden_performance = sqlx::query(
+        "INSERT INTO performances (piece_id, sector_id, artist_id, video_id, performance_source_id,
+                                   start_ms, end_ms, publish_status)
+         VALUES (?, ?, 3, ?, ?, 320000, 380000, 'PUBLISHED')",
+    )
+    .bind(fixture.piece_id)
+    .bind(hidden_sector)
+    .bind(VIDEOS[2])
+    .bind(fixture.sources[2])
+    .execute(&pool)
+    .await
+    .expect("초안 구간 연주")
+    .last_insert_id();
+    let dead = write_jsonl(
+        "retire-dead.jsonl",
+        &[
+            json!({"performanceId": hidden_performance, "sectorId": hidden_sector, "reason": "source_dead"}),
+        ],
+    );
+    let dead_report = PerformanceRetirement::run(&pool, &retire_options(dead.clone(), false))
+        .await
+        .expect("초안 구간 연주 퇴역");
+    assert_eq!(dead_report.mutations.performances_retired, 1);
+    assert_eq!(dead_report.sectors[0].primary_artist_count_before, 0);
+    fs::remove_file(dead).expect("입력 삭제");
+
     let mut changed_reason = retire_old(Some(successor));
     changed_reason["reason"] = json!("source_dead");
     let changed_path = write_jsonl("retire-changed.jsonl", &[changed_reason]);
@@ -686,8 +889,17 @@ async fn media_segments_and_retirement_are_atomic_and_idempotent() {
     let mut override_row = locked_row;
     override_row["overrideEditorLock"] = json!(true);
     let override_path = write_jsonl("retire-override.jsonl", &[override_row]);
+    // 줄 표시만으로는 부족하다. CLI 플래그도 있어야 한다
+    let row_only = PerformanceRetirement::run(&pool, &retire_options(override_path.clone(), true))
+        .await
+        .expect_err("플래그 없는 override 거절");
+    assert_eq!(row_only.code(), "EDITOR_LOCKED");
     let cli_below = Command::new(env!("CARGO_BIN_EXE_retire_performances"))
-        .args(["--manifest", override_path.to_str().expect("UTF-8 경로")])
+        .args([
+            "--manifest",
+            override_path.to_str().expect("UTF-8 경로"),
+            "--allow-editor-lock-override",
+        ])
         .output()
         .expect("퇴역 CLI");
     assert_eq!(cli_below.status.code(), Some(2));
@@ -700,12 +912,14 @@ async fn media_segments_and_retirement_are_atomic_and_idempotent() {
 
     // 다른 연주자를 먼저 발행하면 override 로 수동 연주를 내리고 보고서에 따로 적는다
     add_performance(&pool, &fixture, 4).await;
-    let overridden =
-        PerformanceRetirement::run(&pool, &retire_options(override_path.clone(), false))
-            .await
-            .expect("override 퇴역");
+    let mut allowed = retire_options(override_path.clone(), false);
+    allowed.allow_editor_lock_override = true;
+    let overridden = PerformanceRetirement::run(&pool, &allowed)
+        .await
+        .expect("override 퇴역");
     assert_eq!(overridden.mutations.performances_retired, 1);
     assert_eq!(overridden.editor_lock_overrides, vec![keep_b]);
+    assert_eq!(overridden.sectors[0].primary_artist_count_before, 4);
     assert_eq!(overridden.sectors[0].primary_artist_count, 3);
 
     for path in [

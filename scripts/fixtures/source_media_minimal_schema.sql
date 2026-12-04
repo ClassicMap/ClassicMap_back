@@ -1,4 +1,4 @@
--- 원본 파일·원본 구간·연주 퇴역 적재기 통합 테스트용 최소 표. 적재기와 PUBLIC_COMPARISON_CTE 가 읽는
+-- 원본 파일·원본 구간·연주 퇴역 적재기(와 퇴역 연주의 노트를 다시 넣는 듣기 노트 적재기) 통합 테스트용 최소 표. 적재기와 PUBLIC_COMPARISON_CTE 가 읽는
 -- 열, 운영 표의 NOT NULL 열, 새 migration 이 FK 로 거는 키만 둔다.
 -- 옛 백업에 전체 migration 을 얹으면 202608050219 가 실데이터에 기대 실패해서 따로 둔다.
 -- 새 표와 칸(202612049001~3)은 여기 두지 않고 migration 으로 얹어 migration 도 함께 검증한다.
@@ -40,8 +40,12 @@ CREATE TABLE performance_sectors (
     id INT AUTO_INCREMENT PRIMARY KEY,
     piece_id INT NOT NULL,
     piece_part_id BIGINT UNSIGNED NULL,
+    sector_key VARCHAR(150) CHARACTER SET ascii COLLATE ascii_bin NULL,
     sector_name VARCHAR(200) NOT NULL,
-    editorial_status VARCHAR(32) NOT NULL DEFAULT 'PUBLISHED'
+    description TEXT NULL,
+    editorial_status VARCHAR(32) NOT NULL DEFAULT 'PUBLISHED',
+    origin VARCHAR(16) NOT NULL DEFAULT 'seed',
+    editor_locked BOOLEAN NOT NULL DEFAULT FALSE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE TABLE performances (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -69,5 +73,10 @@ CREATE TABLE clip_assets (
 CREATE TABLE performance_listening_notes (
     performance_id INT NOT NULL PRIMARY KEY,
     headline VARCHAR(40) NOT NULL,
-    editorial_status VARCHAR(32) NOT NULL DEFAULT 'DRAFT'
+    note TEXT NOT NULL,
+    moments JSON NULL,
+    facts JSON NULL,
+    evidence JSON NOT NULL,
+    editorial_status VARCHAR(32) NOT NULL DEFAULT 'DRAFT',
+    reviewed_at TIMESTAMP(6) NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
