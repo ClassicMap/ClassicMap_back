@@ -4,14 +4,16 @@
 -- 다프니스와 클로에·볼레로·트리스탄 전주곡)은 가장 가라앉는 곳이나 다음 주제가 들어오기 직전을 골랐다.
 -- 잰 값과 까닭은 seed_pipeline/curation/excerpt-ends-2026-12-04/README.md 「2차」에 있다.
 --
--- 끝을 당긴 구간도 있다(115·163·164·234·240). 더 가까운 쉼이 옛 끝 앞에 있었기 때문이다.
+-- 끝을 당긴 구간은 115·163 둘이다. 옛 끝 앞의 쉼이 구간 이름이 가리키는 대목을 실제로 맺고, 들을 곳이
+-- 범위 밖으로 나가지 않을 때만 당겼다. 164·234·240 은 앞의 쉼이 악상 도중이라 다음 맺음까지 늘렸다
+-- (164 둘째 총주 끝, 234 바순 둘째 주제 끝, 240 카덴차 끝).
 -- 시작이 첫 소리 뒤에 있던 연주는 시작을 당겼다. 215 는 세 연주 모두 첫 트레몰로를 건너뛰고 호른부터
 -- 시작해서, 시작을 트레몰로 첫 소리로 옮기고 start_cue 도 고쳤다. 범위는 0.05초 단위다(ms 값은 정수).
 -- 180(이상한 만다린)은 한 연주의 정렬이 옛 끝 뒤에서 어긋나 귀로 확인한 뒤 다음 마이그레이션으로 미룬다.
 -- 범위가 바뀌어 저장 키와 공개 주소(?start=&end=)가 함께 바뀐다. 클립은 이 마이그레이션 뒤에
 -- load_clip_assets 로 등록·발행하고, 옛 자산은 그때 retire 된다. 등록 전까지 API 는 옛 클립을 낸다.
--- 듣기 노트의 moments(atMs)는 원본 영상 기준이라 옮기지 않는다. 새 범위 밖으로 나가는 들을 곳은
--- 셋이다(164 노트 하나, 234 노트 하나·추천 비교 하나). 노트를 다시 쓸 때 함께 고친다.
+-- 듣기 노트의 moments(atMs)는 원본 영상 기준이라 옮기지 않는다. 새 범위 밖으로 나가는 들을 곳은 없다.
+-- 바뀐 범위에 맞춘 노트 문구는 listening-notes-2026-10-02/notes.jsonl 과 202612049104 에서 고친다.
 --
 -- 지금 값이 예상한 값일 때만 바꾸므로 다시 돌려도 같다.
 
@@ -114,36 +116,36 @@ SET proposed_start_ms = 1000, proposed_end_ms = 143000
 WHERE id = 436 AND sector_id = 163 AND performance_source_id = 391
   AND proposed_start_ms = 1000 AND proposed_end_ms = 155000;
 
--- 구간 164 · performance 481 (IgXVHd-d45E) 4~134초 → 3.5~126.9초
+-- 구간 164 · performance 481 (IgXVHd-d45E) 4~134초 → 3.5~242.8초
 UPDATE performances
-SET start_ms = 3500, end_ms = 126900
+SET start_ms = 3500, end_ms = 242800
 WHERE id = 481 AND sector_id = 164 AND origin = 'seed' AND editor_locked = FALSE
   AND start_ms = 4000 AND end_ms = 134000;
 
 UPDATE performance_candidates
-SET proposed_start_ms = 3500, proposed_end_ms = 126900
+SET proposed_start_ms = 3500, proposed_end_ms = 242800
 WHERE id = 438 AND sector_id = 164 AND performance_source_id = 393
   AND proposed_start_ms = 4000 AND proposed_end_ms = 134000;
 
--- 구간 164 · performance 482 (PG09Sv94tZU) 0~129초 → 0~121.95초
+-- 구간 164 · performance 482 (PG09Sv94tZU) 0~129초 → 0~232.65초
 UPDATE performances
-SET start_ms = 0, end_ms = 121950
+SET start_ms = 0, end_ms = 232650
 WHERE id = 482 AND sector_id = 164 AND origin = 'seed' AND editor_locked = FALSE
   AND start_ms = 0 AND end_ms = 129000;
 
 UPDATE performance_candidates
-SET proposed_start_ms = 0, proposed_end_ms = 121950
+SET proposed_start_ms = 0, proposed_end_ms = 232650
 WHERE id = 439 AND sector_id = 164 AND performance_source_id = 394
   AND proposed_start_ms = 0 AND proposed_end_ms = 129000;
 
--- 구간 164 · performance 483 (cyBcpCrOuQg) 1~122초 → 1~115.1초
+-- 구간 164 · performance 483 (cyBcpCrOuQg) 1~122초 → 1~224.95초
 UPDATE performances
-SET start_ms = 1000, end_ms = 115100
+SET start_ms = 1000, end_ms = 224950
 WHERE id = 483 AND sector_id = 164 AND origin = 'seed' AND editor_locked = FALSE
   AND start_ms = 1000 AND end_ms = 122000;
 
 UPDATE performance_candidates
-SET proposed_start_ms = 1000, proposed_end_ms = 115100
+SET proposed_start_ms = 1000, proposed_end_ms = 224950
 WHERE id = 440 AND sector_id = 164 AND performance_source_id = 395
   AND proposed_start_ms = 1000 AND proposed_end_ms = 122000;
 
@@ -301,36 +303,36 @@ SET proposed_start_ms = 0, proposed_end_ms = 221500
 WHERE id = 603 AND sector_id = 218 AND performance_source_id = 558
   AND proposed_start_ms = 0 AND proposed_end_ms = 220000;
 
--- 구간 234 · performance 690 (BV-nm2OIEzM) 0~117초 → 0~107초
+-- 구간 234 · performance 690 (BV-nm2OIEzM) 0~117초 → 0~154.9초
 UPDATE performances
-SET start_ms = 0, end_ms = 107000
+SET start_ms = 0, end_ms = 154900
 WHERE id = 690 AND sector_id = 234 AND origin = 'seed' AND editor_locked = FALSE
   AND start_ms = 0 AND end_ms = 117000;
 
 UPDATE performance_candidates
-SET proposed_start_ms = 0, proposed_end_ms = 107000
+SET proposed_start_ms = 0, proposed_end_ms = 154900
 WHERE id = 647 AND sector_id = 234 AND performance_source_id = 602
   AND proposed_start_ms = 0 AND proposed_end_ms = 117000;
 
--- 구간 234 · performance 695 (pFFigPdKPg4) 6~120초 → 6~110.3초
+-- 구간 234 · performance 695 (pFFigPdKPg4) 6~120초 → 6~156.4초
 UPDATE performances
-SET start_ms = 6000, end_ms = 110300
+SET start_ms = 6000, end_ms = 156400
 WHERE id = 695 AND sector_id = 234 AND origin = 'seed' AND editor_locked = FALSE
   AND start_ms = 6000 AND end_ms = 120000;
 
 UPDATE performance_candidates
-SET proposed_start_ms = 6000, proposed_end_ms = 110300
+SET proposed_start_ms = 6000, proposed_end_ms = 156400
 WHERE id = 652 AND sector_id = 234 AND performance_source_id = 607
   AND proposed_start_ms = 6000 AND proposed_end_ms = 120000;
 
--- 구간 234 · performance 697 (zfwcuz0W3d4) 2~123초 → 2~111.6초
+-- 구간 234 · performance 697 (zfwcuz0W3d4) 2~123초 → 2~162.3초
 UPDATE performances
-SET start_ms = 2000, end_ms = 111600
+SET start_ms = 2000, end_ms = 162300
 WHERE id = 697 AND sector_id = 234 AND origin = 'seed' AND editor_locked = FALSE
   AND start_ms = 2000 AND end_ms = 123000;
 
 UPDATE performance_candidates
-SET proposed_start_ms = 2000, proposed_end_ms = 111600
+SET proposed_start_ms = 2000, proposed_end_ms = 162300
 WHERE id = 654 AND sector_id = 234 AND performance_source_id = 609
   AND proposed_start_ms = 2000 AND proposed_end_ms = 123000;
 
@@ -367,36 +369,36 @@ SET proposed_start_ms = 24000, proposed_end_ms = 124500
 WHERE id = 669 AND sector_id = 239 AND performance_source_id = 624
   AND proposed_start_ms = 24000 AND proposed_end_ms = 117000;
 
--- 구간 240 · performance 708 (9Ho2xgkmaSc) 0~121초 → 0~116초
+-- 구간 240 · performance 708 (9Ho2xgkmaSc) 0~121초 → 0~259.1초
 UPDATE performances
-SET start_ms = 0, end_ms = 116000
+SET start_ms = 0, end_ms = 259100
 WHERE id = 708 AND sector_id = 240 AND origin = 'seed' AND editor_locked = FALSE
   AND start_ms = 0 AND end_ms = 121000;
 
 UPDATE performance_candidates
-SET proposed_start_ms = 0, proposed_end_ms = 116000
+SET proposed_start_ms = 0, proposed_end_ms = 259100
 WHERE id = 665 AND sector_id = 240 AND performance_source_id = 620
   AND proposed_start_ms = 0 AND proposed_end_ms = 121000;
 
--- 구간 240 · performance 710 (N0S7XTFPFAs) 9~130초 → 8.5~125.3초
+-- 구간 240 · performance 710 (N0S7XTFPFAs) 9~130초 → 8.5~247.6초
 UPDATE performances
-SET start_ms = 8500, end_ms = 125300
+SET start_ms = 8500, end_ms = 247600
 WHERE id = 710 AND sector_id = 240 AND origin = 'seed' AND editor_locked = FALSE
   AND start_ms = 9000 AND end_ms = 130000;
 
 UPDATE performance_candidates
-SET proposed_start_ms = 8500, proposed_end_ms = 125300
+SET proposed_start_ms = 8500, proposed_end_ms = 247600
 WHERE id = 667 AND sector_id = 240 AND performance_source_id = 622
   AND proposed_start_ms = 9000 AND proposed_end_ms = 130000;
 
--- 구간 240 · performance 713 (fO7UkB6btLo) 1~129초 → 1~125초
+-- 구간 240 · performance 713 (fO7UkB6btLo) 1~129초 → 1~257.9초
 UPDATE performances
-SET start_ms = 1000, end_ms = 125000
+SET start_ms = 1000, end_ms = 257900
 WHERE id = 713 AND sector_id = 240 AND origin = 'seed' AND editor_locked = FALSE
   AND start_ms = 1000 AND end_ms = 129000;
 
 UPDATE performance_candidates
-SET proposed_start_ms = 1000, proposed_end_ms = 125000
+SET proposed_start_ms = 1000, proposed_end_ms = 257900
 WHERE id = 670 AND sector_id = 240 AND performance_source_id = 625
   AND proposed_start_ms = 1000 AND proposed_end_ms = 129000;
 
@@ -494,10 +496,14 @@ SET end_cue = '절정이 가라앉아 여린 대목으로 넘어가는 곳', tar
 WHERE id = 163 AND origin = 'seed' AND editor_locked = FALSE
   AND end_cue = '발췌 구간의 끝' AND target_min_ms = 116000 AND target_max_ms = 159000;
 
+-- 프롤로그를 둘째 총주까지 거의 전부 담으므로 이름의 「도입」을 뺀다.
 UPDATE performance_sectors
-SET end_cue = '절정의 총주가 끊기고 울림이 사라진 곳', target_min_ms = 114000, target_max_ms = 124000
+SET end_cue = '둘째 총주가 끊기고 다음 대목이 들어오기 직전', target_min_ms = 223950, target_max_ms = 239300,
+    sector_name = 'Prologue (손가락 튕김과 3온음 동기)', name_ko = 'Prologue (손가락 튕김과 3온음 동기)',
+    name_en = 'Prologue'
 WHERE id = 164 AND origin = 'seed' AND editor_locked = FALSE
-  AND end_cue = '발췌 구간의 끝' AND target_min_ms = 116000 AND target_max_ms = 135000;
+  AND end_cue = '발췌 구간의 끝' AND target_min_ms = 116000 AND target_max_ms = 135000
+  AND name_ko = 'Prologue 도입 (손가락 튕김과 3온음 동기)';
 
 UPDATE performance_sectors
 SET end_cue = '관현악이 처음 크게 일어난 화음이 잦아드는 곳', target_min_ms = 98000, target_max_ms = 130000
@@ -527,7 +533,7 @@ WHERE id = 218 AND origin = 'seed' AND editor_locked = FALSE
   AND end_cue = '발췌 끝' AND target_min_ms = 202000 AND target_max_ms = 263000;
 
 UPDATE performance_sectors
-SET end_cue = '클라리넷이 첫 주제를 마치고 바순이 둘째 주제를 시작하기 직전', target_min_ms = 104000, target_max_ms = 110000
+SET end_cue = '바순이 둘째 주제를 마치고 E♭ 클라리넷이 들어오기 직전', target_min_ms = 150400, target_max_ms = 160300
 WHERE id = 234 AND origin = 'seed' AND editor_locked = FALSE
   AND end_cue = '발췌 끝' AND target_min_ms = 109000 AND target_max_ms = 126000;
 
@@ -537,7 +543,7 @@ WHERE id = 239 AND origin = 'seed' AND editor_locked = FALSE
   AND end_cue = '발췌 끝' AND target_min_ms = 83000 AND target_max_ms = 125000;
 
 UPDATE performance_sectors
-SET end_cue = '카덴차가 길게 쉬는 곳', target_min_ms = 116000, target_max_ms = 124000
+SET end_cue = '카덴차가 끝나고 하프가 들어오기 직전', target_min_ms = 239100, target_max_ms = 259100
 WHERE id = 240 AND origin = 'seed' AND editor_locked = FALSE
   AND end_cue = '발췌 끝' AND target_min_ms = 116000 AND target_max_ms = 133000;
 
