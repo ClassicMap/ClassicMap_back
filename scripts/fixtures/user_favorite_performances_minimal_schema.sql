@@ -59,7 +59,8 @@ CREATE TABLE performances (
     end_ms INT UNSIGNED NULL,
     publish_status VARCHAR(32) NOT NULL DEFAULT 'PUBLISHED',
     -- 202612049003 이 더한 칸. 원본이 바뀐 연주를 따라가는 데 쓴다
-    superseded_by_performance_id INT NULL
+    superseded_by_performance_id INT NULL,
+    retire_reason VARCHAR(32) NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE TABLE clip_assets (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
