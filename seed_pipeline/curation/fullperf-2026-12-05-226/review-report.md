@@ -5,7 +5,7 @@
 - 연주자 6명: 임윤찬(소스 9, 필수)·유자 왕(소스 11)은 그대로 두고, 루간스키·부니아티슈빌리·페도로바·안스네스를 새로 넣었어요.
 - 랑랑(소스 10)은 편집본이라 뺐어요. 옛 띠 226·229·232·235 는 퇴역시켜요.
 - 1악장 카덴차는 판에 따라 구간을 둘로 나눴어요.
-  - 구간 80 「1악장 카덴차」: 임윤찬·유자 왕·루간스키. 라흐마니노프가 나중에 쓴 판이에요. 이름은 정하는 중이에요(아래 「카덴차 두 판」).
+  - 구간 80 「1악장 카덴차 — 가벼운 판」: 임윤찬·유자 왕·루간스키. 라흐마니노프가 나중에 쓰고 자기 음반에서 친 판이에요.
   - 새 구간 `mv1-cadenza-ossia` 「1악장 큰 카덴차(오시아)」: 부니아티슈빌리·페도로바·안스네스
 - 구간 안내·연주 노트·추천 비교는 「구간 묶어 쓰기」로 썼어요(아래 토큰 표).
 - 12/9 에 노트 34줄을 다시 썼어요. 1차는 악보 대신 세기 곡선을 읽었어요. 2차는 출처 있는 악보 사실(`score-facts.md`)을 자료 묶음에 넣었어요.
@@ -22,6 +22,8 @@
 | `retire.jsonl` | 랑랑 띠 4개 퇴역(`performer_swap`) | `retire-performances-job.yaml`(새로 추가) |
 | `notes.jsonl` | 구간 안내 5, 연주 노트 24, 추천 비교 5 = 34줄(12/9 2차) | `listening-notes-load-job.yaml` |
 | `pairs-extra.jsonl` | 추천 비교로 쓴 나머지 쌍 10개 | 적재 안 함(구간당 추천 비교는 하나뿐) |
+| `notes-en.json` | 노트 34줄의 영어 | 영어 후속 PR 의 마이그레이션 `202612059004` 로 |
+| `make_english_migration.py` | `notes.jsonl` 과 `notes-en.json` 으로 그 마이그레이션 SQL 을 만듦(한국어 SHA-256 가드). 한국어를 고치면 다시 돌림 | - |
 | `score-facts.md` | 노트에 준 악보 사실과 출처(원문 구절·URL). 띠 안 / 악장 전체 / 잰 값을 나눠 적음 | - |
 | `media-files.jsonl` | 원본 파일 2개(소스 9·11) | `media-files-load-job.yaml`(#121) |
 | `media-files.pending.jsonl` | 새 원본 4개의 원본 파일. 소스 id 가 발행 뒤에 생겨 비워 둠 | `fill_ids.py sources` 뒤 |
@@ -29,24 +31,24 @@
 | `segments.pending.jsonl` | 새 원본 4개 × 4줄 = 16줄 | `fill_ids.py sources` 뒤 |
 | `loudness-profiles.pending.jsonl` | 새 클립 17개(16 + 띠 230)의 음량 곡선 | `fill_ids.py clips` 뒤 |
 | `alignment-maps.pending.jsonl` | 구간 5개의 정렬 지도 24줄(새 17, 다시 만든 7) | `fill_ids.py clips` 뒤 |
-| `version-spans.jsonl` | 원본마다 카덴차 판이 갈리는 구간(원본 좌표). `version` 은 `later`(나중 판)·`ossia` | 적재 안 함. 4단계 전곡 지도의 `invalid_spans` 재료 |
+| `version-spans.jsonl` | 원본마다 카덴차 판이 갈리는 구간(원본 좌표). `version` 은 `later`(가벼운 판, 나중에 씀)·`ossia` | 적재 안 함. 4단계 전곡 지도의 `invalid_spans` 재료 |
 | `fill_ids.py` | 발행 뒤 운영 id 로 pending 줄을 채움. 못 찾으면 2 로 끝남 | - |
 | `listening-links.md` | 사람이 들어 볼 곳 10곳 | - |
 
 마이그레이션은 둘이에요.
 
 - `202612059001`: 구간 80~83 을 악장에 이어요.
-- `202612059002`: 구간 80 이름에 판을 밝히고(지금 값 「1악장 카덴차 — 원래 판」, 이름은 정하는 중), 띠 230 끝을 2618 → 2624.5초로 늘려요.
-- 영어(`*_en`)는 이 PR 에 넣지 않아요. 노트를 적재한 뒤 후속 PR 의 영어 마이그레이션 하나로 넣어요(12/9 결정). 처음 만든 9003 은 뺐어요.
+- `202612059002`: 구간 80 이름을 「1악장 카덴차 — 가벼운 판」("I. Allegro ma non tanto — cadenza (lighter version)")으로 바꾸고, 띠 230 끝을 2618 → 2624.5초로 늘려요.
+- 영어(`*_en`)는 이 PR 에 넣지 않아요. 영어 후속 PR 의 마이그레이션 `202612059004` 하나로 넣고, 노트 적재 직후 배포해요(12/9 결정). 처음 만든 9003 은 거기에 합쳤어요.
 
 ## 운영 적재 차례
 
-PR 본문의 「머지 뒤 바로 할 것」과 같아요. #121(원본 파일·원본 구간 Job)이 먼저 머지돼 있어야 해요.
+PR 본문의 「머지 뒤 바로 할 것」과 같아요. #121(원본 파일·원본 구간 Job)은 12/9 에 머지됐어요.
 
 0. 공개 직전 체크리스트: 원본 파일 데우기
    - 맥미니에서 `warm-media.mjs` 로 6개 원본 파일(9·11 + 새 4개)을 데우고, 이 맥과 맥미니 양쪽에서 `cf-cache-status` 를 봐요.
    - 12/9 에는 이 맥에서 여섯 모두 `MISS`, 맥미니(HKG)에서는 유자 왕만 `HIT` 였어요. 데운 지 나흘이면 식어요.
-   - 원본 파일을 공개하는 6·7 바로 앞에서 다시 데워요.
+   - 원본 파일을 공개하는 7·8 바로 앞에서 다시 데워요.
 1. 배포하면 마이그레이션 9001~9002 가 돌아요.
 2. `clip-assets-load-job.yaml`: 띠 230 새 클립. 번들은 ConfigMap 으로 넘겨요(dry → apply → dry). 옛 자산은 retire 돼요.
    - `kubectl -n homeserver create configmap clip-assets-load-fullperf-2026-12-05-226 --from-file=clip-assets.jsonl=seed_pipeline/curation/fullperf-2026-12-05-226/clip-assets.jsonl`
@@ -54,37 +56,37 @@ PR 본문의 「머지 뒤 바로 할 것」과 같아요. #121(원본 파일·�
 3. `seed-publish-job.yaml`: 후보 16줄 → 클립 묶음(캐시에 이미 있어 다시 씀) → 승인 → 발행
 4. `retire-performances-job.yaml`: 랑랑 띠 4개(dry → apply → dry). 3 바로 뒤에 돌려요.
 5. `listening-notes-load-job.yaml`: 34줄
-   - 이 뒤로 영어 후속 PR 이 머지될 때까지 구간 80 안내·추천 비교, 임윤찬·유자 왕 카덴차 노트의 영어는 옛 문장이에요. 후속 PR 을 바로 이어 내요.
-6. 소스 9·11 의 원본 파일을 다시 데우고 공개해요.
-   - 맥미니 `media-build-tmp/rach3-media-files.jsonl` 의 9·11 줄에 `warm-media.mjs` 를 돌려요. 12/9 에 이 맥에서 보면 여섯 파일 모두 Cloudflare `MISS` 였어요. 맥미니(HKG)에서 본 셋(임윤찬·유자 왕·페도로바) 가운데는 유자 왕만 `HIT` 였어요.
+6. 영어 후속 PR(마이그레이션 `202612059004`)을 바로 머지하고 배포해요.
+   - 5 와 6 사이에는 구간 80 안내·추천 비교와 임윤찬·유자 왕 카덴차 노트의 영어가 옛 문장이에요. 이 틈을 몇 분으로 줄이려고 미리 만들어 둔 PR 이에요.
+   - 새 구간·새 연주는 id 대신 작품·구간 키·영상 id 로 찾고, 한국어가 이 34줄과 같을 때만 영어를 넣어요. 그래서 5 보다 먼저 돌면 아무 줄도 안 바뀌어요. 그때는 배포를 다시 하지 말고 SQL 을 한 번 더 돌려요.
+7. 소스 9·11 의 원본 파일을 0 대로 다시 데우고 공개해요.
    - `media-files-load-job.yaml --publish`, `source-segments-load-job.yaml --publish` 를 9·11 줄(원본 파일 2, 원본 구간 8)로 돌려요.
-7. 운영 DB 에서 id 를 읽어 `fill_ids.py` 를 돌려요.
+8. 운영 DB 에서 id 를 읽어 `fill_ids.py` 를 돌려요.
    - `sources.tsv` 로 원본 파일 4줄과 원본 구간 16줄을 채워요.
    - `clips.tsv` 로 곡선 17줄과 지도 24줄을 채워요.
    - 결과를 후속 PR 로 커밋해 이미지를 다시 구워요.
    - 새 원본 파일 4개를 `warm-media.mjs` 로 데운 직후, 원본 파일·원본 구간·곡선·지도 Job 을 돌려요.
-8. 영어 후속 PR: 구간 80~83 과 새 구간의 안내, 연주 노트 24, 추천 비교 5 의 영어를 마이그레이션 하나로 넣어요. 새 줄은 발행 뒤 id 가 생겨야 쓸 수 있어 5 뒤에 만들어요.
 
 ### 배포 직후부터 Job 사이에 보이는 것(시험 DB 에서 단계마다 잡은 응답)
 
 | 단계 뒤 | 구간 80 | 띠 230 | 랑랑 | 새 연주 |
 |---|---|---|---|---|
-| 1 배포 | 한국어·영어 모두 옛 값(「랑랑만 오시아」, 유자 왕 vs 랑랑) | `endMs` 2624500 인데 `clipUrl` 은 옛 `end=2618` | 4 구간에 있음 | 없음 |
-| 2 띠 230 클립 | 같음 | 클립 맞음. 곡선·지도 없음(7 까지) | 같음 | 없음 |
+| 1 배포 | 한국어 안내는 옛 값(「랑랑만 오시아」, 유자 왕 vs 랑랑). 이름만 「— 가벼운 판」 | `endMs` 2624500 인데 `clipUrl` 은 옛 `end=2618` | 4 구간에 있음 | 없음 |
+| 2 띠 230 클립 | 같음 | 클립 맞음. 곡선·지도 없음(8 까지) | 같음 | 없음 |
 | 3 발행 | 같음. 연주 4명 | 같음 | 같음 | 16개 공개, 노트·곡선·지도 없음. 오시아 구간 안내는 후보의 한 줄 |
 | 4 퇴역 | 연주 3명 | 같음 | 목록에서 빠짐 | 같음 |
 | 5 노트 | 한국어 새 값. **영어는 옛 값**(안내, 추천 비교 "The Original Cadenza and the Ossia", 임윤찬·유자 왕 노트 제목) | 같음 | - | 노트 나옴. 영어 없음 |
-| 6·7 | - | 곡선·지도 나옴 | - | `media`·곡선·지도 나옴 |
-| 8 영어 후속 | 한국어와 영어가 맞음 | - | - | 영어 나옴 |
+| 6 영어 | 한국어와 영어가 맞음 | 같음 | - | 영어 나옴 |
+| 7·8 | - | 곡선·지도 나옴 | - | `media`·곡선·지도 나옴 |
 
-- 9003 을 빼서 1~5 사이 한국어·영어가 어긋나는 일은 없어졌어요.
-- 대신 5 와 8 사이에 구간 80 과 카덴차 노트 둘의 영어가 옛 문장(랑랑 쌍, 「거의 최대」 류)으로 남아요. 영어판 사용자만 봐요.
-- 구간 81~83 의 영어 안내는 지금 운영에도 비어 있어요. 8 까지 비어 있어요.
+- 9003 을 빼서 1~5 사이 한국어·영어가 어긋나는 일은 없어졌어요. 5 와 6 사이만 남아요.
+- 구간 81~83 의 영어 안내는 지금 운영에도 비어 있어요. 6 까지 비어 있어요.
+- 시험 DB 에서 영어 마이그레이션 SQL 을 5 뒤에 두 번 돌렸어요. 처음에 34줄이 바뀌었고(안내 5, 노트 24·`facts_en` 6, 추천 비교 5), 두 번째는 0줄이었어요.
 - 옛 앱에서 한 구간의 연주가 둘 이하로 떨어지는 순간은 없어요. 3 과 4 사이가 가장 많아 4명·7명이에요.
 
 ## 시험 MySQL 결과(운영 덤프 12/9 13:25 + 마이그레이션 9001~9002, 운영 차례 그대로)
 
-위 1~7 을 모두 dry-run → 적재 → dry-run 으로 돌렸고, 두 번째 dry-run 은 전부 계획 0 이었어요. 12/9 에 9003 을 빼고 2차 노트로 시험 DB 를 새로 만들어 다시 돌렸어요.
+위 1~5·7·8 을 모두 dry-run → 적재 → dry-run 으로 돌렸고, 두 번째 dry-run 은 전부 계획 0 이었어요. 12/9 에 9003 을 빼고, 2차 노트와 바꾼 이름(9002), master 를 합친 브랜치로 시험 DB 를 새로 만들어 다시 돌렸어요.
 12/5 에 다른 차례로 넣은 결과와 마지막 API 응답이 같았어요(id 만 다름).
 3 의 클립 묶음은 `build_clip_bundle` 을 다시 돌리지 않았어요. 12/5 맥미니에서 같은 캐시 파일로 만든 묶음을 이번 연주 id 로 다시 이어 썼어요.
 
@@ -131,8 +133,8 @@ PR 본문의 「머지 뒤 바로 할 것」과 같아요. #121(원본 파일·�
 
 판은 잰 값으로 갈랐어요.
 
-- 임윤찬에 대어 전곡 chroma chain 정렬 비용이 튀는 구간의 길이: 나중 판 60·59·62초, 오시아 100·131·107초
-- 그 구간의 음량(상위 10% 평균, 카덴차 앞 대목 대비): 나중 판 −2.4·−6.1·−1.3dB, 오시아 +0.6·+0.3·−0.6dB
+- 임윤찬에 대어 전곡 chroma chain 정렬 비용이 튀는 구간의 길이: 가벼운 판 60·59·62초, 오시아 100·131·107초
+- 그 구간의 음량(상위 10% 평균, 카덴차 앞 대목 대비): 가벼운 판 −2.4·−6.1·−1.3dB, 오시아 +0.6·+0.3·−0.6dB
 - 운영 구간 80 의 옛 안내(「랑랑만 오시아」)와도 맞아요. 임윤찬이 이 판(가벼운 쪽)을 친다는 것은 리뷰로도 확인돼 있어요.
 
 판이 갈리는 구간(`version-spans.jsonl`, 원본 초): 임윤찬 670~730, 유자 왕 670~729, 루간스키 683~745 / 부니아티슈빌리 614~714, 페도로바 690~821, 안스네스 612~719.
@@ -144,8 +146,8 @@ PR 본문의 「머지 뒤 바로 할 것」과 같아요. #121(원본 파일·�
 **판 이름이 출처와 반대였어요(12/9).** 출처는 `score-facts.md` 에 있어요(BSO, 위키백과, LA 필, Hyperion 해설).
 - 화음이 빽빽한 75마디 판이 먼저 쓴 원래 판이에요. 악보에 오시아로 적혀요.
 - 59마디의 가벼운 판은 나중에 썼어요. 라흐마니노프가 공연과 자기 녹음에서 친 판이에요. 뒤 21마디는 두 판이 같아요.
-- 그래서 구간 80 을 「원래 판」이라 부르면 틀려요. 2차 노트는 「나중 판」이라고만 썼어요.
-- 9002 의 구간 이름과 `candidates.jsonl` 의 `nameKo` 는 아직 「1악장 카덴차 — 원래 판」이에요. 이름이 정해지면 둘을 같이 고쳐요.
+- 그래서 구간 80 을 「원래 판」이라 부르면 틀려요. 12/9 에 이름을 「1악장 카덴차 — 가벼운 판」으로 정했어요(9002, `candidates.jsonl` 의 `nameKo`·`nameEn`).
+- 「원래 판」이라는 말은 노트·안내 어디에도 쓰지 않아요.
 - `version-spans.jsonl` 은 `original` 을 `later` 로 바꿨어요.
 
 ## 악장 경계(원본 초)
@@ -201,7 +203,7 @@ PR 본문의 「머지 뒤 바로 할 것」과 같아요. #121(원본 파일·�
 
 | 구간 | 쓴 줄 | API 호출 | 출력 | 캐시 읽기 | 캐시 쓰기 | 걸린 시간 |
 |---|---|---|---|---|---|---|
-| 1악장 카덴차(나중 판) | 7 | 5 | 10,744 | 208,381 | 60,947 | 94초 |
+| 1악장 카덴차(가벼운 판) | 7 | 5 | 10,744 | 208,381 | 60,947 | 94초 |
 | 1악장 큰 카덴차(오시아) | 7 | 7 | 12,452 | 347,695 | 52,061 | 109초 |
 | 2악장 | 10 | 6 | 19,831 | 319,194 | 60,553 | 173초 |
 | 3악장 도입부 | 10 | 6 | 15,971 | 305,085 | 55,496 | 140초 |
@@ -260,7 +262,7 @@ PR 본문의 「머지 뒤 바로 할 것」과 같아요. #121(원본 파일·�
 | 구간 안내 | 3악장 스케르초의 첫 부분이에요. 첼로와 콘트라베이스가 아주 여리게 물음을 던지면, 호른이 운명 리듬으로 된 주제를 아주 세게 내지르고, 한 번 더 크게 몰아친 뒤 C단조 화음으로 맺어요. 연주마다 **빠르기**가 달라, 이 대목이 1분 45초에서 1분 55초까지 걸려요. | 3악장 첫머리, 피아노가 영웅적인 첫 주제를 내놓는 대목이에요. 2악장에서 쉬지 않고 이어지고, 피아노는 북과 팡파르를 떠올리게 하는 힘찬 리듬 위로 첫 주제를 쳐요. 연주마다 **빠르기**가 달라, 이 대목이 1분 9초에서 1분 21초까지 걸려요. |
 | 구간 안내 | (같음) | 협주곡 전체를 맺는 마지막 대목이에요. 둘째 주제가 한창일 때 관현악이 갑자기 끊기고 긴장된 크레셴도가 이어진 뒤, 피아노가 힘찬 화음으로 둘째 주제의 절정을 알리고 두꺼운 스타카토 화음과 네 음 리듬으로 D장조를 맺어요. 연주마다 **관현악이 끊긴 뒤 마지막 화음까지** 걸리는 길이가 1분 40초쯤에서 2분 5초쯤까지 달라요. |
 | 연주 노트 | 「센 소리는 짧게」 첫 화음 뒤 4초쯤 지나 한 단계 낮추고, 그 세기를 오래 이어 가요. 56초로 클라이버보다 8초쯤 짧아요. | 「앞은 길게, 끝은 짧게」 관현악이 끊기는 곳까지 3분 15초를 써요. 끊긴 뒤 마지막 화음까지는 1분 39초로, 루간스키보다 25초 넘게 짧아요. |
-| 연주 노트 | | 「판이 다른 앞부분을 길게」 판이 다른 앞부분에 131초를 써서 셋 중 가장 오래 둬요. 두 판이 같은 음악으로 들어서기 51초쯤 앞에서 가장 크게 쳐요. |
+| 연주 노트 | | 「판이 다른 앞부분을 길게」 판이 다른 앞부분에 131초를 써서 셋 중 가장 오래 둬요. 두 판이 같아진 뒤도 부니아티슈빌리보다 6초 길게 쳐요. |
 | 추천 비교 | 「여린 클라이버, 곧장 터뜨리는 정명훈」 클라이버는 두 주제를 훨씬 여리게 두고 끝 화음 앞에서 가장 세져요. 정명훈은 팡파르가 터지자마자 가장 크게 내요. | 「앞을 서두르는 임윤찬, 앞을 길게 두는 안스네스」 관현악이 끊기는 곳까지는 임윤찬이 21초 먼저 닿아요. 끊긴 뒤로는 거꾸로 안스네스가 13초쯤 먼저 마지막 화음을 맺어요. |
 
 - 나아진 점
@@ -271,8 +273,11 @@ PR 본문의 「머지 뒤 바로 할 것」과 같아요. #121(원본 파일·�
   - lint 는 34줄 문제 0개예요. 나머지 쌍 10줄은 한 줄씩 돌려 문제 0개예요(lint 가 한 파일에 같은 구간 추천 비교를 하나만 받아서요).
 - 남은 점
   - 2악장 안내는 띠 안 사건을 출처로 못 짚어서 「이 악장은 …」으로 악장 구성을 말해요. 베토벤 5번처럼 「이 대목에서 무슨 악기가 무엇을」은 아니에요. 악보를 직접 봐야 풀려요.
-  - 「가장 크게」가 11번 나와요. 「거의 최대」 자리를 이 말이 받았어요. 구간에 하나로 묶는 규칙을 더하면 돼요.
-  - 노트 넷은 아직 세기 모양 문장이에요. 안스네스 2악장 「가운데서 한 번 낮춰」, 부니아티슈빌리 3악장 도입 「가운데를 여리게 아껴요」, 임윤찬 3악장 도입 「세기를 놓지 않아요」, 유자 왕 카덴차의 첫 문장이에요.
+  - 「가장 크게」가 처음 11번 나왔어요. 「거의 최대」 자리를 이 말이 받은 거예요. 12/9 에 구간마다 한 번 이하로 줄였어요(지금 3번).
+  - 세기 모양만 말하던 노트 넷을 길이·같은 자리 비교로 바꿨어요.
+    - 안스네스 2악장, 부니아티슈빌리·임윤찬 3악장 도입, 유자 왕 카덴차예요.
+    - 같이 바꾼 것: 카덴차 안내 셋째 문장, 루간스키 카덴차 노트, 오시아 노트 셋과 추천 비교, 안스네스 3악장 도입 노트예요.
+  - 다만 `pairs-extra.jsonl`(적재 안 함)은 고치지 않았어요.
   - 「관현악이 끊기는 곳」은 해설의 대목을 소리 크기로 찾은 거예요. 들어서 확인하기 전이에요(`listening-links.md` 10번).
     - 소리 모양만으로는 어느 대목인지 못 가려요.
       - 끊긴 뒤 4~6초 안에 다섯 연주가 끊기기 전보다 2~4dB 낮은 데까지 돌아오고, 그 뒤 40초는 오르내려요.
@@ -280,7 +285,7 @@ PR 본문의 「머지 뒤 바로 할 것」과 같아요. #121(원본 파일·�
     - 후보는 둘이에요. 휴스턴 해설의 「관현악이 끊기고 긴장된 크레셴도」, 또는 BSO 해설의 「끝 무렵 짧은 카덴차」예요.
     - 자리로 보면 휴스턴 쪽이에요. 이 자리는 마지막 화음보다 1분 40초~2분 5초 앞이라, 그 뒤에 둘째 주제 절정과 Vivacissimo 가 다 들어가야 해요.
 - 맡긴 쪽이 결과를 읽고 손으로 고친 것(토큰 표에 넣지 않음)
-  - 카덴차 안내의 「자기 녹음에서」: 「녹음」이 금지어라 「직접 친」으로 바꿨어요.
+  - 카덴차 안내의 판 문장: 「자기 녹음에서」의 「녹음」이 lint 금지어라 「자기 음반에서는 이 가벼운 판을 쳤어요」로 썼어요(12/9 이름 결정 뒤).
   - 클라이맥스: 유자 왕 「마지막 화음에서 가장 세게」를 「마지막 네 음 리듬에서」로 바꿨어요. 가장 센 곳 2622초가 마지막 화음(2623.7초)보다 앞이에요.
   - 클라이맥스: 임윤찬·안스네스의 「12초쯤」을 「13초쯤」으로 고쳤어요(잰 값 13.5초). 나머지 쌍 하나는 90자를 넘어 줄였어요.
   - 3악장 도입 안내: 「관현악이 힘찬 화음을 세 번 울리면」을 뺐어요. 소리로 보면 그 화음은 띠 시작 앞(2악장 끝)에 있어요(`listening-links.md` 4번).
@@ -296,7 +301,7 @@ PR 본문의 「머지 뒤 바로 할 것」과 같아요. #121(원본 파일·�
 - 원본 파일 6개는 맥미니 `clipper-cache/media/` 에 있고 공개 주소가 206 이에요. 데우기는 「운영 적재 차례」 0 의 공개 직전 체크리스트로 옮겼어요. #121 베토벤 5번 세 파일도 이 맥에서는 `MISS` 였어요.
 - 새 클립 자르기와 원본 파일 만들기·데우기는 12/5 앞 작업자가 맥미니에서 했어요. 12/9 에는 파일이 있는지와 공개 주소 206 만 다시 봤어요.
 - 노트 34줄은 모두 `PUBLISHED` 이고 듣기 확인은 아직이에요(`listening: needed`). 노트 Job 을 돌리면 바로 공개돼요.
-- 34줄 모두 영어(`*En`)가 아직 없어요. 영어 후속 PR 로 넣어요.
+- 34줄의 영어는 영어 후속 PR(`data/fullperf-r3-english`, 마이그레이션 `202612059004`)에 있어요. 나머지 쌍 10줄은 적재하지 않아 영어도 없어요.
 - 구간마다 추천 비교는 하나만 들어가요(`sector_featured_pairs` 의 키가 구간). 나머지 쌍 10개는 `pairs-extra.jsonl` 에만 있어요.
 - `piece_parts.duration_ms` 등 M5 의 나머지는 이번에 하지 않았어요.
 - 3악장 클라이맥스 띠는 277~316초로 권장 길이(120초)보다 길어요. 옛 띠도 그랬고 기술 최대(600초) 안이에요.
@@ -308,37 +313,37 @@ PR 본문의 「머지 뒤 바로 할 것」과 같아요. #121(원본 파일·�
 
 | 구간 | 줄 | 확인할 것 | 들을 곳(원본 초) |
 |---|---|---|---|
-| mv1-cadenza | 구간 안내 | 띠 시작이 관현악이 멈추고 피아노 혼자 시작하는 자리인지 | [임윤찬 670](https://www.youtube.com/watch?v=DPJL488cfRw&t=667s) |
+| mv1-cadenza | 구간 안내 | 띠 시작이 관현악이 멈추고 피아노 혼자 시작하는 자리인지, 두 판이 같아지는 뒷부분이 36~43초인지 | [임윤찬 670](https://www.youtube.com/watch?v=DPJL488cfRw&t=667s) [임윤찬 같아지는 곳 730](https://www.youtube.com/watch?v=DPJL488cfRw&t=727s) |
 | mv1-cadenza-ossia | 구간 안내 | 판이 다른 앞부분이 화음이 빽빽한 판인지, 100~131초 걸리는지 | [부니아티슈빌리 614](https://www.youtube.com/watch?v=TLpufG9s0QY&t=611s) [페도로바 690](https://www.youtube.com/watch?v=1TJvJXyWDYw&t=687s) |
 | mv2-highlight | 구간 안내 | 띠가 피아노가 들어온 뒤의 변주 대목인지(악장 구성 문장은 악장 전체 이야기) | [임윤찬 1428](https://www.youtube.com/watch?v=DPJL488cfRw&t=1425s) |
-| mv3-opening | 구간 안내 | 띠 첫머리부터 피아노가 힘찬 리듬 위로 첫 주제를 치는지 | [임윤찬 1733](https://www.youtube.com/watch?v=DPJL488cfRw&t=1727s) |
+| mv3-opening | 구간 안내 | 띠 첫머리부터 피아노가 힘찬 리듬 위로 첫 주제를 치는지(`listening-links.md` 4번) | [임윤찬 1733](https://www.youtube.com/watch?v=DPJL488cfRw&t=1727s) |
 | mv3-climax | 구간 안내 | 관현악이 끊기는 곳, 피아노의 힘찬 화음과 둘째 주제 절정, 네 음 리듬 끝맺음이 띠 안에 차례로 있는지 | [임윤찬 끊김 2440.4](https://www.youtube.com/watch?v=DPJL488cfRw&t=2435s) [임윤찬 끝 2553](https://www.youtube.com/watch?v=DPJL488cfRw&t=2530s) |
-| mv1-cadenza | 루간스키 「앞부분에 힘을 먼저」 | 711.5초가 판이 다른 앞부분 안의 절정인지 | [첫 소리 683](https://www.youtube.com/watch?v=v7QALY4aBK4&t=680s) [절정 711.5](https://www.youtube.com/watch?v=v7QALY4aBK4&t=708s) |
+| mv1-cadenza | 루간스키 「뒷부분도 넉넉히」 | 두 판이 같아지는 자리가 745초인지 | [첫 소리 683](https://www.youtube.com/watch?v=v7QALY4aBK4&t=680s) [절정 711.5](https://www.youtube.com/watch?v=v7QALY4aBK4&t=708s) |
 | mv1-cadenza | 유자 왕 「뒷부분을 서둘러」 | 판이 다른 앞부분이 729초에 끝나는지, 띠가 672초에 시작해 카덴차 첫 2초가 빠지지 않았는지 | [가장 여린 곳 676](https://www.youtube.com/watch?v=5bX_yRzCuM4&t=673s) [절정 753.5](https://www.youtube.com/watch?v=5bX_yRzCuM4&t=750s) |
 | mv1-cadenza | 임윤찬 「가운데를 가라앉혀」 | 704.5초가 앞부분 가운데의 여린 자리인지, 730초에서 두 판이 같아지는지 | [가장 여린 곳 704.5](https://www.youtube.com/watch?v=DPJL488cfRw&t=701s) [절정 760.5](https://www.youtube.com/watch?v=DPJL488cfRw&t=757s) |
 | mv1-cadenza | 추천 비교 「먼저 세지는 루간스키, 아끼는 유자 왕」 | 두 자리가 같은 성격인지 | [루간스키 절정 711.5](https://www.youtube.com/watch?v=v7QALY4aBK4&t=708s) [유자 왕 절정 753.5](https://www.youtube.com/watch?v=5bX_yRzCuM4&t=750s) |
-| mv1-cadenza-ossia | 부니아티슈빌리 「같은 음악 앞에서 가장 크게」 | 가장 센 곳 713.5초가 두 판이 같아지는 자리(714초)와 겹치는지 | [절정 713.5](https://www.youtube.com/watch?v=TLpufG9s0QY&t=710s) [가장 여린 곳 623.5](https://www.youtube.com/watch?v=TLpufG9s0QY&t=620s) |
-| mv1-cadenza-ossia | 페도로바 「판이 다른 앞부분을 길게」 | 769.5초가 앞부분 안의 절정인지, 821초에서 같은 음악이 시작되는지 | [절정 769.5](https://www.youtube.com/watch?v=1TJvJXyWDYw&t=766s) [가장 여린 곳 704.5](https://www.youtube.com/watch?v=1TJvJXyWDYw&t=701s) |
-| mv1-cadenza-ossia | 안스네스 「절정을 앞에 두고」 | 판이 갈리는 끝 719초가 맞는지(뒤 같은 음악이 34초로 다른 연주보다 짧음) | [절정 692.5](https://www.youtube.com/watch?v=D2XmAkB8mk0&t=689s) [가장 여린 곳 620.5](https://www.youtube.com/watch?v=D2XmAkB8mk0&t=617s) |
+| mv1-cadenza-ossia | 부니아티슈빌리 「절정은 판이 같아질 때」 | 가장 센 곳 713.5초가 두 판이 같아지는 자리(714초)와 겹치는지 | [절정 713.5](https://www.youtube.com/watch?v=TLpufG9s0QY&t=710s) [가장 여린 곳 623.5](https://www.youtube.com/watch?v=TLpufG9s0QY&t=620s) |
+| mv1-cadenza-ossia | 페도로바 「판이 다른 앞부분을 길게」 | 821초에서 같은 음악이 시작되는지 | [절정 769.5](https://www.youtube.com/watch?v=1TJvJXyWDYw&t=766s) [가장 여린 곳 704.5](https://www.youtube.com/watch?v=1TJvJXyWDYw&t=701s) |
+| mv1-cadenza-ossia | 안스네스 「페도로바보다 짧게」 | 판이 갈리는 끝 719초가 맞는지(뒤 같은 음악이 34초로 다른 연주보다 짧음) | [절정 692.5](https://www.youtube.com/watch?v=D2XmAkB8mk0&t=689s) [가장 여린 곳 620.5](https://www.youtube.com/watch?v=D2XmAkB8mk0&t=617s) |
 | mv1-cadenza-ossia | 추천 비교 「서두르는 부니아티슈빌리, 오래 두는 페도로바」 | 두 자리가 같은 성격인지 | [부니아티슈빌리 절정 713.5](https://www.youtube.com/watch?v=TLpufG9s0QY&t=710s) [페도로바 절정 769.5](https://www.youtube.com/watch?v=1TJvJXyWDYw&t=766s) |
 | mv2-highlight | 루간스키 「넉넉한 걸음」 | 폭이 좁아(압축 의심) 여린 자리 자체가 흔들릴 수 있음 | [가장 여린 곳 1443.5](https://www.youtube.com/watch?v=v7QALY4aBK4&t=1440s) [절정 1449](https://www.youtube.com/watch?v=v7QALY4aBK4&t=1446s) |
 | mv2-highlight | 부니아티슈빌리 「서둘러 맺는 끝」 | 노트 두 문장대로 들리는지 | [절정 1345.5](https://www.youtube.com/watch?v=TLpufG9s0QY&t=1342s) [가장 여린 곳 1363.5](https://www.youtube.com/watch?v=TLpufG9s0QY&t=1360s) |
 | mv2-highlight | 페도로바 「여리게 가라앉는 끝」 | 노트 두 문장대로 들리는지 | [절정 1546](https://www.youtube.com/watch?v=1TJvJXyWDYw&t=1543s) [가장 여린 곳 1600.5](https://www.youtube.com/watch?v=1TJvJXyWDYw&t=1597s) |
-| mv2-highlight | 안스네스 「가운데서 한 번 낮춰」 | 세기 모양 문장. 1379.5→1390.5초가 그렇게 들리는지, 유자 왕 1485.5초와 같은 대목인지 | [가장 여린 곳 1379.5](https://www.youtube.com/watch?v=D2XmAkB8mk0&t=1376s) [절정 1390.5](https://www.youtube.com/watch?v=D2XmAkB8mk0&t=1387s) |
+| mv2-highlight | 안스네스 「임윤찬과 같은 1분 28초」 | 1390.5초가 유자 왕 1485.5초와 같은 대목인지 | [가장 여린 곳 1379.5](https://www.youtube.com/watch?v=D2XmAkB8mk0&t=1376s) [절정 1390.5](https://www.youtube.com/watch?v=D2XmAkB8mk0&t=1387s) |
 | mv2-highlight | 임윤찬 「앞 대목을 서둘러」 | 노트 두 문장대로 들리는지 | [절정 1485.5](https://www.youtube.com/watch?v=DPJL488cfRw&t=1482s) [가장 여린 곳 1514.5](https://www.youtube.com/watch?v=DPJL488cfRw&t=1511s) |
 | mv2-highlight | 유자 왕 「절정 뒤를 늦춰」 | 노트 두 문장대로 들리는지 | [절정 1485.5](https://www.youtube.com/watch?v=5bX_yRzCuM4&t=1482s) [가장 여린 곳 1515.5](https://www.youtube.com/watch?v=5bX_yRzCuM4&t=1512s) |
 | mv2-highlight | 추천 비교 「짧은 부니아티슈빌리, 늦추는 유자 왕」 | 두 자리가 같은 성격인지 | [부니아티슈빌리 절정 1345.5](https://www.youtube.com/watch?v=TLpufG9s0QY&t=1342s) [유자 왕 절정 1485.5](https://www.youtube.com/watch?v=5bX_yRzCuM4&t=1482s) |
-| mv3-opening | 유자 왕 「첫머리부터 서둘러요」 | 페도로바보다 3초 먼저가 화음 세 번 사이 차이인지 첫 주제 차이인지 | [첫 소리 1745](https://www.youtube.com/watch?v=5bX_yRzCuM4&t=1742s) [절정 1804.5](https://www.youtube.com/watch?v=5bX_yRzCuM4&t=1801s) |
-| mv3-opening | 안스네스 「여유 있게 늦추는 걸음」 | 노트 두 문장대로 들리는지 | [첫 소리 1628](https://www.youtube.com/watch?v=D2XmAkB8mk0&t=1625s) [절정 1698.5](https://www.youtube.com/watch?v=D2XmAkB8mk0&t=1695s) |
+| mv3-opening | 유자 왕 「첫머리부터 서둘러요」 | 페도로바보다 3초 먼저가 첫머리 화음 차이인지 첫 주제 차이인지 | [첫 소리 1745](https://www.youtube.com/watch?v=5bX_yRzCuM4&t=1742s) [절정 1804.5](https://www.youtube.com/watch?v=5bX_yRzCuM4&t=1801s) |
+| mv3-opening | 안스네스 「조금씩 늦어지는 걸음」 | 늦어짐이 고르게 들리는지 | [첫 소리 1628](https://www.youtube.com/watch?v=D2XmAkB8mk0&t=1625s) [절정 1698.5](https://www.youtube.com/watch?v=D2XmAkB8mk0&t=1695s) |
 | mv3-opening | 페도로바 「뒤로 갈수록 늦춰요」 | 노트 두 문장대로 들리는지 | [가장 여린 곳 1846](https://www.youtube.com/watch?v=1TJvJXyWDYw&t=1843s) [절정 1886](https://www.youtube.com/watch?v=1TJvJXyWDYw&t=1883s) |
-| mv3-opening | 부니아티슈빌리 「가운데를 여리게 아껴요」 | 세기 모양 문장. 1609초를 가장 여리게 낮추는지 | [가장 여린 곳 1609](https://www.youtube.com/watch?v=TLpufG9s0QY&t=1606s) [절정 1645.5](https://www.youtube.com/watch?v=TLpufG9s0QY&t=1642s) |
-| mv3-opening | 임윤찬 「세기를 놓지 않아요」 | 세기 모양 문장. 1771~1796초에 세기를 내려놓지 않는지 | [가장 여린 곳 1756](https://www.youtube.com/watch?v=DPJL488cfRw&t=1753s) [절정 1796.5](https://www.youtube.com/watch?v=DPJL488cfRw&t=1793s) |
+| mv3-opening | 부니아티슈빌리 「뒤 절반에서 벌어지는 차이」 | 뒤 절반에서 빨라지는 게 들리는지 | [가장 여린 곳 1609](https://www.youtube.com/watch?v=TLpufG9s0QY&t=1606s) [절정 1645.5](https://www.youtube.com/watch?v=TLpufG9s0QY&t=1642s) |
+| mv3-opening | 임윤찬 「앞 절반부터 앞서요」 | 앞 절반의 빠르기 차이가 들리는지 | [가장 여린 곳 1756](https://www.youtube.com/watch?v=DPJL488cfRw&t=1753s) [절정 1796.5](https://www.youtube.com/watch?v=DPJL488cfRw&t=1793s) |
 | mv3-opening | 루간스키 「임윤찬보다 4초 길게」 | 노트 두 문장대로 들리는지 | [첫 소리 1709](https://www.youtube.com/watch?v=v7QALY4aBK4&t=1706s) |
 | mv3-opening | 추천 비교 「서두르는 유자 왕, 늦추는 안스네스」 | 두 자리가 같은 성격인지 | [유자 왕 절정 1804.5](https://www.youtube.com/watch?v=5bX_yRzCuM4&t=1801s) [안스네스 절정 1698.5](https://www.youtube.com/watch?v=D2XmAkB8mk0&t=1695s) |
-| mv3-climax | 임윤찬 「끊기는 곳에 일찍 닿는」 | 관현악이 끊기는 곳이 맞는지, 노트대로 들리는지 | [물러서는 곳 2440.4](https://www.youtube.com/watch?v=DPJL488cfRw&t=2437s) [절정 2510](https://www.youtube.com/watch?v=DPJL488cfRw&t=2507s) |
-| mv3-climax | 안스네스 「앞은 길게, 끝은 짧게」 | 관현악이 끊기는 곳이 맞는지, 노트대로 들리는지 | [물러서는 곳 2386.9](https://www.youtube.com/watch?v=D2XmAkB8mk0&t=2383s) [절정 2462](https://www.youtube.com/watch?v=D2XmAkB8mk0&t=2459s) |
-| mv3-climax | 루간스키 「끊긴 뒤 2분 넘게」 | 관현악이 끊기는 곳이 맞는지, 노트대로 들리는지 | [물러서는 곳 2456.2](https://www.youtube.com/watch?v=v7QALY4aBK4&t=2453s) [절정 2557](https://www.youtube.com/watch?v=v7QALY4aBK4&t=2554s) |
-| mv3-climax | 부니아티슈빌리 「앞뒤 모두 서둘러」 | 관현악이 끊기는 곳이 맞는지, 노트대로 들리는지 | [물러서는 곳 2276.5](https://www.youtube.com/watch?v=TLpufG9s0QY&t=2273s) [절정 2355](https://www.youtube.com/watch?v=TLpufG9s0QY&t=2352s) |
+| mv3-climax | 임윤찬 「끊기는 곳에 일찍 닿는」 | 관현악이 끊기는 곳이 맞는지. 노트 두 문장대로 들리는지 | [물러서는 곳 2440.4](https://www.youtube.com/watch?v=DPJL488cfRw&t=2437s) [절정 2510](https://www.youtube.com/watch?v=DPJL488cfRw&t=2507s) |
+| mv3-climax | 안스네스 「앞은 길게, 끝은 짧게」 | 관현악이 끊기는 곳이 맞는지. 노트 두 문장대로 들리는지 | [물러서는 곳 2386.9](https://www.youtube.com/watch?v=D2XmAkB8mk0&t=2383s) [절정 2462](https://www.youtube.com/watch?v=D2XmAkB8mk0&t=2459s) |
+| mv3-climax | 루간스키 「끊긴 뒤 2분 넘게」 | 관현악이 끊기는 곳이 맞는지. 노트 두 문장대로 들리는지 | [물러서는 곳 2456.2](https://www.youtube.com/watch?v=v7QALY4aBK4&t=2453s) [절정 2557](https://www.youtube.com/watch?v=v7QALY4aBK4&t=2554s) |
+| mv3-climax | 부니아티슈빌리 「앞뒤 모두 서둘러」 | 관현악이 끊기는 곳이 맞는지. 노트 두 문장대로 들리는지 | [물러서는 곳 2276.5](https://www.youtube.com/watch?v=TLpufG9s0QY&t=2273s) [절정 2355](https://www.youtube.com/watch?v=TLpufG9s0QY&t=2352s) |
 | mv3-climax | 유자 왕 「끝 화음까지 아끼는 힘」 | 관현악이 끊기는 곳이 맞는지. 2622초 가장 센 곳이 마지막 네 음 리듬인지 | [물러서는 곳 2499.7](https://www.youtube.com/watch?v=5bX_yRzCuM4&t=2496s) [절정 2622](https://www.youtube.com/watch?v=5bX_yRzCuM4&t=2619s) |
-| mv3-climax | 페도로바 「끊긴 뒤 20초 더」 | 관현악이 끊기는 곳이 맞는지, 노트대로 들리는지 | [물러서는 곳 2583.3](https://www.youtube.com/watch?v=1TJvJXyWDYw&t=2580s) [절정 2679](https://www.youtube.com/watch?v=1TJvJXyWDYw&t=2676s) |
+| mv3-climax | 페도로바 「끊긴 뒤 20초 더」 | 관현악이 끊기는 곳이 맞는지. 노트 두 문장대로 들리는지 | [물러서는 곳 2583.3](https://www.youtube.com/watch?v=1TJvJXyWDYw&t=2580s) [절정 2679](https://www.youtube.com/watch?v=1TJvJXyWDYw&t=2676s) |
 | mv3-climax | 추천 비교 「앞을 서두르는 임윤찬, 앞을 길게 두는 안스네스」 | 두 자리가 같은 성격인지 | [임윤찬 물러서는 곳 2440.4](https://www.youtube.com/watch?v=DPJL488cfRw&t=2437s) [안스네스 물러서는 곳 2386.9](https://www.youtube.com/watch?v=D2XmAkB8mk0&t=2383s) |
