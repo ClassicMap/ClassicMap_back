@@ -319,7 +319,7 @@ impl UserService {
             .map_err(|e| e.to_string())
     }
 
-    /// 담은 연주. 그 (작품, 원본)에 공개 연주가 없으면 원본이 바뀐 연주(`superseded_by`)를 주 연주자가
+    /// 담은 연주. 그 (작품, 원본)에 공개 연주가 없으면 원본이 바뀐 연주(`superseded_by`, 없으면 `source_replaced`)를 주 연주자가
     /// 같을 때만 따라가 새 원본으로 보여 준다(저장된 행은 고치지 않는다). 옛 원본과 새 원본을 둘 다 담았으면
     /// 하나로 합친다(더 최근에 담은 쪽의 시각)
     pub async fn get_favorite_performances(
@@ -371,7 +371,30 @@ impl UserService {
             }))
     }
 
-    /// 공개 연주가 없는 원본에서 `superseded_by` 사슬을 최대 `MAX_SUPERSEDE_HOPS` 단계 따라가
+    /// 한 단계 다음 원본. 후임 연주(`superseded_by`)가 있으면 그것을, 없이 `source_replaced` 로 내려갔으면
+    /// 같은 구간에 올라 있는 같은 주 연주자의 원본이 하나뿐일 때 그것을 본다(여럿이면 어느 것인지 몰라 멈춘다)
+    async fn next_source(
+        pool: &DbPool,
+        piece_id: i32,
+        source_id: u64,
+    ) -> Result<Option<u64>, String> {
+        if let Some(next) = UserRepository::find_superseding_source(pool, piece_id, source_id)
+            .await
+            .map_err(|e| e.to_string())?
+        {
+            return Ok(Some(next));
+        }
+        let candidates =
+            UserRepository::find_replacing_source_candidates(pool, piece_id, source_id)
+                .await
+                .map_err(|e| e.to_string())?;
+        Ok(match candidates.as_slice() {
+            [only] => Some(*only),
+            _ => None,
+        })
+    }
+
+    /// 공개 연주가 없는 원본에서 `next_source` 사슬을 최대 `MAX_SUPERSEDE_HOPS` 단계 따라가
     /// 처음 만나는 공개 원본을 돌려준다. 고리가 있거나 끊기면 None
     async fn resolve_superseded_source(
         pool: &DbPool,
@@ -381,10 +404,7 @@ impl UserService {
         let mut seen = vec![source_id];
         let mut current = source_id;
         for _ in 0..MAX_SUPERSEDE_HOPS {
-            let next = UserRepository::find_superseding_source(pool, piece_id, current)
-                .await
-                .map_err(|e| e.to_string())?;
-            let Some(next) = next else {
+            let Some(next) = Self::next_source(pool, piece_id, current).await? else {
                 return Ok(None);
             };
             if seen.contains(&next) {
@@ -440,6 +460,14 @@ impl UserService {
             .await
             .map_err(|e| e.to_string())?;
         for older in others {
+            // 옛 원본이 아직 다른 구간에 올라 있으면 목록에 따로 보이는 줄이라 남긴다
+            if older == source_id
+                || UserRepository::is_public_performance(pool, piece_id, older)
+                    .await
+                    .map_err(|e| e.to_string())?
+            {
+                continue;
+            }
             if Self::resolve_superseded_source(pool, piece_id, older).await? == Some(source_id) {
                 removed +=
                     UserRepository::delete_favorite_performance(pool, user_id, piece_id, older)
