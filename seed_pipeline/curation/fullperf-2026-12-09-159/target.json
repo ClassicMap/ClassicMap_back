@@ -1,0 +1,22 @@
+{
+ "pieceId": 159,
+ "title": "차이콥스키 피아노 협주곡 1번 B♭단조, Op. 23",
+ "readAt": "2026-12-09",
+ "readFrom": "운영 DB(읽기만)",
+ "parts": [
+  {"id": 44074, "number": "I", "name": "Allegro non troppo e molto maestoso – Allegro con spirito", "mbid": "08b27018-d462-38a4-a070-1f4af8167b3e"},
+  {"id": 44075, "number": "II", "name": "Andantino semplice", "mbid": "0a72eacf-ea9a-34e5-bb4f-7e4b8133e8f8"},
+  {"id": 44076, "number": "III", "name": "Allegro con fuoco", "mbid": "3e046f64-34e4-378f-be9b-fd298902cddb"}
+ ],
+ "sources": [
+  {"id": 56, "videoId": "2DmfJu3oNDM", "soloist": "마르타 아르헤리치", "channel": "DW Classical Music", "official": true},
+  {"id": 59, "videoId": "Ybg2BEy_pu0", "soloist": "랑랑", "official": false, "problem": "영상이 내려가 전곡으로 못 씀(클립 캐시만 남음)"},
+  {"id": 63, "videoId": "w2xGStX7ppU", "soloist": "손열음", "official": false}
+ ],
+ "sectors": [
+  {"id": 39, "key": "mv1-opening", "partBefore": null, "part": 44074, "performances": {"56": 95, "59": 100, "63": 109}},
+  {"id": 38, "key": "mv3-coda", "partBefore": null, "part": 44076, "performances": {"56": 94, "59": 101, "63": 108}},
+  {"id": null, "key": "mv2-opening", "part": 44075, "performances": {}}
+ ],
+ "lockedManualSectors": []
+}
