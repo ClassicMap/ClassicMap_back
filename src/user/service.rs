@@ -1,8 +1,8 @@
 use super::model::{
     AutoCollection, FavoriteArtistItem, FavoriteComposerItem, FavoriteConcertItem, FavoriteGroups,
-    FavoritePieceItem, FavoriteRecordingItem, ProfileHeader, ProfileSummary, ProfileVisibility,
-    PublicProfileResponse, RatedConcertListItem, UpdateProfileVisibility, UpdateUser, User,
-    UserPublicProfile,
+    FavoritePerformanceItem, FavoritePieceItem, FavoriteRecordingItem, ProfileHeader,
+    ProfileSummary, ProfileVisibility, PublicProfileResponse, RatedConcertListItem,
+    UpdateProfileVisibility, UpdateUser, User, UserPublicProfile,
 };
 use super::repository::UserRepository;
 use crate::db::DbPool;
@@ -10,6 +10,12 @@ use crate::logger::Logger;
 use std::env;
 
 pub struct UserService;
+
+/// 원본이 바뀐 연주를 따라가는 최대 단계. 사슬이 끝없이 이어지지 않게 막는다
+const MAX_SUPERSEDE_HOPS: usize = 4;
+
+/// 담으려는 (작품, 원본) 쌍의 연주가 비교 화면에 없다. API 는 404 로 돌려준다
+pub const FAVORITE_PERFORMANCE_NOT_FOUND: &str = "favorite performance not found";
 
 impl UserService {
     fn get_user_role(email: &str) -> String {
@@ -311,6 +317,144 @@ impl UserService {
         UserRepository::delete_favorite_recording(pool, user_id, recording_id)
             .await
             .map_err(|e| e.to_string())
+    }
+
+    /// 담은 연주. 그 (작품, 원본)에 공개 연주가 없으면 원본이 바뀐 연주(`superseded_by`)를 주 연주자가
+    /// 같을 때만 따라가 새 원본으로 보여 준다(저장된 행은 고치지 않는다). 옛 원본과 새 원본을 둘 다 담았으면
+    /// 하나로 합친다(더 최근에 담은 쪽의 시각)
+    pub async fn get_favorite_performances(
+        pool: &DbPool,
+        user_id: i32,
+    ) -> Result<Vec<FavoritePerformanceItem>, String> {
+        let stored = UserRepository::find_favorite_performances(pool, user_id)
+            .await
+            .map_err(|e| e.to_string())?;
+        let mut items: Vec<FavoritePerformanceItem> = Vec::with_capacity(stored.len());
+        for item in stored {
+            let shown = if item.available {
+                item
+            } else {
+                match Self::follow_superseded(pool, &item).await? {
+                    Some(next) => next,
+                    None => item,
+                }
+            };
+            // 목록은 최근에 담은 순이라 먼저 온 것을 남긴다
+            if !items
+                .iter()
+                .any(|kept| kept.piece_id == shown.piece_id && kept.source_id == shown.source_id)
+            {
+                items.push(shown);
+            }
+        }
+        Ok(items)
+    }
+
+    /// 내려간 연주를 이어받은 새 원본의 공개 연주. 없으면 None
+    async fn follow_superseded(
+        pool: &DbPool,
+        item: &FavoritePerformanceItem,
+    ) -> Result<Option<FavoritePerformanceItem>, String> {
+        let Some(source_id) =
+            Self::resolve_superseded_source(pool, item.piece_id, item.source_id).await?
+        else {
+            return Ok(None);
+        };
+        let found = UserRepository::find_performance_as_favorite(pool, item.piece_id, source_id)
+            .await
+            .map_err(|e| e.to_string())?;
+        Ok(found
+            .filter(|next| next.available)
+            .map(|next| FavoritePerformanceItem {
+                created_at: item.created_at.clone(),
+                ..next
+            }))
+    }
+
+    /// 공개 연주가 없는 원본에서 `superseded_by` 사슬을 최대 `MAX_SUPERSEDE_HOPS` 단계 따라가
+    /// 처음 만나는 공개 원본을 돌려준다. 고리가 있거나 끊기면 None
+    async fn resolve_superseded_source(
+        pool: &DbPool,
+        piece_id: i32,
+        source_id: u64,
+    ) -> Result<Option<u64>, String> {
+        let mut seen = vec![source_id];
+        let mut current = source_id;
+        for _ in 0..MAX_SUPERSEDE_HOPS {
+            let next = UserRepository::find_superseding_source(pool, piece_id, current)
+                .await
+                .map_err(|e| e.to_string())?;
+            let Some(next) = next else {
+                return Ok(None);
+            };
+            if seen.contains(&next) {
+                return Ok(None);
+            }
+            if UserRepository::is_public_performance(pool, piece_id, next)
+                .await
+                .map_err(|e| e.to_string())?
+            {
+                return Ok(Some(next));
+            }
+            seen.push(next);
+            current = next;
+        }
+        Ok(None)
+    }
+
+    /// 비교 화면에 올라 있는 (작품, 원본) 쌍만 담는다. 없으면 `FAVORITE_PERFORMANCE_NOT_FOUND`
+    pub async fn add_favorite_performance(
+        pool: &DbPool,
+        user_id: i32,
+        piece_id: i32,
+        source_id: u64,
+    ) -> Result<u64, String> {
+        Self::validate_positive_id(piece_id, "piece_id")?;
+        Self::validate_positive_source_id(source_id)?;
+        let exists = UserRepository::is_public_performance(pool, piece_id, source_id)
+            .await
+            .map_err(|e| e.to_string())?;
+        if !exists {
+            return Err(FAVORITE_PERFORMANCE_NOT_FOUND.to_string());
+        }
+        UserRepository::add_favorite_performance(pool, user_id, piece_id, source_id)
+            .await
+            .map_err(|e| e.to_string())
+    }
+
+    /// 내려간 연주도 뺄 수 있게 공개 여부를 보지 않는다
+    pub async fn delete_favorite_performance(
+        pool: &DbPool,
+        user_id: i32,
+        piece_id: i32,
+        source_id: u64,
+    ) -> Result<u64, String> {
+        Self::validate_positive_id(piece_id, "piece_id")?;
+        Self::validate_positive_source_id(source_id)?;
+        let mut removed =
+            UserRepository::delete_favorite_performance(pool, user_id, piece_id, source_id)
+                .await
+                .map_err(|e| e.to_string())?;
+        // 목록에는 옛 원본으로 담은 것도 새 원본으로 보인다. 그 새 원본을 빼면 옛 원본 행도 함께 뺀다
+        let others = UserRepository::find_favorite_performance_sources(pool, user_id, piece_id)
+            .await
+            .map_err(|e| e.to_string())?;
+        for older in others {
+            if Self::resolve_superseded_source(pool, piece_id, older).await? == Some(source_id) {
+                removed +=
+                    UserRepository::delete_favorite_performance(pool, user_id, piece_id, older)
+                        .await
+                        .map_err(|e| e.to_string())?;
+            }
+        }
+        Ok(removed)
+    }
+
+    fn validate_positive_source_id(source_id: u64) -> Result<(), String> {
+        if source_id == 0 {
+            return Err("source_id must be positive".to_string());
+        }
+        Ok(())
     }
 
     pub async fn get_profile_visibility(
