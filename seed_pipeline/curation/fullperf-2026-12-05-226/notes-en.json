@@ -1,0 +1,43 @@
+{
+"sector": {
+ "mv1-cadenza": "The opening of the first-movement cadenza, where the orchestra stops and the piano begins alone. Rachmaninoff left two versions of this cadenza (only the first part differs), and on his own recording he played this lighter one. The performances differ in how long they take over **the later part, where both versions are the same**: from 36 to 43 seconds.",
+ "mv1-cadenza-ossia": "The large first-movement cadenza, played by the piano alone after the orchestra stops. Rachmaninoff left two versions of the cadenza's first part, and this section gathers the 75-bar version he wrote first (the ossia). The performances differ in **how long they take over this dense, chordal part**: from 100 to 131 seconds.",
+ "mv2-highlight": "One of the variations that follow the piano's entry. In this movement the orchestra alone plays the theme, introduced by the oboe, and its first two variations over some thirty bars before the piano comes in, and the theme is developed in the remote key of D-flat. The performances differ widely in **tempo**: this passage takes from 1 min 23 sec to 1 min 43 sec.",
+ "mv3-opening": "The opening of the third movement, where the piano presents the heroic first theme. It follows the second movement without a break, and the piano plays the first theme over a powerful rhythm that recalls drums and fanfares. The performances differ in **tempo**: this passage takes from 1 min 9 sec to 1 min 21 sec.",
+ "mv3-climax": "The final passage that closes the whole concerto. At the height of the second theme the orchestra suddenly breaks off and a tense crescendo follows; the piano then announces the climax of the second theme with powerful chords and closes in D major with thick staccato chords and a four-note rhythm. The performances differ in **how long they take from the orchestra's break to the final chord**: from about 1 min 40 sec to about 2 min 5 sec."
+},
+"performance": {
+ "mv1-cadenza|v7QALY4aBK4": ["Unhurried in the later part", "It takes 43 sec over the later part, where both versions are the same, 7 sec longer than Yuja Wang. The whole section is also 1 min 45 sec, 12 sec longer than Yuja Wang."],
+ "mv1-cadenza|5bX_yRzCuM4": ["Hurrying the later part", "It plays the part where the versions differ in almost the same time as Yunchan Lim. It finishes the later part, where both versions are the same, in 36 sec, the shortest of the three."],
+ "mv1-cadenza|DPJL488cfRw": ["Sinking in the middle", "It sinks to its softest in the middle of the part where the versions differ. It spends 42 sec on the later part, where both versions are the same, 6 sec longer than Yuja Wang."],
+ "mv1-cadenza-ossia|TLpufG9s0QY": ["Peak where the versions meet", "It finishes the part where the versions differ in 100 sec, 7 sec sooner than Andsnes. It plays loudest right where the two versions become the same music."],
+ "mv1-cadenza-ossia|1TJvJXyWDYw": ["A long first part", "It spends 131 sec on the part where the versions differ, the longest of the three. After the versions meet, it also plays 6 sec longer than Buniatishvili."],
+ "mv1-cadenza-ossia|D2XmAkB8mk0": ["Shorter than Fedorova", "It finishes the part where the versions differ in 107 sec, 24 sec sooner than Fedorova. After the versions meet, it closes in 34 sec, 9 sec sooner than Fedorova."],
+ "mv2-highlight|v7QALY4aBK4": ["An unhurried pace", "At 1 min 43 sec, it is 15 sec longer than Andsnes. It falls a little further behind at each matching point and is already more than 6 sec behind by the middle."],
+ "mv2-highlight|TLpufG9s0QY": ["A hurried close", "The shortest of the six at 1 min 23 sec, 5 sec shorter than Andsnes. Half of that difference comes in the very last passage."],
+ "mv2-highlight|1TJvJXyWDYw": ["A soft, sinking close", "It falls gradually behind Andsnes and finishes 7 sec later. It spends 4 sec more than Buniatishvili on the final passage and takes it down to its softest."],
+ "mv2-highlight|D2XmAkB8mk0": ["1:28, the same as Yunchan Lim", "At 1 min 28 sec, it is the same length as Yunchan Lim. It reaches the same climax 9 sec sooner than Yuja Wang."],
+ "mv2-highlight|DPJL488cfRw": ["Hurrying the early part", "It hurries the early part and runs 3 sec ahead of Andsnes. It reaches the same climax 12 sec sooner than Yuja Wang."],
+ "mv2-highlight|5bX_yRzCuM4": ["Slowing after the climax", "It slows markedly after the climax, spending 6 sec more than Buniatishvili on that passage alone. It takes the ending down to its softest and closes at 1 min 41 sec."],
+ "mv3-opening|5bX_yRzCuM4": ["Hurrying from the start", "It hurries from the very start, reaching the same point 3 sec before Fedorova. At 1 min 9 sec, it is the shortest of the six."],
+ "mv3-opening|D2XmAkB8mk0": ["A gradually slowing pace", "It is 8 sec behind Yuja Wang by the halfway point and 12 sec behind at the end. It falls a little further behind at each matching point."],
+ "mv3-opening|1TJvJXyWDYw": ["Slowing as it goes", "It slows as it goes, reaching the same point 6 sec after Buniatishvili. It takes 1 min 20 sec over this passage."],
+ "mv3-opening|TLpufG9s0QY": ["The gap opens in the second half", "At 1 min 14 sec, it is 7 sec shorter than Andsnes. The 4-sec gap in the first half widens to 7 sec in the second."],
+ "mv3-opening|DPJL488cfRw": ["Ahead from the first half", "At 1 min 13 sec, it is 7 sec shorter than Fedorova. It is already 4 sec ahead of Fedorova in the first half."],
+ "mv3-opening|v7QALY4aBK4": ["4 sec longer than Yunchan Lim", "At 1 min 17 sec, it is 4 sec longer than Yunchan Lim. It slows a little through the second half, reaching the same point 7 sec after Yuja Wang."],
+ "mv3-climax|DPJL488cfRw": ["Reaching the break early", "It reaches the orchestra's break 21 sec sooner than Andsnes. From the break to the final chord, it takes about 13 sec longer than Andsnes."],
+ "mv3-climax|D2XmAkB8mk0": ["Long before, short after", "It takes 3 min 15 sec to reach the orchestra's break. From the break to the final chord it takes 1 min 39 sec, more than 25 sec shorter than Lugansky."],
+ "mv3-climax|v7QALY4aBK4": ["Over two minutes after the break", "It reaches the break at about the same pace as Andsnes. From the orchestra's break to the final chord it takes 2 min 6 sec, about 23 sec longer than Buniatishvili."],
+ "mv3-climax|TLpufG9s0QY": ["Hurrying on both sides", "It hurries both before and after the break, finishing nearly 40 sec before Lugansky. From the orchestra's break to the final chord it takes 1 min 43 sec."],
+ "mv3-climax|5bX_yRzCuM4": ["Saving power for the end", "Unlike the other five, it is loudest on the final four-note rhythm. After the orchestra's break it takes about 22 sec longer than Buniatishvili."],
+ "mv3-climax|1TJvJXyWDYw": ["20 sec more after the break", "It reaches the orchestra's break 12 sec later than Yunchan Lim. After the break it takes about 20 sec longer than Andsnes to reach the final chord."]
+},
+"facts": {"가벼운 판": "Lighter version", "오시아": "Ossia"},
+"pair": {
+ "mv1-cadenza": ["Lugansky builds early, Yuja Wang holds back", "Lugansky plays loudest in the part where the versions differ. Yuja Wang saves its loudest for the later part, where both versions are the same, and finishes that part 7 sec sooner."],
+ "mv1-cadenza-ossia": ["Buniatishvili presses on, Fedorova takes time", "The part where the versions differ takes Buniatishvili 100 sec and Fedorova 131 sec. After the versions meet, Fedorova is also 6 sec longer."],
+ "mv2-highlight": ["Brief Buniatishvili, slowing Yuja Wang", "Buniatishvili places its loudest point early, Yuja Wang late. The gap at matching points grows from 5 sec in the middle to 18 sec at the end."],
+ "mv3-opening": ["Hurrying Yuja Wang, slowing Andsnes", "Yuja Wang hurries from the start and finishes in 1 min 9 sec. Andsnes falls behind at each matching point and reaches the loudest point 11 sec later."],
+ "mv3-climax": ["Lim hurries the first part, Andsnes takes it long", "Yunchan Lim reaches the orchestra's break 21 sec before Andsnes. After the break it reverses: Andsnes closes on the final chord about 13 sec sooner."]
+}
+}
