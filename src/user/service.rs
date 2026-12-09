@@ -1,8 +1,8 @@
 use super::model::{
     AutoCollection, FavoriteArtistItem, FavoriteComposerItem, FavoriteConcertItem, FavoriteGroups,
-    FavoritePieceItem, FavoriteRecordingItem, ProfileHeader, ProfileSummary, ProfileVisibility,
-    PublicProfileResponse, RatedConcertListItem, UpdateProfileVisibility, UpdateUser, User,
-    UserPublicProfile,
+    FavoritePerformanceItem, FavoritePieceItem, FavoriteRecordingItem, ProfileHeader,
+    ProfileSummary, ProfileVisibility, PublicProfileResponse, RatedConcertListItem,
+    UpdateProfileVisibility, UpdateUser, User, UserPublicProfile,
 };
 use super::repository::UserRepository;
 use crate::db::DbPool;
@@ -10,6 +10,9 @@ use crate::logger::Logger;
 use std::env;
 
 pub struct UserService;
+
+/// 담으려는 (작품, 원본) 쌍의 연주가 비교 화면에 없다. API 는 404 로 돌려준다
+pub const FAVORITE_PERFORMANCE_NOT_FOUND: &str = "favorite performance not found";
 
 impl UserService {
     fn get_user_role(email: &str) -> String {
@@ -311,6 +314,56 @@ impl UserService {
         UserRepository::delete_favorite_recording(pool, user_id, recording_id)
             .await
             .map_err(|e| e.to_string())
+    }
+
+    pub async fn get_favorite_performances(
+        pool: &DbPool,
+        user_id: i32,
+    ) -> Result<Vec<FavoritePerformanceItem>, String> {
+        UserRepository::find_favorite_performances(pool, user_id)
+            .await
+            .map_err(|e| e.to_string())
+    }
+
+    /// 비교 화면에 올라 있는 (작품, 원본) 쌍만 담는다. 없으면 `FAVORITE_PERFORMANCE_NOT_FOUND`
+    pub async fn add_favorite_performance(
+        pool: &DbPool,
+        user_id: i32,
+        piece_id: i32,
+        source_id: u64,
+    ) -> Result<u64, String> {
+        Self::validate_positive_id(piece_id, "piece_id")?;
+        Self::validate_positive_source_id(source_id)?;
+        let exists = UserRepository::is_public_performance(pool, piece_id, source_id)
+            .await
+            .map_err(|e| e.to_string())?;
+        if !exists {
+            return Err(FAVORITE_PERFORMANCE_NOT_FOUND.to_string());
+        }
+        UserRepository::add_favorite_performance(pool, user_id, piece_id, source_id)
+            .await
+            .map_err(|e| e.to_string())
+    }
+
+    /// 내려간 연주도 뺄 수 있게 공개 여부를 보지 않는다
+    pub async fn delete_favorite_performance(
+        pool: &DbPool,
+        user_id: i32,
+        piece_id: i32,
+        source_id: u64,
+    ) -> Result<u64, String> {
+        Self::validate_positive_id(piece_id, "piece_id")?;
+        Self::validate_positive_source_id(source_id)?;
+        UserRepository::delete_favorite_performance(pool, user_id, piece_id, source_id)
+            .await
+            .map_err(|e| e.to_string())
+    }
+
+    fn validate_positive_source_id(source_id: u64) -> Result<(), String> {
+        if source_id == 0 {
+            return Err("source_id must be positive".to_string());
+        }
+        Ok(())
     }
 
     pub async fn get_profile_visibility(

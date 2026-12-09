@@ -168,6 +168,72 @@ pub struct FavoriteRecordingItem {
     pub created_at: String,
 }
 
+/// 레퍼토리에 담은 「이 연주」. 정체는 (작품, 원본 영상) 쌍이다.
+///
+/// `available` 이 false 면 그 쌍의 연주가 비교 화면에서 내려갔다(퇴역·클립 없음·구간 비공개).
+/// 이때 `performance_id`·`sector_id` 는 없고, 화면은 「내려간 연주」로 보이며 뺄 수 있게 둔다.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FavoritePerformanceItem {
+    pub piece_id: i32,
+    pub source_id: u64,
+    pub piece_title: String,
+    pub piece_title_en: Option<String>,
+    pub composer_id: i32,
+    pub composer_name: String,
+    pub composer_name_en: Option<String>,
+    /// 비교 화면 `primaryCredit` 과 같은 규칙: 주 연주자 중 첫째, 없으면 첫 크레딧
+    pub artist_id: Option<i32>,
+    pub artist_name: Option<String>,
+    pub artist_name_en: Option<String>,
+    pub artist_image_url: Option<String>,
+    /// 누르면 열 구간과 그 구간의 이 연주. 공개 구간 중 순서가 가장 앞인 것
+    pub performance_id: Option<i32>,
+    pub sector_id: Option<i32>,
+    pub available: bool,
+    pub created_at: String,
+}
+
+#[derive(Debug, Clone, FromRow)]
+pub struct FavoritePerformanceRow {
+    pub piece_id: i32,
+    pub source_id: u64,
+    pub piece_title: String,
+    pub piece_title_en: Option<String>,
+    pub composer_id: i32,
+    pub composer_name: String,
+    pub composer_name_en: Option<String>,
+    pub artist_id: Option<i32>,
+    pub artist_name: Option<String>,
+    pub artist_name_en: Option<String>,
+    pub artist_image_url: Option<String>,
+    pub performance_id: Option<i32>,
+    pub sector_id: Option<i32>,
+    pub created_at: String,
+}
+
+impl From<FavoritePerformanceRow> for FavoritePerformanceItem {
+    fn from(row: FavoritePerformanceRow) -> Self {
+        Self {
+            available: row.performance_id.is_some(),
+            piece_id: row.piece_id,
+            source_id: row.source_id,
+            piece_title: row.piece_title,
+            piece_title_en: row.piece_title_en,
+            composer_id: row.composer_id,
+            composer_name: row.composer_name,
+            composer_name_en: row.composer_name_en,
+            artist_id: row.artist_id,
+            artist_name: row.artist_name,
+            artist_name_en: row.artist_name_en,
+            artist_image_url: row.artist_image_url,
+            performance_id: row.performance_id,
+            sector_id: row.sector_id,
+            created_at: row.created_at,
+        }
+    }
+}
+
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct FavoriteGroups {
@@ -242,4 +308,11 @@ pub struct FavoritePieceRequest {
 #[serde(rename_all = "camelCase")]
 pub struct FavoriteRecordingRequest {
     pub recording_id: i32,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FavoritePerformanceRequest {
+    pub piece_id: i32,
+    pub source_id: u64,
 }

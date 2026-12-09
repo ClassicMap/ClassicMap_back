@@ -1,8 +1,9 @@
 use super::model::{
     FavoriteArtistItem, FavoriteComposerItem, FavoriteConcertItem, FavoriteGroups,
-    FavoritePieceItem, FavoriteRecordingItem, RatedConcertListItem, UpdateProfileVisibility,
-    UpdateUser, User, UserPublicProfile,
+    FavoritePerformanceItem, FavoritePerformanceRow, FavoritePieceItem, FavoriteRecordingItem,
+    RatedConcertListItem, UpdateProfileVisibility, UpdateUser, User, UserPublicProfile,
 };
+use crate::comparison::repository::PUBLIC_COMPARISON_CTE;
 use crate::db::DbPool;
 use sqlx::Error;
 
@@ -433,6 +434,128 @@ impl UserRepository {
         )
         .bind(user_id)
         .bind(recording_id)
+        .execute(pool)
+        .await?;
+
+        Ok(result.rows_affected())
+    }
+
+    /// 담은 연주. 레퍼토리 묶음(find_favorites)과 공개 프로필 개수에는 넣지 않는다(앨범과 같다).
+    /// 공개 여부와 열 구간은 비교 화면과 같은 기준(`PUBLIC_COMPARISON_CTE`)으로 본다.
+    /// 내려간 연주도 목록에 남긴다(사용자가 뺄 수 있게).
+    pub async fn find_favorite_performances(
+        pool: &DbPool,
+        user_id: i32,
+    ) -> Result<Vec<FavoritePerformanceItem>, Error> {
+        let sql = format!(
+            "{PUBLIC_COMPARISON_CTE}
+             SELECT
+                f.piece_id,
+                f.performance_source_id AS source_id,
+                piece.title AS piece_title,
+                piece.title_en AS piece_title_en,
+                composer.id AS composer_id,
+                composer.name AS composer_name,
+                composer.english_name AS composer_name_en,
+                lead_credit.artist_id,
+                lead_credit.artist_name,
+                lead_credit.artist_name_en,
+                lead_credit.image_url AS artist_image_url,
+                shown.id AS performance_id,
+                shown.sector_id,
+                DATE_FORMAT(f.created_at, '%Y-%m-%d %H:%i:%s') AS created_at
+             FROM user_favorite_performances f
+             JOIN pieces piece ON piece.id = f.piece_id
+             JOIN composers composer ON composer.id = piece.composer_id
+             LEFT JOIN LATERAL (
+                SELECT credit.artist_id,
+                       artist.name AS artist_name,
+                       artist.english_name AS artist_name_en,
+                       artist.image_url
+                FROM performance_credits credit
+                JOIN artists artist ON artist.id = credit.artist_id
+                WHERE credit.performance_source_id = f.performance_source_id
+                ORDER BY credit.is_primary DESC, credit.display_order, credit.id
+                LIMIT 1
+             ) lead_credit ON TRUE
+             LEFT JOIN LATERAL (
+                SELECT ready.id, ready.sector_id
+                FROM ready_performance ready
+                JOIN public_sector ON public_sector.sector_id = ready.sector_id
+                JOIN performance_sectors sector ON sector.id = ready.sector_id
+                WHERE ready.piece_id = f.piece_id
+                  AND ready.performance_source_id = f.performance_source_id
+                ORDER BY sector.display_order IS NULL, sector.display_order,
+                         public_sector.first_start_ms, sector.id, ready.id
+                LIMIT 1
+             ) shown ON TRUE
+             WHERE f.user_id = ?
+             ORDER BY f.created_at DESC, f.id DESC"
+        );
+        let rows = sqlx::query_as::<_, FavoritePerformanceRow>(&sql)
+            .bind(user_id)
+            .fetch_all(pool)
+            .await?;
+        Ok(rows
+            .into_iter()
+            .map(FavoritePerformanceItem::from)
+            .collect())
+    }
+
+    /// 이 작품에 이 원본의 연주가 비교 화면에 올라 있는가. 담기 전에 쌍을 확인한다
+    pub async fn is_public_performance(
+        pool: &DbPool,
+        piece_id: i32,
+        source_id: u64,
+    ) -> Result<bool, Error> {
+        let sql = format!(
+            "{PUBLIC_COMPARISON_CTE}
+             SELECT COUNT(*)
+             FROM ready_performance ready
+             JOIN public_sector ON public_sector.sector_id = ready.sector_id
+             WHERE ready.piece_id = ? AND ready.performance_source_id = ?"
+        );
+        let count: i64 = sqlx::query_scalar(&sql)
+            .bind(piece_id)
+            .bind(source_id)
+            .fetch_one(pool)
+            .await?;
+        Ok(count > 0)
+    }
+
+    pub async fn add_favorite_performance(
+        pool: &DbPool,
+        user_id: i32,
+        piece_id: i32,
+        source_id: u64,
+    ) -> Result<u64, Error> {
+        let result = sqlx::query(
+            "INSERT INTO user_favorite_performances (user_id, piece_id, performance_source_id)
+             VALUES (?, ?, ?)
+             ON DUPLICATE KEY UPDATE user_id = user_id",
+        )
+        .bind(user_id)
+        .bind(piece_id)
+        .bind(source_id)
+        .execute(pool)
+        .await?;
+
+        Ok(result.rows_affected())
+    }
+
+    pub async fn delete_favorite_performance(
+        pool: &DbPool,
+        user_id: i32,
+        piece_id: i32,
+        source_id: u64,
+    ) -> Result<u64, Error> {
+        let result = sqlx::query(
+            "DELETE FROM user_favorite_performances
+             WHERE user_id = ? AND piece_id = ? AND performance_source_id = ?",
+        )
+        .bind(user_id)
+        .bind(piece_id)
+        .bind(source_id)
         .execute(pool)
         .await?;
 
