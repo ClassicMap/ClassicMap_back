@@ -20,11 +20,12 @@ impl PerformanceRepository {
         .await
     }
 
+    /// 퇴역한 연주는 없는 것으로 본다(관리 API 수정도 404)
     pub async fn find_by_id(pool: &DbPool, id: i32) -> Result<Option<Performance>, Error> {
         sqlx::query_as::<_, Performance>(
             "SELECT id, sector_id, piece_id, artist_id, video_platform, video_id, start_time, end_time,
              characteristic, view_count, CAST(rating AS DOUBLE) as rating
-             FROM performances WHERE id = ?",
+             FROM performances WHERE id = ? AND publish_status <> 'RETIRED'",
         )
         .bind(id)
         .fetch_optional(pool)

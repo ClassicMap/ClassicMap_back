@@ -307,7 +307,9 @@ impl ComposerRepository {
                     GROUP_CONCAT(DISTINCT a.name) AS artist_names
              FROM composers c
              JOIN pieces p ON p.composer_id = c.id
-             JOIN performances pf ON pf.piece_id = p.id
+             JOIN performances pf
+               ON pf.piece_id = p.id
+              AND pf.publish_status <> 'RETIRED'
              JOIN artists a ON a.id = pf.artist_id
              WHERE {} AND {}
              GROUP BY c.id, c.name, c.avatar_url, p.id, p.title

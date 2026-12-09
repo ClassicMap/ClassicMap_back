@@ -517,6 +517,144 @@ async fn load_is_atomic_idempotent_and_rights_gated() {
     assert_eq!(failure_audit.1, 0);
     assert_eq!(failure_audit.2, 1);
 
+    // 발행된 원본(licensed_self_hosted)을 크레딧까지 같으면 바꾸지 않고 다시 쓴다
+    sqlx::query(
+        "UPDATE performance_sources SET rights_mode = 'licensed_self_hosted'
+         WHERE provider_video_id = ?",
+    )
+    .bind(part_video)
+    .execute(&pool)
+    .await
+    .expect("발행된 원본 fixture");
+    let source_before = sqlx::query_as::<_, (u64, String, i64)>(
+        "SELECT source.id, CAST(source.updated_at AS CHAR),
+                (SELECT COUNT(*) FROM performance_credits credit
+                 WHERE credit.performance_source_id = source.id)
+         FROM performance_sources source WHERE source.provider_video_id = ?",
+    )
+    .bind(part_video)
+    .fetch_one(&pool)
+    .await
+    .expect("발행된 원본 스냅샷");
+    let mut reuse_row = candidate(part_video, ARTIST_WIKIDATA_ID);
+    // 같은 영상의 다른 범위(새 구간)다. candidateKey 는 영상·범위로 정해진다
+    reuse_row["clip"]["endSeconds"] = json!(36);
+    reuse_row["candidateKey"] = json!(format!("yt:{part_video}:0:36"));
+    reuse_row["sectorCandidate"]["sectorKey"] = json!("reuse-whole-work");
+    let reuse_bundle = write_bundle("comparison-reuse.jsonl", &[reuse_row.clone()]);
+    let reuse = ComparisonSeedLoader::load(
+        &pool,
+        &options(
+            reuse_bundle.clone(),
+            "20000000-0000-4000-8000-000000000005",
+            false,
+        ),
+    )
+    .await
+    .expect("발행된 원본 재사용");
+    assert_eq!(reuse.mutations.performance_sources, 0);
+    assert_eq!(reuse.mutations.performance_credits, 0);
+    assert_eq!(reuse.mutations.performances, 1);
+    let source_after = sqlx::query_as::<_, (u64, String, i64)>(
+        "SELECT source.id, CAST(source.updated_at AS CHAR),
+                (SELECT COUNT(*) FROM performance_credits credit
+                 WHERE credit.performance_source_id = source.id)
+         FROM performance_sources source WHERE source.provider_video_id = ?",
+    )
+    .bind(part_video)
+    .fetch_one(&pool)
+    .await
+    .expect("발행된 원본 재확인");
+    assert_eq!(source_after, source_before);
+    let reuse_dry = ComparisonSeedLoader::load(
+        &pool,
+        &options(
+            reuse_bundle.clone(),
+            "20000000-0000-4000-8000-000000000006",
+            true,
+        ),
+    )
+    .await
+    .expect("재사용 두 번째 dry-run");
+    assert_eq!(reuse_dry.planned_mutations.total, 0);
+
+    // 같은 구간에 그 원본의 연주가 이미 있으면 범위만 달라도 거부한다(같은 녹음이 두 번 들어감)
+    let mut shifted_row = reuse_row.clone();
+    shifted_row["clip"]["endSeconds"] = json!(38);
+    shifted_row["candidateKey"] = json!(format!("yt:{part_video}:0:38"));
+    let shifted_bundle = write_bundle("comparison-reuse-shifted.jsonl", &[shifted_row]);
+    let shifted = ComparisonSeedLoader::load(
+        &pool,
+        &options(
+            shifted_bundle.clone(),
+            "20000000-0000-4000-8000-000000000009",
+            true,
+        ),
+    )
+    .await
+    .expect_err("같은 구간 같은 원본 거부");
+    assert_eq!(shifted.code(), "SOURCE_ALREADY_IN_SECTOR");
+    fs::remove_file(shifted_bundle).expect("shifted bundle 삭제");
+
+    // 크레딧이 다르면 발행된 원본을 다시 쓰지 않는다
+    sqlx::query(
+        "UPDATE performance_credits credit
+         JOIN performance_sources source ON source.id = credit.performance_source_id
+         SET credit.display_order = credit.display_order + 1
+         WHERE source.provider_video_id = ?",
+    )
+    .bind(part_video)
+    .execute(&pool)
+    .await
+    .expect("크레딧 변조");
+    let mut conflict_row = reuse_row.clone();
+    conflict_row["clip"]["endSeconds"] = json!(37);
+    conflict_row["candidateKey"] = json!(format!("yt:{part_video}:0:37"));
+    conflict_row["sectorCandidate"]["sectorKey"] = json!("reuse-conflict");
+    let conflict_bundle = write_bundle("comparison-reuse-conflict.jsonl", &[conflict_row]);
+    let credit_conflict = ComparisonSeedLoader::load(
+        &pool,
+        &options(
+            conflict_bundle.clone(),
+            "20000000-0000-4000-8000-000000000007",
+            true,
+        ),
+    )
+    .await
+    .expect_err("크레딧이 다른 발행 원본 거절");
+    assert_eq!(credit_conflict.code(), "SOURCE_STATE_CONFLICT");
+    sqlx::query(
+        "UPDATE performance_credits credit
+         JOIN performance_sources source ON source.id = credit.performance_source_id
+         SET credit.display_order = credit.display_order - 1
+         WHERE source.provider_video_id = ?",
+    )
+    .bind(part_video)
+    .execute(&pool)
+    .await
+    .expect("크레딧 복구");
+
+    // youtube_embed_only 는 재사용하지 않는다
+    sqlx::query(
+        "UPDATE performance_sources SET rights_mode = 'youtube_embed_only'
+         WHERE provider_video_id = ?",
+    )
+    .bind(part_video)
+    .execute(&pool)
+    .await
+    .expect("embed 전용 fixture");
+    let embed_conflict = ComparisonSeedLoader::load(
+        &pool,
+        &options(
+            conflict_bundle.clone(),
+            "20000000-0000-4000-8000-000000000008",
+            true,
+        ),
+    )
+    .await
+    .expect_err("embed 전용 원본 거절");
+    assert_eq!(embed_conflict.code(), "SOURCE_STATE_CONFLICT");
+
     let manual_sector_after = sqlx::query_as::<_, (String, String, bool)>(
         "SELECT sector_name, origin, editor_locked FROM performance_sectors WHERE id = ?",
     )
@@ -564,4 +702,6 @@ async fn load_is_atomic_idempotent_and_rights_gated() {
     fs::remove_file(changed_bundle).expect("SHA 변경 bundle 삭제");
     fs::remove_file(part_bundle).expect("part bundle 삭제");
     fs::remove_file(atomic_bundle).expect("atomic bundle 삭제");
+    fs::remove_file(reuse_bundle).expect("reuse bundle 삭제");
+    fs::remove_file(conflict_bundle).expect("conflict bundle 삭제");
 }
