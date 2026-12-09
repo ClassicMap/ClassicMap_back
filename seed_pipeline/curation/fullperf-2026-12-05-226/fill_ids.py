@@ -20,11 +20,12 @@
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 HERE = Path(__file__).resolve().parent
 
 
-def read_jsonl(name: str) -> list[dict]:
+def read_jsonl(name: str) -> list[dict[str, Any]]:
     path = HERE / name
     if not path.exists():
         return []
@@ -32,7 +33,7 @@ def read_jsonl(name: str) -> list[dict]:
     return [json.loads(line) for line in text.splitlines() if line.strip()]
 
 
-def write_jsonl(name: str, rows: list[dict]) -> None:
+def write_jsonl(name: str, rows: list[dict[str, Any]]) -> None:
     lines = [json.dumps(row, ensure_ascii=False, separators=(",", ":")) for row in rows]
     (HERE / name).write_text("".join(line + "\n" for line in lines), encoding="utf-8")
 
