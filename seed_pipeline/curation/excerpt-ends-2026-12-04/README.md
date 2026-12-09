@@ -35,19 +35,11 @@
 | 186 마니피카트 1곡 | 1곡 마지막 화음 | 원본이 1곡 한 트랙(173~188초)이라 곡 끝까지 담는다. 마지막 화음이 −45dB 아래로 사라진 뒤 끝낸다. 이름에서 「도입」을 뺀다. 윌런스는 첫 타격이 2.0초에 걸쳐 시작을 1 로 당겼다 | 0.0465/0.0434/0.0523 → 0.0439/0.0465/0.0503 |
 | 230 목신의 오후 도입 | 첫 고조가 가라앉은 곳 | 옛 끝은 고조가 내려오는 도중(−20dB 안팎)이다. 3~4초 뒤 세 연주 모두 −34~−39dB 로 꺼진다. 아바도는 플루트 첫 음(2.25초)보다 늦게(4초) 시작해 시작도 2 로 당겼다 | 0.0668/0.0791/0.0871 → 0.0665/0.0793/0.0881 |
 
-## 길이 — 정할 것
+## 길이 — 12/9 결정
 
-back CLAUDE.md 의 권장 길이는 30~120초(상한 600초)다. 위 다섯 가운데 셋이 권장을 넘는다.
-
-| 구간 | 위 안(맺음) | 권장 안 대안 | 대안의 성격 |
-|---|---|---|---|
-| 105 봄의 제전 | 166~170초 | 없음 | 서주 안에서 세 연주가 함께 꺼지는 자리는 절정이 끊기는 곳뿐이다. 늘리지 않으면 지금(84~91초, 쌓아 가는 도중)대로 둔다 |
-| 166 탄호이저 | 266~301초 | 109·113·119초 | 순례자 합창 두 번째 악구 뒤 숨(클립 최대보다 −10~−12dB). 꺼지는 곳은 아니고 현이 이어진다. 옛 끝보다 9~10초 앞 |
-| 186 마니피카트 | 170~185초 | 113·108·118초 | 곡 가운데 종지 뒤 짧은 쉼(−21~−29dB, 1초 안팎). 옛 끝보다 12~14초 앞 |
-
-대안 클립도 만들어 두었다(아래 표 끝 여섯 줄). 끝을 앞당기는 대안은 들을 곳이 범위 밖으로 나간다(원본 영상 시각) —
-166 은 셋(얀손스 1:57, 넬손스 2:07 둘), 186 은 여섯(슈나이더 2:06, 라데만 1:51·2:01, 윌런스 2:02·2:10 과 추천 비교 2:10).
-어느 쪽이든 노트는 다시 쓴다.
+back CLAUDE.md 의 권장 길이는 30~120초(상한 600초)다. 위 다섯 가운데 셋(105·166·186)이 권장을 넘는다.
+12/9 사용자가 1차 다섯 구간을 모두 듣고 위 안(맺는 끝)으로 정했다. 166 탄호이저는 0~266/280/301초,
+186 마니피카트는 1곡 끝까지이고 이름은 「1곡 “Magnificat anima mea”」다. 끝을 앞당기는 권장 안 대안은 쓰지 않는다.
 
 ### 전후 비교
 
@@ -68,26 +60,24 @@ back CLAUDE.md 의 권장 길이는 30~120초(상한 600초)다. 위 다섯 가�
 | 230 드뷔시 목신의 오후에의 전주곡 · 도입 (플루트 독주 주제) | 베르나르트 하이팅크 | 2~123 | 2~127 | 121→125 | [옛](https://kang1027.com/classicmap/clips/Xa_9hF3L6fQ?end=123&profile=v1-copy&start=2) | [새](https://kang1027.com/classicmap/clips/Xa_9hF3L6fQ?end=127&profile=v1-copy&start=2) |
 | 230 드뷔시 목신의 오후에의 전주곡 · 도입 (플루트 독주 주제) | 클라우디오 아바도 | 4~110 | 2~113 | 106→111 | [옛](https://kang1027.com/classicmap/clips/aCphwVnD_hM?end=110&profile=v1-copy&start=4) | [새](https://kang1027.com/classicmap/clips/aCphwVnD_hM?end=113&profile=v1-copy&start=2) |
 | 230 드뷔시 목신의 오후에의 전주곡 · 도입 (플루트 독주 주제) | 샤를 뒤투아 | 1~115 | 1~119 | 114→118 | [옛](https://kang1027.com/classicmap/clips/yHy64Bg_hGs?end=115&profile=v1-copy&start=1) | [새](https://kang1027.com/classicmap/clips/yHy64Bg_hGs?end=119&profile=v1-copy&start=1) |
-| 166 (권장 안 대안) 바그너 오페라 <탄호이저> 서곡 · 서곡 도입 (순례자의 합창 주제) | 마리스 얀손스 | 1~118 | 0~109 | 117→109 | [옛](https://kang1027.com/classicmap/clips/AXiXjpq-jzM?end=118&profile=v1-copy&start=1) | [새](https://kang1027.com/classicmap/clips/AXiXjpq-jzM?end=109&profile=v1-copy&start=0) |
-| 166 (권장 안 대안) 바그너 오페라 <탄호이저> 서곡 · 서곡 도입 (순례자의 합창 주제) | 클라우디오 아바도 | 2~123 | 0~113 | 121→113 | [옛](https://kang1027.com/classicmap/clips/L1FJDkSG-oA?end=123&profile=v1-copy&start=2) | [새](https://kang1027.com/classicmap/clips/L1FJDkSG-oA?end=113&profile=v1-copy&start=0) |
-| 166 (권장 안 대안) 바그너 오페라 <탄호이저> 서곡 · 서곡 도입 (순례자의 합창 주제) | 안드리스 넬손스 | 1~129 | 0~119 | 128→119 | [옛](https://kang1027.com/classicmap/clips/NItNBq_Rw0A?end=129&profile=v1-copy&start=1) | [새](https://kang1027.com/classicmap/clips/NItNBq_Rw0A?end=119&profile=v1-copy&start=0) |
-| 186 (권장 안 대안) C.P.E. 바흐 마니피카트 D장조 · 1곡 “Magnificat anima mea” 도입 | 미하엘 슈나이더 | 2~127 | 2~115 | 125→113 | [옛](https://kang1027.com/classicmap/clips/9gkyyZJRLhQ?end=127&profile=v1-copy&start=2) | [새](https://kang1027.com/classicmap/clips/9gkyyZJRLhQ?end=115&profile=v1-copy&start=2) |
-| 186 (권장 안 대안) C.P.E. 바흐 마니피카트 D장조 · 1곡 “Magnificat anima mea” 도입 | 한스크리스토프 라데만 | 1~122 | 1~109 | 121→108 | [옛](https://kang1027.com/classicmap/clips/T5DXyvE5Q1E?end=122&profile=v1-copy&start=1) | [새](https://kang1027.com/classicmap/clips/T5DXyvE5Q1E?end=109&profile=v1-copy&start=1) |
-| 186 (권장 안 대안) C.P.E. 바흐 마니피카트 D장조 · 1곡 “Magnificat anima mea” 도입 | 마이클 알렉산더 윌런스 | 2~132 | 1~119 | 130→118 | [옛](https://kang1027.com/classicmap/clips/UqTnFUUbO-Y?end=132&profile=v1-copy&start=2) | [새](https://kang1027.com/classicmap/clips/UqTnFUUbO-Y?end=119&profile=v1-copy&start=1) |
 
 새 클립은 클리퍼에 원본을 `sources/` 로 복사해 두고 빌드 토큰으로 요청해 만들었다(yt-dlp 를 다시 부르지 않음).
 클립 15개의 오디오 길이는 요청 길이와 0.02초 안이고, 원본 오디오와 파형으로 맞춘 시작 차이는 0.06초 안이다
 (AAC 앞 지연 차이로 보인다).
 
-## 등록
+## 등록(1·2차 함께, 12/9 정리)
 
-1. 이 PR 의 `migrations/202612049101_refix_excerpt_ends_batch1.sql` 이 연주·후보 범위와 구간 끝 문구를 고친다
-   (운영 행에 가드가 하나씩만 맞는 것을 읽기 전용 SELECT 로 확인했다)
-2. 배포 뒤 `deploy/clip-assets-load-job.yaml` 에 `RUN=excerpt-ends-2026-12-04`, 번들 `clip-assets-batch1.jsonl` 로
-   dry-run(jobs·assets 삽입 15, retired 15) → 적재 → dry-run(0)
+1. 배포하면 `202612049101`(1차)·`202612049102`(2차)가 연주·후보 범위와 구간 끝 문구를 고치고, `202612049103`·`202612049104` 가
+   노트 영어를 새 한국어에 맞춘다(한국어는 아직 옛 값이어도 들어간다)
+2. 바로 이어 `deploy/clip-assets-load-job.yaml` 로 새 클립 57개를 등록·발행한다. 두 번들을 이어 붙여 ConfigMap 하나로 넘긴다
+   (`RUN=excerpt-ends-2026-12-04`). dry-run(jobs·assets 삽입 57, retired 57, publishTransitions 57) → 적재 → dry-run(0).
    배포와 적재 사이에는 API 가 옛 클립에 새 start/end 를 붙여 낸다. 앱은 길이가 어긋나도 버리지 않지만
-   (front `lib/api/comparisons.ts` 는 `endMs > startMs` 만 본다) 들을 곳이 1~3초 밀리므로 rollout 직후 바로 적재한다
-3. 새 clip_asset_id 가 생기면 음량 곡선·정렬 지도(세 클립 모두)를 다시 만들어 다음 PR 로 넣는다
+   (front `lib/api/comparisons.ts` 는 `endMs > startMs` 만 본다) 들을 곳이 밀리므로 rollout 직후 바로 적재한다
+3. `deploy/listening-notes-load-job.yaml` 에 `RUN=listening-notes-2026-10-02`. dry-run(구간 안내 14·추천 비교 14·연주 노트 42,
+   합 70) → 적재 → dry-run(0). 노트 적재기는 `performances` 범위만 보므로 클립 등록과는 묶이지 않지만, 한국어를 영어와 맞추려고
+   같은 자리에서 돌린다. 214·239(`notes-draft.jsonl`, DRAFT)와 380(`listening-notes-2026-10-07`, 바뀐 줄 없음)은 적재하지 않는다
+4. 클립 등록 뒤에는 새 clip_asset_id 에 음량 곡선·정렬 지도가 없어, 20구간 57클립의 곡선과 20구간의 정렬 지도가 API 에서 빠진다
+   (바뀌지 않은 3클립 645·1128·1135 의 곡선만 남는다). 새 클립으로 다시 재서 넣을 때까지 이어진다
 
 ## 듣기 노트
 
@@ -100,7 +90,7 @@ back CLAUDE.md 의 권장 길이는 30~120초(상한 600초)다. 위 다섯 가�
 
 1차와 같은 법으로 남은 16구간(218 포레·234 볼레로 포함)을 잡았다. 이 가운데 **15구간**이
 `migrations/202612049102_refix_excerpt_ends_batch2.sql` 과 번들 `clip-assets-batch2.jsonl`(42줄)에 들어 있다.
-180 은 귀로 확인한 뒤로 미룬다(아래).
+180 은 이 PR 에서 빼고 다음 PR 로 넘긴다(아래).
 
 범위는 0.05초 단위다. ms 값은 여전히 정수라(예: 185500) API·앱(1.4.1 의 `lib/api/comparisons.ts` 는 `requireNumber`
 와 600초 상한만 본다)은 그대로 받는다. 공개 주소의 `?end=185.5` 처럼 소수 초가 쿼리에 들어가는 것은 이번이 처음이다.
@@ -166,7 +156,7 @@ notes.jsonl 의 그 연주 offsetMs 는 12/5 에 이만큼 늘려 두었다(운�
 150~160초 길이다. 범위 밖으로 나가는 들을 곳은 없다. **12/5 이 안으로 정했다**(마이그레이션·번들 반영).
 당기는 안 클립 셋은 만들어 둔 채 쓰지 않는다(아래 「등록하지 않는 클립」).
 
-### 180(이상한 만다린) — 귀로 확인한 뒤로 미룸
+### 180(이상한 만다린) — 다음 PR
 
 뒤투아(`j7RoUbDhIj4`, 영상 179.6초) 정렬이 옛 끝(98초) 뒤에서 어긋난다. 오자와 기준으로 옮기면 120~150초가 한 점에
 뭉개지고(B→C 닫힘 6~30초), 뒤투아 기준으로 옮기면 165초 뒤에서만 닫힌다. 소음이 가라앉는 곳이 뒤투아에는 두 번
@@ -179,7 +169,10 @@ notes.jsonl 의 그 연주 offsetMs 는 12/5 에 이만큼 늘려 두었다(운�
 오자와 기준 DTW 에서 뒤투아 132~152초가 오자와 134~135초 한 점에 뭉개진다. 다른 둘에 없는 약 18초가 뒤투아에만 있다는
 뜻이다(전막판과 모음곡판의 차이로 보인다). 뒤투아 167~179.5초가 다른 둘이 가라앉는 곳(솔티 140~151, 오자와 144~154초)과 맞는다.
 그래서 끝은 뒤투아 179.5초(트랙 끝)·솔티 152.5·오자와 158.5초가 같은 자리다. 다만 뒤투아 클립에는 다른 둘에 없는
-18초가 들어가 「같은 악보 구간」 조건(back CLAUDE.md)에 어긋난다. 정할 것: 뒤투아를 모음곡 녹음으로 바꿀지, 그대로 둘지.
+18초가 들어가 「같은 악보 구간」 조건(back CLAUDE.md)에 어긋난다.
+
+**12/9 결정 — 이 PR 에서 뺀다.** 뒤투아를 모음곡판 연주로 바꾸는 일은 다음 PR 에서 한다. 이 PR 의 마이그레이션·번들·노트에는
+180 줄이 없다(운영 범위·클립·노트 그대로). 아래 클립 셋은 다음 PR 에서 쓸 수 있어 지우지 않는다.
 
 귀로 들어 볼 곳:
 
@@ -248,15 +241,15 @@ notes.jsonl 의 그 연주 offsetMs 는 12/5 에 이만큼 늘려 두었다(운�
 ### 등록하지 않는 클립(12/11 감사 알림 대상)
 
 클리퍼 캐시에 만들어 두었지만 번들에 넣지 않은 클립 22개다. DB 행이 없으니 12/11 부터 감사 Job 이 Slack 으로 알린다.
-지우지 않았다(180 은 정한 뒤 하나를 쓸 수 있다).
+지우지 않았다(180 셋은 다음 PR 에서 쓸 수 있다).
 
-- 1차 권장 안 대안: `AXiXjpq-jzM-0-109000` · `L1FJDkSG-oA-0-113000` · `NItNBq_Rw0A-0-119000` · `9gkyyZJRLhQ-2000-113000` ·
+- 1차 권장 안 대안(12/9 긴 안으로 정해 쓰지 않음): `AXiXjpq-jzM-0-109000` · `L1FJDkSG-oA-0-113000` · `NItNBq_Rw0A-0-119000` · `9gkyyZJRLhQ-2000-113000` ·
   `T5DXyvE5Q1E-1000-108000` · `UqTnFUUbO-Y-1000-118000`
 - 2차 당긴 안(164·234·240): `IgXVHd-d45E-3500-123400` · `PG09Sv94tZU-0-121950` · `cyBcpCrOuQg-1000-114100` · `BV-nm2OIEzM-0-107000` ·
   `pFFigPdKPg4-6000-104300` · `zfwcuz0W3d4-2000-109600` · `9Ho2xgkmaSc-0-116000` · `N0S7XTFPFAs-8500-116800` · `fO7UkB6btLo-1000-124000`
 - 2차 처음 잡은 끝(a75e418 에서 다듬기 전): `IgXVHd-d45E-3500-122500` · `PG09Sv94tZU-0-121000` · `cyBcpCrOuQg-1000-113000` ·
   `bju1nDX9_rc-1000-258000`
-- 180(미룸): `j7RoUbDhIj4-500-179000` · `yrWvTD_aDhg-1000-151500` · `MY0vhhR7wCg-2000-156500`
+- 180(다음 PR): `j7RoUbDhIj4-500-179000` · `yrWvTD_aDhg-1000-151500` · `MY0vhhR7wCg-2000-156500`
 
 (이름 뒤에 `-v1-copy.mp4`·`.metadata.json` 이 붙는다.)
 
@@ -276,9 +269,9 @@ notes.jsonl 의 그 연주 offsetMs 는 12/5 에 이만큼 늘려 두었다(운�
 | 164 번스타인 <웨스트 사이드 스토리> 중 "심포닉 댄스" · Prologue (손가락 튕김과 3온음 동기) | 칼 데이비스 | 4~134 | 3.5~242.8 | 130→239.3 | [옛](https://kang1027.com/classicmap/clips/IgXVHd-d45E?end=134&profile=v1-copy&start=4) | [새](https://kang1027.com/classicmap/clips/IgXVHd-d45E?end=242.8&profile=v1-copy&start=3.5) |
 | 164 번스타인 <웨스트 사이드 스토리> 중 "심포닉 댄스" · Prologue (손가락 튕김과 3온음 동기) | 레너드 번스타인 | 0~129 | 0~232.65 | 129→232.65 | [옛](https://kang1027.com/classicmap/clips/PG09Sv94tZU?end=129&profile=v1-copy&start=0) | [새](https://kang1027.com/classicmap/clips/PG09Sv94tZU?end=232.65&profile=v1-copy&start=0) |
 | 164 번스타인 <웨스트 사이드 스토리> 중 "심포닉 댄스" · Prologue (손가락 튕김과 3온음 동기) | 마이클 틸슨 토머스 | 1~122 | 1~224.95 | 121→223.95 | [옛](https://kang1027.com/classicmap/clips/cyBcpCrOuQg?end=122&profile=v1-copy&start=1) | [새](https://kang1027.com/classicmap/clips/cyBcpCrOuQg?end=224.95&profile=v1-copy&start=1) |
-| 180 (미룸) 버르토크 발레 <이상한 만다린> · 도입 (대도시의 소음) | 오자와 세이지 | 2~106 | 2~158.5 | 104→156.5 | [옛](https://kang1027.com/classicmap/clips/MY0vhhR7wCg?end=106&profile=v1-copy&start=2) | [새](https://kang1027.com/classicmap/clips/MY0vhhR7wCg?end=158.5&profile=v1-copy&start=2) |
-| 180 (미룸) 버르토크 발레 <이상한 만다린> · 도입 (대도시의 소음) | 샤를 뒤투아 | 1~98 | 0.5~179.5 | 97→179 | [옛](https://kang1027.com/classicmap/clips/j7RoUbDhIj4?end=98&profile=v1-copy&start=1) | [새](https://kang1027.com/classicmap/clips/j7RoUbDhIj4?end=179.5&profile=v1-copy&start=0.5) |
-| 180 (미룸) 버르토크 발레 <이상한 만다린> · 도입 (대도시의 소음) | 게오르그 솔티 | 1~122 | 1~152.5 | 121→151.5 | [옛](https://kang1027.com/classicmap/clips/yrWvTD_aDhg?end=122&profile=v1-copy&start=1) | [새](https://kang1027.com/classicmap/clips/yrWvTD_aDhg?end=152.5&profile=v1-copy&start=1) |
+| 180 (다음 PR) 버르토크 발레 <이상한 만다린> · 도입 (대도시의 소음) | 오자와 세이지 | 2~106 | 2~158.5 | 104→156.5 | [옛](https://kang1027.com/classicmap/clips/MY0vhhR7wCg?end=106&profile=v1-copy&start=2) | [새](https://kang1027.com/classicmap/clips/MY0vhhR7wCg?end=158.5&profile=v1-copy&start=2) |
+| 180 (다음 PR) 버르토크 발레 <이상한 만다린> · 도입 (대도시의 소음) | 샤를 뒤투아 | 1~98 | 0.5~179.5 | 97→179 | [옛](https://kang1027.com/classicmap/clips/j7RoUbDhIj4?end=98&profile=v1-copy&start=1) | [새](https://kang1027.com/classicmap/clips/j7RoUbDhIj4?end=179.5&profile=v1-copy&start=0.5) |
+| 180 (다음 PR) 버르토크 발레 <이상한 만다린> · 도입 (대도시의 소음) | 게오르그 솔티 | 1~122 | 1~152.5 | 121→151.5 | [옛](https://kang1027.com/classicmap/clips/yrWvTD_aDhg?end=122&profile=v1-copy&start=1) | [새](https://kang1027.com/classicmap/clips/yrWvTD_aDhg?end=152.5&profile=v1-copy&start=1) |
 | 182 바그너 오페라 <트리스탄과 이졸데> · 1막 전주곡 도입 (트리스탄 화음) | 마리스 얀손스 | 0~97 | 0~98 | 97→98 | [옛](https://kang1027.com/classicmap/clips/fnku4qbHJog?end=97&profile=v1-copy&start=0) | [새](https://kang1027.com/classicmap/clips/fnku4qbHJog?end=98&profile=v1-copy&start=0) |
 | 182 바그너 오페라 <트리스탄과 이졸데> · 1막 전주곡 도입 (트리스탄 화음) | 헤르베르트 폰 카라얀 | 1~122 | 1~125 | 121→124 | [옛](https://kang1027.com/classicmap/clips/iTKTV0c7Cno?end=122&profile=v1-copy&start=1) | [새](https://kang1027.com/classicmap/clips/iTKTV0c7Cno?end=125&profile=v1-copy&start=1) |
 | 182 바그너 오페라 <트리스탄과 이졸데> · 1막 전주곡 도입 (트리스탄 화음) | 게오르그 솔티 | 0~126 | 0~130 | 126→130 | [옛](https://kang1027.com/classicmap/clips/mf9upCNqyMQ?end=126&profile=v1-copy&start=0) | [새](https://kang1027.com/classicmap/clips/mf9upCNqyMQ?end=130&profile=v1-copy&start=0) |
@@ -326,4 +319,9 @@ notes.jsonl 의 그 연주 offsetMs 는 12/5 에 이만큼 늘려 두었다(운�
 노트 행을 덤프해 202612049101~9104 를 두 번 적용했고(두 번째는 바뀌는 것 없음), 영어 마이그레이션은 적재기보다 먼저든 나중이든
 92칸이 모두 들어가는 것을 확인했다. 번들 57줄의 범위는 두 마이그레이션의 SET 값과 모두 같다.
 
-등록 순서는 1차와 같다: 배포(202612049102) → `clip-assets-batch2.jsonl` dry-run(삽입 42, retired 42) → 적재 → dry-run(0).
+등록은 1차와 함께 위 「등록」 순서로 한다.
+
+12/9: 운영 덤프(마이그레이션 202612049003 까지)에 9101~9104 를 넣고 두 번들 57줄과 노트를 실제 적재기로 dry → 적재 → dry(0)
+까지 돌렸다. 그때 2차 번들 세 줄(640 `uZM5scZkm_Y`·644 `bju1nDX9_rc`·712 `OiVOvVao2v4`)의 `rangeVerifiedAt` 이
+`assetValidatedAt` 보다 앞서 적재기가 `INVALID_VERIFICATION_TIME` 으로 멈췄다(다시 자른 뒤 시각을 옮겨 적지 않음).
+57개 공개 주소를 다시 Range 로 받아 206·video/mp4·전체 크기 = fileSize 를 확인하고, 세 줄의 `rangeVerifiedAt` 을 그 시각으로 고쳤다.
