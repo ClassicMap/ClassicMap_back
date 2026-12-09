@@ -8,7 +8,7 @@ container_name="classicmap-favorite-performances-${$}"
 database_password=${TEST_DB_PASSWORD:-$(openssl rand -hex 16)}
 
 cleanup() {
-  docker rm -f "$container_name" >/dev/null 2>&1 || true
+  docker rm -f -v "$container_name" >/dev/null 2>&1 || true
 }
 trap cleanup EXIT
 

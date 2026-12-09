@@ -226,3 +226,209 @@ async fn favorite_performance_follows_piece_and_source() {
         .expect("계정 삭제");
     assert_eq!(favorite_rows(&pool, user_id).await, 0);
 }
+
+const SUPERSEDE_CLERK_ID: &str = "favorite-performances-supersede";
+
+/// 공개 연주 하나(클립 포함)를 넣고 id 를 돌려준다
+async fn add_performance(
+    pool: &db::DbPool,
+    piece: i32,
+    sector: i32,
+    artist: u64,
+    source: u64,
+) -> i32 {
+    let performance = exec(
+        pool,
+        &format!(
+            "INSERT INTO performances (piece_id, sector_id, artist_id, performance_source_id, start_ms, end_ms)
+             VALUES ({piece}, {sector}, {artist}, {source}, 1000, 61000)"
+        ),
+    )
+    .await;
+    exec(
+        pool,
+        &format!(
+            "INSERT INTO clip_assets (performance_id, status, public_url, is_current)
+             VALUES ({performance}, 'READY', 'https://clip/{performance}.mp4', TRUE)"
+        ),
+    )
+    .await;
+    performance as i32
+}
+
+async fn add_source(pool: &db::DbPool, video: &str, artist: u64) -> u64 {
+    let source = exec(
+        pool,
+        &format!(
+            "INSERT INTO performance_sources (provider, provider_video_id) VALUES ('youtube', '{video}')"
+        ),
+    )
+    .await;
+    exec(
+        pool,
+        &format!(
+            "INSERT INTO performance_credits (performance_source_id, artist_id, role_code, is_primary, display_order)
+             VALUES ({source}, {artist}, 'soloist', TRUE, 0)"
+        ),
+    )
+    .await;
+    source
+}
+
+async fn add_artist(pool: &db::DbPool, name: &str) -> u64 {
+    exec(
+        pool,
+        &format!("INSERT INTO artists (name) VALUES ('{name}')"),
+    )
+    .await
+}
+
+/// 원본을 바꿔 퇴역시킨다(retire_performances 와 같은 모양: RETIRED + superseded_by)
+async fn supersede(pool: &db::DbPool, older: i32, newer: i32) {
+    exec(
+        pool,
+        &format!(
+            "UPDATE performances SET publish_status = 'RETIRED', superseded_by_performance_id = {newer} WHERE id = {older}"
+        ),
+    )
+    .await;
+}
+
+#[tokio::test]
+#[ignore = "격리 MySQL 에서 실행: scripts/test_favorite_performances.sh"]
+async fn favorite_performance_follows_same_artist_replacement() {
+    let pool = db::connect_pool().await.expect("DB 연결");
+    let composer = exec(&pool, "INSERT INTO composers (name) VALUES ('쇼팽')").await;
+    let piece = exec(
+        &pool,
+        &format!(
+            "INSERT INTO pieces (composer_id, title) VALUES ({composer}, '피아노 협주곡 1번')"
+        ),
+    )
+    .await as i32;
+    let sector = exec(
+        &pool,
+        &format!(
+            "INSERT INTO performance_sectors (piece_id, sector_name, display_order) VALUES ({piece}, '1악장', 1)"
+        ),
+    )
+    .await as i32;
+    let zimerman = add_artist(&pool, "짐머만").await;
+    let others = [
+        add_artist(&pool, "아르헤리치").await,
+        add_artist(&pool, "폴리니").await,
+        add_artist(&pool, "조성진").await,
+    ];
+    // 짐머만의 같은 녹음: 옛 업로드 → 새 업로드 → 더 새 업로드(사슬 두 단계)
+    let old_upload = add_source(&pool, "zimerman-old", zimerman).await;
+    let old_performance = add_performance(&pool, piece, sector, zimerman, old_upload).await;
+    for (index, artist) in others.iter().enumerate() {
+        let source = add_source(&pool, &format!("other-{index}"), *artist).await;
+        add_performance(&pool, piece, sector, *artist, source).await;
+    }
+    let user_id = exec(
+        &pool,
+        &format!("INSERT INTO users (clerk_id) VALUES ('{SUPERSEDE_CLERK_ID}')"),
+    )
+    .await as i32;
+    UserService::add_favorite_performance(&pool, user_id, piece, old_upload)
+        .await
+        .expect("옛 업로드 담기");
+    let saved_at = UserService::get_favorite_performances(&pool, user_id)
+        .await
+        .expect("목록")[0]
+        .created_at
+        .clone();
+
+    let middle_upload = add_source(&pool, "zimerman-middle", zimerman).await;
+    let middle_performance = add_performance(&pool, piece, sector, zimerman, middle_upload).await;
+    supersede(&pool, old_performance, middle_performance).await;
+    let new_upload = add_source(&pool, "zimerman-new", zimerman).await;
+    let new_performance = add_performance(&pool, piece, sector, zimerman, new_upload).await;
+    supersede(&pool, middle_performance, new_performance).await;
+
+    // 저장된 행은 옛 업로드 그대로, 목록은 새 업로드를 연다
+    let listed = UserService::get_favorite_performances(&pool, user_id)
+        .await
+        .expect("목록");
+    assert_eq!(listed.len(), 1);
+    assert!(listed[0].available);
+    assert_eq!(listed[0].source_id, new_upload);
+    assert_eq!(listed[0].performance_id, Some(new_performance));
+    assert_eq!(listed[0].sector_id, Some(sector));
+    assert_eq!(listed[0].artist_name.as_deref(), Some("짐머만"));
+    assert_eq!(listed[0].created_at, saved_at);
+    let stored: u64 = sqlx::query_scalar(
+        "SELECT performance_source_id FROM user_favorite_performances WHERE user_id = ?",
+    )
+    .bind(user_id)
+    .fetch_one(&pool)
+    .await
+    .expect("저장된 원본");
+    assert_eq!(stored, old_upload);
+
+    // 새 업로드도 담으면 목록에서는 하나로 합친다
+    UserService::add_favorite_performance(&pool, user_id, piece, new_upload)
+        .await
+        .expect("새 업로드 담기");
+    assert_eq!(favorite_rows(&pool, user_id).await, 2);
+    let listed = UserService::get_favorite_performances(&pool, user_id)
+        .await
+        .expect("목록");
+    assert_eq!(listed.len(), 1);
+    assert_eq!(listed[0].source_id, new_upload);
+
+    // 새 원본을 빼면 그 원본으로 보이던 옛 원본 행도 함께 빠진다
+    UserService::delete_favorite_performance(&pool, user_id, piece, new_upload)
+        .await
+        .expect("빼기");
+    assert_eq!(favorite_rows(&pool, user_id).await, 0);
+
+    // 연주자가 바뀐 교체는 따라가지 않고 내려간 연주로 둔다
+    let swapped_in = add_artist(&pool, "임윤찬").await;
+    let swap_source = add_source(&pool, "swap-new", swapped_in).await;
+    let swap_performance = add_performance(&pool, piece, sector, swapped_in, swap_source).await;
+    let argerich_source: u64 = sqlx::query_scalar(
+        "SELECT performance_source_id FROM performances WHERE artist_id = ? LIMIT 1",
+    )
+    .bind(others[0])
+    .fetch_one(&pool)
+    .await
+    .expect("아르헤리치 원본");
+    UserService::add_favorite_performance(&pool, user_id, piece, argerich_source)
+        .await
+        .expect("아르헤리치 담기");
+    let argerich_performance: i32 =
+        sqlx::query_scalar("SELECT id FROM performances WHERE performance_source_id = ?")
+            .bind(argerich_source)
+            .fetch_one(&pool)
+            .await
+            .expect("아르헤리치 연주");
+    supersede(&pool, argerich_performance, swap_performance).await;
+    let listed = UserService::get_favorite_performances(&pool, user_id)
+        .await
+        .expect("목록");
+    assert_eq!(listed.len(), 1);
+    assert!(!listed[0].available);
+    assert_eq!(listed[0].source_id, argerich_source);
+    assert_eq!(listed[0].artist_name.as_deref(), Some("아르헤리치"));
+
+    // 같은 연주자 원본끼리 서로를 가리키는 고리여도 멈추고 내려간 연주로 둔다
+    let ring_a = add_source(&pool, "ring-a", others[1]).await;
+    let ring_a_performance = add_performance(&pool, piece, sector, others[1], ring_a).await;
+    let ring_b = add_source(&pool, "ring-b", others[1]).await;
+    let ring_b_performance = add_performance(&pool, piece, sector, others[1], ring_b).await;
+    UserService::add_favorite_performance(&pool, user_id, piece, ring_a)
+        .await
+        .expect("고리 담기");
+    supersede(&pool, ring_a_performance, ring_b_performance).await;
+    supersede(&pool, ring_b_performance, ring_a_performance).await;
+    let listed = UserService::get_favorite_performances(&pool, user_id)
+        .await
+        .expect("고리 목록");
+    let ring = listed
+        .iter()
+        .find(|item| item.source_id == ring_a)
+        .expect("고리 원본 줄");
+    assert!(!ring.available);
+}
