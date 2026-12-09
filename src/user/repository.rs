@@ -517,6 +517,46 @@ impl UserRepository {
         .await
     }
 
+    /// 후임 연주 없이 `source_replaced` 로 내려간 연주의 새 원본 후보. 내려간 구간에 지금 올라 있는
+    /// 다른 원본 중 주 연주자가 같은 것이다. 부르는 쪽은 후보가 하나일 때만 따라간다
+    pub async fn find_replacing_source_candidates(
+        pool: &DbPool,
+        piece_id: i32,
+        source_id: u64,
+    ) -> Result<Vec<u64>, Error> {
+        sqlx::query_scalar::<_, u64>(
+            "SELECT DISTINCT newer.performance_source_id
+             FROM performances older
+             JOIN performances newer
+               ON newer.piece_id = older.piece_id
+              AND newer.sector_id = older.sector_id
+              AND newer.publish_status = 'PUBLISHED'
+             WHERE older.piece_id = ?
+               AND older.performance_source_id = ?
+               AND older.publish_status = 'RETIRED'
+               AND older.retire_reason = 'source_replaced'
+               AND older.superseded_by_performance_id IS NULL
+               AND newer.performance_source_id IS NOT NULL
+               AND newer.performance_source_id <> older.performance_source_id
+               AND (
+                   SELECT credit.artist_id FROM performance_credits credit
+                   WHERE credit.performance_source_id = newer.performance_source_id
+                   ORDER BY credit.is_primary DESC, credit.display_order, credit.id
+                   LIMIT 1
+               ) = (
+                   SELECT credit.artist_id FROM performance_credits credit
+                   WHERE credit.performance_source_id = older.performance_source_id
+                   ORDER BY credit.is_primary DESC, credit.display_order, credit.id
+                   LIMIT 1
+               )
+             ORDER BY newer.performance_source_id",
+        )
+        .bind(piece_id)
+        .bind(source_id)
+        .fetch_all(pool)
+        .await
+    }
+
     /// 한 사용자가 한 작품에 담은 원본들
     pub async fn find_favorite_performance_sources(
         pool: &DbPool,
