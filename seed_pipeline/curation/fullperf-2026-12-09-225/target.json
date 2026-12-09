@@ -1,0 +1,26 @@
+{
+ "pieceId": 225,
+ "title": "라흐마니노프 피아노 협주곡 2번 C단조, Op. 18",
+ "readAt": "2026-12-09",
+ "readFrom": "운영 DB(읽기만)",
+ "parts": [
+  {"id": 53691, "number": "I", "name": "Moderato", "mbid": "4661a9a2-3986-30a8-a044-b79359dfd4fc"},
+  {"id": 53692, "number": "II", "name": "Adagio sostenuto", "mbid": "ee48e04f-d88e-3562-b5b9-98ceb0d218d1"},
+  {"id": 53693, "number": "III", "name": "Allegro scherzando", "mbid": "f06a3c2f-ae0d-30d0-b108-c8cf8af6fc33"}
+ ],
+ "sources": [
+  {"id": 6, "videoId": "rEGOihjqO9w", "soloist": "안나 페도로바(369)", "channel": "AVROTROS Klassiek", "official": true},
+  {"id": 7, "videoId": "YviN1tuXbzc", "soloist": "조성진(186)", "channel": "Cho Rabbit", "official": false},
+  {"id": 8, "videoId": "NsqXCO0ADwM", "soloist": "유자 왕(201)", "channel": "Peter 2.0", "official": false},
+  {"id": 711, "videoId": "bp2hHNDtCqw", "soloist": "블라디미르 아시케나지(370)", "official": false, "problem": "음반 트랙 하나(1악장 도입)만 있는 업로드. 전곡 영상(Yiis3B1_mHs)도 있지만 여섯 자리를 채워 뺌"},
+  {"id": 712, "videoId": "caR7C2SHdFI", "soloist": "크리스티안 짐머만(366)", "official": false, "problem": "1악장 트랙 하나. 같은 녹음의 전곡 업로드 w3g-q6G7f5g 로 바꿈"},
+  {"id": 714, "videoId": "q0GaOpJl6dM", "soloist": "다닐 트리포노프(202)", "official": false, "problem": "1악장 트랙 하나. 같은 녹음의 전곡 업로드 bj7MPRG7Zn0 으로 바꿈"}
+ ],
+ "sectors": [
+  {"id": 270, "key": "mv1-opening", "partBefore": null, "part": 53691, "performances": {"711": 799, "712": 800, "714": 802}},
+  {"id": 84, "key": "mv1-excerpt", "partBefore": null, "part": 53691, "performances": {"6": 238, "7": 237, "8": 236}},
+  {"id": 85, "key": "mv2-excerpt", "partBefore": null, "part": 53692, "performances": {"6": 241, "7": 240, "8": 239}},
+  {"id": 86, "key": "mv3-excerpt", "partBefore": null, "part": 53693, "performances": {"6": 244, "7": 243, "8": 242}}
+ ],
+ "lockedManualSectors": [11, 12, 13]
+}
