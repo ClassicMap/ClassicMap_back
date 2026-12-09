@@ -738,7 +738,7 @@ mod tests {
     #[test]
     fn builtin_allowlist_has_the_known_orphans() {
         let allowlist = parse_allowlist(BUILTIN_ALLOWLIST);
-        assert_eq!(allowlist.len(), 19);
+        assert_eq!(allowlist.len(), 22);
         assert!(allowlist.contains("Ybg2BEy_pu0-14240-88040-v1-copy.mp4"));
     }
 

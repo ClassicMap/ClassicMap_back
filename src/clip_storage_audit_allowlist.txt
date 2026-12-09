@@ -24,3 +24,9 @@ w2xGStX7ppU-71900-90070-v1-copy.mp4
 #
 # 2026-12-03 파일 1개: 클리퍼 이미지(ytdlp-20261202)를 바꾼 뒤 캐시에 없는 구간이 받아지는지 확인하려고 만든 클립.
 u92AG9B9y20-10000-30000-v1-copy.mp4
+#
+# 2026-12-09 파일 3개: 180(이상한 만다린) 발췌 끝을 다시 잡으려고 만든 클립. 뒤투아를 모음곡판 연주로 바꾸는
+# 다음 PR 에서 쓸 수 있어 남긴다(back #116, seed_pipeline/curation/excerpt-ends-2026-12-04/README.md).
+MY0vhhR7wCg-2000-156500-v1-copy.mp4
+j7RoUbDhIj4-500-179000-v1-copy.mp4
+yrWvTD_aDhg-1000-151500-v1-copy.mp4
