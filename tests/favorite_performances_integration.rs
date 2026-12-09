@@ -1,6 +1,9 @@
 use ClassicMap_back::{
     db,
-    user::service::{UserService, FAVORITE_PERFORMANCE_NOT_FOUND},
+    user::{
+        model,
+        service::{UserService, FAVORITE_PERFORMANCE_NOT_FOUND},
+    },
 };
 
 const CLERK_ID: &str = "favorite-performances-integration";
@@ -431,4 +434,137 @@ async fn favorite_performance_follows_same_artist_replacement() {
         .find(|item| item.source_id == ring_a)
         .expect("고리 원본 줄");
     assert!(!ring.available);
+}
+
+/// #128 모양: 후임 연주 없이 `source_replaced` 로 내린 옛 업로드. 같은 구간의 같은 연주자 원본이 하나면 따라간다
+#[tokio::test]
+#[ignore = "격리 MySQL 에서 실행: scripts/test_favorite_performances.sh"]
+async fn favorite_performance_follows_pointerless_source_replaced() {
+    let pool = db::connect_pool().await.expect("DB 연결");
+    let composer = exec(
+        &pool,
+        "INSERT INTO composers (name) VALUES ('라흐마니노프')",
+    )
+    .await;
+    let piece = exec(
+        &pool,
+        &format!(
+            "INSERT INTO pieces (composer_id, title) VALUES ({composer}, '피아노 협주곡 2번')"
+        ),
+    )
+    .await as i32;
+    let mut sectors = Vec::new();
+    for (order, name) in [(1, "1악장 도입"), (2, "2악장")] {
+        sectors.push(
+            exec(
+                &pool,
+                &format!(
+                    "INSERT INTO performance_sectors (piece_id, sector_name, display_order) VALUES ({piece}, '{name}', {order})"
+                ),
+            )
+            .await as i32,
+        );
+    }
+    // 두 구간 모두 공개되게 다른 연주자 셋
+    for name in ["조성진", "페도로바", "유자 왕"] {
+        let artist = add_artist(&pool, name).await;
+        let source = add_source(&pool, &format!("full-{name}"), artist).await;
+        for sector in &sectors {
+            add_performance(&pool, piece, *sector, artist, source).await;
+        }
+    }
+    let user_id = exec(
+        &pool,
+        "INSERT INTO users (clerk_id) VALUES ('favorite-performances-pointerless')",
+    )
+    .await as i32;
+
+    // 짐머만: 1악장 트랙뿐인 옛 업로드 → 전곡 업로드. retire.jsonl 처럼 후임 연주 없이 내린다
+    let zimerman = add_artist(&pool, "짐머만").await;
+    let one_track = add_source(&pool, "zimerman-mv1", zimerman).await;
+    let one_track_performance =
+        add_performance(&pool, piece, sectors[0], zimerman, one_track).await;
+    UserService::add_favorite_performance(&pool, user_id, piece, one_track)
+        .await
+        .expect("옛 업로드 담기");
+    let full = add_source(&pool, "zimerman-full", zimerman).await;
+    let full_first = add_performance(&pool, piece, sectors[0], zimerman, full).await;
+    add_performance(&pool, piece, sectors[1], zimerman, full).await;
+    exec(
+        &pool,
+        &format!(
+            "UPDATE performances SET publish_status = 'RETIRED', retire_reason = 'source_replaced' WHERE id = {one_track_performance}"
+        ),
+    )
+    .await;
+    let listed = UserService::get_favorite_performances(&pool, user_id)
+        .await
+        .expect("목록");
+    assert_eq!(listed.len(), 1);
+    assert!(listed[0].available);
+    assert_eq!(listed[0].source_id, full);
+    assert_eq!(listed[0].performance_id, Some(full_first));
+
+    // 같은 구간에 같은 연주자 원본이 둘이면 어느 것인지 몰라 내려간 연주로 둔다
+    let trifonov = add_artist(&pool, "트리포노프").await;
+    let trifonov_old = add_source(&pool, "trifonov-mv1", trifonov).await;
+    let trifonov_old_performance =
+        add_performance(&pool, piece, sectors[0], trifonov, trifonov_old).await;
+    UserService::add_favorite_performance(&pool, user_id, piece, trifonov_old)
+        .await
+        .expect("트리포노프 담기");
+    for video in ["trifonov-a", "trifonov-b"] {
+        let source = add_source(&pool, video, trifonov).await;
+        add_performance(&pool, piece, sectors[0], trifonov, source).await;
+    }
+    exec(
+        &pool,
+        &format!(
+            "UPDATE performances SET publish_status = 'RETIRED', retire_reason = 'source_replaced' WHERE id = {trifonov_old_performance}"
+        ),
+    )
+    .await;
+    let listed = UserService::get_favorite_performances(&pool, user_id)
+        .await
+        .expect("목록");
+    let trifonov_row = listed
+        .iter()
+        .find(|item| item.source_id == trifonov_old)
+        .expect("트리포노프 줄");
+    assert!(!trifonov_row.available);
+
+    // 두 구간 중 한 구간만 바뀐 옛 원본은 따로 살아 있다. 새 원본을 빼도 옛 원본 행은 남는다
+    let kissin = add_artist(&pool, "키신").await;
+    let kissin_old = add_source(&pool, "kissin-old", kissin).await;
+    let kissin_old_first = add_performance(&pool, piece, sectors[0], kissin, kissin_old).await;
+    add_performance(&pool, piece, sectors[1], kissin, kissin_old).await;
+    let kissin_new = add_source(&pool, "kissin-new", kissin).await;
+    let kissin_new_first = add_performance(&pool, piece, sectors[0], kissin, kissin_new).await;
+    supersede(&pool, kissin_old_first, kissin_new_first).await;
+    UserService::add_favorite_performance(&pool, user_id, piece, kissin_old)
+        .await
+        .expect("키신 옛 원본 담기");
+    UserService::add_favorite_performance(&pool, user_id, piece, kissin_new)
+        .await
+        .expect("키신 새 원본 담기");
+    let kissin_rows = |items: &[model::FavoritePerformanceItem]| {
+        items
+            .iter()
+            .filter(|item| item.source_id == kissin_old || item.source_id == kissin_new)
+            .count()
+    };
+    let listed = UserService::get_favorite_performances(&pool, user_id)
+        .await
+        .expect("목록");
+    assert_eq!(kissin_rows(&listed), 2);
+    UserService::delete_favorite_performance(&pool, user_id, piece, kissin_new)
+        .await
+        .expect("키신 새 원본 빼기");
+    let listed = UserService::get_favorite_performances(&pool, user_id)
+        .await
+        .expect("목록");
+    assert_eq!(kissin_rows(&listed), 1);
+    assert!(listed
+        .iter()
+        .any(|item| item.source_id == kissin_old && item.available));
 }
