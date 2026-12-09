@@ -533,10 +533,14 @@ SET end_cue = '곡 끝 화음이 잦아든 곳', target_min_ms = 207000, target_
 WHERE id = 218 AND origin = 'seed' AND editor_locked = FALSE
   AND end_cue = '발췌 끝' AND target_min_ms = 202000 AND target_max_ms = 263000;
 
+-- 플루트 첫 주제에서 바순의 둘째 주제까지 담으므로 이름도 그에 맞춘다.
 UPDATE performance_sectors
-SET end_cue = '바순이 둘째 주제를 마치고 E♭ 클라리넷이 들어오기 직전', target_min_ms = 150400, target_max_ms = 160300
+SET end_cue = '바순이 둘째 주제를 마치고 E♭ 클라리넷이 들어오기 직전', target_min_ms = 150400, target_max_ms = 160300,
+    sector_name = '도입 (플루트 첫 주제부터 바순의 둘째 주제까지)', name_ko = '도입 (플루트 첫 주제부터 바순의 둘째 주제까지)',
+    name_en = 'Opening, from the first flute theme to the second theme on bassoon'
 WHERE id = 234 AND origin = 'seed' AND editor_locked = FALSE
-  AND end_cue = '발췌 끝' AND target_min_ms = 109000 AND target_max_ms = 126000;
+  AND end_cue = '발췌 끝' AND target_min_ms = 109000 AND target_max_ms = 126000
+  AND name_ko = '도입 (작은북 오스티나토와 플루트 첫 주제)';
 
 UPDATE performance_sectors
 SET end_cue = '첫 물결이 가라앉는 곳', target_min_ms = 94000, target_max_ms = 131000
