@@ -34,9 +34,22 @@
       "evidence": [
         {
           "grade": "1",
+          "kind": "official",
+          "url": "http://web.archive.org/web/20070206171055/http://www.nodame-anime.com/cgi-bin/index.cgi?page=0",
+          "originalUrl": "http://www.nodame-anime.com/cgi-bin/index.cgi?page=0",
+          "note": "애니 공식 사이트 1화(2007-01-12) 사용곡 소식(Wayback): 「モーツァルト／『2台のピアノのためのソナタ』ニ長調 のだめ、千秋による連弾」"
+        },
+        {
+          "grade": "1",
+          "kind": "album-listing",
+          "url": "https://www.sonymusicshop.jp/m/item/itemShw.php?cd=ESCL000002961",
+          "note": "소니 공식몰 「のだめカンタービレ」マングース・ボックス(ESCL-2961) 1-10 「2台のピアノのためのソナタ ニ長調K.448 第1楽章より（～のだめ 千秋 ドラマ・アニメ）」"
+        },
+        {
+          "grade": "ref",
           "kind": "ost",
           "url": "https://musicbrainz.org/release/44d2dcd0-3c3e-4562-a539-94de6167b152",
-          "note": "공식 음반 '「のだめオーケストラ」STORY!'(Epic Records Japan ESCL-2935/6, 노이타미나 애니·드라마 음원을 이야기 순서로 수록) 1번 디스크 6·7번 트랙 'K.448 1악장'"
+          "note": "(2026-12-10 근거에서 뺌: 2006 실사 드라마 음반이라 애니 근거가 아님) 공식 음반 '「のだめオーケストラ」STORY!'(Epic Records Japan ESCL-2935/6, 노이타미나 애니·드라마 음원을 이야기 순서로 수록) 1번 디스크 6·7번 트랙 'K.448 1악장'"
         },
         {
           "grade": "2",
@@ -55,7 +68,7 @@
     },
     {
       "order": 2,
-      "episode": "여러 회",
+      "episode": "E5",
       "composer": "Ludwig van Beethoven",
       "work": "Symphony No. 7 in A major",
       "catalog": "Op. 92",
@@ -65,15 +78,28 @@
       "usage": "PERFORMED",
       "arranged": false,
       "approxAtSec": null,
-      "sceneNote": "5화에서 치아키가 슈트레제만 대신 S오케스트라 연습을 지휘하지만 합주가 흐트러져요. 23화 R☆S 공연에서도 연주해요.",
+      "sceneNote": "5화에서 치아키가 슈트레제만 대신 S오케스트라 연습을 지휘하지만 합주가 흐트러져요.",
       "spoiler": false,
       "officialClip": null,
       "evidence": [
         {
           "grade": "1",
+          "kind": "official",
+          "url": "http://web.archive.org/web/20070709085751/http://www.nodame-anime.com/cgi-bin/index.cgi?page=40",
+          "originalUrl": "http://www.nodame-anime.com/cgi-bin/index.cgi?page=40",
+          "note": "애니 공식 사이트 5화(2007-02-09) 사용곡 소식(Wayback): 「ベートーヴェン/交響曲第7番イ長調 Sオケの演奏スタート …ミルヒーの演奏に心奪われる千秋」"
+        },
+        {
+          "grade": "2",
+          "kind": "album-listing",
+          "url": "https://shopping.bookoff.co.jp/used/0015239410",
+          "note": "マングース・ボックス(ESCL-2961) 소매점 목록 1-22~24 「交響曲第7番イ長調 作品92より 第1楽章から(～Sオケ初練習 … ドラマ・アニメ)」「(～ミルヒー指揮Sオケ ドラマ・アニメ)」"
+        },
+        {
+          "grade": "ref",
           "kind": "ost",
           "url": "https://musicbrainz.org/release/44d2dcd0-3c3e-4562-a539-94de6167b152",
-          "note": "공식 음반 '「のだめオーケストラ」STORY!' 1번 디스크 2·9번 트랙 '교향곡 7번 1악장에서'"
+          "note": "(2026-12-10 근거에서 뺌: 2006 실사 드라마 음반이라 애니 근거가 아님) 공식 음반 '「のだめオーケストラ」STORY!' 1번 디스크 2·9번 트랙 '교향곡 7번 1악장에서'"
         },
         {
           "grade": "2",
@@ -108,9 +134,22 @@
       "evidence": [
         {
           "grade": "1",
+          "kind": "official",
+          "url": "http://web.archive.org/web/20070709085751/http://www.nodame-anime.com/cgi-bin/index.cgi?page=40",
+          "originalUrl": "http://www.nodame-anime.com/cgi-bin/index.cgi?page=40",
+          "note": "애니 공식 사이트 6·7화(2007-02-23) 사용곡 소식(Wayback): 「「英雄」第1楽章 千秋、いよいよ本格的にＳオケをふることになり練習開始」「Ｓオケ「英雄」遂に完成、桃ヶ丘音楽祭本番当日の演奏」"
+        },
+        {
+          "grade": "2",
+          "kind": "album-listing",
+          "url": "https://shopping.bookoff.co.jp/used/0015239410",
+          "note": "マングース・ボックス(ESCL-2961) 소매점 목록 1-27 「交響曲第3番「英雄」変ホ長調 作品55より 第1楽章(～Sオケ コンサートシーン アニメ)」"
+        },
+        {
+          "grade": "ref",
           "kind": "ost",
           "url": "https://musicbrainz.org/release/44d2dcd0-3c3e-4562-a539-94de6167b152",
-          "note": "공식 음반 '「のだめオーケストラ」STORY!' 1번 디스크 10~12번 트랙 '교향곡 3번 영웅 1·2악장'"
+          "note": "(2026-12-10 근거에서 뺌: 2006 실사 드라마 음반이라 애니 근거가 아님) 공식 음반 '「のだめオーケストラ」STORY!' 1번 디스크 10~12번 트랙 '교향곡 3번 영웅 1·2악장'"
         },
         {
           "grade": "2",
@@ -145,9 +184,22 @@
       "evidence": [
         {
           "grade": "1",
+          "kind": "official",
+          "url": "http://web.archive.org/web/20070709085729/http://www.nodame-anime.com/cgi-bin/index.cgi?page=30",
+          "originalUrl": "http://www.nodame-anime.com/cgi-bin/index.cgi?page=30",
+          "note": "애니 공식 사이트 10·11화(2007-03) 사용곡 소식(Wayback): 「ラフマニノフ/ピアノ協奏曲第2番ハ短調作品18 千秋 練習スタ－ト」「千秋とミルヒ-のコンチェルト「楽しい音楽の時間デス」」"
+        },
+        {
+          "grade": "2",
+          "kind": "album-listing",
+          "url": "https://shopping.bookoff.co.jp/used/0015239410",
+          "note": "マングース・ボックス(ESCL-2961) 소매점 목록 2-12 「第1楽章冒頭(～千秋ソロ ミルヒーとのリハーサル アニメ)」, 2-15 「第1楽章(ドラマ・アニメ)」, 2-16 「第3楽章エンディング(ドラマ・アニメ)」, 2-17 「(～2台ピアノ版 ドラマ・アニメ)」"
+        },
+        {
+          "grade": "ref",
           "kind": "ost",
           "url": "https://musicbrainz.org/release/44d2dcd0-3c3e-4562-a539-94de6167b152",
-          "note": "공식 음반 '「のだめオーケストラ」STORY!' 1번 디스크 17~19번 트랙 '피아노 협주곡 2번 1악장·3악장에서'"
+          "note": "(2026-12-10 근거에서 뺌: 2006 실사 드라마 음반이라 애니 근거가 아님) 공식 음반 '「のだめオーケストラ」STORY!' 1번 디스크 17~19번 트랙 '피아노 협주곡 2번 1악장·3악장에서'"
         },
         {
           "grade": "2",
@@ -182,9 +234,22 @@
       "evidence": [
         {
           "grade": "1",
+          "kind": "official",
+          "url": "http://web.archive.org/web/20070709085044/http://www.nodame-anime.com/cgi-bin/index.cgi?page=0",
+          "originalUrl": "http://www.nodame-anime.com/cgi-bin/index.cgi?page=0",
+          "note": "애니 공식 사이트 19화(2007-06-01) 사용곡 소식(Wayback): 「ブラ－ムス/交響曲第1番ハ短調作品68 千秋の真価が問われるブラ－ムス 歌え、歓喜の歌を！」"
+        },
+        {
+          "grade": "2",
+          "kind": "album-listing",
+          "url": "https://shopping.bookoff.co.jp/used/0015239410",
+          "note": "マングース・ボックス(ESCL-2961) 소매점 목록 4-1·4-2 「交響曲第1番ハ短調 作品68より 第1楽章/第4楽章(～R☆Sオケ コンサート本番 ドラマ・アニメ)」"
+        },
+        {
+          "grade": "ref",
           "kind": "ost",
           "url": "https://musicbrainz.org/release/44d2dcd0-3c3e-4562-a539-94de6167b152",
-          "note": "공식 음반 '「のだめオーケストラ」STORY!' 2번 디스크 9번 트랙 '교향곡 1번 1악장→4악장에서'"
+          "note": "(2026-12-10 근거에서 뺌: 2006 실사 드라마 음반이라 애니 근거가 아님) 공식 음반 '「のだめオーケストラ」STORY!' 2번 디스크 9번 트랙 '교향곡 1번 1악장→4악장에서'"
         },
         {
           "grade": "2",
