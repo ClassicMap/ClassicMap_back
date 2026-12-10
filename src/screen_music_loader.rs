@@ -32,6 +32,9 @@ pub const NAMESPACES: [&str; 7] = [
 ];
 const EVIDENCE_GRADES: [&str; 2] = ["1", "2"];
 const MAX_SCENE_NOTE_CHARS: usize = 200;
+/// 영어 칸 길이는 표의 칸 크기(part_label_en 255, scene_note_en 600)를 따른다
+const MAX_PART_EN_CHARS: usize = 255;
+const MAX_SCENE_NOTE_EN_CHARS: usize = 600;
 const MAX_KEY_LEN: usize = 100;
 /// 한 작품의 큐 상한. 노다메 칸타빌레처럼 클래식이 끝없이 나오는 작품도 OST 기준 30곡 안에 든다
 const MAX_CUES_PER_TITLE: usize = 30;
@@ -233,6 +236,9 @@ pub struct CueRecord {
     pub work_title: String,
     #[serde(default)]
     pub part: Option<String>,
+    /// part 의 영어. 적으면 같이 쓰고, 안 적으면 표에 있는 영어를 그대로 둔다
+    #[serde(default)]
+    pub part_en: Option<String>,
     #[serde(default)]
     pub sector_key: Option<String>,
     /// 쓰임을 모르면 비워 둔다(12/10 리드 결정). 빈 값을 따로 두지 않는다
@@ -244,6 +250,9 @@ pub struct CueRecord {
     /// 그 곡이 나오는 장면. 모르면 비워 두고 곡만 공개한다(12/10 사용자 결정)
     #[serde(default)]
     pub scene_note: Option<String>,
+    /// sceneNote 의 영어. 적으면 같이 쓰고, 안 적으면 표에 있는 영어를 그대로 둔다
+    #[serde(default)]
+    pub scene_note_en: Option<String>,
     pub spoiler: bool,
     #[serde(default)]
     pub official_clip: Option<OfficialClip>,
@@ -421,6 +430,19 @@ impl CueRecord {
         not_blank("workTitle", &self.work_title, 200).map_err(context)?;
         optional_text("part", &self.part, 200).map_err(context)?;
         optional_text("sceneNote", &self.scene_note, MAX_SCENE_NOTE_CHARS).map_err(context)?;
+        optional_text("partEn", &self.part_en, MAX_PART_EN_CHARS).map_err(context)?;
+        optional_text("sceneNoteEn", &self.scene_note_en, MAX_SCENE_NOTE_EN_CHARS)
+            .map_err(context)?;
+        if self.part_en.is_some() && self.part.is_none() {
+            return Err(context(
+                "partEn 은 part 가 있을 때만 쓸 수 있음".to_string(),
+            ));
+        }
+        if self.scene_note_en.is_some() && self.scene_note.is_none() {
+            return Err(context(
+                "sceneNoteEn 은 sceneNote 가 있을 때만 쓸 수 있음".to_string(),
+            ));
+        }
         if let Some(usage) = &self.usage {
             one_of("usage", usage, &USAGES).map_err(context)?;
         }
@@ -753,11 +775,13 @@ struct StoredCue {
     piece_id: Option<i32>,
     work_title: String,
     part_label: Option<String>,
+    part_label_en: Option<String>,
     sector_id: Option<i32>,
     usage_kind: Option<String>,
     arranged: bool,
     approx_at_sec: Option<u32>,
     scene_note: Option<String>,
+    scene_note_en: Option<String>,
     spoiler: bool,
     official_clip: Option<String>,
     evidence: String,
@@ -790,6 +814,8 @@ impl StoredCue {
             && self.arranged == record.arranged
             && self.approx_at_sec == record.approx_at_sec
             && self.scene_note == record.scene_note
+            && same_or_kept(&self.part_label_en, &record.part_en)
+            && same_or_kept(&self.scene_note_en, &record.scene_note_en)
             && self.spoiler == record.spoiler
             && parse_json(self.official_clip.as_deref()) == wanted.official_clip
             && parse_json(Some(&self.evidence)) == Some(wanted.evidence.clone())
@@ -1162,8 +1188,8 @@ impl ScreenMusicLoader {
         let stored = sqlx::query_as::<_, StoredCue>(
             "SELECT CAST(cue_key AS CHAR CHARACTER SET utf8mb4) AS cue_key, display_order,
                     episode_label, composer_id, composer_name, piece_id,
-                    work_title, part_label, sector_id, usage_kind, arranged, approx_at_sec,
-                    scene_note, spoiler,
+                    work_title, part_label, part_label_en, sector_id, usage_kind, arranged,
+                    approx_at_sec, scene_note, scene_note_en, spoiler,
                     CAST(official_clip AS CHAR CHARACTER SET utf8mb4) AS official_clip,
                     CAST(evidence AS CHAR CHARACTER SET utf8mb4) AS evidence,
                     CAST(used_recording AS CHAR CHARACTER SET utf8mb4) AS used_recording,
@@ -1215,11 +1241,12 @@ impl ScreenMusicLoader {
         sqlx::query(
             "INSERT INTO screen_music_cues
                  (screen_title_id, cue_key, display_order, episode_label, composer_id,
-                  composer_name, piece_id, work_title, part_label, sector_id, usage_kind,
-                  arranged, approx_at_sec, scene_note, spoiler, official_clip, evidence,
-                  used_recording, used_performance_source_id, editorial_status)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CAST(? AS JSON), CAST(? AS JSON),
-                     CAST(? AS JSON), ?, ?)
+                  composer_name, piece_id, work_title, part_label, part_label_en, sector_id,
+                  usage_kind, arranged, approx_at_sec, scene_note, scene_note_en, spoiler,
+                  official_clip, evidence, used_recording, used_performance_source_id,
+                  editorial_status)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CAST(? AS JSON),
+                     CAST(? AS JSON), CAST(? AS JSON), ?, ?)
              ON DUPLICATE KEY UPDATE
                  display_order = VALUES(display_order),
                  episode_label = VALUES(episode_label),
@@ -1228,11 +1255,13 @@ impl ScreenMusicLoader {
                  piece_id = VALUES(piece_id),
                  work_title = VALUES(work_title),
                  part_label = VALUES(part_label),
+                 part_label_en = COALESCE(VALUES(part_label_en), part_label_en),
                  sector_id = VALUES(sector_id),
                  usage_kind = VALUES(usage_kind),
                  arranged = VALUES(arranged),
                  approx_at_sec = VALUES(approx_at_sec),
                  scene_note = VALUES(scene_note),
+                 scene_note_en = COALESCE(VALUES(scene_note_en), scene_note_en),
                  spoiler = VALUES(spoiler),
                  official_clip = VALUES(official_clip),
                  evidence = VALUES(evidence),
@@ -1249,11 +1278,13 @@ impl ScreenMusicLoader {
         .bind(cue.piece_id)
         .bind(&cue.work_title)
         .bind(&cue.part)
+        .bind(&cue.part_en)
         .bind(sector_id)
         .bind(&cue.usage)
         .bind(cue.arranged)
         .bind(cue.approx_at_sec)
         .bind(&cue.scene_note)
+        .bind(&cue.scene_note_en)
         .bind(cue.spoiler)
         .bind(clip.as_ref().map(Value::to_string))
         .bind(evidence.to_string())
@@ -1264,6 +1295,11 @@ impl ScreenMusicLoader {
         .await?;
         Ok(())
     }
+}
+
+/// 기록에 영어가 없으면 표의 영어를 건드리지 않으므로 바뀐 것이 아니다
+fn same_or_kept(stored: &Option<String>, wanted: &Option<String>) -> bool {
+    wanted.is_none() || stored == wanted
 }
 
 fn parse_json(text: Option<&str>) -> Option<Value> {
@@ -1326,6 +1362,26 @@ mod tests {
         assert_eq!(null[0].cues[0].scene_note, None);
         assert!(parse_records(&LINE.replace(note, "\"sceneNote\":\"\","), None).is_err());
         assert!(parse_records(&LINE.replace(note, "\"sceneNote\":\" 앞 공백\","), None).is_err());
+    }
+
+    #[test]
+    fn english_text_needs_its_korean_source() {
+        let note = "\"sceneNote\":\"참가자들이 자는 숙소에 아침마다 기상 음악으로 틀어요.\",";
+        let english = "\"sceneNoteEn\":\"Plays as the wake-up call.\",\"partEn\":\"3rd movement\",";
+        let with = parse_records(&LINE.replace(note, &format!("{note}{english}")), None)
+            .expect("영어 같이 적기");
+        assert_eq!(
+            with[0].cues[0].scene_note_en.as_deref(),
+            Some("Plays as the wake-up call.")
+        );
+        assert_eq!(with[0].cues[0].part_en.as_deref(), Some("3rd movement"));
+        let scene_only = "\"sceneNoteEn\":\"Plays as the wake-up call.\",";
+        assert!(parse_records(&LINE.replace(note, scene_only), None).is_err());
+        let part = "\"part\":\"3악장 Finale. Allegro\",";
+        assert!(LINE.contains(part));
+        assert!(parse_records(&LINE.replace(part, "\"partEn\":\"3rd movement\","), None).is_err());
+        let blank = format!("{note}\"sceneNoteEn\":\" \",");
+        assert!(parse_records(&LINE.replace(note, &blank), None).is_err());
     }
 
     #[test]
