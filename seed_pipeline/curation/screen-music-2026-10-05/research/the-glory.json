@@ -25,7 +25,7 @@
       "spoiler": false,
       "officialClip": null,
       "evidence": [
-        { "grade": "1", "kind": "ost", "url": "https://music.apple.com/us/album/the-glory-pt-2-original-soundtrack-from-the-netflix-series/1675238514", "note": "넷플릭스 공식 OST 'The Glory, Pt. 2' 13번 'It's Not a Fairy Tale, It's a Fable (Fauré: Requiem Op. 48: IV. Pie Jesu) [feat. Min Ki Jeong]' — 구본춘 편곡, ℗ 2023 Netflix" },
+        { "grade": "1", "kind": "ost", "url": "https://music.apple.com/us/album/the-glory-pt-2-original-soundtrack-from-the-netflix-series/1675238514", "note": "넷플릭스 공식 OST 'The Glory, Pt. 2' 13번 'It's Not a Fairy Tale, It's a Fable (Fauré: Requiem Op. 48: IV. Pie Jesu) [feat. Min Ki Jeong]' — 구본춘 편곡, ℗ 2023 Netflix. 드라마 음악팀이 이 작품을 위해 편곡·녹음한 스코어 트랙(모음집·보너스 아님)" },
         { "grade": "1", "kind": "ost", "url": "https://www.youtube.com/watch?v=xs89MCDC5Y0", "note": "지니뮤직 제공 자동 생성 트랙: Composer Gabriel Faure, BON CHOON KOO — 공식 OST 음원" }
       ],
       "confidence": "medium"
