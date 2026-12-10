@@ -22,6 +22,7 @@ pub mod listening_note_loader;
 pub mod loader_cli;
 pub mod logger;
 pub mod loudness_profile_loader;
+pub mod media_alignment_loader;
 pub mod media_file_loader;
 pub mod notation;
 pub mod performance;

@@ -130,6 +130,7 @@ async fn rocket() -> _ {
                 comparison::get_comparison_genres,
                 comparison::get_comparison_pieces,
                 comparison::get_piece_comparison_sectors,
+                comparison::get_piece_media_alignments,
                 comparison::get_sector_comparison_performances,
                 // Taste & recommendation routes
                 taste::get_my_taste,
