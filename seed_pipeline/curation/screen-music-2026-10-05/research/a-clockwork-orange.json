@@ -33,7 +33,8 @@
       "evidence": [
         { "grade": "1", "kind": "ost", "url": "https://musicbrainz.org/release/be8465ed-6650-4ea5-bce2-a3c3e0bb80cf", "note": "공식 OST(Warner Bros. BS 2573) 1번 트랙 'Title Music from A Clockwork Orange', 연주 Walter(Wendy) Carlos" },
         { "grade": "1", "kind": "other", "url": "https://www.wendycarlos.com/+wcco.html", "note": "웬디 카를로스 공식 사이트 트랙 목록: 'Title Music from A Clockwork Orange (from Purcell's Music for the Funeral of Queen Mary)'" },
-        { "grade": "2", "kind": "wikipedia", "url": "https://en.wikipedia.org/wiki/Funeral_Sentences_and_Music_for_the_Funeral_of_Queen_Mary", "note": "행진곡을 웬디 카를로스가 이 영화 음악으로 편곡했다는 문장(Gengaro 2013 출처)" }
+        { "grade": "2", "kind": "wikipedia", "url": "https://en.wikipedia.org/wiki/Funeral_Sentences_and_Music_for_the_Funeral_of_Queen_Mary", "note": "행진곡을 웬디 카를로스가 이 영화 음악으로 편곡했다는 문장(Gengaro 2013 출처)" },
+        { "grade": "2", "kind": "article", "url": "https://www.electronicsound.co.uk/features/long-reads/wendy-carlos-stanley-kubrick-and-a-clockwork-orange/", "note": "Electronic Sound(음악 잡지) 기사: 영화의 타이틀 테마가 퍼셀 「메리 여왕의 장례 음악」을 카를로스가 신시사이저로 옮긴 것이고 영화 첫 장면을 이룬다고 씀" }
       ],
       "confidence": "high"
     },
