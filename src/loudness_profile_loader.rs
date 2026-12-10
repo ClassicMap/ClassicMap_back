@@ -1,9 +1,10 @@
-//! 클립 음량 곡선 적재기.
+//! 클립·원본 파일 음량 곡선 적재기.
 //!
-//! `scripts/measure_loudness.py` 가 낸 JSONL 을 `clip_loudness_profiles` 에 넣는다.
+//! `scripts/measure_loudness.py` 가 낸 JSONL 을 넣는다. `clipAssetId` 줄은
+//! `clip_loudness_profiles` 에, `mediaFileId` 줄(`--kind media`)은 `media_loudness_profiles` 에 간다.
 //! 첫 SQL 전에 모든 줄을 검증하고, 한 트랜잭션에서 넣는다. 같은 입력을 다시 넣으면
 //! 바뀌는 것이 없다(두 번째 dry-run 의 계획 변경 수는 0 이다).
-//! 잰 파일의 해시가 지금 클립과 다르거나 클립이 없으면 그 줄은 건너뛰고 보고서에 남긴다.
+//! 잰 파일의 해시가 지금 클립·파일과 다르거나 그 행이 없으면 그 줄은 건너뛰고 보고서에 남긴다.
 
 use serde::{Deserialize, Serialize};
 use sqlx::{FromRow, MySql, Transaction};
@@ -15,6 +16,10 @@ use crate::db::DbPool;
 pub const MAX_CURVE_POINTS: usize = 1_201;
 /// 상대 곡선의 바닥. 측정 스크립트와 같다
 pub const FLOOR_REL_DB: f64 = -60.0;
+/// 원본 파일 길이 상한(4시간). 작품 전체를 담은 파일이라 클립 상한(600초)을 쓰지 않는다
+pub const MAX_MEDIA_DURATION_MS: u32 = 4 * 60 * 60 * 1000;
+/// 원본 파일 곡선 점 수 상한. 4시간을 1초 간격으로 잰 점 수
+pub const MAX_MEDIA_CURVE_POINTS: usize = 14_401;
 
 #[derive(Debug, Clone)]
 pub struct LoudnessLoadOptions {
@@ -42,16 +47,8 @@ pub struct LoudnessProfileRecord {
 
 impl LoudnessProfileRecord {
     pub fn validate(&self) -> Result<(), String> {
-        let version = self.analyzer_version.trim();
-        if version.is_empty() || version.len() > 32 {
-            return Err("analyzerVersion 은 1~32자여야 함".to_string());
-        }
-        if self.clip_sha256.len() != 64
-            || !self
-                .clip_sha256
-                .bytes()
-                .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
-        {
+        validate_analyzer_version(&self.analyzer_version)?;
+        if !is_sha256(&self.clip_sha256) {
             return Err("clipSha256 은 소문자 16진수 64자여야 함".to_string());
         }
         if self.step_ms == 0 {
@@ -60,26 +57,12 @@ impl LoudnessProfileRecord {
         if self.duration_ms == 0 || self.duration_ms > 600_000 {
             return Err("durationMs 는 1~600000 이어야 함".to_string());
         }
-        let points = self.curve_rel_db.len();
-        if points == 0 || points > MAX_CURVE_POINTS {
-            return Err(format!("curveRelDb 점 수가 범위 밖임: {points}"));
-        }
-        let expected = (self.duration_ms / u32::from(self.step_ms)) as usize + 1;
-        if points.abs_diff(expected) > 2 {
-            return Err(format!(
-                "curveRelDb 점 수({points})가 길이로 셈한 값({expected})과 맞지 않음"
-            ));
-        }
-        if self
-            .curve_rel_db
-            .iter()
-            .any(|value| !value.is_finite() || *value > 0.0 || *value < FLOOR_REL_DB)
-        {
-            return Err("curveRelDb 는 -60~0 사이 값이어야 함".to_string());
-        }
-        if !self.curve_rel_db.contains(&0.0) {
-            return Err("curveRelDb 에 가장 센 곳(0)이 없음".to_string());
-        }
+        validate_curve(
+            &self.curve_rel_db,
+            self.step_ms,
+            self.duration_ms,
+            MAX_CURVE_POINTS,
+        )?;
         if !(FLOOR_REL_DB..=0.0).contains(&self.start_rel_db) {
             return Err("startRelDb 는 -60~0 사이여야 함".to_string());
         }
@@ -94,6 +77,90 @@ impl LoudnessProfileRecord {
         }
         Ok(())
     }
+}
+
+/// 원본 파일 하나의 곡선. 곡선의 i 번째 값은 파일 안 `i * step_ms` 가 가운데인 창의 세기다
+#[derive(Debug, Clone, PartialEq, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct MediaLoudnessRecord {
+    pub media_file_id: u64,
+    pub analyzer_version: String,
+    pub media_sha256: String,
+    pub step_ms: u16,
+    pub duration_ms: u32,
+    pub curve_rel_db: Vec<f64>,
+}
+
+impl MediaLoudnessRecord {
+    pub fn validate(&self) -> Result<(), String> {
+        validate_analyzer_version(&self.analyzer_version)?;
+        if !is_sha256(&self.media_sha256) {
+            return Err("mediaSha256 은 소문자 16진수 64자여야 함".to_string());
+        }
+        if self.step_ms == 0 {
+            return Err("stepMs 는 0보다 커야 함".to_string());
+        }
+        if self.duration_ms == 0 || self.duration_ms > MAX_MEDIA_DURATION_MS {
+            return Err(format!("durationMs 는 1~{MAX_MEDIA_DURATION_MS} 이어야 함"));
+        }
+        validate_curve(
+            &self.curve_rel_db,
+            self.step_ms,
+            self.duration_ms,
+            MAX_MEDIA_CURVE_POINTS,
+        )
+    }
+}
+
+/// 한 줄. `mediaFileId` 가 있으면 원본 파일, 없으면 클립이다
+#[derive(Debug, Clone, PartialEq)]
+pub enum LoudnessRecord {
+    Clip(LoudnessProfileRecord),
+    Media(MediaLoudnessRecord),
+}
+
+fn validate_analyzer_version(version: &str) -> Result<(), String> {
+    let version = version.trim();
+    if version.is_empty() || version.len() > 32 {
+        return Err("analyzerVersion 은 1~32자여야 함".to_string());
+    }
+    Ok(())
+}
+
+fn is_sha256(value: &str) -> bool {
+    value.len() == 64
+        && value
+            .bytes()
+            .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
+}
+
+/// 곡선 점 수가 길이와 맞고, 값이 -60~0 이며 가장 센 곳(0)이 있는가. `step_ms` 는 0 이 아니어야 한다
+fn validate_curve(
+    curve: &[f64],
+    step_ms: u16,
+    duration_ms: u32,
+    max_points: usize,
+) -> Result<(), String> {
+    let points = curve.len();
+    if points == 0 || points > max_points {
+        return Err(format!("curveRelDb 점 수가 범위 밖임: {points}"));
+    }
+    let expected = (duration_ms / u32::from(step_ms)) as usize + 1;
+    if points.abs_diff(expected) > 2 {
+        return Err(format!(
+            "curveRelDb 점 수({points})가 길이로 셈한 값({expected})과 맞지 않음"
+        ));
+    }
+    if curve
+        .iter()
+        .any(|value| !value.is_finite() || *value > 0.0 || *value < FLOOR_REL_DB)
+    {
+        return Err("curveRelDb 는 -60~0 사이 값이어야 함".to_string());
+    }
+    if !curve.contains(&0.0) {
+        return Err("curveRelDb 에 가장 센 곳(0)이 없음".to_string());
+    }
+    Ok(())
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
@@ -114,7 +181,10 @@ impl LoudnessMutationCounts {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SkippedProfile {
-    pub clip_asset_id: u64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clip_asset_id: Option<u64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub media_file_id: Option<u64>,
     pub reason: &'static str,
 }
 
@@ -191,31 +261,54 @@ impl From<sqlx::Error> for LoudnessLoadError {
     }
 }
 
-/// JSONL 을 읽어 검증한다. 빈 줄은 건너뛴다. 같은 클립이 두 번 나오면 거부한다
+/// JSONL 을 읽어 검증한다. 빈 줄은 건너뛴다. 같은 클립·파일이 두 번 나오면 거부한다
 pub fn parse_records(
     text: &str,
     limit: Option<usize>,
-) -> Result<Vec<LoudnessProfileRecord>, LoudnessLoadError> {
+) -> Result<Vec<LoudnessRecord>, LoudnessLoadError> {
     let mut records = Vec::new();
-    let mut seen = HashSet::new();
+    let mut seen_clips = HashSet::new();
+    let mut seen_media = HashSet::new();
     for (index, line) in text.lines().enumerate() {
         let line_number = index + 1;
         if line.trim().is_empty() {
             continue;
         }
-        let record: LoudnessProfileRecord = serde_json::from_str(line).map_err(|error| {
+        let invalid_json = |error: serde_json::Error| {
             LoudnessLoadError::input("INVALID_JSON", error.to_string(), Some(line_number))
-        })?;
-        record.validate().map_err(|message| {
+        };
+        let invalid_profile = |message: String| {
             LoudnessLoadError::input("INVALID_PROFILE", message, Some(line_number))
-        })?;
-        if !seen.insert(record.clip_asset_id) {
-            return Err(LoudnessLoadError::input(
-                "DUPLICATE_CLIP",
-                format!("clipAssetId {} 가 두 번 나옴", record.clip_asset_id),
-                Some(line_number),
-            ));
-        }
+        };
+        let value: serde_json::Value = serde_json::from_str(line).map_err(invalid_json)?;
+        let is_media = value
+            .as_object()
+            .is_some_and(|object| object.contains_key("mediaFileId"));
+        let record = if is_media {
+            let record: MediaLoudnessRecord =
+                serde_json::from_value(value).map_err(invalid_json)?;
+            record.validate().map_err(invalid_profile)?;
+            if !seen_media.insert(record.media_file_id) {
+                return Err(LoudnessLoadError::input(
+                    "DUPLICATE_MEDIA",
+                    format!("mediaFileId {} 가 두 번 나옴", record.media_file_id),
+                    Some(line_number),
+                ));
+            }
+            LoudnessRecord::Media(record)
+        } else {
+            let record: LoudnessProfileRecord =
+                serde_json::from_value(value).map_err(invalid_json)?;
+            record.validate().map_err(invalid_profile)?;
+            if !seen_clips.insert(record.clip_asset_id) {
+                return Err(LoudnessLoadError::input(
+                    "DUPLICATE_CLIP",
+                    format!("clipAssetId {} 가 두 번 나옴", record.clip_asset_id),
+                    Some(line_number),
+                ));
+            }
+            LoudnessRecord::Clip(record)
+        };
         records.push(record);
     }
     if let Some(limit) = limit {
@@ -265,6 +358,31 @@ fn same_as_stored(record: &LoudnessProfileRecord, stored: &StoredProfile) -> boo
             .all(|(left, right)| close(*left, *right, 1e-6))
 }
 
+#[derive(Debug, FromRow)]
+struct StoredMediaProfile {
+    analyzer_version: String,
+    media_sha256: String,
+    step_ms: u16,
+    duration_ms: u32,
+    curve_rel_db: String,
+}
+
+fn same_media_as_stored(record: &MediaLoudnessRecord, stored: &StoredMediaProfile) -> bool {
+    let curve: Vec<f64> = match serde_json::from_str(&stored.curve_rel_db) {
+        Ok(curve) => curve,
+        Err(_) => return false,
+    };
+    stored.analyzer_version == record.analyzer_version
+        && stored.media_sha256 == record.media_sha256
+        && stored.step_ms == record.step_ms
+        && stored.duration_ms == record.duration_ms
+        && curve.len() == record.curve_rel_db.len()
+        && curve
+            .iter()
+            .zip(&record.curve_rel_db)
+            .all(|(left, right)| (left - right).abs() <= 1e-6)
+}
+
 enum Plan {
     Insert,
     Update,
@@ -294,19 +412,38 @@ impl LoudnessProfileLoader {
         let mut skipped = Vec::new();
 
         for record in &records {
-            match Self::plan(&mut transaction, record).await? {
-                Plan::Skip(reason) => skipped.push(SkippedProfile {
-                    clip_asset_id: record.clip_asset_id,
-                    reason,
+            let plan = match record {
+                LoudnessRecord::Clip(record) => Self::plan(&mut transaction, record).await?,
+                LoudnessRecord::Media(record) => Self::plan_media(&mut transaction, record).await?,
+            };
+            match plan {
+                Plan::Skip(reason) => skipped.push(match record {
+                    LoudnessRecord::Clip(record) => SkippedProfile {
+                        clip_asset_id: Some(record.clip_asset_id),
+                        media_file_id: None,
+                        reason,
+                    },
+                    LoudnessRecord::Media(record) => SkippedProfile {
+                        clip_asset_id: None,
+                        media_file_id: Some(record.media_file_id),
+                        reason,
+                    },
                 }),
                 Plan::Unchanged => unchanged += 1,
-                Plan::Insert => {
-                    Self::write(&mut transaction, record).await?;
-                    planned.inserted += 1;
-                }
-                Plan::Update => {
-                    Self::write(&mut transaction, record).await?;
-                    planned.updated += 1;
+                Plan::Insert | Plan::Update => {
+                    match record {
+                        LoudnessRecord::Clip(record) => {
+                            Self::write(&mut transaction, record).await?
+                        }
+                        LoudnessRecord::Media(record) => {
+                            Self::write_media(&mut transaction, record).await?
+                        }
+                    }
+                    if matches!(plan, Plan::Insert) {
+                        planned.inserted += 1;
+                    } else {
+                        planned.updated += 1;
+                    }
                 }
             }
         }
@@ -377,6 +514,72 @@ impl LoudnessProfileLoader {
         })
     }
 
+    async fn plan_media(
+        transaction: &mut Transaction<'_, MySql>,
+        record: &MediaLoudnessRecord,
+    ) -> Result<Plan, sqlx::Error> {
+        let file_sha = sqlx::query_scalar::<_, String>(
+            "SELECT CAST(sha256 AS CHAR CHARACTER SET utf8mb4)
+             FROM media_files WHERE id = ? FOR UPDATE",
+        )
+        .bind(record.media_file_id)
+        .fetch_optional(&mut **transaction)
+        .await?;
+        match file_sha {
+            None => return Ok(Plan::Skip("MEDIA_NOT_FOUND")),
+            Some(sha) if sha != record.media_sha256 => return Ok(Plan::Skip("MEDIA_CHANGED")),
+            Some(_) => {}
+        }
+
+        let stored = sqlx::query_as::<_, StoredMediaProfile>(
+            "SELECT analyzer_version,
+                    CAST(media_sha256 AS CHAR CHARACTER SET utf8mb4) AS media_sha256,
+                    step_ms,
+                    duration_ms,
+                    CAST(curve_rel_db AS CHAR CHARACTER SET utf8mb4) AS curve_rel_db
+             FROM media_loudness_profiles
+             WHERE media_file_id = ?
+             FOR UPDATE",
+        )
+        .bind(record.media_file_id)
+        .fetch_optional(&mut **transaction)
+        .await?;
+
+        Ok(match stored {
+            None => Plan::Insert,
+            Some(stored) if same_media_as_stored(record, &stored) => Plan::Unchanged,
+            Some(_) => Plan::Update,
+        })
+    }
+
+    async fn write_media(
+        transaction: &mut Transaction<'_, MySql>,
+        record: &MediaLoudnessRecord,
+    ) -> Result<(), sqlx::Error> {
+        let curve = serde_json::to_string(&record.curve_rel_db)
+            .map_err(|error| sqlx::Error::Protocol(format!("곡선 직렬화 실패: {error}")))?;
+        sqlx::query(
+            "INSERT INTO media_loudness_profiles
+                 (media_file_id, analyzer_version, media_sha256, step_ms, duration_ms, curve_rel_db)
+             VALUES (?, ?, ?, ?, ?, CAST(? AS JSON))
+             ON DUPLICATE KEY UPDATE
+                 analyzer_version = VALUES(analyzer_version),
+                 media_sha256 = VALUES(media_sha256),
+                 step_ms = VALUES(step_ms),
+                 duration_ms = VALUES(duration_ms),
+                 curve_rel_db = VALUES(curve_rel_db)",
+        )
+        .bind(record.media_file_id)
+        .bind(&record.analyzer_version)
+        .bind(&record.media_sha256)
+        .bind(record.step_ms)
+        .bind(record.duration_ms)
+        .bind(curve)
+        .execute(&mut **transaction)
+        .await?;
+        Ok(())
+    }
+
     async fn write(
         transaction: &mut Transaction<'_, MySql>,
         record: &LoudnessProfileRecord,
@@ -417,7 +620,7 @@ impl LoudnessProfileLoader {
 
 #[cfg(test)]
 mod tests {
-    use super::{parse_records, LoudnessProfileRecord};
+    use super::{parse_records, LoudnessProfileRecord, LoudnessRecord};
 
     fn record_json(curve: &str) -> String {
         format!(
@@ -430,7 +633,50 @@ mod tests {
     fn valid_profile_is_parsed() {
         let records = parse_records(&record_json("[-1.0,0.0,-0.5]"), None).expect("적재 입력");
         assert_eq!(records.len(), 1);
-        assert_eq!(records[0].clip_asset_id, 32);
+        assert!(matches!(&records[0], LoudnessRecord::Clip(record) if record.clip_asset_id == 32));
+    }
+
+    fn media_json(duration_ms: u32, curve: &str) -> String {
+        format!(
+            r#"{{"mediaFileId":5,"analyzerVersion":"ebur128-short-v1","mediaSha256":"{}","stepMs":1000,"durationMs":{duration_ms},"curveRelDb":{curve}}}"#,
+            "b".repeat(64)
+        )
+    }
+
+    fn flat_curve(points: usize) -> String {
+        let mut values = vec!["-12.5"; points];
+        values[points / 2] = "0.0";
+        format!("[{}]", values.join(","))
+    }
+
+    #[test]
+    fn media_profile_is_parsed_beyond_clip_limits() {
+        // 31분 파일을 1초 간격으로 잰 곡선. 클립 상한(600초·1,201점)을 넘는다
+        let line = media_json(1_899_430, &flat_curve(1_900));
+        let clip = record_json("[-1.0,0.0,-0.5]");
+        let records = parse_records(&format!("{clip}\n{line}"), None).expect("두 종류 섞인 입력");
+        assert_eq!(records.len(), 2);
+        let LoudnessRecord::Media(media) = &records[1] else {
+            panic!("mediaFileId 줄은 원본 파일 곡선");
+        };
+        assert_eq!(media.media_file_id, 5);
+        assert_eq!(media.curve_rel_db.len(), 1_900);
+    }
+
+    #[test]
+    fn media_profile_is_validated() {
+        // 점 수가 길이와 맞지 않음
+        assert!(parse_records(&media_json(1_899_430, &flat_curve(950)), None).is_err());
+        // 가장 센 곳(0)이 없음
+        assert!(parse_records(&media_json(2_000, "[-1.0,-2.0,-3.0]"), None).is_err());
+        // 4시간을 넘음
+        assert!(parse_records(&media_json(14_400_001, "[0.0]"), None).is_err());
+        // 클립 필드가 섞이면 거부
+        let mixed = media_json(2_000, "[-1.0,0.0,-3.0]").replacen('{', r#"{"peakMs":1,"#, 1);
+        assert!(parse_records(&mixed, None).is_err());
+        let line = media_json(2_000, "[-1.0,0.0,-3.0]");
+        assert!(parse_records(&line, None).is_ok());
+        assert!(parse_records(&format!("{line}\n{line}"), None).is_err());
     }
 
     #[test]
