@@ -203,8 +203,12 @@ def point_issues(rows, points, clips, maps):
                 continue
             clip_ms = moment['atMs'] - start_ms
             positions = alignment['positionsMs']
-            index = min(range(len(positions)), key=lambda i: abs(positions[i] - clip_ms))
-            ref_ms = index * alignment['stepMs']
+            # 반복을 건너뛴 연주는 지도가 평평해 한 시각에 기준 시각 여럿이 대응한다.
+            # 그중 하나라도 지점 근처면 같은 자리로 본다.
+            nearest = min(abs(position - clip_ms) for position in positions)
+            candidates = [i * alignment['stepMs'] for i, position in enumerate(positions)
+                          if abs(position - clip_ms) <= nearest + alignment['stepMs']]
+            ref_ms = min(candidates, key=lambda ms: abs(ms - point['refMs']))
             if abs(ref_ms - point['refMs']) > POINT_TOLERANCE_MS:
                 found.append(f'{where} {video}: "{moment["label"]}" 이 기준 연주 {ref_ms / 1000:.1f}초로 옮겨짐'
                              f'(지점 {point["refMs"] / 1000:.1f}초)')
