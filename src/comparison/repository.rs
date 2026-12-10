@@ -1,11 +1,11 @@
 use super::model::{
     build_media, note_file_moments, note_moments, pair_file_moments, pair_moments, parse_json_list,
-    visible_top_level_part, ClipAlignment, ClipAlignmentRow, ComparisonCredit, ComparisonCreditRow,
+    sector_part, ClipAlignment, ClipAlignmentRow, ComparisonCredit, ComparisonCreditRow,
     ComparisonGenrePieceRow, ComparisonPerformance, ComparisonPerformancePage,
     ComparisonPerformanceRow, ComparisonPiece, ComparisonPiecePerformer, ComparisonSector,
     FeaturedPair, FeaturedPairRow, ListeningNoteRow, LoudnessProfile, LoudnessProfileRow,
     MediaFileRow, MediaLoudnessRow, MediaRange, MediaTarget, PerformanceListeningNote,
-    PerformanceMedia, PiecePartRow, SectorPart, SourceSegmentRow, StoredMoment,
+    PerformanceMedia, PiecePartRow, SourceSegmentRow, StoredMoment,
 };
 use crate::{db::DbPool, logger::Logger, notation::Tonality};
 use sqlx::{FromRow, MySql, QueryBuilder, Transaction};
@@ -429,14 +429,7 @@ impl ComparisonRepository {
             sector.featured_pair = pairs.remove(&sector.id);
             sector.part = sector
                 .piece_part_id
-                .and_then(|part_id| visible_top_level_part(&parts, part_id))
-                .map(|part| SectorPart {
-                    part_id: part.id,
-                    ordinal: part.ordinal,
-                    number: part.movement_number.clone(),
-                    label: part.name_ko.clone(),
-                    label_en: part.name_en.clone(),
-                });
+                .and_then(|part_id| sector_part(&parts, part_id));
         }
 
         Ok(Some(sectors))

@@ -292,6 +292,9 @@ pub struct SectorPart {
     pub number: Option<String>,
     pub label: Option<String>,
     pub label_en: Option<String>,
+    /// 구간에 적힌 악장 그 자체의 id. 하위 파트(레퀴엠 Lacrimosa 처럼 Sequenz 아래)에 걸린 구간이면 그 하위 파트,
+    /// 최상위 악장에 걸렸거나 하위 파트가 숨김이면 `part_id` 와 같다. 오선 머리의 조성·박자는 이 id 로 찾는다
+    pub notation_part_id: u64,
 }
 
 /// 정렬 지도. 기준 연주의 `step_ms` 마다 이 연주의 같은 지점(클립 안 ms)이다.
@@ -753,6 +756,23 @@ pub(crate) struct PiecePartRow {
     pub name_en: Option<String>,
 }
 
+/// 구간 악장 칸. 묶음은 보이는 최상위 악장으로, 조성·박자는 구간에 적힌 악장(보이면)으로 잡는다
+pub(crate) fn sector_part(parts: &HashMap<u64, PiecePartRow>, part_id: u64) -> Option<SectorPart> {
+    let top = visible_top_level_part(parts, part_id)?;
+    let notation_part_id = parts
+        .get(&part_id)
+        .filter(|part| part.visible)
+        .map_or(top.id, |part| part.id);
+    Some(SectorPart {
+        part_id: top.id,
+        ordinal: top.ordinal,
+        number: top.movement_number.clone(),
+        label: top.name_ko.clone(),
+        label_en: top.name_en.clone(),
+        notation_part_id,
+    })
+}
+
 /// 최상위 악장을 찾아 보이는 것일 때만 돌려준다. 하위 파트는 보이지 않아도 따라 올라간다
 pub(crate) fn visible_top_level_part(
     parts: &HashMap<u64, PiecePartRow>,
@@ -962,9 +982,9 @@ impl From<ComparisonCreditRow> for ComparisonCredit {
 #[cfg(test)]
 mod tests {
     use super::{
-        build_media, note_file_moments, pair_file_moments, top_level_part, ComparisonPerformance,
-        FeaturedPairFileMoment, FileMoment, MediaFileRow, MediaRange, MediaTarget, PiecePartRow,
-        SourceSegmentRow,
+        build_media, note_file_moments, pair_file_moments, sector_part, top_level_part,
+        ComparisonPerformance, FeaturedPairFileMoment, FileMoment, MediaFileRow, MediaRange,
+        MediaTarget, PiecePartRow, SourceSegmentRow,
     };
     use super::{
         clip_offset, is_piece_genre, note_moments, pair_moments, parse_json_list, ClipStatus,
@@ -1310,6 +1330,31 @@ mod tests {
             .is_some(),
             "이어진 두 파일은 덮음"
         );
+    }
+
+    #[test]
+    fn sector_part_groups_by_top_level_and_keeps_own_part_for_notation() {
+        let mut parts = parts();
+        // 최상위 악장에 걸린 구간: 두 id 가 같다
+        let first = sector_part(&parts, 4318).expect("1악장");
+        assert_eq!((first.part_id, first.notation_part_id), (4318, 4318));
+        // 하위 파트에 걸린 구간: 묶음·이름은 최상위, 조성·박자는 하위 파트
+        let coda = sector_part(&parts, 9001).expect("4악장 코다");
+        assert_eq!((coda.part_id, coda.notation_part_id), (4321, 9001));
+        assert_eq!(coda.label.as_deref(), Some("4악장"));
+        let json = serde_json::to_value(&coda).expect("직렬화");
+        assert_eq!(json["partId"], 4321);
+        assert_eq!(json["notationPartId"], 9001);
+        // 하위 파트가 숨김이면 최상위 id 를 쓴다(악장 목록에 없는 id 를 내지 않음)
+        parts.get_mut(&9001).expect("코다").visible = false;
+        assert_eq!(
+            sector_part(&parts, 9001).map(|part| part.notation_part_id),
+            Some(4321)
+        );
+        // 최상위가 숨김이면 칸이 없다
+        parts.get_mut(&4321).expect("4악장").visible = false;
+        assert!(sector_part(&parts, 9001).is_none());
+        assert!(sector_part(&parts, 1).is_none());
     }
 
     #[test]
