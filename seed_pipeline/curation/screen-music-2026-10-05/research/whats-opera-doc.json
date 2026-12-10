@@ -6,6 +6,8 @@
   "releaseYear": 1957,
   "countryCode": "US",
   "creditLine": "척 존스 감독 · 워너 브러더스",
+  "creditLineEn": "Directed by Chuck Jones · Warner Bros.",
+  "creditLineEnSources": ["https://www.wikidata.org/wiki/Q2635222"],
   "ids": {
     "wikidata": "Q2635222",
     "imdb": "tt0051189",

@@ -6,6 +6,8 @@
   "releaseYear": 2010,
   "countryCode": "US",
   "creditLine": "대런 애러노프스키 감독",
+  "creditLineEn": "Directed by Darren Aronofsky",
+  "creditLineEnSources": ["https://www.wikidata.org/wiki/Q180214"],
   "ids": { "wikidata": "Q180214", "imdb": "tt0947798", "tmdbMovie": 44214, "tmdbTv": null, "kmdb": null, "anilist": null },
   "replacedFrom": null,
   "cues": [

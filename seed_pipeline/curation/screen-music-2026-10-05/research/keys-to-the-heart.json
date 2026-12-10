@@ -6,6 +6,8 @@
   "releaseYear": 2018,
   "countryCode": "KR",
   "creditLine": "최성현 감독",
+  "creditLineEn": "Directed by Choi Sung-hyun",
+  "creditLineEnSources": ["https://www.kmdb.or.kr/db/per/00184211", "https://www.netflix.com/kr-en/title/80239962"],
   "ids": { "wikidata": "Q30644591", "imdb": "tt6985200", "tmdbMovie": 438623, "tmdbTv": null, "kmdb": "K/16816", "anilist": null },
   "replacedFrom": null,
   "cues": [

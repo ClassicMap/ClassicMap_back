@@ -6,6 +6,8 @@
   "releaseYear": 2001,
   "countryCode": "US",
   "creditLine": "스티븐 소더버그 감독",
+  "creditLineEn": "Directed by Steven Soderbergh",
+  "creditLineEnSources": ["https://www.wikidata.org/wiki/Q205447"],
   "ids": { "wikidata": "Q205447", "imdb": "tt0240772", "tmdbMovie": 161, "tmdbTv": null, "kmdb": null, "anilist": null },
   "replacedFrom": null,
   "cues": [

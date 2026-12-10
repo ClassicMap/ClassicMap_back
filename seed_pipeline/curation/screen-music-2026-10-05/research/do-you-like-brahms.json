@@ -6,6 +6,8 @@
   "releaseYear": 2020,
   "countryCode": "KR",
   "creditLine": "조영민 연출 · SBS",
+  "creditLineEn": "Directed by Jo Yeong-min · SBS",
+  "creditLineEnSources": ["https://www.netflix.com/kr-en/title/81404914"],
   "ids": {
     "wikidata": "Q97233126",
     "imdb": "tt12867750",

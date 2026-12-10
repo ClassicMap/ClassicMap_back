@@ -17,6 +17,7 @@
 | `scene-frames.json` | 곡이 나오는 장면 그림(`frame`)·곡 시작 시점(`startSec`)과, 조사 때 없던 공식 장면 클립(`clip`). `build_titles.py` 가 `officialClip` 의 `sceneFrame`·`startSec` 으로 싣는다 |
 | `clip-match.json` · `apply_clip_match.py` | 공식 클립이 그 장면을 그대로 담았는지(`scene`) 관련 영상인지(`related`)와 이유. 화면은 `scene` 만 곡 줄 안에서 재생한다. 2026-12-03 판정 기준은 아래 「장면 영상 기준」 |
 | `probe_thumbs.py` · `thumbs.json` | 공식 클립 영상마다 있는 가장 높은 jpg·webp 썸네일 화질. `build_titles.py` 가 `thumbJpg`·`thumbWebp` 로 싣는다 |
+| `credit-lines-en.json` | 작품 정보 줄 영어(`creditLineEn`)를 만든 기록. 작품마다 감독 이름의 한국어·영어, 근거 종류와 출처 URL, 영어를 비운 작품은 그 이유 |
 
 ## 공개 기준
 
@@ -74,6 +75,21 @@
 - `usedRecording.source`(비교 영상)는 같은 녹음일 때만 단다. 지금 비교 화면의 마리너·ASMF 영상(구간 329·330·358·75)은 모두 OST 와 다른 음반이라 하나도 달지 않았다
 - 적재는 백엔드 #134(마이그레이션 202612100301, `usedRecording`·usage NULL·큐 상한 30)가 운영에 반영된 뒤에 한다
 - 영어: 새 공개 13개는 큐에 `partEn`·`sceneNoteEn` 을 같이 적고 적재기가 `part_label_en`·`scene_note_en` 에 쓴다(백엔드 #137). 새 큐는 적재 전에 행이 없어서, 배포 때 먼저 도는 영어 채우기 마이그레이션(202612049005 꼴)으로는 넣을 수 없다. 영어를 안 적은 큐는 표의 영어를 그대로 둔다. 장면이 없는 「Rex tremendae」는 `partEn` 만 있다. 곡 이름·작곡가 영어는 카탈로그(pieces·composers)에서, 연주자 영어(`performerLineEn`)는 `usedRecording` 의 `nameEn` 에서 온다. DRAFT 큐는 공개할 때 영어를 같이 적는다
+
+## 작품 정보 줄 영어 (2026-12-10)
+
+- 영어판은 `creditLineEn` 을 보이고, 없으면 한국어 `creditLine` 을 그대로 보인다. 적재기는 안 적은 작품의 영어를 건드리지 않는다
+- 표기 순서(리드 결정): 그 작품의 공식 크레딧(넷플릭스·배급사) > KMDb(영상자료원) > 같은 사람의 다른 공식 크레딧 > Wikidata. 서양 이름은 Wikidata P57(감독) 영어 라벨 그대로 둔다. 일본 이름은 장음 기호 없이 쓴다
+  - TMDB 는 robots.txt 가 Claude 에이전트를 막아(`Disallow: /`) 쓰지 않았다. TMDB 키·시크릿도 쓰지 않았다
+  - 작품 공식 크레딧으로 고치거나 채운 것: 기생충 Bong Joon Ho(NEON 작품 페이지), 넷플릭스 작품 페이지로 오징어 게임 Hwang Dong-hyuk, SKY 캐슬 Jo Hyun-tack, 키스 투 더 하트 Choi Sung-hyun(Director), 브람스를 좋아하세요? Jo Yeong-min, 펜트하우스 Joo Dong-min, 포핸즈 Park Hyeon-seok, 더 글로리 An Gil-ho(Wikidata 와 같음). 드라마 쪽은 `Creators` 칸이라 연출·극본이 섞여 있어 한국어 줄의 연출가 이름만 골랐다
+  - KMDb 인물 페이지(작품 페이지의 감독 이름에서 이어짐)로 고친 것: 호로비츠를 위하여 Kwon Hyung-jin, 하모니 Kang Dae-kyu(KMDb 원문 `KANG DAE KYU` 를 보통 표기로). 박찬욱·윤종찬은 KMDb 와 Wikidata 가 같다
+  - 같은 사람의 다른 크레딧: 4월은 너의 거짓말 Kyohei Ishiguro(넷플릭스 같은 감독 다른 작품). 베토벤 바이러스는 Lee Jae-kyoo(2008 작품이라 지금 넷플릭스 표기 Lee JQ 대신 당시·영어 위키백과 표기, 리드 결정)
+  - P57 이 없는 애니 넷은 작품 감독으로 이어진 Wikidata 인물 항목의 영어 라벨로 채웠다(명탐정 코난 Kenji Kodama, 노다메 칸타빌레 Ken'ichi Kasai, 피아노의 숲 Gaku Nakatani·Hiroyuki Yamaga, 은하영웅전설 Noboru Ishiguro). 그 연결은 위키백과 문서로 확인했다
+  - `credit-lines-en.json` 에는 사람마다 근거 종류(`basis`), 출처 URL, 다르게 적힌 표기(`wikidata`·`kmdb`)를 남겼다
+- 꼴은 한국어 줄을 그대로 옮긴다: 「X 감독」·「X 연출」 → `Directed by X`, 「X 외」 → `X et al.`, 둘은 `X and Y`, 셋 이상은 `X, Y, and Z`, 「(1기)」 → `(Season 1)`, ` · 방송사·제작사` 는 고유 이름 표(Netflix, Fuji TV noitamina, Walt Disney Productions 등)로 옮긴다
+- 48편 채움, 1편 비움(한국어 줄 그대로 보임): 마에스트라. 작품 공식 크레딧·P57 이 없고 김정권의 영어 표기가 갈려(영어 위키백과 Kim Jung-kwon, 넷플릭스 다른 작품 Kim Jeong-kwon) 같은 사람인지 확인하지 못했다
+- 감독이 여럿인 작품: 환타지아(P57 12명, 한국어 줄대로 Ben Sharpsteen et al.), 환타지아 2000(P57 8명, Hendel Butoy et al.), 고양이 협주곡(William Hanna and Joseph Barbera), 피아노의 숲(시즌별 두 사람)
+- 작품마다 쓴 출처 URL 은 `research/<slug>.json` 의 `creditLineEnSources` 와 `credit-lines-en.json` 에 있다
 
 ## 차례
 

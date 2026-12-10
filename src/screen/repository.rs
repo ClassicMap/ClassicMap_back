@@ -55,7 +55,8 @@ fn summary_select() -> String {
     format!(
         "SELECT t.id, CAST(t.slug AS CHAR CHARACTER SET utf8mb4) AS slug, t.kind, t.title_ko, t.title_original,
             {title_en} AS title_en,
-            t.release_year, t.country_code, t.credit_line, t.poster_path, t.backdrop_path,
+            t.release_year, t.country_code, t.credit_line, t.credit_line_en, t.poster_path,
+            t.backdrop_path,
             t.poster_url, t.poster_credit,
             (SELECT COUNT(*) FROM screen_music_cues cue
              WHERE cue.screen_title_id = t.id AND cue.editorial_status = 'PUBLISHED') AS cue_count,
