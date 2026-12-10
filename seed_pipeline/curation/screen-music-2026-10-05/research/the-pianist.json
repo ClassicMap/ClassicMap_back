@@ -57,7 +57,28 @@
           "note": "CINEMORE(2019): 녹턴 20번 c#단조가 첫 장면 방송국 폭격과 전후 방송 재개 장면에 쓰인다고 씀"
         }
       ],
-      "confidence": "high"
+      "confidence": "high",
+      "usedRecording": {
+        "performers": [
+          {
+            "name": "야누시 올레이니차크",
+            "nameEn": "Janusz Olejniczak",
+            "role": "soloist"
+          }
+        ],
+        "album": {
+          "title": "The Pianist (Original Motion Picture Soundtrack)",
+          "year": 2002,
+          "label": "Sony Classical"
+        },
+        "mb": {
+          "releaseGroup": "b8a7d1bf-2b45-374a-8414-c4469e1792bb",
+          "release": "4e2f542c-e88a-43d6-80f0-d6c22736f68b",
+          "recording": "21b137cf-a089-408c-9727-8c09f73b6a97"
+        },
+        "track": "1-5",
+        "basis": "ost"
+      }
     },
     {
       "order": 2,
@@ -100,7 +121,38 @@
           "note": "줄거리·음악 절: 마지막에 오케스트라와 대폴로네즈 Op.22를 연주(출처 각주 없음)"
         }
       ],
-      "confidence": "high"
+      "confidence": "high",
+      "usedRecording": {
+        "performers": [
+          {
+            "name": "야누시 올레이니차크",
+            "nameEn": "Janusz Olejniczak",
+            "role": "soloist"
+          },
+          {
+            "name": "타데우시 스트루갈라",
+            "nameEn": "Tadeusz Strugała",
+            "role": "conductor"
+          },
+          {
+            "name": "바르샤바 국립 필하모닉 오케스트라",
+            "nameEn": "Orkiestra Symfoniczna Filharmonii Narodowej",
+            "role": "orchestra"
+          }
+        ],
+        "album": {
+          "title": "The Pianist (Original Motion Picture Soundtrack)",
+          "year": 2002,
+          "label": "Sony Classical"
+        },
+        "mb": {
+          "releaseGroup": "b8a7d1bf-2b45-374a-8414-c4469e1792bb",
+          "release": "4e2f542c-e88a-43d6-80f0-d6c22736f68b",
+          "recording": "8a834bc6-ccc2-4836-87e2-31d98f8a4369"
+        },
+        "track": "1-9",
+        "basis": "ost"
+      }
     },
     {
       "order": 3,
@@ -186,7 +238,309 @@
           "note": "영화에서는 약 10분 곡을 줄여 연주했다고 적음(출처 각주 없음)"
         }
       ],
-      "confidence": "high"
+      "confidence": "high",
+      "usedRecording": {
+        "performers": [
+          {
+            "name": "야누시 올레이니차크",
+            "nameEn": "Janusz Olejniczak",
+            "role": "soloist"
+          }
+        ],
+        "album": {
+          "title": "The Pianist (Original Motion Picture Soundtrack)",
+          "year": 2002,
+          "label": "Sony Classical"
+        },
+        "mb": {
+          "releaseGroup": "b8a7d1bf-2b45-374a-8414-c4469e1792bb",
+          "release": "4e2f542c-e88a-43d6-80f0-d6c22736f68b",
+          "recording": "6f19726d-67a7-45c0-9621-67e14e930918"
+        },
+        "track": "1-1",
+        "basis": "ost"
+      }
+    },
+    {
+      "order": 5,
+      "composer": "Frédéric Chopin",
+      "work": "Nocturne in E minor (posth.)",
+      "catalog": "Op. 72 No. 1",
+      "partKo": "녹턴 E단조(1번)",
+      "arranged": false,
+      "spoiler": false,
+      "evidence": [
+        {
+          "grade": "1",
+          "kind": "ost",
+          "url": "https://musicbrainz.org/release/4e2f542c-e88a-43d6-80f0-d6c22736f68b",
+          "note": "Sony Classical 2002 「The Pianist (Original Motion Picture Soundtrack)」 트랙 2 'Nocturne in E minor, Op. 72, No. 1' 4:22"
+        },
+        {
+          "grade": "ref",
+          "kind": "official",
+          "url": "https://sony.mediaroom.com/2003-04-02-The-Pianist-Soundtrack-Lands-at-Number-One-With-a-Bullet-On-Billboards-Classical-Chart,1",
+          "note": "소니 보도자료(2003-04-02)가 이 곡을 'As a bonus, the soundtrack also features Olejniczak performing five other works' 로 소개. 영화에 나온다는 근거가 없음"
+        }
+      ],
+      "confidence": "high",
+      "usedRecording": {
+        "performers": [
+          {
+            "name": "야누시 올레이니차크",
+            "nameEn": "Janusz Olejniczak",
+            "role": "soloist"
+          }
+        ],
+        "album": {
+          "title": "The Pianist (Original Motion Picture Soundtrack)",
+          "year": 2002,
+          "label": "Sony Classical"
+        },
+        "mb": {
+          "releaseGroup": "b8a7d1bf-2b45-374a-8414-c4469e1792bb",
+          "release": "4e2f542c-e88a-43d6-80f0-d6c22736f68b",
+          "recording": "a876074c-99ca-4464-a9c1-15e675e3264c"
+        },
+        "track": "1-2",
+        "basis": "ost"
+      },
+      "status": "DRAFT",
+      "memo": "소니 보도자료(2003-04-02)가 이 곡을 'As a bonus, the soundtrack also features Olejniczak performing five other works' 로 소개. 영화에 나온다는 근거가 없음"
+    },
+    {
+      "order": 6,
+      "composer": "Frédéric Chopin",
+      "work": "Nocturne in C minor",
+      "catalog": "Op. 48 No. 1",
+      "partKo": "1번 C단조",
+      "arranged": false,
+      "spoiler": false,
+      "evidence": [
+        {
+          "grade": "1",
+          "kind": "ost",
+          "url": "https://musicbrainz.org/release/4e2f542c-e88a-43d6-80f0-d6c22736f68b",
+          "note": "Sony Classical 2002 「The Pianist (Original Motion Picture Soundtrack)」 트랙 3 'Nocturne in C minor, Op. 48, No. 1' 5:49"
+        },
+        {
+          "grade": "ref",
+          "kind": "official",
+          "url": "https://sony.mediaroom.com/2003-04-02-The-Pianist-Soundtrack-Lands-at-Number-One-With-a-Bullet-On-Billboards-Classical-Chart,1",
+          "note": "소니 보도자료(2003-04-02)가 이 곡을 'As a bonus, the soundtrack also features Olejniczak performing five other works' 로 소개. 영화에 나온다는 근거가 없음"
+        }
+      ],
+      "confidence": "high",
+      "usedRecording": {
+        "performers": [
+          {
+            "name": "야누시 올레이니차크",
+            "nameEn": "Janusz Olejniczak",
+            "role": "soloist"
+          }
+        ],
+        "album": {
+          "title": "The Pianist (Original Motion Picture Soundtrack)",
+          "year": 2002,
+          "label": "Sony Classical"
+        },
+        "mb": {
+          "releaseGroup": "b8a7d1bf-2b45-374a-8414-c4469e1792bb",
+          "release": "4e2f542c-e88a-43d6-80f0-d6c22736f68b",
+          "recording": "44680cd7-7687-40d7-bb8b-3bd8ebe35ee4"
+        },
+        "track": "1-3",
+        "basis": "ost"
+      },
+      "status": "DRAFT",
+      "memo": "소니 보도자료(2003-04-02)가 이 곡을 'As a bonus, the soundtrack also features Olejniczak performing five other works' 로 소개. 영화에 나온다는 근거가 없음"
+    },
+    {
+      "order": 7,
+      "composer": "Frédéric Chopin",
+      "work": "Ballade No. 2 in F major",
+      "catalog": "Op. 38",
+      "arranged": false,
+      "spoiler": false,
+      "evidence": [
+        {
+          "grade": "1",
+          "kind": "ost",
+          "url": "https://musicbrainz.org/release/4e2f542c-e88a-43d6-80f0-d6c22736f68b",
+          "note": "Sony Classical 2002 「The Pianist (Original Motion Picture Soundtrack)」 트랙 4 'Ballade No. 2 in F Major, Op. 38' 7:32"
+        },
+        {
+          "grade": "ref",
+          "kind": "official",
+          "url": "https://sony.mediaroom.com/2003-04-02-The-Pianist-Soundtrack-Lands-at-Number-One-With-a-Bullet-On-Billboards-Classical-Chart,1",
+          "note": "소니 보도자료(2003-04-02)가 이 곡을 'As a bonus, the soundtrack also features Olejniczak performing five other works' 로 소개. 영화에 나온다는 근거가 없음"
+        }
+      ],
+      "confidence": "high",
+      "usedRecording": {
+        "performers": [
+          {
+            "name": "야누시 올레이니차크",
+            "nameEn": "Janusz Olejniczak",
+            "role": "soloist"
+          }
+        ],
+        "album": {
+          "title": "The Pianist (Original Motion Picture Soundtrack)",
+          "year": 2002,
+          "label": "Sony Classical"
+        },
+        "mb": {
+          "releaseGroup": "b8a7d1bf-2b45-374a-8414-c4469e1792bb",
+          "release": "4e2f542c-e88a-43d6-80f0-d6c22736f68b",
+          "recording": "0b49e94b-4d6d-47c0-a2f5-616ad137419f"
+        },
+        "track": "1-4",
+        "basis": "ost"
+      },
+      "status": "DRAFT",
+      "memo": "소니 보도자료(2003-04-02)가 이 곡을 'As a bonus, the soundtrack also features Olejniczak performing five other works' 로 소개. 영화에 나온다는 근거가 없음"
+    },
+    {
+      "order": 8,
+      "composer": "Frédéric Chopin",
+      "work": "Waltz in A minor \"Valse brillante\"",
+      "catalog": "Op. 34 No. 2",
+      "partKo": "2번 A단조",
+      "arranged": false,
+      "spoiler": false,
+      "evidence": [
+        {
+          "grade": "1",
+          "kind": "ost",
+          "url": "https://musicbrainz.org/release/4e2f542c-e88a-43d6-80f0-d6c22736f68b",
+          "note": "Sony Classical 2002 「The Pianist (Original Motion Picture Soundtrack)」 트랙 6 'Waltz in A Minor, Op. 34 No. 2 \"Valse brillante\"' 5:05"
+        },
+        {
+          "grade": "ref",
+          "kind": "official",
+          "url": "https://sony.mediaroom.com/2003-04-02-The-Pianist-Soundtrack-Lands-at-Number-One-With-a-Bullet-On-Billboards-Classical-Chart,1",
+          "note": "소니 보도자료(2003-04-02)가 이 곡을 'As a bonus, the soundtrack also features Olejniczak performing five other works' 로 소개. 영화에 나온다는 근거가 없음"
+        }
+      ],
+      "confidence": "high",
+      "usedRecording": {
+        "performers": [
+          {
+            "name": "야누시 올레이니차크",
+            "nameEn": "Janusz Olejniczak",
+            "role": "soloist"
+          }
+        ],
+        "album": {
+          "title": "The Pianist (Original Motion Picture Soundtrack)",
+          "year": 2002,
+          "label": "Sony Classical"
+        },
+        "mb": {
+          "releaseGroup": "b8a7d1bf-2b45-374a-8414-c4469e1792bb",
+          "release": "4e2f542c-e88a-43d6-80f0-d6c22736f68b",
+          "recording": "50ae20bf-085e-4458-815c-8239b2e6dc84"
+        },
+        "track": "1-6",
+        "basis": "ost"
+      },
+      "status": "DRAFT",
+      "memo": "소니 보도자료(2003-04-02)가 이 곡을 'As a bonus, the soundtrack also features Olejniczak performing five other works' 로 소개. 영화에 나온다는 근거가 없음"
+    },
+    {
+      "order": 9,
+      "composer": "Frédéric Chopin",
+      "work": "Prelude in E minor",
+      "catalog": "Op. 28 No. 4",
+      "partKo": "4번 E단조",
+      "arranged": false,
+      "spoiler": false,
+      "evidence": [
+        {
+          "grade": "1",
+          "kind": "ost",
+          "url": "https://musicbrainz.org/release/4e2f542c-e88a-43d6-80f0-d6c22736f68b",
+          "note": "Sony Classical 2002 「The Pianist (Original Motion Picture Soundtrack)」 트랙 7 'Prélude in E minor, Op. 28, No. 4' 2:26"
+        },
+        {
+          "grade": "ref",
+          "kind": "official",
+          "url": "https://sony.mediaroom.com/2003-04-02-The-Pianist-Soundtrack-Lands-at-Number-One-With-a-Bullet-On-Billboards-Classical-Chart,1",
+          "note": "소니 보도자료(2003-04-02)가 이 곡을 'As a bonus, the soundtrack also features Olejniczak performing five other works' 로 소개. 영화에 나온다는 근거가 없음"
+        }
+      ],
+      "confidence": "high",
+      "usedRecording": {
+        "performers": [
+          {
+            "name": "야누시 올레이니차크",
+            "nameEn": "Janusz Olejniczak",
+            "role": "soloist"
+          }
+        ],
+        "album": {
+          "title": "The Pianist (Original Motion Picture Soundtrack)",
+          "year": 2002,
+          "label": "Sony Classical"
+        },
+        "mb": {
+          "releaseGroup": "b8a7d1bf-2b45-374a-8414-c4469e1792bb",
+          "release": "4e2f542c-e88a-43d6-80f0-d6c22736f68b",
+          "recording": "9201c0b8-c8dd-4e72-ac1f-2c487c9e9a62"
+        },
+        "track": "1-7",
+        "basis": "ost"
+      },
+      "status": "DRAFT",
+      "memo": "24개의 전주곡(465) 안의 4번으로 잇는다. 구간 25 는 7번이라 다름. 446(15번 '빗방울')과 헷갈리지 말 것 / 소니 보도자료(2003-04-02)가 이 곡을 'As a bonus, the soundtrack also features Olejniczak performing five other works' 로 소개. 영화에 나온다는 근거가 없음"
+    },
+    {
+      "order": 10,
+      "composer": "Frédéric Chopin",
+      "work": "Mazurka in A minor",
+      "catalog": "Op. 17 No. 4",
+      "partKo": "4번 A단조",
+      "arranged": false,
+      "spoiler": false,
+      "evidence": [
+        {
+          "grade": "1",
+          "kind": "ost",
+          "url": "https://musicbrainz.org/release/4e2f542c-e88a-43d6-80f0-d6c22736f68b",
+          "note": "Sony Classical 2002 「The Pianist (Original Motion Picture Soundtrack)」 트랙 11 'Mazurka in A minor, Op. 17, No. 4' 3:41"
+        },
+        {
+          "grade": "ref",
+          "kind": "official",
+          "url": "https://sony.mediaroom.com/2003-04-02-The-Pianist-Soundtrack-Lands-at-Number-One-With-a-Bullet-On-Billboards-Classical-Chart,1",
+          "note": "소니 보도자료: 'a special historic track — Szpilman himself playing … Mazurka, Op. 17, No. 4, in Warsaw in 1948'. 영화 안에서 쓰였는지 근거 없음"
+        }
+      ],
+      "confidence": "high",
+      "usedRecording": {
+        "performers": [
+          {
+            "name": "브와디스와프 슈필만",
+            "nameEn": "Władysław Szpilman",
+            "role": "soloist"
+          }
+        ],
+        "album": {
+          "title": "The Pianist (Original Motion Picture Soundtrack)",
+          "year": 2002,
+          "label": "Sony Classical"
+        },
+        "mb": {
+          "releaseGroup": "b8a7d1bf-2b45-374a-8414-c4469e1792bb",
+          "release": "4e2f542c-e88a-43d6-80f0-d6c22736f68b",
+          "recording": "496f9a7d-40cf-433c-ba4e-8d8f28af62a1"
+        },
+        "track": "1-11",
+        "basis": "ost"
+      },
+      "status": "DRAFT",
+      "memo": "OST 마지막 트랙은 슈필만 본인 녹음. 영화 안에서 쓰였는지 확인 못 함 — 보류 추천 / 소니 보도자료: 'a special historic track — Szpilman himself playing … Mazurka, Op. 17, No. 4, in Warsaw in 1948'. 영화 안에서 쓰였는지 근거 없음"
     }
   ],
   "dropped": [
