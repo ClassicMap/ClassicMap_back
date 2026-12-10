@@ -11,8 +11,8 @@
 - 맞추기(chain): 거친 DTW 경로를 기준 120초마다 잘라 hop 1024 로 다시 DTW 해 잇는다.
   `build_alignment_maps.py` 와 같은 chroma_cens·코사인이고, 원본마다 조율을 한 번 잰다.
 - 반복: 기준에만 있는 반복(기울기 0.4 미만이 20초 넘음)은 기준의 자기 닮음으로 반복 길이 L 을 재고,
-  기준에서 둘째 판을 뺀 소리로 다시 맞춘다. 둘째 판은 첫째 판과 같은 곳을 가리켜 지도가 한 번 뒤로
-  뛴다. 그래서 지도는 줄지 않는 조각(runs) 여러 개다.
+  기준에서 둘째 판을 뺀 소리로 다시 맞추고, 둘째 판은 이 연주의 같은 대목에 따로 DTW 한다.
+  둘째 판은 첫째 판과 같은 곳을 가리켜 지도가 한 번 뒤로 뛴다. 그래서 지도는 줄지 않는 조각(runs) 여러 개다.
 - 무효 구간(invalid, 기준 원본 ms): 반복으로 설명 안 되는 기울기 이상, 다른 연주에만 있는 대목,
   음량 이정표·국소 크로마가 2초 넘게 어긋난 곳 앞뒤 5초, manifest 의 overrides(들어 보기 전 구간).
   화면은 그 안에서 지도를 쓰지 않고 악장 안 비율로 맞춘다.
@@ -179,6 +179,25 @@ def repeat_span(yr, tr, start_ms, guess_ms):
     return length * fs * 1000, a * fs * 1000, similarity
 
 
+def realign_second_pass(yr, yo, tr, to, grid, pos, first_ms, length_ms):
+    """기준 둘째 판을 이 연주의 (한 번뿐인) 같은 대목에 직접 맞춘다. 첫째 판 지도를 L 만큼 민 것보다 템포 차를 따른다"""
+    s2, e2 = first_ms + length_ms, first_ms + 2 * length_ms
+    o0 = float(np.interp(first_ms, grid, pos))
+    o1 = float(np.interp(e2, grid, pos))
+    a = yr[int(s2 / 1000 * SR): int(e2 / 1000 * SR)]
+    b = yo[int(o0 / 1000 * SR): int(o1 / 1000 * SR)]
+    fine, _ = dtw_path(chroma(a, FINE_HOP, tr), chroma(b, FINE_HOP, to))
+    ffms = FINE_HOP / SR * 1000
+    unique = np.unique(fine[:, 0])
+    mean = np.array([fine[fine[:, 0] == i, 1].mean() for i in unique])
+    inside = (grid >= s2) & (grid < e2)
+    out = pos.copy()
+    out[inside] = np.interp(grid[inside] - s2, (unique + 0.5) * ffms,
+                            o0 + np.maximum.accumulate((mean + 0.5) * ffms))
+    out[inside] = np.maximum.accumulate(out[inside])
+    return out
+
+
 def loud_db(y):
     hop = SR // 10
     return 20 * np.log10(np.sqrt(np.convolve(y * y, np.ones(hop) / hop, "valid")[::hop]) + 1e-6)
@@ -309,6 +328,8 @@ def align_part(part, sources, ys, tunings, overrides):
                 folded = np.where(grid < first_ms + length_ms, grid, grid - length_ms)
                 pos = np.clip(np.interp(folded, points_ref, np.maximum.accumulate(points_other)), 0, other_ms)
                 pos[0] = 0
+                pos = realign_second_pass(yr, yo, tunings[reference], tunings[other], grid, pos,
+                                          first_ms, length_ms)
                 jump = grid >= first_ms + length_ms
                 flags = slope_flags(grid[~jump], pos[~jump]) + [
                     (a + first_ms + length_ms, b + first_ms + length_ms, s)
