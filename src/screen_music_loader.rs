@@ -35,6 +35,8 @@ const MAX_SCENE_NOTE_CHARS: usize = 200;
 /// 영어 칸 길이는 표의 칸 크기(part_label_en 255, scene_note_en 600)를 따른다
 const MAX_PART_EN_CHARS: usize = 255;
 const MAX_SCENE_NOTE_EN_CHARS: usize = 600;
+/// screen_titles.credit_line_en 칸 크기
+const MAX_CREDIT_LINE_EN_CHARS: usize = 255;
 const MAX_KEY_LEN: usize = 100;
 /// 한 작품의 큐 상한. 노다메 칸타빌레처럼 클래식이 끝없이 나오는 작품도 OST 기준 30곡 안에 든다
 const MAX_CUES_PER_TITLE: usize = 30;
@@ -276,6 +278,9 @@ pub struct TitleRecord {
     pub country_code: Option<String>,
     #[serde(default)]
     pub credit_line: Option<String>,
+    /// creditLine 의 영어. 적으면 같이 쓰고, 안 적으면 표에 있는 영어를 그대로 둔다
+    #[serde(default)]
+    pub credit_line_en: Option<String>,
     /// 작품 대표 그림으로 쓸 권리자 공식 YouTube 예고편·클립
     #[serde(default)]
     pub cover_clip: Option<OfficialClip>,
@@ -510,6 +515,17 @@ impl TitleRecord {
         not_blank("titleKo", &self.title_ko, 200).map_err(context)?;
         optional_text("titleOriginal", &self.title_original, 200).map_err(context)?;
         optional_text("creditLine", &self.credit_line, 200).map_err(context)?;
+        optional_text(
+            "creditLineEn",
+            &self.credit_line_en,
+            MAX_CREDIT_LINE_EN_CHARS,
+        )
+        .map_err(context)?;
+        if self.credit_line_en.is_some() && self.credit_line.is_none() {
+            return Err(context(
+                "creditLineEn 은 creditLine 이 있을 때만 쓸 수 있음".to_string(),
+            ));
+        }
         if let Some(clip) = &self.cover_clip {
             clip.validate().map_err(context)?;
         }
@@ -742,6 +758,7 @@ struct StoredTitle {
     release_year: Option<u16>,
     country_code: Option<String>,
     credit_line: Option<String>,
+    credit_line_en: Option<String>,
     cover_clip: Option<String>,
     poster_url: Option<String>,
     poster_credit: Option<String>,
@@ -757,6 +774,7 @@ impl StoredTitle {
             && self.release_year == record.release_year
             && self.country_code == record.country_code
             && self.credit_line == record.credit_line
+            && same_or_kept(&self.credit_line_en, &record.credit_line_en)
             && parse_json(self.cover_clip.as_deref()) == title_clip_json(record)
             && self.poster_url == record.poster_url
             && self.poster_credit == record.poster_credit
@@ -955,7 +973,8 @@ impl ScreenMusicLoader {
     ) -> Result<(i32, Option<bool>), sqlx::Error> {
         let stored = sqlx::query_as::<_, StoredTitle>(
             "SELECT id, kind, title_ko, title_original, release_year, country_code,
-                    credit_line, CAST(cover_clip AS CHAR CHARACTER SET utf8mb4) AS cover_clip,
+                    credit_line, credit_line_en,
+                    CAST(cover_clip AS CHAR CHARACTER SET utf8mb4) AS cover_clip,
                     poster_url, poster_credit, display_order, editorial_status
              FROM screen_titles
              WHERE slug = ?
@@ -971,7 +990,8 @@ impl ScreenMusicLoader {
                 sqlx::query(
                     "UPDATE screen_titles
                      SET kind = ?, title_ko = ?, title_original = ?, release_year = ?,
-                         country_code = ?, credit_line = ?, cover_clip = CAST(? AS JSON),
+                         country_code = ?, credit_line = ?,
+                         credit_line_en = COALESCE(?, credit_line_en), cover_clip = CAST(? AS JSON),
                          poster_url = ?, poster_credit = ?, display_order = ?, editorial_status = ?
                      WHERE id = ?",
                 )
@@ -981,6 +1001,7 @@ impl ScreenMusicLoader {
                 .bind(record.release_year)
                 .bind(&record.country_code)
                 .bind(&record.credit_line)
+                .bind(&record.credit_line_en)
                 .bind(title_clip_json(record).as_ref().map(Value::to_string))
                 .bind(&record.poster_url)
                 .bind(&record.poster_credit)
@@ -995,9 +1016,9 @@ impl ScreenMusicLoader {
                 let result = sqlx::query(
                     "INSERT INTO screen_titles
                          (slug, kind, title_ko, title_original, release_year, country_code,
-                          credit_line, cover_clip, poster_url, poster_credit, display_order,
-                          editorial_status)
-                     VALUES (?, ?, ?, ?, ?, ?, ?, CAST(? AS JSON), ?, ?, ?, ?)",
+                          credit_line, credit_line_en, cover_clip, poster_url, poster_credit,
+                          display_order, editorial_status)
+                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, CAST(? AS JSON), ?, ?, ?, ?)",
                 )
                 .bind(&record.slug)
                 .bind(&record.kind)
@@ -1006,6 +1027,7 @@ impl ScreenMusicLoader {
                 .bind(record.release_year)
                 .bind(&record.country_code)
                 .bind(&record.credit_line)
+                .bind(&record.credit_line_en)
                 .bind(title_clip_json(record).as_ref().map(Value::to_string))
                 .bind(&record.poster_url)
                 .bind(&record.poster_credit)
@@ -1362,6 +1384,22 @@ mod tests {
         assert_eq!(null[0].cues[0].scene_note, None);
         assert!(parse_records(&LINE.replace(note, "\"sceneNote\":\"\","), None).is_err());
         assert!(parse_records(&LINE.replace(note, "\"sceneNote\":\" 앞 공백\","), None).is_err());
+    }
+
+    #[test]
+    fn credit_line_english_needs_the_korean_line() {
+        let credit = "\"creditLine\":\"황동혁 연출 · 넷플릭스\",";
+        assert!(LINE.contains(credit));
+        let english = "\"creditLineEn\":\"Directed by Hwang Dong-hyuk · Netflix\",";
+        let with = parse_records(&LINE.replace(credit, &format!("{credit}{english}")), None)
+            .expect("영어 같이 적기");
+        assert_eq!(
+            with[0].credit_line_en.as_deref(),
+            Some("Directed by Hwang Dong-hyuk · Netflix")
+        );
+        assert!(parse_records(&LINE.replace(credit, english), None).is_err());
+        let blank = format!("{credit}\"creditLineEn\":\" \",");
+        assert!(parse_records(&LINE.replace(credit, &blank), None).is_err());
     }
 
     #[test]

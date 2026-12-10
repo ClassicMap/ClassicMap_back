@@ -299,16 +299,17 @@ async fn screen_music_loads_idempotently_and_is_served() {
             .expect("스틸 조회");
     assert_eq!(still.as_deref(), Some("/a.jpg"));
 
-    // 작품에 정한 예고편이 큐 클립보다 먼저다
-    fs::write(
-        &path,
+    // 작품에 정한 예고편이 큐 클립보다 먼저다. 작품 정보 줄 영어(creditLineEn)도 같이 쓴다
+    let covered_line = |credit_en: &str| {
         line(piece_id, composer_id, "PUBLISHED", "숙소에 아침마다 틀어요.").replacen(
             r#""displayOrder":1,"#,
-            r#""coverClip":{"videoId":"aaaaaaaaaaa","startSec":0,"channel":"예고편 채널","title":"예고편"},"posterUrl":"https://file.koreafilm.or.kr/thm/02/00/02/08/tn_DPK006270.JPG","posterCredit":"KMDb","displayOrder":1,"#,
+            &format!(
+                r#"{credit_en}"coverClip":{{"videoId":"aaaaaaaaaaa","startSec":0,"channel":"예고편 채널","title":"예고편"}},"posterUrl":"https://file.koreafilm.or.kr/thm/02/00/02/08/tn_DPK006270.JPG","posterCredit":"KMDb","displayOrder":1,"#
+            ),
             1,
-        ),
-    )
-    .expect("입력");
+        )
+    };
+    fs::write(&path, covered_line(r#""creditLineEn":"Test credit","#)).expect("입력");
     let covered = ScreenMusicLoader::load(&pool, &options(&path, false))
         .await
         .expect("예고편 적재");
@@ -330,6 +331,20 @@ async fn screen_music_loads_idempotently_and_is_served() {
         Some("https://file.koreafilm.or.kr/thm/02/00/02/08/tn_DPK006270.JPG")
     );
     assert_eq!(detail.title.poster_credit.as_deref(), Some("KMDb"));
+    assert_eq!(detail.title.credit_line.as_deref(), Some("테스트"));
+    assert_eq!(detail.title.credit_line_en.as_deref(), Some("Test credit"));
+
+    // 기록에 영어가 없으면 표의 영어를 그대로 두고 바뀐 것으로 치지 않는다
+    fs::write(&path, covered_line("")).expect("영어 뺀 입력");
+    let kept = ScreenMusicLoader::load(&pool, &options(&path, false))
+        .await
+        .expect("영어 뺀 적재");
+    assert_eq!(kept.mutations.total, 0, "{:?}", kept.mutations);
+    let detail = ScreenRepository::find_title(&pool, title_id)
+        .await
+        .expect("조회")
+        .expect("공개");
+    assert_eq!(detail.title.credit_line_en.as_deref(), Some("Test credit"));
 
     // 초안으로 돌리면 화면에서 빠진다
     fs::write(
