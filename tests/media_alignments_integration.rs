@@ -315,6 +315,15 @@ async fn media_alignments_are_loaded_by_part_and_served_only_for_current_files()
         vec![(first, vec![chung, kleiber]), (second, vec![chung])]
     );
 
+    // 둘째 악장만 다른 방식으로 넣으면 작품 안에서 방식이 섞이므로 건너뛴다
+    let mut other_method = line(piece, &spec(second, chung, thielemann, 100_000));
+    other_method["analyzerVersion"] = json!("chroma-dtw-chain-v2");
+    let mismatch_input = write_jsonl(&[other_method]);
+    let mismatch = load(&pool, &mismatch_input, true).await;
+    assert_eq!(mismatch.planned_mutations.total, 0);
+    assert_eq!(mismatch.skipped.len(), 1);
+    assert_eq!(mismatch.skipped[0].reason, "PIECE_METHOD_MISMATCH");
+
     // 원본 하나의 파일이 바뀌면 그 원본만, 기준 원본의 파일이 바뀌면 그 기준을 쓰는 악장이 통째로 빠진다
     sqlx::query("UPDATE media_files SET sha256 = ? WHERE performance_source_id = ?")
         .bind(SHA_D)
@@ -344,4 +353,5 @@ async fn media_alignments_are_loaded_by_part_and_served_only_for_current_files()
 
     let _ = fs::remove_file(input);
     let _ = fs::remove_file(rebased);
+    let _ = fs::remove_file(mismatch_input);
 }

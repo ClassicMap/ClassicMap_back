@@ -6,6 +6,8 @@
 //!
 //! 악장을 한 단위로 다룬다. 한 악장의 줄은 모두 같은 기준 원본을 가리켜야 하고, 기준 원본 자신의 줄은 없다.
 //! 악장을 넣으면 입력에 없거나 건너뛴 원본의 옛 줄은 지운다(기준이 바뀐 옛 지도가 섞이지 않게).
+//! 한 작품은 방식·간격이 하나라서, 입력에 없는 같은 작품 다른 악장이 다른 방식으로 들어 있으면 그 악장을 건너뛴다
+//! (방식을 바꿀 때는 작품의 모든 악장을 한 입력으로 넣는다).
 //! 기준 원본의 지금 파일 해시가 다르거나 기준 범위가 기준의 공개 원본 구간과 다르면 그 악장 전체를 건너뛰고
 //! 옛 줄은 그대로 둔다. 원본 하나의 해시·구간이 맞지 않으면 그 줄만 건너뛴다.
 
@@ -451,11 +453,13 @@ impl MediaAlignmentLoader {
         let mut unchanged = 0;
         let mut skipped = Vec::new();
 
+        let input_parts: HashSet<u64> = by_part.keys().copied().collect();
         for (part_id, lines) in &by_part {
             Self::load_part(
                 &mut transaction,
                 *part_id,
                 lines,
+                &input_parts,
                 &mut planned,
                 &mut unchanged,
                 &mut skipped,
@@ -490,12 +494,13 @@ impl MediaAlignmentLoader {
         transaction: &mut Transaction<'_, MySql>,
         part_id: u64,
         lines: &[&MediaAlignmentRecord],
+        input_parts: &HashSet<u64>,
         planned: &mut MediaAlignmentMutationCounts,
         unchanged: &mut usize,
         skipped: &mut Vec<SkippedMediaAlignment>,
     ) -> Result<(), sqlx::Error> {
         let first = lines[0];
-        if let Some(reason) = Self::part_problem(transaction, first).await? {
+        if let Some(reason) = Self::part_problem(transaction, first, input_parts).await? {
             skipped.push(SkippedMediaAlignment {
                 part_id,
                 source_id: None,
@@ -606,10 +611,12 @@ impl MediaAlignmentLoader {
         .await
     }
 
-    /// 악장 전체를 건너뛸 이유. 악장이 없거나 기준 원본의 파일·구간이 이 지도를 만든 것과 다르면 건너뛴다
+    /// 악장 전체를 건너뛸 이유. 악장이 없거나, 입력 밖 같은 작품 악장과 방식이 다르거나,
+    /// 기준 원본의 파일·구간이 이 지도를 만든 것과 다르면 건너뛴다
     async fn part_problem(
         transaction: &mut Transaction<'_, MySql>,
         record: &MediaAlignmentRecord,
+        input_parts: &HashSet<u64>,
     ) -> Result<Option<&'static str>, sqlx::Error> {
         let part_exists = sqlx::query_scalar::<_, i64>(
             "SELECT EXISTS(SELECT 1 FROM piece_parts WHERE id = ? AND piece_id = ?)",
@@ -621,6 +628,21 @@ impl MediaAlignmentLoader {
             == 1;
         if !part_exists {
             return Ok(Some("PART_NOT_FOUND"));
+        }
+        let other_methods = sqlx::query_as::<_, (u64, String, u16)>(
+            "SELECT piece_part_id, analyzer_version, step_ms
+             FROM media_alignments
+             WHERE piece_id = ?
+             FOR UPDATE",
+        )
+        .bind(record.piece_id)
+        .fetch_all(&mut **transaction)
+        .await?;
+        if other_methods.iter().any(|(part_id, version, step_ms)| {
+            !input_parts.contains(part_id)
+                && (*version != record.analyzer_version || *step_ms != record.step_ms)
+        }) {
+            return Ok(Some("PIECE_METHOD_MISMATCH"));
         }
         match Self::current_sha(transaction, record.reference_source_id).await? {
             None => return Ok(Some("REFERENCE_MEDIA_NOT_FOUND")),
