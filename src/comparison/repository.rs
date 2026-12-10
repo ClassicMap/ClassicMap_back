@@ -7,7 +7,7 @@ use super::model::{
     MediaFileRow, MediaLoudnessRow, MediaRange, MediaTarget, PerformanceListeningNote,
     PerformanceMedia, PiecePartRow, SectorPart, SourceSegmentRow, StoredMoment,
 };
-use crate::{db::DbPool, logger::Logger};
+use crate::{db::DbPool, logger::Logger, notation::Tonality};
 use sqlx::{FromRow, MySql, QueryBuilder, Transaction};
 use std::{collections::HashMap, error::Error, fmt};
 
@@ -235,7 +235,9 @@ impl ComparisonRepository {
                     composer.avatar_url AS composer_avatar_url,
                     piece.genre,
                     COUNT(DISTINCT public_sector.sector_id) AS sector_count,
-                    COUNT(DISTINCT credit.artist_id) AS performer_count
+                    COUNT(DISTINCT credit.artist_id) AS performer_count,
+                    CAST(tonality.tonic AS CHAR CHARACTER SET utf8mb4) AS tonality_tonic,
+                    CAST(tonality.key_mode AS CHAR CHARACTER SET utf8mb4) AS tonality_mode
              FROM public_sector
              JOIN performance_sectors sector ON sector.id = public_sector.sector_id
              JOIN pieces piece ON piece.id = sector.piece_id
@@ -244,10 +246,12 @@ impl ComparisonRepository {
              LEFT JOIN performance_credits credit
                ON credit.performance_source_id = ready.performance_source_id
               AND credit.is_primary = TRUE
+             LEFT JOIN piece_tonalities tonality ON tonality.piece_id = piece.id
              WHERE (? IS NULL OR composer.id = ?)
                AND (? IS NULL OR piece.genre = ?)
              GROUP BY piece.id, piece.title, piece.title_en, piece.opus_number, piece.genre,
-                      composer.id, composer.name, composer.english_name, composer.avatar_url
+                      composer.id, composer.name, composer.english_name, composer.avatar_url,
+                      tonality.tonic, tonality.key_mode
              ORDER BY performer_count DESC, sector_count DESC, piece.id ASC
              LIMIT ? OFFSET ?"
         );
@@ -262,6 +266,10 @@ impl ComparisonRepository {
             .await?;
         if pieces.is_empty() {
             return Ok(pieces);
+        }
+        for piece in &mut pieces {
+            piece.tonality =
+                Tonality::from_columns(piece.tonality_tonic.take(), piece.tonality_mode.take());
         }
 
         let mut builder = QueryBuilder::<MySql>::new(format!(

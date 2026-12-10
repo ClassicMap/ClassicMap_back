@@ -1,6 +1,7 @@
 use serde::{Deserialize, Serialize};
 use sqlx::FromRow;
 use std::collections::HashMap;
+use ClassicMap_back::notation::{Meter, Tonality};
 
 #[derive(Debug, Serialize, Deserialize, FromRow)]
 #[serde(rename_all = "camelCase")]
@@ -48,6 +49,27 @@ pub struct Piece {
     #[sqlx(default)]
     #[serde(default)]
     pub notable: bool,
+    /// 작품 조성(출처가 있는 것만). `/pieces/<id>` 만 채우고 null 은 출처가 없다는 뜻이다.
+    /// 읽지 않은 목록 응답에는 칸을 싣지 않는다(`None`)
+    #[sqlx(skip)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tonality: Option<Option<Tonality>>,
+    #[sqlx(default)]
+    #[serde(skip)]
+    pub tonality_tonic: Option<String>,
+    #[sqlx(default)]
+    #[serde(skip)]
+    pub tonality_mode: Option<String>,
+}
+
+impl Piece {
+    /// 조회에서 받은 조성 두 칸을 응답 칸으로 옮긴다
+    pub fn take_tonality(&mut self) {
+        self.tonality = Some(Tonality::from_columns(
+            self.tonality_tonic.take(),
+            self.tonality_mode.take(),
+        ));
+    }
 }
 
 /// 작곡가 작품 목록 정렬.
@@ -482,6 +504,10 @@ pub struct PiecePart {
     pub apple_music_url: Option<String>,
     /// 이 곡의 Spotify 트랙 링크. 쓰는 법은 `apple_music_url` 과 같다
     pub spotify_url: Option<String>,
+    /// 악장 첫머리 조성(출처가 있는 것만, 없으면 null)
+    pub tonality: Option<Tonality>,
+    /// 악장 첫머리 박자(출처가 있는 것만, 없으면 null)
+    pub meter: Option<Meter>,
 }
 
 #[derive(Debug, Serialize, PartialEq, Eq)]
@@ -511,6 +537,11 @@ pub struct PiecePartRow {
     pub notable: bool,
     pub apple_music_url: Option<String>,
     pub spotify_url: Option<String>,
+    pub tonic: Option<String>,
+    pub key_mode: Option<String>,
+    pub meter_beats: Option<u8>,
+    pub meter_unit: Option<u8>,
+    pub meter_symbol: Option<String>,
 }
 
 impl From<PiecePartRow> for PiecePart {
@@ -546,6 +577,8 @@ impl From<PiecePartRow> for PiecePart {
             notable: row.notable,
             apple_music_url: row.apple_music_url,
             spotify_url: row.spotify_url,
+            tonality: Tonality::from_columns(row.tonic, row.key_mode),
+            meter: Meter::from_columns(row.meter_beats, row.meter_unit, row.meter_symbol),
         }
     }
 }
@@ -776,6 +809,11 @@ mod tests {
             notable: false,
             apple_music_url: None,
             spotify_url: None,
+            tonic: None,
+            key_mode: None,
+            meter_beats: None,
+            meter_unit: None,
+            meter_symbol: None,
         }
     }
 
@@ -857,6 +895,11 @@ mod tests {
         linked.linked_spotify_url = Some("https://open.spotify.com/track/x".to_string());
         linked.apple_music_url = Some("https://music.apple.com/us/album/x/1?i=2".to_string());
         linked.spotify_url = Some("https://open.spotify.com/track/y".to_string());
+        linked.tonic = Some("Ab".to_string());
+        linked.key_mode = Some("major".to_string());
+        linked.meter_beats = Some(4);
+        linked.meter_unit = Some(4);
+        linked.meter_symbol = Some("common".to_string());
 
         let json = serde_json::to_value(PiecePart::from(linked)).expect("직렬화");
         assert_eq!(
@@ -878,12 +921,15 @@ mod tests {
                 },
                 "notable": false,
                 "appleMusicUrl": "https://music.apple.com/us/album/x/1?i=2",
-                "spotifyUrl": "https://open.spotify.com/track/y"
+                "spotifyUrl": "https://open.spotify.com/track/y",
+                "tonality": { "tonic": "Ab", "mode": "major" },
+                "meter": { "beats": 4, "unit": 4, "symbol": "common" }
             })
         );
-        assert_eq!(
-            serde_json::to_value(PiecePart::from(row(2, None, 1))).expect("직렬화")["linkedPiece"],
-            serde_json::Value::Null
-        );
+        let plain = serde_json::to_value(PiecePart::from(row(2, None, 1))).expect("직렬화");
+        assert_eq!(plain["linkedPiece"], serde_json::Value::Null);
+        // 출처가 없는 악장은 조성·박자 칸이 null 로 온다(칸이 빠지지 않는다)
+        assert_eq!(plain["tonality"], serde_json::Value::Null);
+        assert_eq!(plain["meter"], serde_json::Value::Null);
     }
 }
