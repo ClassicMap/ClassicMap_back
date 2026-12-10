@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""공개 클립의 음량 곡선을 잰다.
+"""공개 클립·원본 파일의 음량 곡선을 잰다.
 
 클리퍼 이미지(ffmpeg 포함) 안에서 클립 캐시를 읽기 전용으로 붙여 돈다.
 `deploy/loudness-measure-job.yaml` 이 이 파일과 측정할 클립 목록을 ConfigMap 으로 넣는다.
+원본 파일(`--kind media`)은 `deploy/media-loudness-measure-job.yaml` 이 캐시의 media/ 를 붙여 돈다.
 
 입력(manifest JSONL, 한 줄에 클립 하나):
     {"clipAssetId": 32, "storageKey": "0FbQZCsYXVg-236000-23000-v1-copy.mp4",
@@ -17,6 +18,13 @@
 상대값이다. 단기 음량은 창이 끝나는 시각에 찍히므로 1.5초 당겨 창 가운데에 둔다.
 그래서 곡선의 i 번째 값은 클립의 i*0.5초 가 가운데인 3초 창의 세기다.
 녹음마다 전체 레벨이 크게 다르므로 절대값은 남기지 않는다.
+
+원본 파일(`--kind media`)은 같은 방식으로 1초 간격으로 뽑고 파일 전체에서 가장 센 곳을 0dB 로 둔다.
+곡선의 i 번째 값은 파일 안 i*1초 가 가운데인 창의 세기다.
+    입력: {"mediaFileId": 1, "storageKey": "NWWbA5H5pEs.04ea397cea12.v2-fs720.mp4",
+           "sha256": "04ea…", "durationMs": 1899430}
+    출력: {"mediaFileId": 1, "analyzerVersion": "ebur128-short-v1", "mediaSha256": "04ea…",
+           "stepMs": 1000, "durationMs": 1899430, "curveRelDb": [-31.2, …]}
 """
 
 from __future__ import annotations
@@ -34,6 +42,8 @@ from typing import Iterable
 
 ANALYZER_VERSION = "ebur128-short-v1"
 STEP_MS = 500
+# 원본 파일은 작품 전체(30분이면 1,800점)라 1초 간격으로 뽑는다
+MEDIA_STEP_MS = 1000
 # 단기 음량 창(3초)의 절반. 창 끝 시각을 창 가운데로 옮긴다
 WINDOW_CENTER_SHIFT_MS = 1500
 # EBU R128 절대 게이트. 이보다 작으면 무음으로 본다
@@ -70,15 +80,17 @@ def parse_frames(lines: Iterable[str]) -> list[Frame]:
     return frames
 
 
-def sample_curve(frames: list[Frame], duration_ms: int) -> list[float | None]:
-    """창 가운데 기준 0.5초 간격으로 단기 음량을 뽑는다. 창이 아직 차지 않은 앞쪽은 None."""
+def sample_curve(
+    frames: list[Frame], duration_ms: int, step_ms: int = STEP_MS
+) -> list[float | None]:
+    """창 가운데 기준 step_ms 간격으로 단기 음량을 뽑는다. 창이 아직 차지 않은 앞쪽은 None."""
     by_end = {frame.end_ms: frame.short_term for frame in frames}
     ends = sorted(by_end)
     if not ends:
         return []
     samples: list[float | None] = []
-    for index in range(duration_ms // STEP_MS + 1):
-        center_ms = index * STEP_MS
+    for index in range(duration_ms // step_ms + 1):
+        center_ms = index * step_ms
         end_ms = center_ms + WINDOW_CENTER_SHIFT_MS
         if end_ms < 3000:
             # 3초 창이 다 차지 않은 값은 앞부분을 0 으로 채운 값이라 낮게 나온다
@@ -121,9 +133,14 @@ def percentile(values: list[float], fraction: float) -> float:
     return ordered[lower] + (ordered[upper] - ordered[lower]) * (position - lower)
 
 
-def summarize(absolute: list[float], duration_ms: int) -> dict[str, object]:
+def relative_curve(absolute: list[float]) -> list[float]:
+    """가장 센 곳을 0dB 로 둔 상대값. 바닥은 FLOOR_REL_DB."""
     peak = max(absolute)
-    curve = [max(FLOOR_REL_DB, value - peak) for value in absolute]
+    return [max(FLOOR_REL_DB, value - peak) for value in absolute]
+
+
+def summarize(absolute: list[float], duration_ms: int) -> dict[str, object]:
+    curve = relative_curve(absolute)
     peak_index = curve.index(max(curve))
     peak_ms = min(duration_ms, peak_index * STEP_MS)
     start_count = max(1, START_WINDOW_MS // STEP_MS)
@@ -163,8 +180,8 @@ def file_sha256(path: str) -> str:
     return digest.hexdigest()
 
 
-def measure(entry: dict[str, object], cache_dir: str) -> dict[str, object]:
-    clip_asset_id = int(entry["clipAssetId"])  # type: ignore[arg-type]
+def checked_path(entry: dict[str, object], cache_dir: str) -> tuple[str, str]:
+    """캐시 안 파일 경로와 그 sha256. 이름이 이상하거나 해시가 manifest 와 다르면 거부한다."""
     storage_key = str(entry["storageKey"])
     if "/" in storage_key or storage_key.startswith("."):
         raise ValueError(f"storageKey 가 올바르지 않음: {storage_key}")
@@ -175,12 +192,21 @@ def measure(entry: dict[str, object], cache_dir: str) -> dict[str, object]:
     actual_sha = file_sha256(path)
     if actual_sha != expected_sha:
         raise ValueError(f"sha256 이 다름: {storage_key}")
-    duration_ms = int(entry["durationMs"])  # type: ignore[arg-type]
+    return path, actual_sha
 
-    frames = parse_frames(run_ffmpeg(path))
-    absolute = fill_edges(sample_curve(frames, duration_ms))
+
+def measure_absolute(path: str, duration_ms: int, step_ms: int) -> list[float]:
+    absolute = fill_edges(sample_curve(parse_frames(run_ffmpeg(path)), duration_ms, step_ms))
     if absolute is None:
-        raise ValueError(f"잰 값이 없음(무음이거나 소리 트랙 없음): {storage_key}")
+        raise ValueError(f"잰 값이 없음(무음이거나 소리 트랙 없음): {os.path.basename(path)}")
+    return absolute
+
+
+def measure(entry: dict[str, object], cache_dir: str) -> dict[str, object]:
+    clip_asset_id = int(str(entry["clipAssetId"]))
+    path, actual_sha = checked_path(entry, cache_dir)
+    duration_ms = int(str(entry["durationMs"]))
+    absolute = measure_absolute(path, duration_ms, STEP_MS)
     return {
         "clipAssetId": clip_asset_id,
         "analyzerVersion": ANALYZER_VERSION,
@@ -189,12 +215,37 @@ def measure(entry: dict[str, object], cache_dir: str) -> dict[str, object]:
     }
 
 
+def measure_media(entry: dict[str, object], cache_dir: str) -> dict[str, object]:
+    """원본 파일 하나. 파일 전체에서 가장 센 곳이 0dB 다(앞뒤 박수·무음까지 든 범위)."""
+    media_file_id = int(str(entry["mediaFileId"]))
+    path, actual_sha = checked_path(entry, cache_dir)
+    duration_ms = int(str(entry["durationMs"]))
+    curve = relative_curve(measure_absolute(path, duration_ms, MEDIA_STEP_MS))
+    return {
+        "mediaFileId": media_file_id,
+        "analyzerVersion": ANALYZER_VERSION,
+        "mediaSha256": actual_sha,
+        "stepMs": MEDIA_STEP_MS,
+        "durationMs": duration_ms,
+        "curveRelDb": [round(value, 1) for value in curve],
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--manifest", required=True)
     parser.add_argument("--cache-dir", required=True)
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument(
+        "--kind",
+        choices=("clip", "media"),
+        default="clip",
+        help="clip: 클립(clipAssetId), media: 원본 파일(mediaFileId). "
+        "--cache-dir 는 그 파일들이 든 디렉터리",
+    )
     args = parser.parse_args()
+    measure_entry = measure_media if args.kind == "media" else measure
+    id_key = "mediaFileId" if args.kind == "media" else "clipAssetId"
 
     with open(args.manifest, encoding="utf-8") as handle:
         entries = [json.loads(line) for line in handle if line.strip()]
@@ -204,10 +255,10 @@ def main() -> int:
     failures = 0
     for number, entry in enumerate(entries, start=1):
         try:
-            result = measure(entry, args.cache_dir)
+            result = measure_entry(entry, args.cache_dir)
         except Exception as error:  # noqa: BLE001 - 한 클립이 실패해도 나머지는 잰다
             failures += 1
-            print(f"# 실패 {entry.get('clipAssetId')}: {error}", file=sys.stderr, flush=True)
+            print(f"# 실패 {entry.get(id_key)}: {error}", file=sys.stderr, flush=True)
             continue
         print(json.dumps(result, ensure_ascii=False, separators=(",", ":")), flush=True)
         if number % 25 == 0:
