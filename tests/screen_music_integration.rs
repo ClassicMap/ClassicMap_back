@@ -11,7 +11,7 @@ const SECTOR_KEY: &str = "screen-music-integration-sector";
 
 fn line(piece_id: i32, composer_id: i32, status: &str, note: &str) -> String {
     format!(
-        r#"{{"slug":"{SLUG}","kind":"SERIES","titleKo":"오징어 게임 통합","titleOriginal":"Squid Integration","releaseYear":2021,"countryCode":"KR","creditLine":"테스트","displayOrder":1,"status":"{status}","identifiers":{{"tmdb_tv":"999999001"}},"cues":[{{"key":"first","order":1,"episode":"S1E1","composerId":{composer_id},"composerName":"작곡가","pieceId":{piece_id},"workTitle":"테스트 곡","part":"3악장","sectorKey":"{SECTOR_KEY}","usage":"SOURCE","arranged":false,"sceneNote":"{note}","spoiler":false,"officialClip":{{"videoId":"dQw4w9WgXcQ","startSec":0,"channel":"공식","title":"장면","thumbJpg":"hqdefault","sceneFrame":"2"}},"evidence":[{{"grade":"1","kind":"ost","url":"https://example.com/ost","note":"OST"}}],"status":"{status}"}},{{"key":"second","order":2,"composerName":"없는 작곡가","workTitle":"카탈로그 밖 곡","usage":"SCORE","arranged":true,"sceneNote":"배경으로 흘러요.","spoiler":true,"evidence":[{{"grade":"2","kind":"article","url":"https://a.example.com/1","note":"기사"}},{{"grade":"2","kind":"article","url":"https://b.example.org/2","note":"기사"}}],"status":"{status}"}}]}}"#
+        r#"{{"slug":"{SLUG}","kind":"SERIES","titleKo":"오징어 게임 통합","titleOriginal":"Squid Integration","releaseYear":2021,"countryCode":"KR","creditLine":"테스트","displayOrder":1,"status":"{status}","identifiers":{{"tmdb_tv":"999999001"}},"cues":[{{"key":"first","order":1,"episode":"S1E1","composerId":{composer_id},"composerName":"작곡가","pieceId":{piece_id},"workTitle":"테스트 곡","part":"3악장","sectorKey":"{SECTOR_KEY}","usage":"SOURCE","arranged":false,"sceneNote":"{note}","spoiler":false,"officialClip":{{"videoId":"dQw4w9WgXcQ","startSec":0,"channel":"공식","title":"장면","thumbJpg":"hqdefault","sceneFrame":"2"}},"evidence":[{{"grade":"1","kind":"ost","url":"https://example.com/ost","note":"OST"}}],"status":"{status}"}},{{"key":"second","order":2,"composerName":"없는 작곡가","workTitle":"카탈로그 밖 곡","usage":"SCORE","arranged":true,"spoiler":true,"evidence":[{{"grade":"2","kind":"article","url":"https://a.example.com/1","note":"기사"}},{{"grade":"2","kind":"article","url":"https://b.example.org/2","note":"기사"}}],"status":"{status}"}}]}}"#
     )
 }
 
@@ -122,6 +122,15 @@ async fn screen_music_loads_idempotently_and_is_served() {
     assert_eq!(detail.cues.len(), 2);
     assert_eq!(detail.title.poster_path.as_deref(), Some("/poster.jpg"));
     assert_eq!(detail.cues[0].episode_label.as_deref(), Some("S1E1"));
+    // 장면을 모르는 곡은 곡만 공개하고, 응답의 sceneNote 는 null 이다
+    assert_eq!(
+        detail.cues[0].scene_note.as_deref(),
+        Some("숙소에 기상 음악으로 틀어요.")
+    );
+    assert_eq!(detail.cues[1].scene_note, None);
+    let second = serde_json::to_value(&detail.cues[1]).expect("직렬화");
+    assert!(second["sceneNote"].is_null(), "{second}");
+    assert!(second["sceneNoteEn"].is_null(), "{second}");
     assert_eq!(detail.title.cover_video_id.as_deref(), Some("dQw4w9WgXcQ"));
     assert_eq!(detail.title.cover_channel.as_deref(), Some("공식"));
     assert_eq!(detail.title.cover_thumb_jpg.as_deref(), Some("hqdefault"));

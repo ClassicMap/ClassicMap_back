@@ -180,7 +180,7 @@ struct CueRow {
     usage_kind: String,
     arranged: bool,
     approx_at_sec: Option<u32>,
-    scene_note: String,
+    scene_note: Option<String>,
     #[sqlx(default)]
     scene_note_en: Option<String>,
     spoiler: bool,
@@ -426,8 +426,9 @@ impl ScreenRepository {
                     usage: row.usage_kind,
                     arranged: row.arranged,
                     approx_at_sec: row.approx_at_sec,
+                    // 한국어 장면이 없으면 영어도 내지 않는다(영어만 남은 옛 값이 화면에 나오지 않게)
+                    scene_note_en: row.scene_note.as_ref().and(row.scene_note_en),
                     scene_note: row.scene_note,
-                    scene_note_en: row.scene_note_en,
                     spoiler: row.spoiler,
                     official_clip: parse_clip(row.official_clip.as_deref()),
                     evidence: parse_evidence(&row.evidence),
@@ -638,7 +639,7 @@ mod tests {
             usage_kind: "SOURCE".to_string(),
             arranged: false,
             approx_at_sec: None,
-            scene_note: "장면".to_string(),
+            scene_note: Some("장면".to_string()),
             scene_note_en: None,
             spoiler: false,
             official_clip: None,
