@@ -6,6 +6,8 @@
   "releaseYear": 2014,
   "countryCode": "JP",
   "creditLine": "이시구로 교헤이 감독 · 후지TV 노이타미나",
+  "creditLineEn": "Directed by Kyohei Ishiguro · Fuji TV noitamina",
+  "creditLineEnSources": ["https://www.netflix.com/kr-en/title/81001990", "https://www.netflix.com/kr-en/title/81400497"],
   "ids": { "wikidata": "Q91333870", "imdb": "tt3895150", "tmdbMovie": null, "tmdbTv": 61663, "kmdb": null, "anilist": 20665 },
   "replacedFrom": null,
   "cues": [

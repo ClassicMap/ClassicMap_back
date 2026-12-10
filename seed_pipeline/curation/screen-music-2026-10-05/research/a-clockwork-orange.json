@@ -6,6 +6,8 @@
   "releaseYear": 1971,
   "countryCode": "GB",
   "creditLine": "스탠리 큐브릭 감독",
+  "creditLineEn": "Directed by Stanley Kubrick",
+  "creditLineEnSources": ["https://www.wikidata.org/wiki/Q181086"],
   "ids": { "wikidata": "Q181086", "imdb": "tt0066921", "tmdbMovie": 185, "tmdbTv": null, "kmdb": null, "anilist": null },
   "replacedFrom": null,
   "cues": [

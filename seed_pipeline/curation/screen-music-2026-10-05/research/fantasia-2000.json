@@ -6,6 +6,8 @@
   "releaseYear": 1999,
   "countryCode": "US",
   "creditLine": "핸들 부토이 외 감독 · 월트 디즈니 픽처스",
+  "creditLineEn": "Directed by Hendel Butoy et al. · Walt Disney Pictures",
+  "creditLineEnSources": ["https://www.wikidata.org/wiki/Q30937"],
   "ids": {
     "wikidata": "Q30937",
     "imdb": "tt0120910",

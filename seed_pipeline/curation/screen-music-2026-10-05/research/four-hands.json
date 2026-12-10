@@ -6,6 +6,8 @@
   "releaseYear": 2026,
   "countryCode": "KR",
   "creditLine": "박현석 연출 · tvN",
+  "creditLineEn": "Directed by Park Hyeon-seok · tvN",
+  "creditLineEnSources": ["https://www.netflix.com/kr-en/title/82682404"],
   "ids": { "wikidata": "Q137271520", "imdb": "tt39368345", "tmdbMovie": null, "tmdbTv": 305644, "kmdb": null, "anilist": null },
   "replacedFrom": "사랑의 불시착 (2019, tvN) — 리정혁이 치는 '형을 위한 노래'는 드라마 창작곡이고, 공식 OST 28곡에도 클래식이 없음",
   "cues": [

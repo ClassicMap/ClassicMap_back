@@ -6,6 +6,8 @@
   "releaseYear": 1991,
   "countryCode": "US",
   "creditLine": "조너선 드미 감독",
+  "creditLineEn": "Directed by Jonathan Demme",
+  "creditLineEnSources": ["https://www.wikidata.org/wiki/Q133654"],
   "ids": { "wikidata": "Q133654", "imdb": "tt0102926", "tmdbMovie": 274, "tmdbTv": null, "kmdb": null, "anilist": null },
   "replacedFrom": null,
   "cues": [

@@ -6,6 +6,8 @@
   "releaseYear": 1984,
   "countryCode": "US",
   "creditLine": "밀로시 포르만 감독",
+  "creditLineEn": "Directed by Miloš Forman",
+  "creditLineEnSources": ["https://www.wikidata.org/wiki/Q190956"],
   "ids": {
     "wikidata": "Q190956",
     "imdb": "tt0086879",

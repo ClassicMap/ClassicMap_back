@@ -6,6 +6,8 @@
   "releaseYear": 2009,
   "countryCode": "KR",
   "creditLine": "박찬욱 감독",
+  "creditLineEn": "Directed by Park Chan-wook",
+  "creditLineEnSources": ["https://www.kmdb.or.kr/db/per/00001274", "https://www.wikidata.org/wiki/Q483780"],
   "ids": { "wikidata": "Q483780", "imdb": "tt0762073", "tmdbMovie": 22536, "tmdbTv": null, "kmdb": "K/10096", "anilist": null },
   "replacedFrom": null,
   "cues": [

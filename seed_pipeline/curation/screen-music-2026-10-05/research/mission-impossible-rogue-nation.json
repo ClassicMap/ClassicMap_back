@@ -6,6 +6,8 @@
   "releaseYear": 2015,
   "countryCode": "US",
   "creditLine": "크리스토퍼 매쿼리 감독",
+  "creditLineEn": "Directed by Christopher McQuarrie",
+  "creditLineEnSources": ["https://www.wikidata.org/wiki/Q17548046"],
   "ids": { "wikidata": "Q17548046", "imdb": "tt2381249", "tmdbMovie": 177677, "tmdbTv": null, "kmdb": null, "anilist": null },
   "replacedFrom": null,
   "cues": [

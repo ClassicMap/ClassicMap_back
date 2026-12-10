@@ -6,6 +6,8 @@
   "releaseYear": 2007,
   "countryCode": "JP",
   "creditLine": "가사이 겐이치 감독 · 후지TV 노이타미나",
+  "creditLineEn": "Directed by Ken'ichi Kasai · Fuji TV noitamina",
+  "creditLineEnSources": ["https://en.wikipedia.org/wiki/Ken%27ichi_Kasai", "https://www.wikidata.org/wiki/Q6387190"],
   "ids": {
     "wikidata": "Q10883044",
     "imdb": "tt0928099",

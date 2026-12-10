@@ -16,6 +16,8 @@ pub struct ScreenTitleSummary {
     pub release_year: Option<u16>,
     pub country_code: Option<String>,
     pub credit_line: Option<String>,
+    /// 영어판 작품 정보 줄. 없으면 null(앱은 credit_line 을 쓴다)
+    pub credit_line_en: Option<String>,
     /// TMDB 이미지 파일 경로. 주소는 앱이 크기를 골라 붙인다
     pub poster_path: Option<String>,
     pub backdrop_path: Option<String>,
