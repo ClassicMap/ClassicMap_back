@@ -499,9 +499,11 @@
       "catalog": "K. 525",
       "part": "I. Allegro",
       "partKo": "1악장 Allegro",
+      "partEn": "1st movement, Allegro",
       "usage": "PERFORMED",
       "arranged": false,
       "sceneNote": "정신병원의 늙은 살리에리가 포르테피아노로 첫머리를 치자 신부가 알아듣고 따라 흥얼거려요.",
+      "sceneNoteEn": "In the asylum, the elderly Salieri plays the opening on a fortepiano, and the priest recognizes it and hums along.",
       "spoiler": false,
       "evidence": [
         {
@@ -651,9 +653,11 @@
       "catalog": "K. 384",
       "part": "Act III, No. 21b Chorus \"Bassa Selim lebe lange\"",
       "partKo": "3막 피날레 합창 'Bassa Selim lebe lange'",
+      "partEn": "Act 3 finale chorus 'Bassa Selim lebe lange'",
       "usage": "PERFORMED",
       "arranged": false,
       "sceneNote": "빈 초연 무대에서 모차르트가 「후궁 탈출」을 지휘하고 관객이 환호해요.",
+      "sceneNoteEn": "At the Vienna premiere, Mozart conducts Die Entführung aus dem Serail and the audience cheers.",
       "spoiler": false,
       "evidence": [
         {
@@ -798,9 +802,11 @@
       "catalog": "K. 299",
       "part": "II. Andantino",
       "partKo": "2악장 Andantino",
+      "partEn": "2nd movement, Andantino",
       "usage": "SCORE",
       "arranged": false,
       "sceneNote": "살리에리가 콘스탄체가 가져온 모차르트의 악보를 넘겨 볼 때 들려요.",
+      "sceneNoteEn": "Heard as Salieri leafs through the Mozart scores that Constanze has brought him.",
       "spoiler": false,
       "evidence": [
         {
@@ -871,9 +877,11 @@
       "catalog": "K. 201",
       "part": "I. Allegro moderato",
       "partKo": "1악장 Allegro moderato",
+      "partEn": "1st movement, Allegro moderato",
       "usage": "SCORE",
       "arranged": false,
       "sceneNote": "살리에리가 콘스탄체가 가져온 모차르트의 악보를 넘겨 볼 때 들려요.",
+      "sceneNoteEn": "Heard as Salieri leafs through the Mozart scores that Constanze has brought him.",
       "spoiler": false,
       "evidence": [
         {
@@ -982,9 +990,11 @@
       "catalog": "K. 365",
       "part": "III. Rondo. Allegro",
       "partKo": "3악장 론도. Allegro",
+      "partEn": "3rd movement, Rondo. Allegro",
       "usage": "SCORE",
       "arranged": false,
       "sceneNote": "살리에리가 콘스탄체가 가져온 모차르트의 악보를 넘겨 볼 때 들려요.",
+      "sceneNoteEn": "Heard as Salieri leafs through the Mozart scores that Constanze has brought him.",
       "spoiler": false,
       "evidence": [
         {
@@ -1055,9 +1065,11 @@
       "catalog": "K. 364",
       "part": "I. Allegro maestoso",
       "partKo": "1악장 Allegro maestoso",
+      "partEn": "1st movement, Allegro maestoso",
       "usage": "SCORE",
       "arranged": false,
       "sceneNote": "살리에리가 콘스탄체가 가져온 모차르트의 악보를 넘겨 볼 때 들려요.",
+      "sceneNoteEn": "Heard as Salieri leafs through the Mozart scores that Constanze has brought him.",
       "spoiler": false,
       "evidence": [
         {
@@ -1189,9 +1201,11 @@
       "catalog": "K. 482",
       "part": "III. Allegro",
       "partKo": "3악장 Allegro",
+      "partEn": "3rd movement, Allegro",
       "usage": "PERFORMED",
       "arranged": false,
       "sceneNote": "야외 음악회에서 모차르트가 피아노를 치며 지휘하고 황제가 들어요.",
+      "sceneNoteEn": "At an outdoor concert, Mozart conducts from the piano while the Emperor listens.",
       "spoiler": false,
       "evidence": [
         {
@@ -1258,9 +1272,11 @@
       "catalog": "K. 492",
       "part": "Act III Finale \"Ecco la marcia\"",
       "partKo": "3막 피날레 'Ecco la marcia'",
+      "partEn": "Act 3 finale 'Ecco la marcia'",
       "usage": "PERFORMED",
       "arranged": false,
       "sceneNote": "모차르트가 「피가로의 결혼」을 리허설하고 초연을 지휘하는 장면에 나와요.",
+      "sceneNoteEn": "Heard as Mozart rehearses Le nozze di Figaro and conducts its premiere.",
       "spoiler": false,
       "evidence": [
         {
@@ -1343,9 +1359,11 @@
       "catalog": "K. 492",
       "part": "Act IV Finale \"Ah tutti contenti\"",
       "partKo": "4막 피날레 'Ah tutti contenti'",
+      "partEn": "Act 4 finale 'Ah tutti contenti'",
       "usage": "PERFORMED",
       "arranged": false,
       "sceneNote": "모차르트가 「피가로의 결혼」 초연을 지휘하는 장면에 나와요.",
+      "sceneNoteEn": "Heard as Mozart conducts the premiere of Le nozze di Figaro.",
       "spoiler": false,
       "evidence": [
         {
@@ -1514,9 +1532,11 @@
       "catalog": "K. 620",
       "part": "Act II, No. 14 Aria \"Der Hölle Rache kocht in meinem Herzen\"",
       "partKo": "2막 밤의 여왕 아리아 'Der Hölle Rache kocht in meinem Herzen'",
+      "partEn": "Act 2, Queen of the Night's aria 'Der Hölle Rache kocht in meinem Herzen'",
       "usage": "SOURCE",
       "arranged": false,
       "sceneNote": "장모 베버 부인의 잔소리가 밤의 여왕 아리아로 바뀌며 쉬카네더 극장 무대로 넘어가요.",
+      "sceneNoteEn": "The nagging of Mozart's mother-in-law, Frau Weber, turns into the Queen of the Night's aria, and the scene shifts to the stage of Schikaneder's theater.",
       "spoiler": false,
       "evidence": [
         {
@@ -1549,9 +1569,11 @@
       "catalog": "K. 509",
       "part": "No. 1 in D major · No. 2 · No. 3",
       "partKo": "1번 D장조~3번",
+      "partEn": "No. 1 in D major to No. 3",
       "usage": "SOURCE",
       "arranged": false,
       "sceneNote": "바덴 휴양지 파티에 콘스탄체가 있을 때 흘러요.",
+      "sceneNoteEn": "Plays at a party at the Baden spa resort while Constanze is there.",
       "spoiler": false,
       "evidence": [
         {
@@ -1737,6 +1759,7 @@
       "catalog": "K. 626",
       "part": "Sequentia: Rex tremendae",
       "partKo": "부속가 '두려운 위엄의 왕(Rex tremendae)'",
+      "partEn": "Sequence, 'King of tremendous majesty' (Rex tremendae)",
       "usage": "SCORE",
       "arranged": false,
       "spoiler": false,
@@ -1806,9 +1829,11 @@
       "catalog": "K. 466",
       "part": "I. Allegro",
       "partKo": "1악장 Allegro",
+      "partEn": "1st movement, Allegro",
       "usage": "SCORE",
       "arranged": false,
       "sceneNote": "레오폴트가 죽은 뒤 검은 옷의 의문의 의뢰인이 나타날 때 흘러요.",
+      "sceneNoteEn": "Plays when the mysterious client in black appears after Leopold's death.",
       "spoiler": false,
       "evidence": [
         {

@@ -392,6 +392,8 @@ def main() -> int:
                 "pieceId": piece_id,
                 "workTitle": work_title,
                 "part": part,
+                # 영어는 적재기가 같이 쓴다. 안 적으면 표의 영어(마이그레이션이 채운 것)를 둔다
+                "partEn": cue.get("partEn") if part else None,
                 "sectorKey": sector_key,
                 # 쓰임을 모르면 비운다(적재기가 NULL 로 둔다)
                 "usage": cue.get("usage") or None,
@@ -401,6 +403,7 @@ def main() -> int:
                 ),
                 # 장면을 모르면 비우고 곡만 공개한다(2026-12-10 O2=B)
                 "sceneNote": (cue.get("sceneNote") or "").strip() or None,
+                "sceneNoteEn": cue.get("sceneNoteEn") if cue.get("sceneNote") else None,
                 "spoiler": bool(cue.get("spoiler")),
                 "officialClip": clip,
                 "evidence": evidence,
