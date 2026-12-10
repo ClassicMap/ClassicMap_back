@@ -7,6 +7,7 @@
   "countryCode": "US",
   "creditLine": "벤 샤프스틴 외 감독 · 월트 디즈니 프로덕션",
   "creditLineEn": "Directed by Ben Sharpsteen et al. · Walt Disney Productions",
+  "creditLineEnSources": ["https://www.wikidata.org/wiki/Q943192"],
   "ids": {
     "wikidata": "Q943192",
     "imdb": "tt0032455",

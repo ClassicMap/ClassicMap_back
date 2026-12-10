@@ -7,6 +7,7 @@
   "countryCode": "US",
   "creditLine": "프랜시스 포드 코폴라 감독",
   "creditLineEn": "Directed by Francis Ford Coppola",
+  "creditLineEnSources": ["https://www.wikidata.org/wiki/Q182692"],
   "ids": { "wikidata": "Q182692", "imdb": "tt0078788", "tmdbMovie": 28, "tmdbTv": null, "kmdb": null, "anilist": null },
   "replacedFrom": null,
   "cues": [

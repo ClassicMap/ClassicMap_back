@@ -7,6 +7,7 @@
   "countryCode": "US",
   "creditLine": "프랭크 다라본트 감독",
   "creditLineEn": "Directed by Frank Darabont",
+  "creditLineEnSources": ["https://www.wikidata.org/wiki/Q172241"],
   "ids": {
     "wikidata": "Q172241",
     "imdb": "tt0111161",

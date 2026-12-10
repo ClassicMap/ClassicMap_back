@@ -7,6 +7,7 @@
   "countryCode": "KR",
   "creditLine": "박찬욱 감독",
   "creditLineEn": "Directed by Park Chan-wook",
+  "creditLineEnSources": ["https://www.kmdb.or.kr/db/per/00001274", "https://www.wikidata.org/wiki/Q20444585"],
   "ids": { "wikidata": "Q20444585", "imdb": "tt4016934", "tmdbMovie": 290098, "tmdbTv": null, "kmdb": "K/14382", "anilist": null },
   "replacedFrom": null,
   "cues": [

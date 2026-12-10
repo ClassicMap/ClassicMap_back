@@ -7,6 +7,7 @@
   "countryCode": "FR",
   "creditLine": "로만 폴란스키 감독",
   "creditLineEn": "Directed by Roman Polanski",
+  "creditLineEnSources": ["https://www.wikidata.org/wiki/Q150804"],
   "ids": {
     "wikidata": "Q150804",
     "imdb": "tt0253474",

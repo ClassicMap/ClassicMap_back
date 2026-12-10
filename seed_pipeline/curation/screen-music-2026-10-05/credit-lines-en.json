@@ -2,403 +2,763 @@
   "squid-game": {
     "wikidata": "Q106582931",
     "creditLine": "황동혁 연출 · 넷플릭스",
-    "creditLineEn": "Directed by Hwang Dong-hyeok · Netflix",
-    "p57": [
-      "Hwang Dong-hyeok"
+    "creditLineEn": "Directed by Hwang Dong-hyuk · Netflix",
+    "directors": [
+      {
+        "ko": "황동혁",
+        "en": "Hwang Dong-hyuk",
+        "basis": "넷플릭스 작품 페이지 creators",
+        "sources": [
+          "https://www.netflix.com/kr-en/title/81040344"
+        ]
+      }
     ]
   },
   "parasite": {
     "wikidata": "Q61448040",
     "creditLine": "봉준호 감독",
     "creditLineEn": "Directed by Bong Joon-ho",
-    "p57": [
-      "Bong Joon-ho"
+    "directors": [
+      {
+        "ko": "봉준호",
+        "en": "Bong Joon-ho",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q61448040",
+          "https://www.kmdb.or.kr/db/per/00001843"
+        ]
+      }
     ]
   },
   "decision-to-leave": {
     "wikidata": "Q100889636",
     "creditLine": "박찬욱 감독",
     "creditLineEn": "Directed by Park Chan-wook",
-    "p57": [
-      "Park Chan-wook"
+    "directors": [
+      {
+        "ko": "박찬욱",
+        "en": "Park Chan-wook",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q100889636",
+          "https://www.kmdb.or.kr/db/per/00001274"
+        ]
+      }
     ]
   },
   "oldboy": {
     "wikidata": "Q475693",
     "creditLine": "박찬욱 감독",
     "creditLineEn": "Directed by Park Chan-wook",
-    "p57": [
-      "Park Chan-wook"
+    "directors": [
+      {
+        "ko": "박찬욱",
+        "en": "Park Chan-wook",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q475693",
+          "https://www.kmdb.or.kr/db/per/00001274"
+        ]
+      }
     ]
   },
   "the-shawshank-redemption": {
     "wikidata": "Q172241",
     "creditLine": "프랭크 다라본트 감독",
     "creditLineEn": "Directed by Frank Darabont",
-    "p57": [
-      "Frank Darabont"
+    "directors": [
+      {
+        "ko": "프랭크 다라본트",
+        "en": "Frank Darabont",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q172241"
+        ]
+      }
     ]
   },
   "the-kings-speech": {
     "wikidata": "Q160060",
     "creditLine": "톰 후퍼 감독",
     "creditLineEn": "Directed by Tom Hooper",
-    "p57": [
-      "Tom Hooper"
+    "directors": [
+      {
+        "ko": "톰 후퍼",
+        "en": "Tom Hooper",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q160060"
+        ]
+      }
     ]
   },
   "2001-a-space-odyssey": {
     "wikidata": "Q103474",
     "creditLine": "스탠리 큐브릭 감독",
     "creditLineEn": "Directed by Stanley Kubrick",
-    "p57": [
-      "Stanley Kubrick"
+    "directors": [
+      {
+        "ko": "스탠리 큐브릭",
+        "en": "Stanley Kubrick",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q103474"
+        ]
+      }
     ]
   },
   "your-lie-in-april": {
     "wikidata": "Q91333870",
     "creditLine": "이시구로 교헤이 감독 · 후지TV 노이타미나",
     "creditLineEn": "Directed by Kyōhei Ishiguro · Fuji TV noitamina",
-    "p57": [
-      "Kyōhei Ishiguro"
+    "directors": [
+      {
+        "ko": "이시구로 교헤이",
+        "en": "Kyōhei Ishiguro",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q91333870"
+        ]
+      }
     ]
   },
   "do-you-like-brahms": {
     "wikidata": "Q97233126",
     "creditLine": "조영민 연출 · SBS",
-    "creditLineEn": null,
-    "p57": [],
-    "reason": "Wikidata P57 없음"
+    "creditLineEn": "Directed by Jo Yeong-min · SBS",
+    "directors": [
+      {
+        "ko": "조영민",
+        "en": "Jo Yeong-min",
+        "basis": "넷플릭스 작품 페이지 creators",
+        "sources": [
+          "https://www.netflix.com/kr-en/title/81404914"
+        ]
+      }
+    ]
   },
   "secret-affair": {
     "wikidata": "Q15818167",
     "creditLine": "안판석 연출 · JTBC",
     "creditLineEn": "Directed by Ahn Pan-seok · JTBC",
-    "p57": [
-      "Ahn Pan-seok"
+    "directors": [
+      {
+        "ko": "안판석",
+        "en": "Ahn Pan-seok",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q15818167"
+        ]
+      }
     ]
   },
   "beethoven-virus": {
     "wikidata": "Q486093",
     "creditLine": "이재규 연출 · MBC",
     "creditLineEn": "Directed by Lee Jae-gyu · MBC",
-    "p57": [
-      "Lee Jae-gyu"
+    "directors": [
+      {
+        "ko": "이재규",
+        "en": "Lee Jae-gyu",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q486093"
+        ]
+      }
     ]
   },
   "the-pianist": {
     "wikidata": "Q150804",
     "creditLine": "로만 폴란스키 감독",
     "creditLineEn": "Directed by Roman Polanski",
-    "p57": [
-      "Roman Polanski"
+    "directors": [
+      {
+        "ko": "로만 폴란스키",
+        "en": "Roman Polanski",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q150804"
+        ]
+      }
     ]
   },
   "apocalypse-now": {
     "wikidata": "Q182692",
     "creditLine": "프랜시스 포드 코폴라 감독",
     "creditLineEn": "Directed by Francis Ford Coppola",
-    "p57": [
-      "Francis Ford Coppola"
+    "directors": [
+      {
+        "ko": "프랜시스 포드 코폴라",
+        "en": "Francis Ford Coppola",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q182692"
+        ]
+      }
     ]
   },
   "neon-genesis-evangelion": {
     "wikidata": "Q662",
     "creditLine": "안노 히데아키 감독 · TV 도쿄",
     "creditLineEn": "Directed by Hideaki Anno · TV Tokyo",
-    "p57": [
-      "Hideaki Anno"
+    "directors": [
+      {
+        "ko": "안노 히데아키",
+        "en": "Hideaki Anno",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q662"
+        ]
+      }
     ]
   },
   "wednesday": {
     "wikidata": "Q105553568",
     "creditLine": "팀 버튼 연출 · 넷플릭스",
     "creditLineEn": "Directed by Tim Burton · Netflix",
-    "p57": [
-      "Tim Burton"
+    "directors": [
+      {
+        "ko": "팀 버튼",
+        "en": "Tim Burton",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q105553568"
+        ]
+      }
     ]
   },
   "sky-castle": {
     "wikidata": "Q58213269",
     "creditLine": "조현탁 연출 · JTBC",
-    "creditLineEn": "Directed by Jo Hyun Tak · JTBC",
-    "p57": [
-      "Jo Hyun Tak"
+    "creditLineEn": "Directed by Jo Hyun-tack · JTBC",
+    "directors": [
+      {
+        "ko": "조현탁",
+        "en": "Jo Hyun-tack",
+        "basis": "넷플릭스 작품 페이지 creators",
+        "sources": [
+          "https://www.netflix.com/kr-en/title/81030062"
+        ]
+      }
     ]
   },
   "the-penthouse": {
     "wikidata": "Q85987403",
     "creditLine": "주동민 연출 · SBS",
-    "creditLineEn": null,
-    "p57": [],
-    "reason": "Wikidata P57 없음"
+    "creditLineEn": "Directed by Joo Dong-min · SBS",
+    "directors": [
+      {
+        "ko": "주동민",
+        "en": "Joo Dong-min",
+        "basis": "넷플릭스 작품 페이지 creators",
+        "sources": [
+          "https://www.netflix.com/kr-en/title/81552562"
+        ]
+      }
+    ]
   },
   "the-glory": {
     "wikidata": "Q113197148",
     "creditLine": "안길호 연출 · 넷플릭스",
     "creditLineEn": "Directed by An Gil-ho · Netflix",
-    "p57": [
-      "An Gil-ho"
+    "directors": [
+      {
+        "ko": "안길호",
+        "en": "An Gil-ho",
+        "basis": "넷플릭스 작품 페이지 creators",
+        "sources": [
+          "https://www.netflix.com/kr-en/title/81519223"
+        ]
+      }
     ]
   },
   "keys-to-the-heart": {
     "wikidata": "Q30644591",
     "creditLine": "최성현 감독",
-    "creditLineEn": null,
-    "p57": [],
-    "reason": "Wikidata P57 없음"
+    "creditLineEn": "Directed by Choi Sung-hyun",
+    "directors": [
+      {
+        "ko": "최성현",
+        "en": "Choi Sung-hyun",
+        "basis": "넷플릭스 작품 페이지 directors",
+        "sources": [
+          "https://www.netflix.com/kr-en/title/80239962",
+          "https://www.kmdb.or.kr/db/per/00184211"
+        ],
+        "kmdb": "Choi Sung-hyeon"
+      }
+    ]
   },
   "sympathy-for-lady-vengeance": {
     "wikidata": "Q495134",
     "creditLine": "박찬욱 감독",
     "creditLineEn": "Directed by Park Chan-wook",
-    "p57": [
-      "Park Chan-wook"
+    "directors": [
+      {
+        "ko": "박찬욱",
+        "en": "Park Chan-wook",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q495134",
+          "https://www.kmdb.or.kr/db/per/00001274"
+        ]
+      }
     ]
   },
   "the-handmaiden": {
     "wikidata": "Q20444585",
     "creditLine": "박찬욱 감독",
     "creditLineEn": "Directed by Park Chan-wook",
-    "p57": [
-      "Park Chan-wook"
+    "directors": [
+      {
+        "ko": "박찬욱",
+        "en": "Park Chan-wook",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q20444585",
+          "https://www.kmdb.or.kr/db/per/00001274"
+        ]
+      }
     ]
   },
   "thirst": {
     "wikidata": "Q483780",
     "creditLine": "박찬욱 감독",
     "creditLineEn": "Directed by Park Chan-wook",
-    "p57": [
-      "Park Chan-wook"
+    "directors": [
+      {
+        "ko": "박찬욱",
+        "en": "Park Chan-wook",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q483780",
+          "https://www.kmdb.or.kr/db/per/00001274"
+        ]
+      }
     ]
   },
   "amadeus": {
     "wikidata": "Q190956",
     "creditLine": "밀로시 포르만 감독",
     "creditLineEn": "Directed by Miloš Forman",
-    "p57": [
-      "Miloš Forman"
+    "directors": [
+      {
+        "ko": "밀로시 포르만",
+        "en": "Miloš Forman",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q190956"
+        ]
+      }
     ]
   },
   "the-silence-of-the-lambs": {
     "wikidata": "Q133654",
     "creditLine": "조너선 드미 감독",
     "creditLineEn": "Directed by Jonathan Demme",
-    "p57": [
-      "Jonathan Demme"
+    "directors": [
+      {
+        "ko": "조너선 드미",
+        "en": "Jonathan Demme",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q133654"
+        ]
+      }
     ]
   },
   "tar": {
     "wikidata": "Q108649516",
     "creditLine": "토드 필드 감독",
     "creditLineEn": "Directed by Todd Field",
-    "p57": [
-      "Todd Field"
+    "directors": [
+      {
+        "ko": "토드 필드",
+        "en": "Todd Field",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q108649516"
+        ]
+      }
     ]
   },
   "platoon": {
     "wikidata": "Q190643",
     "creditLine": "올리버 스톤 감독",
     "creditLineEn": "Directed by Oliver Stone",
-    "p57": [
-      "Oliver Stone"
+    "directors": [
+      {
+        "ko": "올리버 스톤",
+        "en": "Oliver Stone",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q190643"
+        ]
+      }
     ]
   },
   "mission-impossible-rogue-nation": {
     "wikidata": "Q17548046",
     "creditLine": "크리스토퍼 매쿼리 감독",
     "creditLineEn": "Directed by Christopher McQuarrie",
-    "p57": [
-      "Christopher McQuarrie"
+    "directors": [
+      {
+        "ko": "크리스토퍼 매쿼리",
+        "en": "Christopher McQuarrie",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q17548046"
+        ]
+      }
     ]
   },
   "pretty-woman": {
     "wikidata": "Q207954",
     "creditLine": "게리 마셜 감독",
     "creditLineEn": "Directed by Garry Marshall",
-    "p57": [
-      "Garry Marshall"
+    "directors": [
+      {
+        "ko": "게리 마셜",
+        "en": "Garry Marshall",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q207954"
+        ]
+      }
     ]
   },
   "oceans-eleven": {
     "wikidata": "Q205447",
     "creditLine": "스티븐 소더버그 감독",
     "creditLineEn": "Directed by Steven Soderbergh",
-    "p57": [
-      "Steven Soderbergh"
+    "directors": [
+      {
+        "ko": "스티븐 소더버그",
+        "en": "Steven Soderbergh",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q205447"
+        ]
+      }
     ]
   },
   "black-swan": {
     "wikidata": "Q180214",
     "creditLine": "대런 애러노프스키 감독",
     "creditLineEn": "Directed by Darren Aronofsky",
-    "p57": [
-      "Darren Aronofsky"
+    "directors": [
+      {
+        "ko": "대런 애러노프스키",
+        "en": "Darren Aronofsky",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q180214"
+        ]
+      }
     ]
   },
   "a-clockwork-orange": {
     "wikidata": "Q181086",
     "creditLine": "스탠리 큐브릭 감독",
     "creditLineEn": "Directed by Stanley Kubrick",
-    "p57": [
-      "Stanley Kubrick"
+    "directors": [
+      {
+        "ko": "스탠리 큐브릭",
+        "en": "Stanley Kubrick",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q181086"
+        ]
+      }
     ]
   },
   "melancholia": {
     "wikidata": "Q165699",
     "creditLine": "라르스 폰 트리어 감독",
     "creditLineEn": "Directed by Lars von Trier",
-    "p57": [
-      "Lars von Trier"
+    "directors": [
+      {
+        "ko": "라르스 폰 트리어",
+        "en": "Lars von Trier",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q165699"
+        ]
+      }
     ]
   },
   "death-in-venice": {
     "wikidata": "Q742308",
     "creditLine": "루키노 비스콘티 감독",
     "creditLineEn": "Directed by Luchino Visconti",
-    "p57": [
-      "Luchino Visconti"
+    "directors": [
+      {
+        "ko": "루키노 비스콘티",
+        "en": "Luchino Visconti",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q742308"
+        ]
+      }
     ]
   },
   "detective-conan": {
     "wikidata": "Q5363072",
     "creditLine": "고다마 겐지 감독 · 요미우리TV",
-    "creditLineEn": null,
-    "p57": [],
-    "reason": "Wikidata P57 없음"
+    "creditLineEn": "Directed by Kenji Kodama · Yomiuri TV",
+    "directors": [
+      {
+        "ko": "고다마 겐지",
+        "en": "Kenji Kodama",
+        "basis": "Wikidata 인물 라벨(작품 P57 없음)",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q2293429",
+          "https://en.wikipedia.org/wiki/Case_Closed_(TV_series)"
+        ]
+      }
+    ]
   },
   "nodame-cantabile-anime": {
     "wikidata": "Q10883044",
     "creditLine": "가사이 겐이치 감독 · 후지TV 노이타미나",
-    "creditLineEn": null,
-    "p57": [],
-    "reason": "Wikidata P57 없음"
+    "creditLineEn": "Directed by Ken'ichi Kasai · Fuji TV noitamina",
+    "directors": [
+      {
+        "ko": "가사이 겐이치",
+        "en": "Ken'ichi Kasai",
+        "basis": "Wikidata 인물 라벨(작품 P57 없음)",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q6387190",
+          "https://en.wikipedia.org/wiki/Ken%27ichi_Kasai"
+        ]
+      }
+    ]
   },
   "forest-of-piano": {
     "wikidata": "Q57262487",
     "creditLine": "나카타니 가쿠(1기)·야마가 히로유키(2기) 감독 · NHK",
-    "creditLineEn": null,
-    "p57": [],
-    "reason": "시즌별 감독(괄호)"
+    "creditLineEn": "Directed by Gaku Nakatani (Season 1) and Hiroyuki Yamaga (Season 2) · NHK",
+    "directors": [
+      {
+        "ko": "나카타니 가쿠",
+        "en": "Gaku Nakatani",
+        "basis": "Wikidata 인물 라벨(작품 P57 없음)",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q55524254",
+          "https://ja.wikipedia.org/wiki/%E3%83%94%E3%82%A2%E3%83%8E%E3%81%AE%E6%A3%AE"
+        ],
+        "season": "Season 1"
+      },
+      {
+        "ko": "야마가 히로유키",
+        "en": "Hiroyuki Yamaga",
+        "basis": "Wikidata 인물 라벨(작품 P57 없음)",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q5771603",
+          "https://ja.wikipedia.org/wiki/%E3%83%94%E3%82%A2%E3%83%8E%E3%81%AE%E6%A3%AE"
+        ],
+        "season": "Season 2"
+      }
+    ]
   },
   "fantasia": {
     "wikidata": "Q943192",
     "creditLine": "벤 샤프스틴 외 감독 · 월트 디즈니 프로덕션",
     "creditLineEn": "Directed by Ben Sharpsteen et al. · Walt Disney Productions",
-    "p57": [
-      "Ben Sharpsteen",
-      "Bill Roberts",
-      "Ford Beebe",
-      "Ford Beebe Jr.",
-      "Hamilton Luske",
-      "James Algar",
-      "Jim Handley",
-      "Norm Ferguson",
-      "Paul Satterfield",
-      "Samuel Armstrong",
-      "T. Hee",
-      "Wilfred Jackson"
+    "directors": [
+      {
+        "ko": "벤 샤프스틴",
+        "en": "Ben Sharpsteen",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q943192"
+        ]
+      }
     ]
   },
   "fantasia-2000": {
     "wikidata": "Q30937",
     "creditLine": "핸들 부토이 외 감독 · 월트 디즈니 픽처스",
     "creditLineEn": "Directed by Hendel Butoy et al. · Walt Disney Pictures",
-    "p57": [
-      "Don Hahn",
-      "Eric Goldberg",
-      "Francis Glebas",
-      "Gaëtan Brizzi",
-      "Hendel Butoy",
-      "James Algar",
-      "Paul Brizzi",
-      "Pixote Hunt"
+    "directors": [
+      {
+        "ko": "핸들 부토이",
+        "en": "Hendel Butoy",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q30937"
+        ]
+      }
     ]
   },
   "the-cat-concerto": {
     "wikidata": "Q887569",
     "creditLine": "윌리엄 해나·조지프 바베라 감독 · MGM",
     "creditLineEn": "Directed by William Hanna and Joseph Barbera · MGM",
-    "p57": [
-      "Joseph Barbera",
-      "William Hanna"
+    "directors": [
+      {
+        "ko": "윌리엄 해나",
+        "en": "William Hanna",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q887569"
+        ]
+      },
+      {
+        "ko": "조지프 바베라",
+        "en": "Joseph Barbera",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q887569"
+        ]
+      }
     ]
   },
   "whats-opera-doc": {
     "wikidata": "Q2635222",
     "creditLine": "척 존스 감독 · 워너 브러더스",
     "creditLineEn": "Directed by Chuck Jones · Warner Bros.",
-    "p57": [
-      "Chuck Jones"
+    "directors": [
+      {
+        "ko": "척 존스",
+        "en": "Chuck Jones",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q2635222"
+        ]
+      }
     ]
   },
   "legend-of-the-galactic-heroes": {
     "wikidata": "Q20038487",
     "creditLine": "이시구로 노보루 감독 · 키티 필름",
-    "creditLineEn": null,
-    "p57": [],
-    "reason": "Wikidata P57 없음"
+    "creditLineEn": "Directed by Noboru Ishiguro · Kitty Films",
+    "directors": [
+      {
+        "ko": "이시구로 노보루",
+        "en": "Noboru Ishiguro",
+        "basis": "Wikidata 인물 라벨(작품 P57 없음)",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q1187981",
+          "https://en.wikipedia.org/wiki/Noboru_Ishiguro"
+        ]
+      }
+    ]
   },
   "my-paparotti": {
     "wikidata": "Q6946250",
     "creditLine": "윤종찬 감독",
     "creditLineEn": "Directed by Yoon Jong-chan",
-    "p57": [
-      "Yoon Jong-chan"
+    "directors": [
+      {
+        "ko": "윤종찬",
+        "en": "Yoon Jong-chan",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q6946250",
+          "https://www.kmdb.or.kr/db/per/00019520"
+        ]
+      }
     ]
   },
   "for-horowitz": {
     "wikidata": "Q16178189",
     "creditLine": "권형진 감독",
     "creditLineEn": "Directed by Gwon Hyeong-jin",
-    "p57": [
-      "Gwon Hyeong-jin"
+    "directors": [
+      {
+        "ko": "권형진",
+        "en": "Gwon Hyeong-jin",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q16178189",
+          "https://www.kmdb.or.kr/db/per/00042237"
+        ],
+        "kmdb": "Kwon Hyung-jin"
+      }
     ]
   },
   "harmony": {
     "wikidata": "Q5659453",
     "creditLine": "강대규 감독",
     "creditLineEn": "Directed by Kang Dae-gyu",
-    "p57": [
-      "Kang Dae-gyu"
+    "directors": [
+      {
+        "ko": "강대규",
+        "en": "Kang Dae-gyu",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q5659453",
+          "https://www.kmdb.or.kr/db/per/00050817"
+        ],
+        "kmdb": "KANG DAE KYU"
+      }
     ]
   },
   "four-hands": {
     "wikidata": "Q137271520",
     "creditLine": "박현석 연출 · tvN",
-    "creditLineEn": null,
-    "p57": [],
-    "reason": "Wikidata P57 없음"
+    "creditLineEn": "Directed by Park Hyeon-seok · tvN",
+    "directors": [
+      {
+        "ko": "박현석",
+        "en": "Park Hyeon-seok",
+        "basis": "넷플릭스 작품 페이지 creators",
+        "sources": [
+          "https://www.netflix.com/kr-en/title/82682404"
+        ]
+      }
+    ]
   },
   "maestra-strings-of-truth": {
     "wikidata": "Q119164235",
     "creditLine": "김정권 연출 · tvN",
     "creditLineEn": null,
-    "p57": [],
-    "reason": "Wikidata P57 없음"
+    "reason": "작품 공식 크레딧·P57 없음. 김정권의 영어 표기가 갈리고(영어 위키백과 Kim Jung-kwon, 넷플릭스 다른 작품 Kim Jeong-kwon) 같은 사람인지 확인 못 함"
   },
   "brief-encounter": {
     "wikidata": "Q814296",
     "creditLine": "데이비드 린 감독",
     "creditLineEn": "Directed by David Lean",
-    "p57": [
-      "David Lean"
+    "directors": [
+      {
+        "ko": "데이비드 린",
+        "en": "David Lean",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q814296"
+        ]
+      }
     ]
   },
   "elvira-madigan": {
     "wikidata": "Q976061",
     "creditLine": "보 비데르베리 감독",
     "creditLineEn": "Directed by Bo Widerberg",
-    "p57": [
-      "Bo Widerberg"
+    "directors": [
+      {
+        "ko": "보 비데르베리",
+        "en": "Bo Widerberg",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q976061"
+        ]
+      }
     ]
   },
   "raging-bull": {
     "wikidata": "Q220780",
     "creditLine": "마틴 스코세이지 감독",
     "creditLineEn": "Directed by Martin Scorsese",
-    "p57": [
-      "Martin Scorsese"
+    "directors": [
+      {
+        "ko": "마틴 스코세이지",
+        "en": "Martin Scorsese",
+        "basis": "Wikidata P57",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q220780"
+        ]
+      }
     ]
   }
 }

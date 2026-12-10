@@ -7,6 +7,7 @@
   "countryCode": "IT",
   "creditLine": "루키노 비스콘티 감독",
   "creditLineEn": "Directed by Luchino Visconti",
+  "creditLineEnSources": ["https://www.wikidata.org/wiki/Q742308"],
   "ids": { "wikidata": "Q742308", "imdb": "tt0067445", "tmdbMovie": 6619, "tmdbTv": null, "kmdb": null, "anilist": null },
   "replacedFrom": null,
   "cues": [

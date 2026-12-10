@@ -7,6 +7,7 @@
   "countryCode": "US",
   "creditLine": "게리 마셜 감독",
   "creditLineEn": "Directed by Garry Marshall",
+  "creditLineEnSources": ["https://www.wikidata.org/wiki/Q207954"],
   "ids": { "wikidata": "Q207954", "imdb": "tt0100405", "tmdbMovie": 114, "tmdbTv": null, "kmdb": null, "anilist": null },
   "replacedFrom": null,
   "cues": [

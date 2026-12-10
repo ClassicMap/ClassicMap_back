@@ -6,7 +6,8 @@
   "releaseYear": 2021,
   "countryCode": "KR",
   "creditLine": "황동혁 연출 · 넷플릭스",
-  "creditLineEn": "Directed by Hwang Dong-hyeok · Netflix",
+  "creditLineEn": "Directed by Hwang Dong-hyuk · Netflix",
+  "creditLineEnSources": ["https://www.netflix.com/kr-en/title/81040344"],
   "ids": {
     "wikidata": "Q106582931",
     "imdb": "tt10919420",

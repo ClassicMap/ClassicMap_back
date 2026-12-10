@@ -6,6 +6,8 @@
   "releaseYear": 1988,
   "countryCode": "JP",
   "creditLine": "이시구로 노보루 감독 · 키티 필름",
+  "creditLineEn": "Directed by Noboru Ishiguro · Kitty Films",
+  "creditLineEnSources": ["https://en.wikipedia.org/wiki/Noboru_Ishiguro", "https://www.wikidata.org/wiki/Q1187981"],
   "ids": {
     "wikidata": "Q20038487",
     "imdb": "tt0096633",

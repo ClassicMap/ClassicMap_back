@@ -17,7 +17,7 @@
 | `scene-frames.json` | 곡이 나오는 장면 그림(`frame`)·곡 시작 시점(`startSec`)과, 조사 때 없던 공식 장면 클립(`clip`). `build_titles.py` 가 `officialClip` 의 `sceneFrame`·`startSec` 으로 싣는다 |
 | `clip-match.json` · `apply_clip_match.py` | 공식 클립이 그 장면을 그대로 담았는지(`scene`) 관련 영상인지(`related`)와 이유. 화면은 `scene` 만 곡 줄 안에서 재생한다. 2026-12-03 판정 기준은 아래 「장면 영상 기준」 |
 | `probe_thumbs.py` · `thumbs.json` | 공식 클립 영상마다 있는 가장 높은 jpg·webp 썸네일 화질. `build_titles.py` 가 `thumbJpg`·`thumbWebp` 로 싣는다 |
-| `credit-lines-en.json` | 작품 정보 줄 영어(`creditLineEn`)를 만든 기록. 작품마다 Wikidata P57(감독) 영어 라벨과, 영어를 비운 작품은 그 이유 |
+| `credit-lines-en.json` | 작품 정보 줄 영어(`creditLineEn`)를 만든 기록. 작품마다 감독 이름의 한국어·영어, 근거 종류와 출처 URL, 영어를 비운 작품은 그 이유 |
 
 ## 공개 기준
 
@@ -79,11 +79,15 @@
 ## 작품 정보 줄 영어 (2026-12-10)
 
 - 영어판은 `creditLineEn` 을 보이고, 없으면 한국어 `creditLine` 을 그대로 보인다. 적재기는 안 적은 작품의 영어를 건드리지 않는다
-- 감독 이름은 Wikidata P57(감독)의 영어 라벨만 쓴다(리드 결정, TMDB 키는 쓰지 않음). 한국어 줄의 이름 하나하나가 그 작품 P57 라벨에 있을 때만 채운다
-- 꼴은 한국어 줄을 그대로 옮긴다: 「X 감독」·「X 연출」 → `Directed by X`, 「X 외」 → `X et al.`, 두 사람은 한국어 줄 순서대로 `X and Y`, ` · 방송사·제작사` 는 고유 이름 표(Netflix, Fuji TV noitamina, Walt Disney Productions 등)로 옮긴다
-- 40편 채움, 9편 비움(한국어 줄 그대로 보임): 브람스를 좋아하세요?·펜트하우스·키스 투 더 하트·명탐정 코난·노다메 칸타빌레(애니)·은하영웅전설·포핸즈·마에스트라(P57 없음), 피아노의 숲(시즌별 감독)
-- 감독이 여럿인 작품: 환타지아(P57 12명, 한국어 줄대로 Ben Sharpsteen et al.), 환타지아 2000(P57 8명, Hendel Butoy et al.), 고양이 협주곡(William Hanna and Joseph Barbera)
-- 표기는 Wikidata 그대로다. TMDB 공개 페이지와 몇 개 맞대 보면 다른 것이 있다: 황동혁(Wikidata Hwang Dong-hyeok, TMDB Hwang Dong-hyuk), 봉준호(Bong Joon-ho, TMDB Bong Joon Ho)
+- 표기 순서(리드 결정): 그 작품의 공식 크레딧(공식 사이트·배급사·넷플릭스) > TMDB 공개 페이지 > Wikidata. 서양 이름은 Wikidata P57(감독) 영어 라벨 그대로 둔다
+  - TMDB 는 robots.txt 가 Claude 에이전트를 막아(`Disallow: /`) 쓰지 않았다. TMDB 키·시크릿도 쓰지 않았다
+  - 넷플릭스 작품 페이지(키 없이 보이는 크레딧)로 고치거나 채운 것: 오징어 게임 Hwang Dong-hyuk, SKY 캐슬 Jo Hyun-tack, 키스 투 더 하트 Choi Sung-hyun(Director), 브람스를 좋아하세요? Jo Yeong-min, 펜트하우스 Joo Dong-min, 포핸즈 Park Hyeon-seok, 더 글로리 An Gil-ho(Wikidata 와 같음). 드라마 쪽은 `Creators` 칸이라 연출·극본이 섞여 있어 한국어 줄의 연출가 이름만 골랐다
+  - P57 이 없는 애니 넷은 작품 감독으로 이어진 Wikidata 인물 항목의 영어 라벨로 채웠다(명탐정 코난 Kenji Kodama, 노다메 칸타빌레 Ken'ichi Kasai, 피아노의 숲 Gaku Nakatani·Hiroyuki Yamaga, 은하영웅전설 Noboru Ishiguro). 그 연결은 위키백과 문서로 확인했다
+  - 한국 영화는 KMDb 인물 페이지(작품 페이지의 감독 이름에서 이어짐)를 함께 적었다. 표기가 Wikidata 와 다른 것은 바꾸지 않고 `credit-lines-en.json` 의 `kmdb` 에 남겼다
+- 꼴은 한국어 줄을 그대로 옮긴다: 「X 감독」·「X 연출」 → `Directed by X`, 「X 외」 → `X et al.`, 둘은 `X and Y`, 셋 이상은 `X, Y, and Z`, 「(1기)」 → `(Season 1)`, ` · 방송사·제작사` 는 고유 이름 표(Netflix, Fuji TV noitamina, Walt Disney Productions 등)로 옮긴다
+- 48편 채움, 1편 비움(한국어 줄 그대로 보임): 마에스트라. 작품 공식 크레딧·P57 이 없고 김정권의 영어 표기가 갈려(영어 위키백과 Kim Jung-kwon, 넷플릭스 다른 작품 Kim Jeong-kwon) 같은 사람인지 확인하지 못했다
+- 감독이 여럿인 작품: 환타지아(P57 12명, 한국어 줄대로 Ben Sharpsteen et al.), 환타지아 2000(P57 8명, Hendel Butoy et al.), 고양이 협주곡(William Hanna and Joseph Barbera), 피아노의 숲(시즌별 두 사람)
+- 작품마다 쓴 출처 URL 은 `research/<slug>.json` 의 `creditLineEnSources` 와 `credit-lines-en.json` 에 있다
 
 ## 차례
 

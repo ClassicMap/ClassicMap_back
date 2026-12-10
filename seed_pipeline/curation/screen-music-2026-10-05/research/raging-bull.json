@@ -7,6 +7,7 @@
   "countryCode": "US",
   "creditLine": "마틴 스코세이지 감독",
   "creditLineEn": "Directed by Martin Scorsese",
+  "creditLineEnSources": ["https://www.wikidata.org/wiki/Q220780"],
   "ids": { "wikidata": "Q220780", "imdb": "tt0081398", "tmdbMovie": 1578, "tmdbTv": null, "kmdb": null, "anilist": null },
   "replacedFrom": null,
   "cues": [
