@@ -4,8 +4,8 @@ use super::model::{
     ComparisonGenrePieceRow, ComparisonPerformance, ComparisonPerformancePage,
     ComparisonPerformanceRow, ComparisonPiece, ComparisonPiecePerformer, ComparisonSector,
     FeaturedPair, FeaturedPairRow, ListeningNoteRow, LoudnessProfile, LoudnessProfileRow,
-    MediaFileRow, MediaRange, MediaTarget, PerformanceListeningNote, PerformanceMedia,
-    PiecePartRow, SectorPart, SourceSegmentRow, StoredMoment,
+    MediaFileRow, MediaLoudnessRow, MediaRange, MediaTarget, PerformanceListeningNote,
+    PerformanceMedia, PiecePartRow, SectorPart, SourceSegmentRow, StoredMoment,
 };
 use crate::{db::DbPool, logger::Logger};
 use sqlx::{FromRow, MySql, QueryBuilder, Transaction};
@@ -500,7 +500,8 @@ impl ComparisonRepository {
                 )
             })
             .collect::<Vec<_>>();
-        let media = Self::find_media(pool, &targets, Some(parts)).await?;
+        // 들을 곳을 거르는 데 WORK 범위만 쓰므로 음량 곡선은 읽지 않는다
+        let media = Self::find_media(pool, &targets, Some(parts), false).await?;
         let work_of = |performance_id: i32| media.get(&performance_id).map(|media| media.work);
 
         Ok(rows
@@ -614,7 +615,7 @@ impl ComparisonRepository {
                 },
             })
             .collect::<Vec<_>>();
-        let mut media = Self::find_media(pool, &targets, None).await?;
+        let mut media = Self::find_media(pool, &targets, None, true).await?;
 
         Ok(rows
             .into_iter()
@@ -864,17 +865,20 @@ impl ComparisonRepository {
     }
 
     /// 연주마다 원본 파일 정보. 공개된 지금 파일과 공개된 원본 구간이 있을 때만 들어간다
-    /// `parts` 를 이미 읽었으면 넘긴다. 없으면 대상 작품들의 악장을 읽는다
+    /// `parts` 를 이미 읽었으면 넘긴다. 없으면 대상 작품들의 악장을 읽는다.
+    /// `with_loudness` 가 거짓이면 원본 파일 음량 곡선을 읽지 않는다(`loudness` 가 null)
     async fn find_media(
         pool: &DbPool,
         targets: &[MediaTarget],
         parts: Option<&HashMap<u64, PiecePartRow>>,
+        with_loudness: bool,
     ) -> Result<HashMap<i32, PerformanceMedia>, sqlx::Error> {
         if targets.is_empty() {
             return Ok(HashMap::new());
         }
         let mut files_query = QueryBuilder::<MySql>::new(
-            "SELECT performance_source_id,
+            "SELECT id,
+                    performance_source_id,
                     public_url,
                     CAST(encoding_profile_version AS CHAR CHARACTER SET utf8mb4)
                         AS encoding_profile_version,
@@ -975,6 +979,18 @@ impl ComparisonRepository {
             .into_iter()
             .collect();
 
+        let curves = if with_loudness {
+            let file_ids = targets
+                .iter()
+                .filter_map(|target| files.get(&target.source_id))
+                .flatten()
+                .map(|file| file.id)
+                .collect::<Vec<_>>();
+            Self::find_current_media_loudness(pool, &file_ids).await?
+        } else {
+            HashMap::new()
+        };
+
         Ok(targets
             .iter()
             .filter_map(|target| {
@@ -984,9 +1000,63 @@ impl ComparisonRepository {
                     files.get(&target.source_id)?,
                     segments.get(&(target.source_id, target.piece_id))?,
                     parts,
+                    &curves,
                 )?;
                 Some((target.performance_id, media))
             })
+            .collect())
+    }
+
+    /// 지금 원본 파일을 잰 음량 곡선(파일 id → 점 간격, 곡선). 잰 파일의 해시가 지금 파일과
+    /// 같을 때만 준다. 통합 시험이 해시 조건을 직접 보도록 공개한다
+    pub async fn find_current_media_loudness(
+        pool: &DbPool,
+        file_ids: &[u64],
+    ) -> Result<HashMap<u64, (u16, Vec<f64>)>, sqlx::Error> {
+        let mut file_ids = file_ids.to_vec();
+        file_ids.sort_unstable();
+        file_ids.dedup();
+        if file_ids.is_empty() {
+            return Ok(HashMap::new());
+        }
+
+        let mut query = QueryBuilder::<MySql>::new(
+            "SELECT profile.media_file_id,
+                    profile.step_ms,
+                    CAST(profile.curve_rel_db AS CHAR CHARACTER SET utf8mb4) AS curve_rel_db
+             FROM media_loudness_profiles profile
+             JOIN media_files file
+               ON file.id = profile.media_file_id
+              AND file.sha256 = profile.media_sha256
+             WHERE profile.media_file_id IN (",
+        );
+        let mut separated = query.separated(", ");
+        for file_id in &file_ids {
+            separated.push_bind(file_id);
+        }
+        separated.push_unseparated(")");
+
+        let rows = query
+            .build_query_as::<MediaLoudnessRow>()
+            .fetch_all(pool)
+            .await?;
+        Ok(rows
+            .into_iter()
+            .filter_map(
+                |row| match serde_json::from_str::<Vec<f64>>(&row.curve_rel_db) {
+                    Ok(curve) => Some((row.media_file_id, (row.step_ms, curve))),
+                    Err(error) => {
+                        Logger::warn(
+                            "COMPARISON",
+                            &format!(
+                                "원본 파일 {} 음량 곡선을 읽지 못함: {error}",
+                                row.media_file_id
+                            ),
+                        );
+                        None
+                    }
+                },
+            )
             .collect())
     }
 
