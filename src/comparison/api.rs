@@ -53,6 +53,7 @@ pub async fn get_piece_comparison_sectors(
 }
 
 /// 작품의 전곡 악장 정렬 지도. 전곡 모드에서 연주자를 바꿀 때 같은 지점을 찾는 데 쓴다
+/// 반복 처리 규칙(같은 기준 시각이 여러 조각에 걸리면 첫째 판, 1:1 에서는 반복 없는 쪽도 되감음)은 `media_alignment` 모듈 설명에 있다
 #[get("/pieces/<piece_id>/media-alignments")]
 pub async fn get_piece_media_alignments(
     pool: &State<DbPool>,
