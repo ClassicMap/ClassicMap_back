@@ -652,6 +652,7 @@ impl ComparisonRepository {
                     loudness: profiles.remove(&row.id),
                     alignment: alignments.remove(&row.id),
                     media,
+                    screen_uses: None,
                 }
             })
             .collect())

@@ -2,6 +2,8 @@ use serde::{Deserialize, Serialize};
 use sqlx::FromRow;
 use std::{collections::HashMap, fmt, str::FromStr};
 
+use crate::screen::model::ScreenRecordingUse;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
 pub enum EditorialStatus {
@@ -185,6 +187,9 @@ pub struct ComparisonPerformance {
     pub alignment: Option<ClipAlignment>,
     /// 원본 파일로 작품 전체를 틀 수 있으면 그 파일과 범위. 아직 없으면 null(클립으로 튼다)
     pub media: Option<PerformanceMedia>,
+    /// 이 녹음이 그대로 쓰인 영화·드라마. 구간 연주 목록에서만 채우고, 다른 목록에는 빠진다
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub screen_uses: Option<Vec<ScreenRecordingUse>>,
 }
 
 /// 원본 파일 재생 정보. 시각은 모두 원본 좌표이고, 파일 안 시각 = 원본 시각 - `source_start_ms` 다.
@@ -1372,6 +1377,7 @@ mod tests {
             loudness: None,
             alignment: None,
             media,
+            screen_uses: None,
         }
     }
 

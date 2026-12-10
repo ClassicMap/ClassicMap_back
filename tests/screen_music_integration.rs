@@ -364,3 +364,298 @@ async fn screen_music_loads_idempotently_and_is_served() {
         .expect("구간 정리");
     let _ = fs::remove_file(&path);
 }
+
+const USED_SLUG: &str = "screen-music-used-recording";
+const USED_SECTOR_KEY: &str = "screen-music-used-sector";
+
+fn used_cue(key: &str, order: u16, piece_id: i32, composer_id: i32, recording: &str) -> String {
+    format!(
+        r#"{{"key":"{key}","order":{order},"composerId":{composer_id},"composerName":"작곡가","pieceId":{piece_id},"workTitle":"테스트 곡","sectorKey":"{USED_SECTOR_KEY}","arranged":false,"spoiler":false,"evidence":[{{"grade":"1","kind":"ost","url":"https://example.com/ost","note":"OST"}}],"usedRecording":{recording},"status":"PUBLISHED"}}"#
+    )
+}
+
+fn recording(artist_id: i32, source: Option<&str>) -> String {
+    let source = source
+        .map(|video| format!(r#","source":{{"provider":"youtube","videoId":"{video}"}}"#))
+        .unwrap_or_default();
+    format!(
+        r#"{{"performers":[{{"name":"지휘자","nameEn":"Conductor","role":"conductor","artistId":{artist_id}}},{{"name":"악단","nameEn":"Orchestra","role":"orchestra"}}],"album":{{"title":"OST","year":1984,"label":"Fantasy"}},"track":"1-6","basis":"ost"{source}}}"#
+    )
+}
+
+#[tokio::test]
+#[ignore = "격리 MySQL 에서 실행: scripts/test_screen_music.sh"]
+async fn used_recording_links_only_the_same_public_source() {
+    let pool = db::connect_pool().await.expect("DB 연결");
+    sqlx::query("DELETE FROM screen_titles WHERE slug = ?")
+        .bind(USED_SLUG)
+        .execute(&pool)
+        .await
+        .expect("이전 작품 정리");
+    let (piece_id, composer_id): (i32, i32) =
+        sqlx::query_as("SELECT id, composer_id FROM pieces ORDER BY id LIMIT 1")
+            .fetch_one(&pool)
+            .await
+            .expect("작품");
+    let sector_id = sqlx::query(
+        "INSERT INTO performance_sectors (piece_id, sector_name, sector_key) VALUES (?, '쓰인 녹음 구간', ?)",
+    )
+    .bind(piece_id)
+    .bind(USED_SECTOR_KEY)
+    .execute(&pool)
+    .await
+    .expect("구간")
+    .last_insert_id() as i32;
+    let artist_id = sqlx::query("INSERT INTO artists (name) VALUES ('지휘자')")
+        .execute(&pool)
+        .await
+        .expect("연주자")
+        .last_insert_id() as i32;
+
+    // 공개 구간(주 연주자 셋)의 연주 셋과, 연주가 하나도 없는 영상 하나
+    let mut performance_ids = Vec::new();
+    for index in 1..=4_u64 {
+        let source_id = sqlx::query(
+            "INSERT INTO performance_sources (provider, provider_video_id) VALUES ('youtube', ?)",
+        )
+        .bind(format!("usedrec000{index}"))
+        .execute(&pool)
+        .await
+        .expect("영상")
+        .last_insert_id();
+        if index == 4 {
+            continue;
+        }
+        let performance_id = sqlx::query(
+            "INSERT INTO performances (sector_id, piece_id, performance_source_id, start_ms, end_ms, publish_status)
+             VALUES (?, ?, ?, 0, 60000, 'PUBLISHED')",
+        )
+        .bind(sector_id)
+        .bind(piece_id)
+        .bind(source_id)
+        .execute(&pool)
+        .await
+        .expect("연주")
+        .last_insert_id() as i32;
+        sqlx::query(
+            "INSERT INTO clip_assets (performance_id, is_current, status, public_url)
+             VALUES (?, TRUE, 'READY', 'https://clips.example.com/a.mp4')",
+        )
+        .bind(performance_id)
+        .execute(&pool)
+        .await
+        .expect("클립");
+        sqlx::query(
+            "INSERT INTO performance_credits (performance_source_id, artist_id, is_primary) VALUES (?, ?, TRUE)",
+        )
+        .bind(source_id)
+        .bind(8_000_000 + index as i64)
+        .execute(&pool)
+        .await
+        .expect("크레딧");
+        performance_ids.push((source_id, performance_id));
+    }
+
+    let cues = [
+        used_cue(
+            "same",
+            1,
+            piece_id,
+            composer_id,
+            &recording(artist_id, Some("usedrec0001")),
+        ),
+        used_cue(
+            "text-only",
+            2,
+            piece_id,
+            composer_id,
+            &recording(artist_id, None),
+        ),
+        used_cue(
+            "unknown-video",
+            3,
+            piece_id,
+            composer_id,
+            &recording(artist_id, Some("nope0000000")),
+        ),
+        used_cue(
+            "other-piece",
+            4,
+            piece_id,
+            composer_id,
+            &recording(artist_id, Some("usedrec0004")),
+        ),
+        used_cue(
+            "unknown-artist",
+            5,
+            piece_id,
+            composer_id,
+            &recording(i32::MAX, None),
+        ),
+    ];
+    let line = format!(
+        r#"{{"slug":"{USED_SLUG}","kind":"MOVIE","titleKo":"쓰인 녹음 통합","releaseYear":1984,"displayOrder":2,"status":"PUBLISHED","identifiers":{{"tmdb_movie":"999999002"}},"cues":[{}]}}"#,
+        cues.join(",")
+    );
+    let path = std::env::temp_dir().join(format!("screen-used-{}.jsonl", std::process::id()));
+    fs::write(&path, &line).expect("입력");
+
+    let applied = ScreenMusicLoader::load(&pool, &options(&path, false))
+        .await
+        .expect("적재");
+    assert_eq!(applied.mutations.cues_inserted, 2);
+    let mut reasons = applied
+        .skipped
+        .iter()
+        .map(|skip| (skip.key.as_str(), skip.reason))
+        .collect::<Vec<_>>();
+    reasons.sort();
+    assert_eq!(
+        reasons,
+        vec![
+            ("other-piece", "USED_SOURCE_PIECE_MISMATCH"),
+            ("unknown-artist", "ARTIST_NOT_FOUND"),
+            ("unknown-video", "USED_SOURCE_NOT_FOUND"),
+        ]
+    );
+    let again = ScreenMusicLoader::load(&pool, &options(&path, true))
+        .await
+        .expect("두 번째 dry-run");
+    assert_eq!(
+        again.planned_mutations.total, 0,
+        "{:?}",
+        again.planned_mutations
+    );
+    assert_eq!(again.unchanged_cues, 2);
+
+    let (stored, usage): (String, Option<String>) = sqlx::query_as(
+        "SELECT CAST(c.used_recording AS CHAR CHARACTER SET utf8mb4), c.usage_kind
+         FROM screen_music_cues c JOIN screen_titles t ON t.id = c.screen_title_id
+         WHERE t.slug = ? AND c.cue_key = 'same'",
+    )
+    .bind(USED_SLUG)
+    .fetch_one(&pool)
+    .await
+    .expect("저장된 녹음");
+    assert!(!stored.contains("source"), "{stored}");
+    assert_eq!(usage, None);
+
+    let title_id: i32 = sqlx::query_scalar("SELECT id FROM screen_titles WHERE slug = ?")
+        .bind(USED_SLUG)
+        .fetch_one(&pool)
+        .await
+        .expect("작품 id");
+    sqlx::query("UPDATE screen_titles SET poster_path = '/used.jpg' WHERE id = ?")
+        .bind(title_id)
+        .execute(&pool)
+        .await
+        .expect("포스터");
+    let detail = ScreenRepository::find_title(&pool, title_id)
+        .await
+        .expect("작품 조회")
+        .expect("공개 작품");
+    assert_eq!(detail.cues.len(), 2);
+    let same = detail.cues[0].used_recording.as_ref().expect("쓰인 녹음");
+    assert_eq!(same.performer_line, "지휘자 · 악단");
+    assert_eq!(
+        same.performer_line_en.as_deref(),
+        Some("Conductor · Orchestra")
+    );
+    assert_eq!(same.album_year, Some(1984));
+    let (first_source, first_performance) = performance_ids[0];
+    let linked = same.performance.expect("같은 녹음 연주");
+    assert_eq!(linked.performance_id, first_performance);
+    assert_eq!(linked.sector_id, sector_id);
+    assert_eq!(
+        detail.cues[1]
+            .used_recording
+            .as_ref()
+            .expect("글만 있는 녹음")
+            .performance,
+        None
+    );
+    let json = serde_json::to_value(&detail.cues[0]).expect("직렬화");
+    assert!(json["usage"].is_null(), "{json}");
+    assert_eq!(
+        json["usedRecording"]["performance"]["performanceId"],
+        first_performance
+    );
+
+    // 쓰임을 모르는 큐가 있어도 곡 쪽 띠가 깨지지 않는다
+    let piece_cues = ScreenRepository::find_piece_cues(&pool, piece_id)
+        .await
+        .expect("곡 쪽 띠");
+    assert!(piece_cues
+        .iter()
+        .any(|cue| cue.title_id == title_id && cue.usage.is_none()));
+
+    // 비교 연주 쪽: 같은 영상에만 작품이 붙는다
+    let source_ids = performance_ids
+        .iter()
+        .map(|(source_id, _)| *source_id)
+        .collect::<Vec<_>>();
+    let uses = ScreenRepository::find_recording_uses(&pool, piece_id, &source_ids)
+        .await
+        .expect("쓰인 작품");
+    assert_eq!(uses.len(), 1);
+    let first = &uses[&first_source];
+    assert_eq!(first.len(), 1);
+    assert_eq!(first[0].title_id, title_id);
+    assert_eq!(first[0].cue_id, detail.cues[0].id);
+    assert!(
+        ScreenRepository::find_recording_uses(&pool, piece_id + 1_000_000, &source_ids)
+            .await
+            .expect("다른 곡")
+            .is_empty()
+    );
+
+    // NULL 을 허용해도 쓰임 값 목록 CHECK 와 녹음 JSON 꼴 CHECK 는 남아 있다
+    for bad in [
+        "UPDATE screen_music_cues SET usage_kind = 'UNKNOWN' WHERE id = ?",
+        "UPDATE screen_music_cues SET used_recording = JSON_ARRAY() WHERE id = ?",
+    ] {
+        assert!(sqlx::query(bad)
+            .bind(detail.cues[0].id)
+            .execute(&pool)
+            .await
+            .is_err());
+    }
+
+    // 초안 작품의 녹음은 연주 쪽에 붙지 않는다
+    sqlx::query("UPDATE screen_titles SET editorial_status = 'DRAFT' WHERE id = ?")
+        .bind(title_id)
+        .execute(&pool)
+        .await
+        .expect("초안");
+    assert!(
+        ScreenRepository::find_recording_uses(&pool, piece_id, &source_ids)
+            .await
+            .expect("초안 작품")
+            .is_empty()
+    );
+
+    sqlx::query("DELETE FROM screen_titles WHERE slug = ?")
+        .bind(USED_SLUG)
+        .execute(&pool)
+        .await
+        .expect("정리");
+    for cleanup in [
+        "DELETE FROM clip_assets WHERE performance_id IN (SELECT id FROM performances WHERE performance_source_id IN (SELECT id FROM performance_sources WHERE provider_video_id LIKE 'usedrec%'))",
+        "DELETE FROM performances WHERE performance_source_id IN (SELECT id FROM performance_sources WHERE provider_video_id LIKE 'usedrec%')",
+        "DELETE FROM performance_credits WHERE artist_id BETWEEN 8000001 AND 8000004",
+        "DELETE FROM performance_sources WHERE provider_video_id LIKE 'usedrec%'",
+    ] {
+        sqlx::query(cleanup).execute(&pool).await.expect("연주 정리");
+    }
+    sqlx::query("DELETE FROM artists WHERE id = ?")
+        .bind(artist_id)
+        .execute(&pool)
+        .await
+        .expect("연주자 정리");
+    sqlx::query("DELETE FROM performance_sectors WHERE sector_key = ?")
+        .bind(USED_SECTOR_KEY)
+        .execute(&pool)
+        .await
+        .expect("구간 정리");
+    let _ = fs::remove_file(&path);
+}
