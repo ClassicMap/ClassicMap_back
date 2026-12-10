@@ -1,0 +1,1587 @@
+sectorId	key	label	shape	evidence	p	artist	result	detail
+25	second-half-swell	커지기 시작	rise	measured	P0	조성진	ok	+9dB/3초
+25	final-cadence	맺는 화음	end	listening-needed	P0	조성진	ok	-8dB
+25	second-half-swell	커지기 시작	rise	measured	P1	마르타 아르헤리치	ok	+12dB/3초
+25	final-cadence	맺는 화음	end	listening-needed	P1	마르타 아르헤리치	ok	-12dB
+25	second-half-swell	커지기 시작	rise	measured	P2	마우리치오 폴리니	ok	+6dB/3초
+25	final-cadence	맺는 화음	end	listening-needed	P2	마우리치오 폴리니	ok	-14dB
+26	final-cadence	맺는 화음	end	listening-needed	P0	비킹구르 올라프손	ok	-5dB
+26	final-cadence	맺는 화음	end	listening-needed	P1	글렌 굴드	ok	-2dB
+26	final-cadence	맺는 화음	end	listening-needed	P2	이고르 레비트	ok	-0dB
+27	theme-entry	주제가 들어오는 곳	rise	listening-needed	P0	레이프 오베 안스네스	ok	+22dB/3초
+27	pull-back	물러서는 곳	dip	measured	P0	레이프 오베 안스네스	ok	±3초 최저보다 0.0dB
+27	theme-entry	주제가 들어오는 곳	rise	listening-needed	P1	스티븐 허프	WARN	+0dB/3초
+27	pull-back	물러서는 곳	dip	measured	P1	스티븐 허프	ok	±3초 최저보다 0.0dB
+27	theme-entry	주제가 들어오는 곳	rise	listening-needed	P2	에밀 길렐스	ok	+13dB/3초
+27	pull-back	물러서는 곳	dip	measured	P2	에밀 길렐스	ok	±3초 최저보다 0.0dB
+28	soft-again	다시 여리게	drop	listening-needed	P0	블라디미르 아슈케나지	ok	앞 3초보다 -4dB
+28	climax	절정	peak	measured	P0	블라디미르 아슈케나지	ok	가장 센 곳과 0.5초
+28	soft-again	다시 여리게	drop	listening-needed	P1	머레이 페라이아	WARN	앞 3초보다 -1dB
+28	climax	절정	peak	measured	P1	머레이 페라이아	ok	가장 센 곳과 2.5초
+28	soft-again	다시 여리게	drop	listening-needed	P2	베아트리체 라나	ok	앞 3초보다 -6dB
+28	climax	절정	peak	measured	P2	베아트리체 라나	ok	가장 센 곳과 0.0초
+29	first-swell	커지기 시작	rise	listening-needed	P0	블라디미르 호로비츠	ok	+4dB/3초
+29	second-swell	다시 커지기 시작	rise	listening-needed	P0	블라디미르 호로비츠	ok	+6dB/3초
+29	first-swell	커지기 시작	rise	listening-needed	P1	레이프 오베 안스네스	ok	+4dB/3초
+29	second-swell	다시 커지기 시작	rise	listening-needed	P1	레이프 오베 안스네스	ok	+4dB/3초
+29	first-swell	커지기 시작	rise	listening-needed	P2	마르타 아르헤리치	ok	+7dB/3초
+29	second-swell	다시 커지기 시작	rise	listening-needed	P2	마르타 아르헤리치	ok	+6dB/3초
+36	theme-enters	주제가 들어오는 곳	rise	measured	P0	드미트리 시시킨	ok	+15dB/3초
+36	grow-again	다시 커지기 시작	rise	measured	P0	드미트리 시시킨	ok	+8dB/3초
+36	theme-enters	주제가 들어오는 곳	rise	measured	P1	예브게니 키신	ok	+8dB/3초
+36	grow-again	다시 커지기 시작	rise	measured	P1	예브게니 키신	ok	+7dB/3초
+36	theme-enters	주제가 들어오는 곳	rise	measured	P2	랑랑	ok	+9dB/3초
+36	grow-again	다시 커지기 시작	rise	measured	P2	랑랑	ok	+8dB/3초
+37	final-chords	맺는 화음	end	listening-needed	P0	랑랑	ok	-0dB
+37	final-chords	맺는 화음	end	listening-needed	P1	예브게니 키신	ok	-0dB
+37	final-chords	맺는 화음	end	listening-needed	P2	드미트리 시시킨	ok	-1dB
+39	opening-climax	절정	peak	measured	P0	마르타 아르헤리치	ok	가장 센 곳과 2.0초
+39	softest	가장 여린 곳	dip	measured	P0	마르타 아르헤리치	ok	±3초 최저보다 1.0dB
+39	opening-climax	절정	peak	measured	P1	랑랑	ok	가장 센 곳과 1.5초
+39	softest	가장 여린 곳	dip	measured	P1	랑랑	ok	±3초 최저보다 0.0dB
+39	opening-climax	절정	peak	measured	P2	손열음	ok	가장 센 곳과 0.5초
+39	softest	가장 여린 곳	dip	measured	P2	손열음	ok	±3초 최저보다 0.0dB
+40	mid-breath	가장 여린 곳	dip	measured	P0	크리스티안 틸레만	ok	±3초 최저보다 0.7dB
+40	mid-breath	가장 여린 곳	dip	measured	P1	정명훈	ok	±3초 최저보다 1.1dB
+40	mid-breath	가장 여린 곳	dip	measured	P2	카를로스 클라이버	ok	±3초 최저보다 1.0dB
+41	strings-again	다시 여리게	drop	measured	P0	카를로스 클라이버	ok	앞 3초보다 -24dB
+41	tutti-climax	절정	peak	measured	P0	카를로스 클라이버	ok	가장 센 곳과 0.0초
+41	strings-again	다시 여리게	drop	measured	P1	정명훈	ok	앞 3초보다 -21dB
+41	tutti-climax	절정	peak	measured	P1	정명훈	ok	가장 센 곳과 0.5초
+41	strings-again	다시 여리게	drop	measured	P2	크리스티안 틸레만	ok	앞 3초보다 -19dB
+41	tutti-climax	절정	peak	measured	P2	크리스티안 틸레만	ok	가장 센 곳과 0.0초
+47	middle-soft	다시 여리게	drop	listening-needed	P0	예브게니 키신	WARN	앞 3초보다 -2dB
+47	middle-swell	커지기 시작	rise	measured	P0	예브게니 키신	ok	+7dB/3초
+47	figure-returns	주제가 들어오는 곳	rise	measured	P0	예브게니 키신	ok	+16dB/3초
+47	middle-soft	다시 여리게	drop	listening-needed	P1	아르투르 루빈스타인	WARN	앞 3초보다 -0dB
+47	middle-swell	커지기 시작	rise	measured	P1	아르투르 루빈스타인	ok	+8dB/3초
+47	figure-returns	주제가 들어오는 곳	rise	measured	P1	아르투르 루빈스타인	ok	+9dB/3초
+47	middle-soft	다시 여리게	drop	listening-needed	P2	랑랑	WARN	앞 3초보다 -1dB
+47	middle-swell	커지기 시작	rise	measured	P2	랑랑	ok	+8dB/3초
+47	figure-returns	주제가 들어오는 곳	rise	measured	P2	랑랑	ok	+4dB/3초
+49	middle-begins	커지기 시작	rise	listening-needed	P0	임윤찬	WARN	+2dB/3초
+49	double-notes-top	거의 최대	peak	listening-needed	P0	임윤찬	ok	±8초 안 가장 센 곳과 2.5초
+49	first-song-returns	주제가 들어오는 곳	rise	listening-needed	P0	임윤찬	ok	+7dB/3초
+49	middle-begins	커지기 시작	rise	listening-needed	P1	마우리치오 폴리니	ok	+12dB/3초
+49	double-notes-top	거의 최대	peak	listening-needed	P1	마우리치오 폴리니	WARN	±8초 안 가장 센 곳과 5.0초
+49	first-song-returns	주제가 들어오는 곳	rise	listening-needed	P1	마우리치오 폴리니	ok	+4dB/3초
+49	middle-begins	커지기 시작	rise	listening-needed	P2	드미트리 시시킨	WARN	+-0dB/3초
+49	double-notes-top	거의 최대	peak	listening-needed	P2	드미트리 시시킨	ok	±8초 안 가장 센 곳과 2.0초
+49	first-song-returns	주제가 들어오는 곳	rise	listening-needed	P2	드미트리 시시킨	ok	+4dB/3초
+51	melody-in	주제가 들어오는 곳	rise	listening-needed	P0	카티아 부니아티슈빌리	WARN	+-0dB/3초
+51	first-rise	커지기 시작	rise	measured	P0	카티아 부니아티슈빌리	ok	+14dB/3초
+51	final-chord	맺는 화음	end	listening-needed	P0	카티아 부니아티슈빌리	ok	-13dB
+51	melody-in	주제가 들어오는 곳	rise	listening-needed	P1	올가 셰프스	WARN	+3dB/3초
+51	first-rise	커지기 시작	rise	measured	P1	올가 셰프스	ok	+11dB/3초
+51	final-chord	맺는 화음	end	listening-needed	P1	올가 셰프스	ok	-21dB
+51	melody-in	주제가 들어오는 곳	rise	listening-needed	P2	파스칼 로제	WARN	+0dB/3초
+51	first-rise	커지기 시작	rise	measured	P2	파스칼 로제	ok	+10dB/3초
+51	final-chord	맺는 화음	end	listening-needed	P2	파스칼 로제	ok	-11dB
+55	mid-rise	커지기 시작	rise	listening-needed	P0	블라디미르 호로비츠	ok	+7dB/3초
+55	loud-return	다시 커지기 시작	rise	listening-needed	P0	블라디미르 호로비츠	ok	+6dB/3초
+55	soft-again	다시 여리게	dip	listening-needed	P0	블라디미르 호로비츠	ok	±3초 최저보다 0.0dB
+55	mid-rise	커지기 시작	rise	listening-needed	P1	조성진	ok	+6dB/3초
+55	loud-return	다시 커지기 시작	rise	listening-needed	P1	조성진	ok	+8dB/3초
+55	soft-again	다시 여리게	dip	listening-needed	P1	조성진	WARN	±3초 최저보다 2.2dB
+55	mid-rise	커지기 시작	rise	listening-needed	P2	다비드 프레	WARN	+-1dB/3초
+55	loud-return	다시 커지기 시작	rise	listening-needed	P2	다비드 프레	ok	+7dB/3초
+55	soft-again	다시 여리게	dip	listening-needed	P2	다비드 프레	ok	±3초 최저보다 0.4dB
+56	soft-again	다시 여리게	drop	listening-needed	P0	랑랑	ok	앞 3초보다 -6dB
+56	theme-final	주제가 들어오는 곳	rise	listening-needed	P0	랑랑	ok	+12dB/3초
+56	soft-again	다시 여리게	drop	listening-needed	P1	발렌티나 리시차	ok	앞 3초보다 -5dB
+56	theme-final	주제가 들어오는 곳	rise	listening-needed	P1	발렌티나 리시차	ok	+14dB/3초
+56	soft-again	다시 여리게	drop	listening-needed	P2	알리스 사라 오트	ok	앞 3초보다 -8dB
+56	theme-final	주제가 들어오는 곳	rise	listening-needed	P2	알리스 사라 오트	ok	+5dB/3초
+57	second-return-rise	커지기 시작	rise	measured	P0	장이브 티보데	ok	+12dB/3초
+57	episode-high	거의 최대	peak	listening-needed	P0	장이브 티보데	WARN	±8초 안 가장 센 곳과 6.5초
+57	final-return-rise	다시 커지기 시작	rise	measured	P0	장이브 티보데	ok	+11dB/3초
+57	second-return-rise	커지기 시작	rise	measured	P1	장 에플람 바부제	ok	+15dB/3초
+57	episode-high	거의 최대	peak	listening-needed	P1	장 에플람 바부제	ok	±8초 안 가장 센 곳과 2.5초
+57	final-return-rise	다시 커지기 시작	rise	measured	P1	장 에플람 바부제	ok	+16dB/3초
+57	second-return-rise	커지기 시작	rise	measured	P2	조성진	ok	+13dB/3초
+57	episode-high	거의 최대	peak	listening-needed	P2	조성진	ok	±8초 안 가장 센 곳과 3.0초
+57	final-return-rise	다시 커지기 시작	rise	measured	P2	조성진	ok	+10dB/3초
+58	grow	커지기 시작	rise	listening-needed	P0	이츠하크 펄만	WARN	+2dB/3초
+58	soft-again	다시 여리게	drop	listening-needed	P0	이츠하크 펄만	WARN	앞 3초보다 -2dB
+58	grow-again	다시 커지기 시작	rise	measured	P0	이츠하크 펄만	ok	+12dB/3초
+58	grow	커지기 시작	rise	listening-needed	P1	정경화	ok	+7dB/3초
+58	soft-again	다시 여리게	drop	listening-needed	P1	정경화	WARN	앞 3초보다 -2dB
+58	grow-again	다시 커지기 시작	rise	measured	P1	정경화	ok	+18dB/3초
+58	grow	커지기 시작	rise	listening-needed	P2	조슈아 벨	WARN	+0dB/3초
+58	soft-again	다시 여리게	drop	listening-needed	P2	조슈아 벨	ok	앞 3초보다 -4dB
+58	grow-again	다시 커지기 시작	rise	measured	P2	조슈아 벨	ok	+8dB/3초
+59	theme-enters	주제가 들어오는 곳	rise	measured	P0	조성진	ok	+20dB/3초
+59	draw-back	물러서는 곳	dip	listening-needed	P0	조성진	WARN	±3초 최저보다 5.7dB
+59	theme-enters	주제가 들어오는 곳	rise	measured	P1	윤디 리	ok	+21dB/3초
+59	draw-back	물러서는 곳	dip	listening-needed	P1	윤디 리	WARN	±3초 최저보다 2.7dB
+59	theme-enters	주제가 들어오는 곳	rise	measured	P2	브루스 리우	ok	+9dB/3초
+59	draw-back	물러서는 곳	dip	listening-needed	P2	브루스 리우	ok	±3초 최저보다 1.4dB
+60	tutti-burst	총주가 터지는 곳	rise	measured	P0	오자와 세이지	ok	+17dB/3초
+60	climax	절정	peak	measured	P0	오자와 세이지	ok	가장 센 곳과 0.0초
+60	coda-rise	다시 커지기 시작	rise	measured	P0	오자와 세이지	ok	+19dB/3초
+60	tutti-burst	총주가 터지는 곳	rise	measured	P1	헤르베르트 폰 카라얀	ok	+20dB/3초
+60	climax	절정	peak	measured	P1	헤르베르트 폰 카라얀	ok	가장 센 곳과 0.0초
+60	coda-rise	다시 커지기 시작	rise	measured	P1	헤르베르트 폰 카라얀	ok	+14dB/3초
+60	tutti-burst	총주가 터지는 곳	rise	measured	P2	카를로스 클라이버	ok	+16dB/3초
+60	climax	절정	peak	measured	P2	카를로스 클라이버	ok	가장 센 곳과 0.5초
+60	coda-rise	다시 커지기 시작	rise	measured	P2	카를로스 클라이버	ok	+22dB/3초
+61	trio-theme	주제가 들어오는 곳	level	listening-needed	P0	마리스 얀손스	ok	-8dB
+61	reprise-tutti	총주가 터지는 곳	rise	listening-needed	P0	마리스 얀손스	ok	+6dB/3초
+61	final-chord	맺는 화음	end	listening-needed	P0	마리스 얀손스	ok	-0dB
+61	trio-theme	주제가 들어오는 곳	level	listening-needed	P1	헤르베르트 폰 카라얀	ok	-16dB
+61	reprise-tutti	총주가 터지는 곳	rise	listening-needed	P1	헤르베르트 폰 카라얀	WARN	+-2dB/3초
+61	final-chord	맺는 화음	end	listening-needed	P1	헤르베르트 폰 카라얀	ok	-4dB
+61	trio-theme	주제가 들어오는 곳	level	listening-needed	P2	리카르도 무티	ok	-18dB
+61	reprise-tutti	총주가 터지는 곳	rise	listening-needed	P2	리카르도 무티	WARN	+-0dB/3초
+61	final-chord	맺는 화음	end	listening-needed	P2	리카르도 무티	ok	-4dB
+62	soft-again	다시 여리게	drop	listening-needed	P0	장이브 티보데	WARN	앞 3초보다 1dB
+62	climax	절정	peak	listening-needed	P0	장이브 티보데	WARN	가장 센 곳과 3.5초
+62	deep-retreat	물러서는 곳	dip	listening-needed	P0	장이브 티보데	WARN	±3초 최저보다 3.4dB
+62	soft-again	다시 여리게	drop	listening-needed	P1	장 에플람 바부제	WARN	앞 3초보다 2dB
+62	climax	절정	peak	listening-needed	P1	장 에플람 바부제	ok	가장 센 곳과 1.0초
+62	deep-retreat	물러서는 곳	dip	listening-needed	P1	장 에플람 바부제	WARN	±3초 최저보다 7.9dB
+62	soft-again	다시 여리게	drop	listening-needed	P2	조성진	WARN	앞 3초보다 0dB
+62	climax	절정	peak	listening-needed	P2	조성진	ok	가장 센 곳과 2.5초
+62	deep-retreat	물러서는 곳	dip	listening-needed	P2	조성진	ok	±3초 최저보다 0.0dB
+63	melody-in	주제가 들어오는 곳	level	listening-needed	P0	마우리치오 폴리니	ok	-16dB
+63	near-max	거의 최대	level	measured	P0	마우리치오 폴리니	ok	-2dB
+63	reprise-soft	다시 여리게	drop	listening-needed	P0	마우리치오 폴리니	ok	앞 3초보다 -4dB
+63	melody-in	주제가 들어오는 곳	level	listening-needed	P1	예브게니 키신	ok	-12dB
+63	near-max	거의 최대	level	measured	P1	예브게니 키신	ok	-5dB
+63	reprise-soft	다시 여리게	drop	listening-needed	P1	예브게니 키신	WARN	앞 3초보다 2dB
+63	melody-in	주제가 들어오는 곳	level	listening-needed	P2	이고르 레비트	ok	-10dB
+63	near-max	거의 최대	level	measured	P2	이고르 레비트	ok	0dB
+63	reprise-soft	다시 여리게	drop	listening-needed	P2	이고르 레비트	WARN	앞 3초보다 -0dB
+64	climax	절정	peak	measured	P0	이고르 레비트	ok	가장 센 곳과 0.5초
+64	theme-last	주제가 들어오는 곳	level	listening-needed	P0	이고르 레비트	ok	-13dB
+64	final-chord	맺는 화음	end	listening-needed	P0	이고르 레비트	ok	-24dB
+64	climax	절정	peak	measured	P1	블라디미르 아슈케나지	ok	가장 센 곳과 1.0초
+64	theme-last	주제가 들어오는 곳	level	listening-needed	P1	블라디미르 아슈케나지	ok	-12dB
+64	final-chord	맺는 화음	end	listening-needed	P1	블라디미르 아슈케나지	ok	-24dB
+64	climax	절정	peak	measured	P2	윤디 리	ok	가장 센 곳과 1.0초
+64	theme-last	주제가 들어오는 곳	level	listening-needed	P2	윤디 리	ok	-6dB
+64	final-chord	맺는 화음	end	listening-needed	P2	윤디 리	ok	-21dB
+66	arpeggio-section	다시 여리게	drop	measured	P0	마리아 조앙 피레스	ok	앞 3초보다 -8dB
+66	theme-return	주제가 들어오는 곳	drop	listening-needed	P0	마리아 조앙 피레스	WARN	앞 3초보다 2dB
+66	arpeggio-section	다시 여리게	drop	measured	P1	메나헴 프레슬러	ok	앞 3초보다 -11dB
+66	theme-return	주제가 들어오는 곳	drop	listening-needed	P1	메나헴 프레슬러	WARN	앞 3초보다 -1dB
+66	arpeggio-section	다시 여리게	drop	measured	P2	조성진	ok	앞 3초보다 -14dB
+66	theme-return	주제가 들어오는 곳	drop	listening-needed	P2	조성진	ok	앞 3초보다 -7dB
+67	agitato-build	커지기 시작	rise	measured	P0	블라디미르 아슈케나지	ok	+12dB/3초
+67	bells-return-climax	절정	peak	measured	P0	블라디미르 아슈케나지	ok	가장 센 곳과 2.0초
+67	coda-soft	다시 여리게	drop	listening-needed	P0	블라디미르 아슈케나지	WARN	앞 3초보다 -0dB
+67	agitato-build	커지기 시작	rise	measured	P1	예브게니 키신	ok	+13dB/3초
+67	bells-return-climax	절정	peak	measured	P1	예브게니 키신	ok	가장 센 곳과 1.0초
+67	coda-soft	다시 여리게	drop	listening-needed	P1	예브게니 키신	WARN	앞 3초보다 1dB
+67	agitato-build	커지기 시작	rise	measured	P2	니콜라이 루간스키	ok	+11dB/3초
+67	bells-return-climax	절정	peak	measured	P2	니콜라이 루간스키	ok	가장 센 곳과 1.0초
+67	coda-soft	다시 여리게	drop	listening-needed	P2	니콜라이 루간스키	ok	앞 3초보다 -5dB
+68	middle-phrase	주제가 들어오는 곳	rise	listening-needed	P0	마르타 아르헤리치	ok	+10dB/3초
+68	soft-again	다시 여리게	drop	listening-needed	P0	마르타 아르헤리치	ok	앞 3초보다 -4dB
+68	middle-phrase	주제가 들어오는 곳	rise	listening-needed	P1	랑랑	WARN	+2dB/3초
+68	soft-again	다시 여리게	drop	listening-needed	P1	랑랑	ok	앞 3초보다 -3dB
+68	middle-phrase	주제가 들어오는 곳	rise	listening-needed	P2	백건우	ok	+5dB/3초
+68	soft-again	다시 여리게	drop	listening-needed	P2	백건우	WARN	앞 3초보다 2dB
+69	recap-rise	커지기 시작	rise	measured	P0	예브게니 키신	ok	+15dB/3초
+69	adagio-soft	다시 여리게	drop	listening-needed	P0	예브게니 키신	WARN	앞 3초보다 -3dB
+69	final-chords	맺는 화음	end	listening-needed	P0	예브게니 키신	ok	-3dB
+69	recap-rise	커지기 시작	rise	measured	P1	마우리치오 폴리니	ok	+22dB/3초
+69	adagio-soft	다시 여리게	drop	listening-needed	P1	마우리치오 폴리니	WARN	앞 3초보다 -1dB
+69	final-chords	맺는 화음	end	listening-needed	P1	마우리치오 폴리니	ok	-3dB
+69	recap-rise	커지기 시작	rise	measured	P2	발렌티나 리시차	ok	+14dB/3초
+69	adagio-soft	다시 여리게	drop	listening-needed	P2	발렌티나 리시차	WARN	앞 3초보다 -1dB
+69	final-chords	맺는 화음	end	listening-needed	P2	발렌티나 리시차	ok	-2dB
+70	episode-soft	다시 여리게	drop	listening-needed	P0	블라디미르 아슈케나지	WARN	앞 3초보다 1dB
+70	rondo-return	주제가 들어오는 곳	rise	measured	P0	블라디미르 아슈케나지	ok	+7dB/3초
+70	pull-back	물러서는 곳	dip	listening-needed	P0	블라디미르 아슈케나지	ok	±3초 최저보다 0.0dB
+70	episode-soft	다시 여리게	drop	listening-needed	P1	이고르 레비트	WARN	앞 3초보다 -1dB
+70	rondo-return	주제가 들어오는 곳	rise	measured	P1	이고르 레비트	ok	+9dB/3초
+70	pull-back	물러서는 곳	dip	listening-needed	P1	이고르 레비트	WARN	±3초 최저보다 2.7dB
+70	episode-soft	다시 여리게	drop	listening-needed	P2	에밀 길렐스	WARN	앞 3초보다 2dB
+70	rondo-return	주제가 들어오는 곳	rise	measured	P2	에밀 길렐스	ok	+4dB/3초
+70	pull-back	물러서는 곳	dip	listening-needed	P2	에밀 길렐스	ok	±3초 최저보다 0.0dB
+71	first-theme	주제가 들어오는 곳	rise	measured	P0	블라디미르 아슈케나지	ok	+16dB/3초
+71	second-theme-ff	커지기 시작	rise	listening-needed	P0	블라디미르 아슈케나지	WARN	+-2dB/3초
+71	coda-final-rush	다시 커지기 시작	rise	measured	P0	블라디미르 아슈케나지	ok	+24dB/3초
+71	first-theme	주제가 들어오는 곳	rise	measured	P1	마우리치오 폴리니	ok	+17dB/3초
+71	second-theme-ff	커지기 시작	rise	listening-needed	P1	마우리치오 폴리니	WARN	+3dB/3초
+71	coda-final-rush	다시 커지기 시작	rise	measured	P1	마우리치오 폴리니	ok	+18dB/3초
+71	first-theme	주제가 들어오는 곳	rise	measured	P2	아르투르 루빈스타인	ok	+14dB/3초
+71	second-theme-ff	커지기 시작	rise	listening-needed	P2	아르투르 루빈스타인	ok	+7dB/3초
+71	coda-final-rush	다시 커지기 시작	rise	measured	P2	아르투르 루빈스타인	ok	+14dB/3초
+72	main-theme	주제가 들어오는 곳	rise	measured	P0	하비에르 카마레나	ok	+11dB/3초
+72	quietest	가장 여린 곳	dip	measured	P0	하비에르 카마레나	ok	±3초 최저보다 0.0dB
+72	final-cry	거의 최대	peak	listening-needed	P0	하비에르 카마레나	WARN	±8초 안 가장 센 곳과 6.5초
+72	main-theme	주제가 들어오는 곳	rise	measured	P1	피오트르 베차와	ok	+10dB/3초
+72	quietest	가장 여린 곳	dip	measured	P1	피오트르 베차와	ok	±3초 최저보다 0.0dB
+72	final-cry	거의 최대	peak	listening-needed	P1	피오트르 베차와	WARN	±8초 안 가장 센 곳과 8.0초
+72	main-theme	주제가 들어오는 곳	rise	measured	P2	요나스 카우프만	ok	+8dB/3초
+72	quietest	가장 여린 곳	dip	measured	P2	요나스 카우프만	ok	±3초 최저보다 0.2dB
+72	final-cry	거의 최대	peak	listening-needed	P2	요나스 카우프만	WARN	±8초 안 가장 센 곳과 7.5초
+74	recap-theme	주제가 들어오는 곳	drop	listening-needed	P0	손열음	WARN	앞 3초보다 1dB
+74	recap-repeat-soft	다시 여리게	drop	listening-needed	P0	손열음	WARN	앞 3초보다 -2dB
+74	late-scales-loud	거의 최대	level	measured	P0	손열음	ok	-3dB
+74	recap-theme	주제가 들어오는 곳	drop	listening-needed	P1	랑랑	ok	앞 3초보다 -4dB
+74	recap-repeat-soft	다시 여리게	drop	listening-needed	P1	랑랑	WARN	앞 3초보다 -2dB
+74	late-scales-loud	거의 최대	level	measured	P1	랑랑	ok	-3dB
+74	recap-theme	주제가 들어오는 곳	drop	listening-needed	P2	마리아 조앙 피레스	WARN	앞 3초보다 3dB
+74	recap-repeat-soft	다시 여리게	drop	listening-needed	P2	마리아 조앙 피레스	WARN	앞 3초보다 0dB
+74	late-scales-loud	거의 최대	level	measured	P2	마리아 조앙 피레스	ok	-4dB
+75	expo-repeat-tutti	총주가 터지는 곳	rise	measured	P0	네빌 마리너	ok	+13dB/3초
+75	recap-call	주제가 들어오는 곳	rise	listening-needed	P0	네빌 마리너	ok	+9dB/3초
+75	final-chords	맺는 화음	end	listening-needed	P0	네빌 마리너	ok	-18dB
+75	expo-repeat-tutti	총주가 터지는 곳	rise	measured	P1	볼프강 조보트카	ok	+18dB/3초
+75	recap-call	주제가 들어오는 곳	rise	listening-needed	P1	볼프강 조보트카	ok	+4dB/3초
+75	final-chords	맺는 화음	end	listening-needed	P1	볼프강 조보트카	ok	-18dB
+75	expo-repeat-tutti	총주가 터지는 곳	rise	measured	P2	사이먼 래틀	ok	+16dB/3초
+75	recap-call	주제가 들어오는 곳	rise	listening-needed	P2	사이먼 래틀	ok	+13dB/3초
+75	final-chords	맺는 화음	end	listening-needed	P2	사이먼 래틀	ok	-16dB
+76	middle-retreat	물러서는 곳	drop	listening-needed	P0	임윤찬	WARN	앞 3초보다 -2dB
+76	soft-before-end	다시 여리게	drop	listening-needed	P0	임윤찬	WARN	앞 3초보다 2dB
+76	coda-rise	다시 커지기 시작	rise	measured	P0	임윤찬	ok	+35dB/3초
+76	middle-retreat	물러서는 곳	drop	listening-needed	P1	다닐 트리포노프	ok	앞 3초보다 -10dB
+76	soft-before-end	다시 여리게	drop	listening-needed	P1	다닐 트리포노프	WARN	앞 3초보다 3dB
+76	coda-rise	다시 커지기 시작	rise	measured	P1	다닐 트리포노프	ok	+42dB/3초
+76	middle-retreat	물러서는 곳	drop	listening-needed	P2	하오첸 장	WARN	앞 3초보다 -1dB
+76	soft-before-end	다시 여리게	drop	listening-needed	P2	하오첸 장	WARN	앞 3초보다 4dB
+76	coda-rise	다시 커지기 시작	rise	measured	P2	하오첸 장	ok	+41dB/3초
+77	after-rest	커지기 시작	rise	measured	P0	스미노 하야토	ok	+14dB/3초
+77	final-chords	맺는 화음	end	listening-needed	P0	스미노 하야토	ok	-14dB
+77	after-rest	커지기 시작	rise	measured	P1	발렌티나 리시차	ok	+26dB/3초
+77	final-chords	맺는 화음	end	listening-needed	P1	발렌티나 리시차	ok	-2dB
+77	after-rest	커지기 시작	rise	measured	P2	드미트리 시시킨	ok	+28dB/3초
+77	final-chords	맺는 화음	end	listening-needed	P2	드미트리 시시킨	ok	-25dB
+80	build-again	다시 커지기 시작	rise	listening-needed	P0	임윤찬	ok	+11dB/3초
+80	build-again	다시 커지기 시작	rise	listening-needed	P1	유자 왕	ok	+7dB/3초
+80	build-again	다시 커지기 시작	rise	listening-needed	P2	랑랑	WARN	+-10dB/3초
+87	first-theme	주제가 들어오는 곳	rise	measured	P0	크리스티안 짐머만	ok	+16dB/3초
+87	theme-grows	커지기 시작	rise	listening-needed	P0	크리스티안 짐머만	WARN	+-8dB/3초
+87	pullback	물러서는 곳	dip	listening-needed	P0	크리스티안 짐머만	ok	±3초 최저보다 0.5dB
+87	first-theme	주제가 들어오는 곳	rise	measured	P1	예브게니 키신	ok	+17dB/3초
+87	theme-grows	커지기 시작	rise	listening-needed	P1	예브게니 키신	WARN	+0dB/3초
+87	pullback	물러서는 곳	dip	listening-needed	P1	예브게니 키신	WARN	±3초 최저보다 4.1dB
+87	first-theme	주제가 들어오는 곳	rise	measured	P2	블라디미르 호로비츠	ok	+8dB/3초
+87	theme-grows	커지기 시작	rise	listening-needed	P2	블라디미르 호로비츠	WARN	+-3dB/3초
+87	pullback	물러서는 곳	dip	listening-needed	P2	블라디미르 호로비츠	ok	±3초 최저보다 0.1dB
+87	first-theme	주제가 들어오는 곳	rise	measured	P3	조성진	ok	+19dB/3초
+87	theme-grows	커지기 시작	rise	listening-needed	P3	조성진	WARN	+-1dB/3초
+87	pullback	물러서는 곳	dip	listening-needed	P3	조성진	WARN	±3초 최저보다 2.8dB
+87	first-theme	주제가 들어오는 곳	rise	measured	P4	아르투르 루빈스타인	ok	+5dB/3초
+87	theme-grows	커지기 시작	rise	listening-needed	P4	아르투르 루빈스타인	ok	+7dB/3초
+87	pullback	물러서는 곳	dip	listening-needed	P4	아르투르 루빈스타인	WARN	±3초 최저보다 5.6dB
+88	theme-again	주제가 들어오는 곳	rise	listening-needed	P0	크리스티안 짐머만	ok	+11dB/3초
+88	final-swell	커지기 시작	rise	listening-needed	P0	크리스티안 짐머만	ok	+10dB/3초
+88	theme-again	주제가 들어오는 곳	rise	listening-needed	P1	예브게니 키신	WARN	+1dB/3초
+88	final-swell	커지기 시작	rise	listening-needed	P1	예브게니 키신	WARN	+0dB/3초
+88	theme-again	주제가 들어오는 곳	rise	listening-needed	P2	블라디미르 호로비츠	WARN	+2dB/3초
+88	final-swell	커지기 시작	rise	listening-needed	P2	블라디미르 호로비츠	ok	+7dB/3초
+88	theme-again	주제가 들어오는 곳	rise	listening-needed	P3	조성진	WARN	+-0dB/3초
+88	final-swell	커지기 시작	rise	listening-needed	P3	조성진	ok	+6dB/3초
+89	first-hush	다시 여리게	drop	listening-needed	P0	크리스티안 짐머만	ok	앞 3초보다 -18dB
+89	second-hush	물러서는 곳	drop	listening-needed	P0	크리스티안 짐머만	ok	앞 3초보다 -25dB
+89	final-climax	절정	peak	measured	P0	크리스티안 짐머만	ok	가장 센 곳과 0.5초
+89	first-hush	다시 여리게	drop	listening-needed	P1	예브게니 키신	ok	앞 3초보다 -10dB
+89	second-hush	물러서는 곳	drop	listening-needed	P1	예브게니 키신	ok	앞 3초보다 -21dB
+89	final-climax	절정	peak	measured	P1	예브게니 키신	ok	가장 센 곳과 1.0초
+89	first-hush	다시 여리게	drop	listening-needed	P2	블라디미르 호로비츠	ok	앞 3초보다 -16dB
+89	second-hush	물러서는 곳	drop	listening-needed	P2	블라디미르 호로비츠	ok	앞 3초보다 -9dB
+89	final-climax	절정	peak	measured	P2	블라디미르 호로비츠	ok	가장 센 곳과 0.5초
+89	first-hush	다시 여리게	drop	listening-needed	P3	조성진	ok	앞 3초보다 -10dB
+89	second-hush	물러서는 곳	drop	listening-needed	P3	조성진	WARN	앞 3초보다 -2dB
+89	final-climax	절정	peak	measured	P3	조성진	ok	가장 센 곳과 1.5초
+89	first-hush	다시 여리게	drop	listening-needed	P4	아르투르 루빈스타인	ok	앞 3초보다 -5dB
+89	second-hush	물러서는 곳	drop	listening-needed	P4	아르투르 루빈스타인	WARN	앞 3초보다 -2dB
+89	final-climax	절정	peak	measured	P4	아르투르 루빈스타인	ok	가장 센 곳과 1.0초
+90	first-tutti	총주가 터지는 곳	rise	measured	P0	모리스 앙드레	ok	+16dB/3초
+90	pause-before-coda	물러서는 곳	dip	measured	P0	모리스 앙드레	ok	±3초 최저보다 0.0dB
+90	final-chord	맺는 화음	end	listening-needed	P0	모리스 앙드레	ok	-5dB
+90	first-tutti	총주가 터지는 곳	rise	measured	P1	아돌프 허세스	ok	+20dB/3초
+90	pause-before-coda	물러서는 곳	dip	measured	P1	아돌프 허세스	ok	±3초 최저보다 0.3dB
+90	final-chord	맺는 화음	end	listening-needed	P1	아돌프 허세스	ok	-6dB
+90	first-tutti	총주가 터지는 곳	rise	measured	P2	윈턴 마샐리스	ok	+12dB/3초
+90	pause-before-coda	물러서는 곳	dip	measured	P2	윈턴 마샐리스	ok	±3초 최저보다 0.0dB
+90	final-chord	맺는 화음	end	listening-needed	P2	윈턴 마샐리스	ok	-4dB
+91	middle-tutti	총주가 터지는 곳	rise	listening-needed	P0	벤 골드샤이더	WARN	+0dB/3초
+91	theme-return	주제가 들어오는 곳	rise	measured	P0	벤 골드샤이더	ok	+12dB/3초
+91	final-chords	맺는 화음	end	listening-needed	P0	벤 골드샤이더	ok	-9dB
+91	middle-tutti	총주가 터지는 곳	rise	listening-needed	P1	귄터 회그너	WARN	+-3dB/3초
+91	theme-return	주제가 들어오는 곳	rise	measured	P1	귄터 회그너	ok	+10dB/3초
+91	final-chords	맺는 화음	end	listening-needed	P1	귄터 회그너	ok	-12dB
+91	middle-tutti	총주가 터지는 곳	rise	listening-needed	P2	배리 터크웰	WARN	+2dB/3초
+91	theme-return	주제가 들어오는 곳	rise	measured	P2	배리 터크웰	ok	+7dB/3초
+91	final-chords	맺는 화음	end	listening-needed	P2	배리 터크웰	ok	-8dB
+92	second-theme-soft	다시 여리게	drop	listening-needed	P0	발레리 게르기예프	WARN	앞 3초보다 10dB
+92	tutti-burst	총주가 터지는 곳	rise	measured	P0	발레리 게르기예프	ok	+14dB/3초
+92	climax	절정	peak	measured	P0	발레리 게르기예프	ok	가장 센 곳과 0.5초
+92	second-theme-soft	다시 여리게	drop	listening-needed	P1	헤르베르트 폰 카라얀	WARN	앞 3초보다 13dB
+92	tutti-burst	총주가 터지는 곳	rise	measured	P1	헤르베르트 폰 카라얀	ok	+14dB/3초
+92	climax	절정	peak	measured	P1	헤르베르트 폰 카라얀	ok	가장 센 곳과 1.0초
+92	second-theme-soft	다시 여리게	drop	listening-needed	P2	네빌 마리너	WARN	앞 3초보다 9dB
+92	tutti-burst	총주가 터지는 곳	rise	measured	P2	네빌 마리너	ok	+10dB/3초
+92	climax	절정	peak	measured	P2	네빌 마리너	ok	가장 센 곳과 0.0초
+93	midpiece-near-max	거의 최대	peak	listening-needed	P0	안드리스 넬손스	WARN	±8초 안 가장 센 곳과 3.5초
+93	final-build	다시 커지기 시작	rise	measured	P0	안드리스 넬손스	ok	+4dB/3초
+93	last-climax	마지막 절정	peak	listening-needed	P0	안드리스 넬손스	ok	±8초 안 가장 센 곳과 3.0초
+93	midpiece-near-max	거의 최대	peak	listening-needed	P1	주빈 메타	ok	±8초 안 가장 센 곳과 2.0초
+93	final-build	다시 커지기 시작	rise	measured	P1	주빈 메타	ok	+7dB/3초
+93	last-climax	마지막 절정	peak	listening-needed	P1	주빈 메타	ok	±8초 안 가장 센 곳과 2.5초
+93	midpiece-near-max	거의 최대	peak	listening-needed	P2	파보 예르비	WARN	±8초 안 가장 센 곳과 3.5초
+93	final-build	다시 커지기 시작	rise	measured	P2	파보 예르비	ok	+6dB/3초
+93	last-climax	마지막 절정	peak	listening-needed	P2	파보 예르비	WARN	±8초 안 가장 센 곳과 3.5초
+94	middle-swell	다시 커지기 시작	rise	listening-needed	P0	레너드 번스타인	WARN	+0dB/3초
+94	final-rush	총주가 터지는 곳	rise	listening-needed	P0	레너드 번스타인	WARN	+-1dB/3초
+94	last-climax	마지막 절정	peak	measured	P0	레너드 번스타인	ok	±8초 안 가장 센 곳과 0.5초
+94	middle-swell	다시 커지기 시작	rise	listening-needed	P1	존 엘리엇 가디너	WARN	+1dB/3초
+94	final-rush	총주가 터지는 곳	rise	listening-needed	P1	존 엘리엇 가디너	WARN	+-3dB/3초
+94	last-climax	마지막 절정	peak	measured	P1	존 엘리엇 가디너	ok	±8초 안 가장 센 곳과 0.5초
+94	middle-swell	다시 커지기 시작	rise	listening-needed	P2	쿠르트 마주어	WARN	+2dB/3초
+94	final-rush	총주가 터지는 곳	rise	listening-needed	P2	쿠르트 마주어	WARN	+-2dB/3초
+94	last-climax	마지막 절정	peak	measured	P2	쿠르트 마주어	ok	±8초 안 가장 센 곳과 0.5초
+95	trio-theme	주제가 들어오는 곳	rise	listening-needed	P0	세인트로렌스 현악 4중주단	WARN	+3dB/3초
+95	last-breath	가장 여린 곳	dip	measured	P0	세인트로렌스 현악 4중주단	ok	±3초 최저보다 0.0dB
+95	trio-theme	주제가 들어오는 곳	rise	listening-needed	P1	에머슨 현악 4중주단	ok	+5dB/3초
+95	last-breath	가장 여린 곳	dip	measured	P1	에머슨 현악 4중주단	ok	±3초 최저보다 0.0dB
+95	trio-theme	주제가 들어오는 곳	rise	listening-needed	P2	보로딘 콰르텟	ok	+3dB/3초
+95	last-breath	가장 여린 곳	dip	measured	P2	보로딘 콰르텟	ok	±3초 최저보다 0.3dB
+97	first-climax	첫 절정	peak	listening-needed	P0	피터 서킨	WARN	±8초 안 가장 센 곳과 4.5초
+97	softest	가장 여린 곳	dip	listening-needed	P0	피터 서킨	ok	±3초 최저보다 0.0dB
+97	last-climax	마지막 절정	peak	measured	P0	피터 서킨	ok	±8초 안 가장 센 곳과 2.5초
+97	first-climax	첫 절정	peak	listening-needed	P1	마우리치오 폴리니	ok	±8초 안 가장 센 곳과 2.0초
+97	softest	가장 여린 곳	dip	listening-needed	P1	마우리치오 폴리니	ok	±3초 최저보다 0.0dB
+97	last-climax	마지막 절정	peak	measured	P1	마우리치오 폴리니	ok	±8초 안 가장 센 곳과 2.5초
+97	first-climax	첫 절정	peak	listening-needed	P2	잔루카 카시올리	ok	±8초 안 가장 센 곳과 1.5초
+97	softest	가장 여린 곳	dip	listening-needed	P2	잔루카 카시올리	WARN	±3초 최저보다 4.3dB
+97	last-climax	마지막 절정	peak	measured	P2	잔루카 카시올리	ok	±8초 안 가장 센 곳과 2.5초
+98	soft-again	다시 여리게	drop	listening-needed	P0	발렌티나 리시차	WARN	앞 3초보다 1dB
+98	final-build	커지기 시작	rise	listening-needed	P0	발렌티나 리시차	WARN	+-4dB/3초
+98	soft-again	다시 여리게	drop	listening-needed	P1	마우리치오 폴리니	WARN	앞 3초보다 1dB
+98	final-build	커지기 시작	rise	listening-needed	P1	마우리치오 폴리니	WARN	+-4dB/3초
+98	soft-again	다시 여리게	drop	listening-needed	P2	글렌 굴드	WARN	앞 3초보다 1dB
+98	final-build	커지기 시작	rise	listening-needed	P2	글렌 굴드	WARN	+-1dB/3초
+99	piano-entry	주제가 들어오는 곳	rise	listening-needed	P0	엘리자베트 레온스카야	ok	+9dB/3초
+99	near-max	거의 최대	peak	listening-needed	P0	엘리자베트 레온스카야	ok	±8초 안 가장 센 곳과 3.0초
+99	final-chord	맺는 화음	end	listening-needed	P0	엘리자베트 레온스카야	ok	-12dB
+99	piano-entry	주제가 들어오는 곳	rise	listening-needed	P1	알렉산드르 멜니코프	ok	+5dB/3초
+99	near-max	거의 최대	peak	listening-needed	P1	알렉산드르 멜니코프	WARN	±8초 안 가장 센 곳과 5.5초
+99	final-chord	맺는 화음	end	listening-needed	P1	알렉산드르 멜니코프	ok	-18dB
+99	piano-entry	주제가 들어오는 곳	rise	listening-needed	P2	유자 왕	ok	+5dB/3초
+99	near-max	거의 최대	peak	listening-needed	P2	유자 왕	WARN	±8초 안 가장 센 곳과 7.0초
+99	final-chord	맺는 화음	end	listening-needed	P2	유자 왕	ok	-10dB
+100	intro-crescendo	커지기 시작	rise	measured	P0	조슈아 벨	ok	+6dB/3초
+100	orchestra-recedes	다시 여리게	drop	listening-needed	P0	조슈아 벨	ok	앞 3초보다 -3dB
+100	solo-first-theme	주제가 들어오는 곳	rise	measured	P0	조슈아 벨	ok	+7dB/3초
+100	intro-crescendo	커지기 시작	rise	measured	P1	안네 소피 무터	ok	+7dB/3초
+100	orchestra-recedes	다시 여리게	drop	listening-needed	P1	안네 소피 무터	ok	앞 3초보다 -6dB
+100	solo-first-theme	주제가 들어오는 곳	rise	measured	P1	안네 소피 무터	ok	+9dB/3초
+100	intro-crescendo	커지기 시작	rise	measured	P2	야닌 얀센	ok	+8dB/3초
+100	orchestra-recedes	다시 여리게	drop	listening-needed	P2	야닌 얀센	WARN	앞 3초보다 -2dB
+100	solo-first-theme	주제가 들어오는 곳	rise	measured	P2	야닌 얀센	ok	+13dB/3초
+101	orchestra-theme	주제가 들어오는 곳	rise	measured	P0	조성진	ok	+9dB/3초
+101	g-minor-storm	커지기 시작	rise	listening-needed	P0	조성진	ok	+14dB/3초
+101	theme-return	다시 여리게	drop	listening-needed	P0	조성진	ok	앞 3초보다 -3dB
+101	orchestra-theme	주제가 들어오는 곳	rise	measured	P1	카티아 부니아티슈빌리	ok	+6dB/3초
+101	g-minor-storm	커지기 시작	rise	listening-needed	P1	카티아 부니아티슈빌리	ok	+4dB/3초
+101	theme-return	다시 여리게	drop	listening-needed	P1	카티아 부니아티슈빌리	WARN	앞 3초보다 -3dB
+101	orchestra-theme	주제가 들어오는 곳	rise	measured	P2	얀 리시에츠키	ok	+9dB/3초
+101	g-minor-storm	커지기 시작	rise	listening-needed	P2	얀 리시에츠키	ok	+5dB/3초
+101	theme-return	다시 여리게	drop	listening-needed	P2	얀 리시에츠키	WARN	앞 3초보다 0dB
+102	second-chord	총주가 터지는 곳	rise	measured	P0	블라디미르 아슈케나지	ok	+10dB/3초
+102	orchestra-theme	주제가 들어오는 곳	rise	listening-needed	P0	블라디미르 아슈케나지	ok	+16dB/3초
+102	final-rise	다시 커지기 시작	rise	listening-needed	P0	블라디미르 아슈케나지	ok	+9dB/3초
+102	second-chord	총주가 터지는 곳	rise	measured	P1	마우리치오 폴리니	ok	+11dB/3초
+102	orchestra-theme	주제가 들어오는 곳	rise	listening-needed	P1	마우리치오 폴리니	ok	+8dB/3초
+102	final-rise	다시 커지기 시작	rise	listening-needed	P1	마우리치오 폴리니	ok	+9dB/3초
+102	second-chord	총주가 터지는 곳	rise	measured	P2	라두 루푸	ok	+8dB/3초
+102	orchestra-theme	주제가 들어오는 곳	rise	listening-needed	P2	라두 루푸	ok	+3dB/3초
+102	final-rise	다시 커지기 시작	rise	listening-needed	P2	라두 루푸	ok	+4dB/3초
+103	tutti-transition	총주가 터지는 곳	rise	measured	P0	헤르베르트 폰 카라얀	ok	+11dB/3초
+103	second-theme	주제가 들어오는 곳	drop	listening-needed	P0	헤르베르트 폰 카라얀	ok	앞 3초보다 -4dB
+103	tutti-again	다시 커지기 시작	rise	measured	P0	헤르베르트 폰 카라얀	ok	+14dB/3초
+103	tutti-transition	총주가 터지는 곳	rise	measured	P1	네빌 마리너	ok	+9dB/3초
+103	second-theme	주제가 들어오는 곳	drop	listening-needed	P1	네빌 마리너	ok	앞 3초보다 -4dB
+103	tutti-again	다시 커지기 시작	rise	measured	P1	네빌 마리너	ok	+12dB/3초
+103	tutti-transition	총주가 터지는 곳	rise	measured	P2	리카르도 무티	ok	+11dB/3초
+103	second-theme	주제가 들어오는 곳	drop	listening-needed	P2	리카르도 무티	WARN	앞 3초보다 -3dB
+103	tutti-again	다시 커지기 시작	rise	measured	P2	리카르도 무티	ok	+13dB/3초
+104	second-fanfare	총주가 터지는 곳	rise	measured	P0	클라우디오 아바도	ok	+16dB/3초
+104	first-mvt-recall	다시 여리게	drop	listening-needed	P0	클라우디오 아바도	WARN	앞 3초보다 -1dB
+104	recit-again	다시 커지기 시작	rise	measured	P0	클라우디오 아바도	ok	+17dB/3초
+104	second-fanfare	총주가 터지는 곳	rise	measured	P1	리카르도 샤이	ok	+19dB/3초
+104	first-mvt-recall	다시 여리게	drop	listening-needed	P1	리카르도 샤이	WARN	앞 3초보다 2dB
+104	recit-again	다시 커지기 시작	rise	measured	P1	리카르도 샤이	ok	+23dB/3초
+104	second-fanfare	총주가 터지는 곳	rise	measured	P2	정명훈	ok	+13dB/3초
+104	first-mvt-recall	다시 여리게	drop	listening-needed	P2	정명훈	ok	앞 3초보다 -3dB
+104	recit-again	다시 커지기 시작	rise	measured	P2	정명훈	ok	+18dB/3초
+105	bassoon-solo	주제가 들어오는 곳	rise	listening-needed	P0	발레리 게르기예프	ok	+13dB/3초
+105	winds-build	커지기 시작	rise	measured	P0	발레리 게르기예프	ok	+11dB/3초
+105	final-build	다시 커지기 시작	rise	listening-needed	P0	발레리 게르기예프	ok	+6dB/3초
+105	bassoon-solo	주제가 들어오는 곳	rise	listening-needed	P1	야닉 네제 세갱	ok	+14dB/3초
+105	winds-build	커지기 시작	rise	measured	P1	야닉 네제 세갱	ok	+8dB/3초
+105	final-build	다시 커지기 시작	rise	listening-needed	P1	야닉 네제 세갱	ok	+8dB/3초
+105	bassoon-solo	주제가 들어오는 곳	rise	listening-needed	P2	주빈 메타	WARN	+1dB/3초
+105	winds-build	커지기 시작	rise	measured	P2	주빈 메타	ok	+9dB/3초
+105	final-build	다시 커지기 시작	rise	listening-needed	P2	주빈 메타	ok	+7dB/3초
+107	first-climax	첫 절정	peak	listening-needed	P0	랑랑	WARN	±8초 안 가장 센 곳과 5.5초
+107	tempo-primo-return	주제가 들어오는 곳	rise	measured	P0	랑랑	ok	+13dB/3초
+107	second-climax	두 번째 절정	peak	listening-needed	P0	랑랑	WARN	±8초 안 가장 센 곳과 7.5초
+107	first-climax	첫 절정	peak	listening-needed	P1	윤디 리	WARN	±8초 안 가장 센 곳과 4.5초
+107	tempo-primo-return	주제가 들어오는 곳	rise	measured	P1	윤디 리	ok	+3dB/3초
+107	second-climax	두 번째 절정	peak	listening-needed	P1	윤디 리	WARN	±8초 안 가장 센 곳과 4.5초
+107	first-climax	첫 절정	peak	listening-needed	P2	다닐 트리포노프	WARN	±8초 안 가장 센 곳과 7.5초
+107	tempo-primo-return	주제가 들어오는 곳	rise	measured	P2	다닐 트리포노프	ok	+9dB/3초
+107	second-climax	두 번째 절정	peak	listening-needed	P2	다닐 트리포노프	WARN	±8초 안 가장 센 곳과 5.5초
+108	build-starts	커지기 시작	rise	measured	P0	랑랑	ok	+17dB/3초
+108	climax	절정	peak	measured	P0	랑랑	ok	가장 센 곳과 2.0초
+108	theme-returns	주제가 들어오는 곳	rise	listening-needed	P0	랑랑	ok	+25dB/3초
+108	build-starts	커지기 시작	rise	measured	P1	임윤찬	ok	+8dB/3초
+108	climax	절정	peak	measured	P1	임윤찬	ok	가장 센 곳과 0.0초
+108	theme-returns	주제가 들어오는 곳	rise	listening-needed	P1	임윤찬	WARN	+-20dB/3초
+108	build-starts	커지기 시작	rise	measured	P2	예브게니 키신	ok	+10dB/3초
+108	climax	절정	peak	measured	P2	예브게니 키신	ok	가장 센 곳과 0.0초
+108	theme-returns	주제가 들어오는 곳	rise	listening-needed	P2	예브게니 키신	ok	+17dB/3초
+109	sax-theme	주제가 들어오는 곳	level	listening-needed	P0	리카르도 샤이	ok	-22dB
+109	tutti-theme	총주가 터지는 곳	rise	measured	P0	리카르도 샤이	ok	+8dB/3초
+109	quiet-again	다시 여리게	drop	listening-needed	P0	리카르도 샤이	WARN	앞 3초보다 0dB
+109	sax-theme	주제가 들어오는 곳	level	listening-needed	P1	앤드루 리턴	ok	-15dB
+109	tutti-theme	총주가 터지는 곳	rise	measured	P1	앤드루 리턴	ok	+7dB/3초
+109	quiet-again	다시 여리게	drop	listening-needed	P1	앤드루 리턴	ok	앞 3초보다 -5dB
+109	sax-theme	주제가 들어오는 곳	level	listening-needed	P2	안드리스 넬손스	ok	-17dB
+109	tutti-theme	총주가 터지는 곳	rise	measured	P2	안드리스 넬손스	ok	+7dB/3초
+109	quiet-again	다시 여리게	drop	listening-needed	P2	안드리스 넬손스	WARN	앞 3초보다 -3dB
+110	var8-minor	주제가 들어오는 곳	level	listening-needed	P0	정명훈	ok	-17dB
+110	var12-burst	커지기 시작	rise	measured	P0	정명훈	ok	+13dB/3초
+110	final-chord	맺는 화음	end	listening-needed	P0	정명훈	ok	-6dB
+110	var8-minor	주제가 들어오는 곳	level	listening-needed	P1	알도 치콜리니	ok	-26dB
+110	var12-burst	커지기 시작	rise	measured	P1	알도 치콜리니	ok	+19dB/3초
+110	final-chord	맺는 화음	end	listening-needed	P1	알도 치콜리니	ok	-2dB
+110	var8-minor	주제가 들어오는 곳	level	listening-needed	P2	클라라 하스킬	ok	-28dB
+110	var12-burst	커지기 시작	rise	measured	P2	클라라 하스킬	ok	+6dB/3초
+110	final-chord	맺는 화음	end	listening-needed	P2	클라라 하스킬	ok	-2dB
+111	clarinet-theme	주제가 들어오는 곳	rise	listening-needed	P0	장이브 티보데	ok	+15dB/3초
+111	build-again	다시 커지기 시작	rise	measured	P0	장이브 티보데	ok	+8dB/3초
+111	climax	절정	rise	measured	P0	장이브 티보데	ok	+12dB/3초
+111	clarinet-theme	주제가 들어오는 곳	rise	listening-needed	P1	Christopher O'Riley	ok	+9dB/3초
+111	build-again	다시 커지기 시작	rise	measured	P1	Christopher O'Riley	ok	+9dB/3초
+111	climax	절정	rise	measured	P1	Christopher O'Riley	ok	+6dB/3초
+111	clarinet-theme	주제가 들어오는 곳	rise	listening-needed	P2	레너드 번스타인	ok	+9dB/3초
+111	build-again	다시 커지기 시작	rise	measured	P2	레너드 번스타인	ok	+9dB/3초
+111	climax	절정	rise	measured	P2	레너드 번스타인	ok	+9dB/3초
+112	build-starts	커지기 시작	rise	measured	P0	아르투르 루빈스타인	ok	+7dB/3초
+112	grow-again	다시 커지기 시작	rise	measured	P0	아르투르 루빈스타인	ok	+10dB/3초
+112	build-starts	커지기 시작	rise	measured	P1	예브게니 키신	ok	+3dB/3초
+112	grow-again	다시 커지기 시작	rise	measured	P1	예브게니 키신	ok	+8dB/3초
+112	build-starts	커지기 시작	rise	measured	P2	보리스 길트부르그	ok	+5dB/3초
+112	grow-again	다시 커지기 시작	rise	measured	P2	보리스 길트부르그	ok	+6dB/3초
+113	first-swell	커지기 시작	rise	measured	P0	크리스티안 짐머만	ok	+6dB/3초
+113	big-swell	다시 커지기 시작	rise	measured	P0	크리스티안 짐머만	ok	+9dB/3초
+113	theme-return	주제가 들어오는 곳	dip	listening-needed	P0	크리스티안 짐머만	ok	±3초 최저보다 0.0dB
+113	first-swell	커지기 시작	rise	measured	P1	카티아 부니아티슈빌리	ok	+12dB/3초
+113	big-swell	다시 커지기 시작	rise	measured	P1	카티아 부니아티슈빌리	ok	+17dB/3초
+113	theme-return	주제가 들어오는 곳	dip	listening-needed	P1	카티아 부니아티슈빌리	ok	±3초 최저보다 0.1dB
+113	first-swell	커지기 시작	rise	measured	P2	에릭 루	ok	+8dB/3초
+113	big-swell	다시 커지기 시작	rise	measured	P2	에릭 루	ok	+8dB/3초
+113	theme-return	주제가 들어오는 곳	dip	listening-needed	P2	에릭 루	ok	±3초 최저보다 1.5dB
+114	motif-again	커지기 시작	rise	measured	P0	리카르도 무티	ok	+10dB/3초
+114	long-crescendo	다시 커지기 시작	rise	listening-needed	P0	리카르도 무티	WARN	+2dB/3초
+114	maestoso-tutti	총주가 터지는 곳	rise	listening-needed	P0	리카르도 무티	WARN	+1dB/3초
+114	motif-again	커지기 시작	rise	measured	P1	헤르베르트 폰 카라얀	ok	+15dB/3초
+114	long-crescendo	다시 커지기 시작	rise	listening-needed	P1	헤르베르트 폰 카라얀	ok	+6dB/3초
+114	maestoso-tutti	총주가 터지는 곳	rise	listening-needed	P1	헤르베르트 폰 카라얀	WARN	+3dB/3초
+114	motif-again	커지기 시작	rise	measured	P2	쿠르트 마주어	ok	+25dB/3초
+114	long-crescendo	다시 커지기 시작	rise	listening-needed	P2	쿠르트 마주어	ok	+6dB/3초
+114	maestoso-tutti	총주가 터지는 곳	rise	listening-needed	P2	쿠르트 마주어	WARN	+3dB/3초
+115	first-build	커지기 시작	rise	measured	P0	리카르도 샤이	ok	+9dB/3초
+115	climax	절정	peak	measured	P0	리카르도 샤이	ok	가장 센 곳과 1.0초
+115	first-build	커지기 시작	rise	measured	P1	레너드 번스타인	ok	+6dB/3초
+115	climax	절정	peak	measured	P1	레너드 번스타인	ok	가장 센 곳과 0.5초
+115	first-build	커지기 시작	rise	measured	P2	주빈 메타	ok	+10dB/3초
+115	climax	절정	peak	measured	P2	주빈 메타	ok	가장 센 곳과 1.5초
+116	anthem-enters	주제가 들어오는 곳	rise	listening-needed	P0	마리스 얀손스	ok	+5dB/3초
+116	final-chords	맺는 화음	end	listening-needed	P0	마리스 얀손스	ok	-7dB
+116	anthem-enters	주제가 들어오는 곳	rise	listening-needed	P1	샤를 뒤투아	ok	+4dB/3초
+116	final-chords	맺는 화음	end	listening-needed	P1	샤를 뒤투아	ok	-4dB
+116	anthem-enters	주제가 들어오는 곳	rise	listening-needed	P2	클라우디오 아바도	ok	+8dB/3초
+116	final-chords	맺는 화음	end	listening-needed	P2	클라우디오 아바도	ok	-6dB
+117	oboe-theme	주제가 들어오는 곳	drop	listening-needed	P0	마우리치오 폴리니	ok	앞 3초보다 -5dB
+117	softest	가장 여린 곳	dip	listening-needed	P0	마우리치오 폴리니	ok	±3초 최저보다 1.2dB
+117	big-passage	거의 최대	peak	listening-needed	P0	마우리치오 폴리니	ok	±8초 안 가장 센 곳과 2.0초
+117	oboe-theme	주제가 들어오는 곳	drop	listening-needed	P1	예브게니 키신	WARN	앞 3초보다 -1dB
+117	softest	가장 여린 곳	dip	listening-needed	P1	예브게니 키신	WARN	±3초 최저보다 4.9dB
+117	big-passage	거의 최대	peak	listening-needed	P1	예브게니 키신	WARN	±8초 안 가장 센 곳과 6.0초
+117	oboe-theme	주제가 들어오는 곳	drop	listening-needed	P2	머레이 페라이아	WARN	앞 3초보다 -2dB
+117	softest	가장 여린 곳	dip	listening-needed	P2	머레이 페라이아	ok	±3초 최저보다 0.0dB
+117	big-passage	거의 최대	peak	listening-needed	P2	머레이 페라이아	WARN	±8초 안 가장 센 곳과 4.0초
+118	piano-theme	주제가 들어오는 곳	rise	measured	P0	츠지이 노부유키	ok	+30dB/3초
+118	swell	커지기 시작	rise	listening-needed	P0	츠지이 노부유키	WARN	+2dB/3초
+118	soft-again	다시 여리게	drop	measured	P0	츠지이 노부유키	ok	앞 3초보다 -8dB
+118	piano-theme	주제가 들어오는 곳	rise	measured	P1	조성진	ok	+29dB/3초
+118	swell	커지기 시작	rise	listening-needed	P1	조성진	ok	+4dB/3초
+118	soft-again	다시 여리게	drop	measured	P1	조성진	ok	앞 3초보다 -6dB
+118	piano-theme	주제가 들어오는 곳	rise	measured	P2	랑랑	ok	+21dB/3초
+118	swell	커지기 시작	rise	listening-needed	P2	랑랑	ok	+6dB/3초
+118	soft-again	다시 여리게	drop	measured	P2	랑랑	ok	앞 3초보다 -7dB
+119	sinking-starts	여려지기 시작	drop	listening-needed	P0	장이브 티보데	WARN	앞 3초보다 -1dB
+119	rise-at-end	커지기 시작	rise	listening-needed	P0	장이브 티보데	ok	+4dB/3초
+119	sinking-starts	여려지기 시작	drop	listening-needed	P1	마르타 아르헤리치	WARN	앞 3초보다 -2dB
+119	rise-at-end	커지기 시작	rise	listening-needed	P1	마르타 아르헤리치	WARN	+3dB/3초
+119	sinking-starts	여려지기 시작	drop	listening-needed	P2	알리스 사라 오트	WARN	앞 3초보다 -1dB
+119	rise-at-end	커지기 시작	rise	listening-needed	P2	알리스 사라 오트	ok	+6dB/3초
+120	soft-repeat	다시 여리게	drop	measured	P0	네빌 마리너	ok	앞 3초보다 -7dB
+120	surprise-chord	놀람 화음	rise	measured	P0	네빌 마리너	ok	+28dB/3초
+120	variation-tutti	총주가 터지는 곳	rise	measured	P0	네빌 마리너	ok	+10dB/3초
+120	soft-repeat	다시 여리게	drop	measured	P1	헤르베르트 폰 카라얀	ok	앞 3초보다 -10dB
+120	surprise-chord	놀람 화음	rise	measured	P1	헤르베르트 폰 카라얀	ok	+31dB/3초
+120	variation-tutti	총주가 터지는 곳	rise	measured	P1	헤르베르트 폰 카라얀	ok	+11dB/3초
+120	soft-repeat	다시 여리게	drop	measured	P2	레너드 번스타인	ok	앞 3초보다 -9dB
+120	surprise-chord	놀람 화음	rise	measured	P2	레너드 번스타인	ok	+25dB/3초
+120	variation-tutti	총주가 터지는 곳	rise	measured	P2	레너드 번스타인	ok	+10dB/3초
+121	winds-theme	주제가 들어오는 곳	rise	listening-needed	P0	클라우디오 아바도	ok	+6dB/3초
+121	build-up	커지기 시작	rise	measured	P0	클라우디오 아바도	ok	+10dB/3초
+121	tutti-climax	절정	peak	measured	P0	클라우디오 아바도	ok	가장 센 곳과 0.0초
+121	winds-theme	주제가 들어오는 곳	rise	listening-needed	P1	헤르베르트 폰 카라얀	WARN	+2dB/3초
+121	build-up	커지기 시작	rise	measured	P1	헤르베르트 폰 카라얀	ok	+6dB/3초
+121	tutti-climax	절정	peak	measured	P1	헤르베르트 폰 카라얀	ok	가장 센 곳과 0.0초
+121	winds-theme	주제가 들어오는 곳	rise	listening-needed	P2	카를 뵘	ok	+6dB/3초
+121	build-up	커지기 시작	rise	measured	P2	카를 뵘	ok	+10dB/3초
+121	tutti-climax	절정	peak	measured	P2	카를 뵘	ok	가장 센 곳과 0.5초
+122	tutti-theme	총주가 터지는 곳	rise	listening-needed	P0	네빌 마리너	ok	+4dB/3초
+122	softest	가장 여린 곳	dip	measured	P0	네빌 마리너	ok	±3초 최저보다 0.0dB
+122	tutti-theme	총주가 터지는 곳	rise	listening-needed	P1	헤르베르트 폰 카라얀	ok	+4dB/3초
+122	softest	가장 여린 곳	dip	measured	P1	헤르베르트 폰 카라얀	ok	±3초 최저보다 0.0dB
+122	tutti-theme	총주가 터지는 곳	rise	listening-needed	P2	클라우디오 아바도	ok	+6dB/3초
+122	softest	가장 여린 곳	dip	measured	P2	클라우디오 아바도	ok	±3초 최저보다 0.0dB
+123	tutti-entry	총주가 터지는 곳	rise	measured	P0	안네 소피 무터	ok	+13dB/3초
+123	after-tutti	다시 여리게	drop	measured	P0	안네 소피 무터	ok	앞 3초보다 -4dB
+123	tutti-entry	총주가 터지는 곳	rise	measured	P1	힐러리 한	ok	+7dB/3초
+123	after-tutti	다시 여리게	drop	measured	P1	힐러리 한	ok	앞 3초보다 -3dB
+123	tutti-entry	총주가 터지는 곳	rise	measured	P2	조슈아 벨	ok	+13dB/3초
+123	after-tutti	다시 여리게	drop	measured	P2	조슈아 벨	ok	앞 3초보다 -3dB
+124	first-climax	첫 절정	peak	measured	P0	마르틴 프뢰스트	ok	±8초 안 가장 센 곳과 0.0초
+124	clarinet-again	주제가 들어오는 곳	rise	measured	P0	마르틴 프뢰스트	ok	+15dB/3초
+124	last-climax	마지막 절정	peak	measured	P0	마르틴 프뢰스트	ok	±8초 안 가장 센 곳과 0.0초
+124	first-climax	첫 절정	peak	measured	P1	Ernst Ottensamer	ok	±8초 안 가장 센 곳과 0.5초
+124	clarinet-again	주제가 들어오는 곳	rise	measured	P1	Ernst Ottensamer	ok	+15dB/3초
+124	last-climax	마지막 절정	peak	measured	P1	Ernst Ottensamer	ok	±8초 안 가장 센 곳과 0.0초
+124	first-climax	첫 절정	peak	measured	P2	자비네 마이어	ok	±8초 안 가장 센 곳과 0.5초
+124	clarinet-again	주제가 들어오는 곳	rise	measured	P2	자비네 마이어	ok	+11dB/3초
+124	last-climax	마지막 절정	peak	measured	P2	자비네 마이어	ok	±8초 안 가장 센 곳과 0.5초
+125	soft-again	다시 여리게	drop	listening-needed	P0	요요 마	WARN	앞 3초보다 -1dB
+125	build-again	다시 커지기 시작	rise	listening-needed	P0	요요 마	ok	+8dB/3초
+125	soft-again	다시 여리게	drop	listening-needed	P1	미샤 마이스키	WARN	앞 3초보다 0dB
+125	build-again	다시 커지기 시작	rise	listening-needed	P1	미샤 마이스키	ok	+5dB/3초
+125	soft-again	다시 여리게	drop	listening-needed	P2	고티에 카푸송	ok	앞 3초보다 -3dB
+125	build-again	다시 커지기 시작	rise	listening-needed	P2	고티에 카푸송	ok	+7dB/3초
+126	tutti-entry	총주가 터지는 곳	rise	measured	P0	카를 뵘	ok	+19dB/3초
+126	fugato-start	주제가 들어오는 곳	drop	measured	P0	카를 뵘	ok	앞 3초보다 -4dB
+126	fugato-tutti	다시 커지기 시작	rise	measured	P0	카를 뵘	ok	+13dB/3초
+126	tutti-entry	총주가 터지는 곳	rise	measured	P1	레너드 번스타인	ok	+15dB/3초
+126	fugato-start	주제가 들어오는 곳	drop	measured	P1	레너드 번스타인	ok	앞 3초보다 -3dB
+126	fugato-tutti	다시 커지기 시작	rise	measured	P1	레너드 번스타인	ok	+11dB/3초
+126	tutti-entry	총주가 터지는 곳	rise	measured	P2	헤르베르트 폰 카라얀	ok	+17dB/3초
+126	fugato-start	주제가 들어오는 곳	drop	measured	P2	헤르베르트 폰 카라얀	ok	앞 3초보다 -4dB
+126	fugato-tutti	다시 커지기 시작	rise	measured	P2	헤르베르트 폰 카라얀	ok	+12dB/3초
+127	swell-start	커지기 시작	rise	listening-needed	P0	배리 워즈워스	ok	+3dB/3초
+127	climax	절정	peak	measured	P0	배리 워즈워스	ok	가장 센 곳과 0.5초
+127	swell-start	커지기 시작	rise	listening-needed	P1	콜린 데이비스	ok	+3dB/3초
+127	climax	절정	peak	measured	P1	콜린 데이비스	ok	가장 센 곳과 0.0초
+127	swell-start	커지기 시작	rise	listening-needed	P2	레너드 번스타인	WARN	+0dB/3초
+127	climax	절정	peak	measured	P2	레너드 번스타인	ok	가장 센 곳과 0.0초
+128	swell-again	다시 커지기 시작	rise	measured	P0	네빌 마리너	ok	+12dB/3초
+128	players-leave-gap	물러서는 곳	dip	measured	P0	네빌 마리너	ok	±3초 최저보다 0.0dB
+128	last-violins	맺는 화음	end	listening-needed	P0	네빌 마리너	ok	-24dB
+128	swell-again	다시 커지기 시작	rise	measured	P1	배리 워즈워스	ok	+10dB/3초
+128	players-leave-gap	물러서는 곳	dip	measured	P1	배리 워즈워스	ok	±3초 최저보다 0.0dB
+128	last-violins	맺는 화음	end	listening-needed	P1	배리 워즈워스	ok	-29dB
+128	swell-again	다시 커지기 시작	rise	measured	P2	다니엘 바렌보임	ok	+8dB/3초
+128	players-leave-gap	물러서는 곳	dip	measured	P2	다니엘 바렌보임	ok	±3초 최저보다 0.0dB
+128	last-violins	맺는 화음	end	listening-needed	P2	다니엘 바렌보임	ok	-21dB
+129	hymn-full	거의 최대	peak	listening-needed	P0	헤르베르트 폰 카라얀	ok	±8초 안 가장 센 곳과 1.0초
+129	first-ease	다시 여리게	drop	listening-needed	P0	헤르베르트 폰 카라얀	WARN	앞 3초보다 0dB
+129	softest	가장 여린 곳	dip	listening-needed	P0	헤르베르트 폰 카라얀	WARN	±3초 최저보다 2.7dB
+129	hymn-full	거의 최대	peak	listening-needed	P1	네빌 마리너	WARN	±8초 안 가장 센 곳과 6.0초
+129	first-ease	다시 여리게	drop	listening-needed	P1	네빌 마리너	WARN	앞 3초보다 -0dB
+129	softest	가장 여린 곳	dip	listening-needed	P1	네빌 마리너	ok	±3초 최저보다 0.0dB
+129	hymn-full	거의 최대	peak	listening-needed	P2	레너드 번스타인	ok	±8초 안 가장 센 곳과 0.5초
+129	first-ease	다시 여리게	drop	listening-needed	P2	레너드 번스타인	WARN	앞 3초보다 1dB
+129	softest	가장 여린 곳	dip	listening-needed	P2	레너드 번스타인	WARN	±3초 최저보다 9.1dB
+130	motif-build	커지기 시작	rise	measured	P0	레너드 번스타인	ok	+5dB/3초
+130	soft-again	다시 여리게	drop	measured	P0	레너드 번스타인	ok	앞 3초보다 -4dB
+130	final-rise	다시 커지기 시작	rise	measured	P0	레너드 번스타인	ok	+6dB/3초
+130	motif-build	커지기 시작	rise	measured	P1	헤르베르트 폰 카라얀	ok	+3dB/3초
+130	soft-again	다시 여리게	drop	measured	P1	헤르베르트 폰 카라얀	ok	앞 3초보다 -4dB
+130	final-rise	다시 커지기 시작	rise	measured	P1	헤르베르트 폰 카라얀	ok	+8dB/3초
+130	motif-build	커지기 시작	rise	measured	P2	카를 뵘	ok	+4dB/3초
+130	soft-again	다시 여리게	drop	measured	P2	카를 뵘	ok	앞 3초보다 -4dB
+130	final-rise	다시 커지기 시작	rise	measured	P2	카를 뵘	ok	+9dB/3초
+131	softer-repeat	다시 여리게	drop	listening-needed	P0	레너드 번스타인	ok	앞 3초보다 -4dB
+131	second-violins	주제가 들어오는 곳	rise	measured	P0	레너드 번스타인	ok	+10dB/3초
+131	softer-repeat	다시 여리게	drop	listening-needed	P1	클라우디오 아바도	WARN	앞 3초보다 -1dB
+131	second-violins	주제가 들어오는 곳	rise	measured	P1	클라우디오 아바도	ok	+13dB/3초
+131	softer-repeat	다시 여리게	drop	listening-needed	P2	이반 피셔	ok	앞 3초보다 -4dB
+131	second-violins	주제가 들어오는 곳	rise	measured	P2	이반 피셔	ok	+13dB/3초
+132	first-build	커지기 시작	rise	listening-needed	P0	장이브 티보데	ok	+11dB/3초
+132	build-again	다시 커지기 시작	rise	listening-needed	P0	장이브 티보데	ok	+12dB/3초
+132	piano-alone	다시 여리게	drop	listening-needed	P0	장이브 티보데	WARN	앞 3초보다 -1dB
+132	first-build	커지기 시작	rise	listening-needed	P1	파스칼 로제	WARN	+0dB/3초
+132	build-again	다시 커지기 시작	rise	listening-needed	P1	파스칼 로제	ok	+8dB/3초
+132	piano-alone	다시 여리게	drop	listening-needed	P1	파스칼 로제	ok	앞 3초보다 -10dB
+132	first-build	커지기 시작	rise	listening-needed	P2	다닐 트리포노프	WARN	+-4dB/3초
+132	build-again	다시 커지기 시작	rise	listening-needed	P2	다닐 트리포노프	WARN	+-0dB/3초
+132	piano-alone	다시 여리게	drop	listening-needed	P2	다닐 트리포노프	ok	앞 3초보다 -4dB
+133	allegro-rise	커지기 시작	rise	measured	P0	랑랑	ok	+14dB/3초
+133	rise-again	다시 커지기 시작	rise	measured	P0	랑랑	ok	+6dB/3초
+133	climax	절정	peak	measured	P0	랑랑	ok	가장 센 곳과 0.5초
+133	allegro-rise	커지기 시작	rise	measured	P1	마르타 아르헤리치	ok	+11dB/3초
+133	rise-again	다시 커지기 시작	rise	measured	P1	마르타 아르헤리치	ok	+8dB/3초
+133	climax	절정	peak	measured	P1	마르타 아르헤리치	ok	가장 센 곳과 1.0초
+133	allegro-rise	커지기 시작	rise	measured	P2	블라디미르 아슈케나지	ok	+3dB/3초
+133	rise-again	다시 커지기 시작	rise	measured	P2	블라디미르 아슈케나지	ok	+8dB/3초
+133	climax	절정	peak	measured	P2	블라디미르 아슈케나지	ok	가장 센 곳과 0.5초
+134	dsharp-soft	다시 여리게	drop	listening-needed	P0	안네 소피 무터	WARN	앞 3초보다 -1dB
+134	tutti-burst	총주가 터지는 곳	rise	measured	P0	안네 소피 무터	ok	+21dB/3초
+134	softest	가장 여린 곳	dip	measured	P0	안네 소피 무터	ok	±3초 최저보다 0.0dB
+134	dsharp-soft	다시 여리게	drop	listening-needed	P1	이츠하크 펄만	WARN	앞 3초보다 1dB
+134	tutti-burst	총주가 터지는 곳	rise	measured	P1	이츠하크 펄만	ok	+15dB/3초
+134	softest	가장 여린 곳	dip	measured	P1	이츠하크 펄만	ok	±3초 최저보다 0.0dB
+134	dsharp-soft	다시 여리게	drop	listening-needed	P2	힐러리 한	WARN	앞 3초보다 -0dB
+134	tutti-burst	총주가 터지는 곳	rise	measured	P2	힐러리 한	ok	+21dB/3초
+134	softest	가장 여린 곳	dip	measured	P2	힐러리 한	ok	±3초 최저보다 0.0dB
+135	first-rise	커지기 시작	rise	measured	P0	이츠하크 펄만	ok	+5dB/3초
+135	soft-again	다시 여리게	drop	measured	P0	이츠하크 펄만	ok	앞 3초보다 -8dB
+135	rise-again	다시 커지기 시작	rise	measured	P0	이츠하크 펄만	ok	+5dB/3초
+135	first-rise	커지기 시작	rise	measured	P1	강주미	ok	+5dB/3초
+135	soft-again	다시 여리게	drop	measured	P1	강주미	ok	앞 3초보다 -12dB
+135	rise-again	다시 커지기 시작	rise	measured	P1	강주미	ok	+10dB/3초
+135	first-rise	커지기 시작	rise	measured	P2	안네 소피 무터	ok	+8dB/3초
+135	soft-again	다시 여리게	drop	measured	P2	안네 소피 무터	ok	앞 3초보다 -8dB
+135	rise-again	다시 커지기 시작	rise	measured	P2	안네 소피 무터	ok	+5dB/3초
+136	opening-climax	절정	peak	measured	P0	마우리치오 폴리니	ok	가장 센 곳과 0.5초
+136	theme-entry	주제가 들어오는 곳	rise	listening-needed	P0	마우리치오 폴리니	ok	+4dB/3초
+136	late-hush	다시 여리게	dip	measured	P0	마우리치오 폴리니	ok	±3초 최저보다 1.5dB
+136	opening-climax	절정	peak	measured	P1	블라디미르 아슈케나지	ok	가장 센 곳과 0.5초
+136	theme-entry	주제가 들어오는 곳	rise	listening-needed	P1	블라디미르 아슈케나지	WARN	+-2dB/3초
+136	late-hush	다시 여리게	dip	measured	P1	블라디미르 아슈케나지	ok	±3초 최저보다 0.2dB
+136	opening-climax	절정	peak	measured	P2	랑랑	ok	가장 센 곳과 1.0초
+136	theme-entry	주제가 들어오는 곳	rise	listening-needed	P2	랑랑	WARN	+1dB/3초
+136	late-hush	다시 여리게	dip	measured	P2	랑랑	ok	±3초 최저보다 0.0dB
+137	march-entry	주제가 들어오는 곳	rise	listening-needed	P0	머레이 페라이아	ok	+9dB/3초
+137	theme-return	다시 여리게	drop	listening-needed	P0	머레이 페라이아	WARN	앞 3초보다 -0dB
+137	march-entry	주제가 들어오는 곳	rise	listening-needed	P1	안드라시 쉬프	ok	+10dB/3초
+137	theme-return	다시 여리게	drop	listening-needed	P1	안드라시 쉬프	WARN	앞 3초보다 0dB
+137	march-entry	주제가 들어오는 곳	rise	listening-needed	P2	윤디 리	ok	+4dB/3초
+137	theme-return	다시 여리게	drop	listening-needed	P2	윤디 리	WARN	앞 3초보다 1dB
+138	second-half-swell	커지기 시작	rise	measured	P0	에머슨 현악 4중주단	ok	+14dB/3초
+138	soft-again	다시 여리게	drop	listening-needed	P0	에머슨 현악 4중주단	WARN	앞 3초보다 -3dB
+138	repeat-swell	다시 커지기 시작	rise	measured	P0	에머슨 현악 4중주단	ok	+10dB/3초
+138	second-half-swell	커지기 시작	rise	measured	P1	보로딘 콰르텟	ok	+12dB/3초
+138	soft-again	다시 여리게	drop	listening-needed	P1	보로딘 콰르텟	ok	앞 3초보다 -7dB
+138	repeat-swell	다시 커지기 시작	rise	measured	P1	보로딘 콰르텟	ok	+13dB/3초
+138	second-half-swell	커지기 시작	rise	measured	P2	타카치 4중주단	ok	+9dB/3초
+138	soft-again	다시 여리게	drop	listening-needed	P2	타카치 4중주단	ok	앞 3초보다 -5dB
+138	repeat-swell	다시 커지기 시작	rise	measured	P2	타카치 4중주단	ok	+10dB/3초
+140	louder-start	커지기 시작	rise	listening-needed	P0	안드라시 쉬프	ok	+15dB/3초
+140	louder-start	커지기 시작	rise	listening-needed	P1	에밀 길렐스	ok	+4dB/3초
+140	louder-start	커지기 시작	rise	listening-needed	P2	예핌 브론프만	ok	+4dB/3초
+141	violin-swell	커지기 시작	rise	listening-needed	P0	베르나르트 하이팅크	ok	+5dB/3초
+141	rise-again	다시 커지기 시작	rise	measured	P0	베르나르트 하이팅크	ok	+7dB/3초
+141	climax	절정	peak	measured	P0	베르나르트 하이팅크	ok	가장 센 곳과 2.5초
+141	violin-swell	커지기 시작	rise	listening-needed	P1	리카르도 샤이	ok	+6dB/3초
+141	rise-again	다시 커지기 시작	rise	measured	P1	리카르도 샤이	ok	+9dB/3초
+141	climax	절정	peak	measured	P1	리카르도 샤이	ok	가장 센 곳과 2.5초
+141	violin-swell	커지기 시작	rise	listening-needed	P2	클라우디오 아바도	ok	+6dB/3초
+141	rise-again	다시 커지기 시작	rise	measured	P2	클라우디오 아바도	ok	+6dB/3초
+141	climax	절정	peak	measured	P2	클라우디오 아바도	ok	가장 센 곳과 2.0초
+142	first-build	커지기 시작	rise	listening-needed	P0	헤르베르트 폰 카라얀	WARN	+3dB/3초
+142	second-build	다시 커지기 시작	rise	measured	P0	헤르베르트 폰 카라얀	ok	+6dB/3초
+142	climax	절정	peak	measured	P0	헤르베르트 폰 카라얀	ok	가장 센 곳과 2.5초
+142	first-build	커지기 시작	rise	listening-needed	P1	베르나르트 하이팅크	ok	+8dB/3초
+142	second-build	다시 커지기 시작	rise	measured	P1	베르나르트 하이팅크	ok	+11dB/3초
+142	climax	절정	peak	measured	P1	베르나르트 하이팅크	ok	가장 센 곳과 0.5초
+142	first-build	커지기 시작	rise	listening-needed	P2	클라우디오 아바도	ok	+5dB/3초
+142	second-build	다시 커지기 시작	rise	measured	P2	클라우디오 아바도	ok	+10dB/3초
+142	climax	절정	peak	measured	P2	클라우디오 아바도	ok	가장 센 곳과 3.0초
+143	first-retreat	물러서는 곳	drop	measured	P0	헤르베르트 폰 카라얀	ok	앞 3초보다 -3dB
+143	soft-again	다시 여리게	drop	listening-needed	P0	헤르베르트 폰 카라얀	WARN	앞 3초보다 -3dB
+143	final-rise	다시 커지기 시작	rise	listening-needed	P0	헤르베르트 폰 카라얀	WARN	+2dB/3초
+143	first-retreat	물러서는 곳	drop	measured	P1	클라우디오 아바도	ok	앞 3초보다 -6dB
+143	soft-again	다시 여리게	drop	listening-needed	P1	클라우디오 아바도	WARN	앞 3초보다 -2dB
+143	final-rise	다시 커지기 시작	rise	listening-needed	P1	클라우디오 아바도	WARN	+2dB/3초
+143	first-retreat	물러서는 곳	drop	measured	P2	리카르도 샤이	ok	앞 3초보다 -5dB
+143	soft-again	다시 여리게	drop	listening-needed	P2	리카르도 샤이	WARN	앞 3초보다 0dB
+143	final-rise	다시 커지기 시작	rise	listening-needed	P2	리카르도 샤이	WARN	+2dB/3초
+144	first-swell	커지기 시작	rise	listening-needed	P0	앙드레 프레빈	ok	+5dB/3초
+144	second-swell	다시 커지기 시작	rise	measured	P0	앙드레 프레빈	ok	+8dB/3초
+144	pull-back	물러서는 곳	dip	measured	P0	앙드레 프레빈	ok	±3초 최저보다 0.4dB
+144	first-swell	커지기 시작	rise	listening-needed	P1	다니엘 바렌보임	ok	+4dB/3초
+144	second-swell	다시 커지기 시작	rise	measured	P1	다니엘 바렌보임	ok	+12dB/3초
+144	pull-back	물러서는 곳	dip	measured	P1	다니엘 바렌보임	ok	±3초 최저보다 0.8dB
+144	first-swell	커지기 시작	rise	listening-needed	P2	블라디미르 아슈케나지	ok	+4dB/3초
+144	second-swell	다시 커지기 시작	rise	measured	P2	블라디미르 아슈케나지	ok	+10dB/3초
+144	pull-back	물러서는 곳	dip	measured	P2	블라디미르 아슈케나지	ok	±3초 최저보다 0.4dB
+145	build-again	다시 커지기 시작	rise	measured	P0	마르타 아르헤리치	ok	+10dB/3초
+145	trio-climax	절정	peak	measured	P0	마르타 아르헤리치	ok	가장 센 곳과 1.0초
+145	soft-again	다시 여리게	drop	listening-needed	P0	마르타 아르헤리치	WARN	앞 3초보다 -1dB
+145	build-again	다시 커지기 시작	rise	measured	P1	제러미 뎅크	ok	+8dB/3초
+145	trio-climax	절정	peak	measured	P1	제러미 뎅크	ok	가장 센 곳과 1.0초
+145	soft-again	다시 여리게	drop	listening-needed	P1	제러미 뎅크	ok	앞 3초보다 -3dB
+145	build-again	다시 커지기 시작	rise	measured	P2	앙드레 프레빈	ok	+4dB/3초
+145	trio-climax	절정	peak	measured	P2	앙드레 프레빈	ok	가장 센 곳과 0.5초
+145	soft-again	다시 여리게	drop	listening-needed	P2	앙드레 프레빈	WARN	앞 3초보다 -2dB
+146	first-theme-top	절정	peak	measured	P0	메나헴 프레슬러	ok	가장 센 곳과 0.5초
+146	soft-again	다시 여리게	drop	listening-needed	P0	메나헴 프레슬러	ok	앞 3초보다 -4dB
+146	first-theme-top	절정	peak	measured	P1	마르타 아르헤리치	ok	가장 센 곳과 0.0초
+146	soft-again	다시 여리게	drop	listening-needed	P1	마르타 아르헤리치	WARN	앞 3초보다 -2dB
+146	first-theme-top	절정	peak	measured	P2	마리아 조앙 피레스	ok	가장 센 곳과 0.0초
+146	soft-again	다시 여리게	drop	listening-needed	P2	마리아 조앙 피레스	ok	앞 3초보다 -4dB
+147	lament-climax	절정	peak	measured	P0	발레리 게르기예프	ok	가장 센 곳과 0.0초
+147	softest	가장 여린 곳	dip	listening-needed	P0	발레리 게르기예프	WARN	±3초 최저보다 4.2dB
+147	lament-climax	절정	peak	measured	P1	헤르베르트 폰 카라얀	ok	가장 센 곳과 0.5초
+147	softest	가장 여린 곳	dip	listening-needed	P1	헤르베르트 폰 카라얀	WARN	±3초 최저보다 11.2dB
+147	lament-climax	절정	peak	measured	P2	베르나르트 하이팅크	ok	가장 센 곳과 1.5초
+147	softest	가장 여린 곳	dip	listening-needed	P2	베르나르트 하이팅크	WARN	±3초 최저보다 6.4dB
+148	tutti-return	총주가 터지는 곳	rise	measured	P0	다니엘 바렌보임	ok	+12dB/3초
+148	middle-top	거의 최대	peak	measured	P0	다니엘 바렌보임	ok	±8초 안 가장 센 곳과 3.0초
+148	quiet-again	다시 여리게	drop	measured	P0	다니엘 바렌보임	ok	앞 3초보다 -8dB
+148	tutti-return	총주가 터지는 곳	rise	measured	P1	리카르도 무티	ok	+13dB/3초
+148	middle-top	거의 최대	peak	measured	P1	리카르도 무티	ok	±8초 안 가장 센 곳과 1.0초
+148	quiet-again	다시 여리게	drop	measured	P1	리카르도 무티	ok	앞 3초보다 -10dB
+148	tutti-return	총주가 터지는 곳	rise	measured	P2	리카르도 샤이	ok	+13dB/3초
+148	middle-top	거의 최대	peak	measured	P2	리카르도 샤이	ok	±8초 안 가장 센 곳과 3.0초
+148	quiet-again	다시 여리게	drop	measured	P2	리카르도 샤이	ok	앞 3초보다 -7dB
+149	theme-soft-again	다시 여리게	drop	measured	P0	클라우디오 아바도	ok	앞 3초보다 -5dB
+149	long-build	커지기 시작	rise	listening-needed	P0	클라우디오 아바도	ok	+3dB/3초
+149	tutti-climax	절정	peak	measured	P0	클라우디오 아바도	ok	가장 센 곳과 1.0초
+149	theme-soft-again	다시 여리게	drop	measured	P1	헤르베르트 폰 카라얀	ok	앞 3초보다 -5dB
+149	long-build	커지기 시작	rise	listening-needed	P1	헤르베르트 폰 카라얀	ok	+4dB/3초
+149	tutti-climax	절정	peak	measured	P1	헤르베르트 폰 카라얀	ok	가장 센 곳과 0.0초
+149	theme-soft-again	다시 여리게	drop	measured	P2	앙드레 프레빈	ok	앞 3초보다 -4dB
+149	long-build	커지기 시작	rise	listening-needed	P2	앙드레 프레빈	WARN	+1dB/3초
+149	tutti-climax	절정	peak	measured	P2	앙드레 프레빈	ok	가장 센 곳과 1.0초
+150	full-chorus-climax	절정	peak	measured	P0	볼프강 자발리슈	ok	가장 센 곳과 2.0초
+150	melody-returns	주제가 들어오는 곳	rise	measured	P0	볼프강 자발리슈	ok	+6dB/3초
+150	final-chord	맺는 화음	end	listening-needed	P0	볼프강 자발리슈	ok	-11dB
+150	full-chorus-climax	절정	peak	measured	P1	콜린 데이비스	ok	가장 센 곳과 2.5초
+150	melody-returns	주제가 들어오는 곳	rise	measured	P1	콜린 데이비스	ok	+13dB/3초
+150	final-chord	맺는 화음	end	listening-needed	P1	콜린 데이비스	ok	-27dB
+150	full-chorus-climax	절정	peak	measured	P2	라파엘 프뤼베크 데 부르고스	ok	가장 센 곳과 1.5초
+150	melody-returns	주제가 들어오는 곳	rise	measured	P2	라파엘 프뤼베크 데 부르고스	ok	+12dB/3초
+150	final-chord	맺는 화음	end	listening-needed	P2	라파엘 프뤼베크 데 부르고스	ok	-14dB
+151	third-cry	커지기 시작	rise	listening-needed	P0	디트리히 피셔디스카우	ok	+11dB/3초
+151	recit-hush	다시 여리게	drop	measured	P0	디트리히 피셔디스카우	ok	앞 3초보다 -3dB
+151	softest-before-end	가장 여린 곳	dip	listening-needed	P0	디트리히 피셔디스카우	WARN	±3초 최저보다 7.7dB
+151	third-cry	커지기 시작	rise	listening-needed	P1	브린 터펠	ok	+8dB/3초
+151	recit-hush	다시 여리게	drop	measured	P1	브린 터펠	ok	앞 3초보다 -3dB
+151	softest-before-end	가장 여린 곳	dip	listening-needed	P1	브린 터펠	ok	±3초 최저보다 0.0dB
+151	third-cry	커지기 시작	rise	listening-needed	P2	마티아스 괴르네	ok	+14dB/3초
+151	recit-hush	다시 여리게	drop	measured	P2	마티아스 괴르네	ok	앞 3초보다 -5dB
+151	softest-before-end	가장 여린 곳	dip	listening-needed	P2	마티아스 괴르네	WARN	±3초 최저보다 2.1dB
+153	rise-again	다시 커지기 시작	rise	measured	P0	샤를 뒤투아	ok	+13dB/3초
+153	climax	절정	peak	measured	P0	샤를 뒤투아	ok	가장 센 곳과 1.5초
+153	rise-again	다시 커지기 시작	rise	measured	P1	베르나르트 하이팅크	ok	+12dB/3초
+153	climax	절정	peak	measured	P1	베르나르트 하이팅크	ok	가장 센 곳과 1.5초
+153	rise-again	다시 커지기 시작	rise	measured	P2	오자와 세이지	ok	+18dB/3초
+153	climax	절정	peak	measured	P2	오자와 세이지	ok	가장 센 곳과 3.0초
+154	intro-swell	커지기 시작	rise	listening-needed	P0	키릴 페트렌코	ok	+7dB/3초
+154	horn-theme	주제가 들어오는 곳	rise	measured	P0	키릴 페트렌코	ok	+16dB/3초
+154	pull-back	물러서는 곳	dip	listening-needed	P0	키릴 페트렌코	ok	±3초 최저보다 0.0dB
+154	intro-swell	커지기 시작	rise	listening-needed	P1	베르나르트 하이팅크	WARN	+2dB/3초
+154	horn-theme	주제가 들어오는 곳	rise	measured	P1	베르나르트 하이팅크	ok	+16dB/3초
+154	pull-back	물러서는 곳	dip	listening-needed	P1	베르나르트 하이팅크	ok	±3초 최저보다 0.0dB
+154	intro-swell	커지기 시작	rise	listening-needed	P2	발레리 게르기예프	ok	+6dB/3초
+154	horn-theme	주제가 들어오는 곳	rise	measured	P2	발레리 게르기예프	ok	+13dB/3초
+154	pull-back	물러서는 곳	dip	listening-needed	P2	발레리 게르기예프	WARN	±3초 최저보다 4.1dB
+155	bassoons-enter	주제가 들어오는 곳	rise	listening-needed	P0	레너드 번스타인	ok	+12dB/3초
+155	rise-again	다시 커지기 시작	rise	measured	P0	레너드 번스타인	ok	+8dB/3초
+155	step-back	물러서는 곳	drop	listening-needed	P0	레너드 번스타인	WARN	앞 3초보다 -3dB
+155	bassoons-enter	주제가 들어오는 곳	rise	listening-needed	P1	구스타보 두다멜	ok	+7dB/3초
+155	rise-again	다시 커지기 시작	rise	measured	P1	구스타보 두다멜	ok	+9dB/3초
+155	step-back	물러서는 곳	drop	listening-needed	P1	구스타보 두다멜	WARN	앞 3초보다 -2dB
+155	bassoons-enter	주제가 들어오는 곳	rise	listening-needed	P2	헤르베르트 폰 카라얀	WARN	+-1dB/3초
+155	rise-again	다시 커지기 시작	rise	measured	P2	헤르베르트 폰 카라얀	ok	+7dB/3초
+155	step-back	물러서는 곳	drop	listening-needed	P2	헤르베르트 폰 카라얀	ok	앞 3초보다 -4dB
+156	waltz-enters	주제가 들어오는 곳	rise	measured	P0	앙드레 프레빈	ok	+20dB/3초
+156	big-return	거의 최대	level	listening-needed	P0	앙드레 프레빈	ok	-5dB
+156	coda-climb	다시 커지기 시작	rise	measured	P0	앙드레 프레빈	ok	+10dB/3초
+156	waltz-enters	주제가 들어오는 곳	rise	measured	P1	샤를 뒤투아	ok	+14dB/3초
+156	big-return	거의 최대	level	listening-needed	P1	샤를 뒤투아	ok	-6dB
+156	coda-climb	다시 커지기 시작	rise	measured	P1	샤를 뒤투아	ok	+8dB/3초
+156	waltz-enters	주제가 들어오는 곳	rise	measured	P2	헤르베르트 폰 카라얀	ok	+8dB/3초
+156	big-return	거의 최대	level	listening-needed	P2	헤르베르트 폰 카라얀	ok	-4dB
+156	coda-climb	다시 커지기 시작	rise	measured	P2	헤르베르트 폰 카라얀	ok	+9dB/3초
+157	second-outcry	다시 커지기 시작	rise	measured	P0	리카르도 무티	ok	+16dB/3초
+157	march-theme	주제가 들어오는 곳	rise	measured	P0	리카르도 무티	ok	+24dB/3초
+157	light-dance	다시 여리게	drop	measured	P0	리카르도 무티	ok	앞 3초보다 -9dB
+157	second-outcry	다시 커지기 시작	rise	measured	P1	클라우디오 아바도	ok	+8dB/3초
+157	march-theme	주제가 들어오는 곳	rise	measured	P1	클라우디오 아바도	ok	+24dB/3초
+157	light-dance	다시 여리게	drop	measured	P1	클라우디오 아바도	ok	앞 3초보다 -4dB
+157	second-outcry	다시 커지기 시작	rise	measured	P2	정명훈	ok	+11dB/3초
+157	march-theme	주제가 들어오는 곳	rise	measured	P2	정명훈	ok	+24dB/3초
+157	light-dance	다시 여리게	drop	measured	P2	정명훈	ok	앞 3초보다 -10dB
+158	first-swell	커지기 시작	rise	measured	P0	샤를 뒤투아	ok	+7dB/3초
+158	tutti-theme	총주가 터지는 곳	rise	measured	P0	샤를 뒤투아	ok	+8dB/3초
+158	soft-close	다시 여리게	drop	listening-needed	P0	샤를 뒤투아	WARN	앞 3초보다 -1dB
+158	first-swell	커지기 시작	rise	measured	P1	레너드 번스타인	ok	+10dB/3초
+158	tutti-theme	총주가 터지는 곳	rise	measured	P1	레너드 번스타인	ok	+8dB/3초
+158	soft-close	다시 여리게	drop	listening-needed	P1	레너드 번스타인	WARN	앞 3초보다 0dB
+158	first-swell	커지기 시작	rise	measured	P2	마이클 틸슨 토머스	ok	+7dB/3초
+158	tutti-theme	총주가 터지는 곳	rise	measured	P2	마이클 틸슨 토머스	ok	+14dB/3초
+158	soft-close	다시 여리게	drop	listening-needed	P2	마이클 틸슨 토머스	WARN	앞 3초보다 -1dB
+159	middle-low	가장 여린 곳	dip	listening-needed	P0	마이클 틸슨 토머스	ok	±3초 최저보다 0.5dB
+159	tutti-return	총주가 터지는 곳	rise	measured	P0	마이클 틸슨 토머스	ok	+16dB/3초
+159	final-push	다시 커지기 시작	rise	measured	P0	마이클 틸슨 토머스	ok	+14dB/3초
+159	middle-low	가장 여린 곳	dip	listening-needed	P1	오자와 세이지	ok	±3초 최저보다 1.1dB
+159	tutti-return	총주가 터지는 곳	rise	measured	P1	오자와 세이지	ok	+18dB/3초
+159	final-push	다시 커지기 시작	rise	measured	P1	오자와 세이지	ok	+8dB/3초
+159	middle-low	가장 여린 곳	dip	listening-needed	P2	베르나르트 하이팅크	WARN	±3초 최저보다 2.3dB
+159	tutti-return	총주가 터지는 곳	rise	measured	P2	베르나르트 하이팅크	ok	+18dB/3초
+159	final-push	다시 커지기 시작	rise	measured	P2	베르나르트 하이팅크	ok	+6dB/3초
+160	middle-soft	다시 여리게	drop	listening-needed	P0	구스타보 두다멜	WARN	앞 3초보다 -0dB
+160	hush-before-end	물러서는 곳	dip	measured	P0	구스타보 두다멜	ok	±3초 최저보다 0.0dB
+160	final-climax	절정	peak	measured	P0	구스타보 두다멜	ok	가장 센 곳과 1.0초
+160	middle-soft	다시 여리게	drop	listening-needed	P1	샤를 뒤투아	WARN	앞 3초보다 0dB
+160	hush-before-end	물러서는 곳	dip	measured	P1	샤를 뒤투아	ok	±3초 최저보다 0.6dB
+160	final-climax	절정	peak	measured	P1	샤를 뒤투아	ok	가장 센 곳과 1.5초
+160	middle-soft	다시 여리게	drop	listening-needed	P2	레너드 번스타인	WARN	앞 3초보다 -1dB
+160	hush-before-end	물러서는 곳	dip	measured	P2	레너드 번스타인	ok	±3초 최저보다 0.0dB
+160	final-climax	절정	peak	measured	P2	레너드 번스타인	ok	가장 센 곳과 2.0초
+161	tutti-burst	총주가 터지는 곳	rise	measured	P0	오자와 세이지	ok	+13dB/3초
+161	gentle-middle	다시 여리게	drop	listening-needed	P0	오자와 세이지	WARN	앞 3초보다 1dB
+161	march-returns	다시 커지기 시작	rise	measured	P0	오자와 세이지	ok	+7dB/3초
+161	tutti-burst	총주가 터지는 곳	rise	measured	P1	앙드레 프레빈	ok	+14dB/3초
+161	gentle-middle	다시 여리게	drop	listening-needed	P1	앙드레 프레빈	WARN	앞 3초보다 0dB
+161	march-returns	다시 커지기 시작	rise	measured	P1	앙드레 프레빈	ok	+8dB/3초
+161	tutti-burst	총주가 터지는 곳	rise	measured	P2	샤를 뒤투아	ok	+11dB/3초
+161	gentle-middle	다시 여리게	drop	listening-needed	P2	샤를 뒤투아	WARN	앞 3초보다 -0dB
+161	march-returns	다시 커지기 시작	rise	measured	P2	샤를 뒤투아	ok	+8dB/3초
+162	theme-grows	커지기 시작	rise	measured	P0	르노 카퓌송	ok	+7dB/3초
+162	climax	절정	peak	measured	P0	르노 카퓌송	ok	가장 센 곳과 1.5초
+162	soft-again	다시 여리게	drop	listening-needed	P0	르노 카퓌송	WARN	앞 3초보다 -1dB
+162	theme-grows	커지기 시작	rise	measured	P1	힐러리 한	ok	+7dB/3초
+162	climax	절정	peak	measured	P1	힐러리 한	ok	가장 센 곳과 1.5초
+162	soft-again	다시 여리게	drop	listening-needed	P1	힐러리 한	ok	앞 3초보다 -5dB
+162	theme-grows	커지기 시작	rise	measured	P2	안네 소피 무터	ok	+7dB/3초
+162	climax	절정	peak	measured	P2	안네 소피 무터	ok	가장 센 곳과 1.5초
+162	soft-again	다시 여리게	drop	listening-needed	P2	안네 소피 무터	ok	앞 3초보다 -3dB
+163	grow-start	커지기 시작	rise	measured	P0	헤르베르트 폰 카라얀	ok	+7dB/3초
+163	grow-again	다시 커지기 시작	rise	measured	P0	헤르베르트 폰 카라얀	ok	+7dB/3초
+163	near-max	거의 최대	level	measured	P0	헤르베르트 폰 카라얀	ok	-4dB
+163	grow-start	커지기 시작	rise	measured	P1	다니엘 바렌보임	ok	+9dB/3초
+163	grow-again	다시 커지기 시작	rise	measured	P1	다니엘 바렌보임	ok	+5dB/3초
+163	near-max	거의 최대	level	measured	P1	다니엘 바렌보임	ok	-4dB
+163	grow-start	커지기 시작	rise	measured	P2	주빈 메타	ok	+4dB/3초
+163	grow-again	다시 커지기 시작	rise	measured	P2	주빈 메타	ok	+4dB/3초
+163	near-max	거의 최대	level	measured	P2	주빈 메타	ok	-2dB
+164	soft-again	다시 여리게	dip	measured	P0	레너드 번스타인	ok	±3초 최저보다 0.0dB
+164	first-tutti-climax	절정	peak	measured	P0	레너드 번스타인	ok	가장 센 곳과 1.0초
+164	second-tutti	총주가 터지는 곳	rise	listening-needed	P0	레너드 번스타인	WARN	+3dB/3초
+164	soft-again	다시 여리게	dip	measured	P1	칼 데이비스	ok	±3초 최저보다 0.0dB
+164	first-tutti-climax	절정	peak	measured	P1	칼 데이비스	ok	가장 센 곳과 1.0초
+164	second-tutti	총주가 터지는 곳	rise	listening-needed	P1	칼 데이비스	ok	+5dB/3초
+164	soft-again	다시 여리게	dip	measured	P2	마이클 틸슨 토머스	ok	±3초 최저보다 0.0dB
+164	first-tutti-climax	절정	peak	measured	P2	마이클 틸슨 토머스	ok	가장 센 곳과 1.5초
+164	second-tutti	총주가 터지는 곳	rise	listening-needed	P2	마이클 틸슨 토머스	ok	+4dB/3초
+165	fall-back	물러서는 곳	drop	listening-needed	P0	야닉 네제 세갱	ok	앞 3초보다 -9dB
+165	surge-again	다시 커지기 시작	rise	measured	P0	야닉 네제 세갱	ok	+16dB/3초
+165	soft-before-coda	다시 여리게	drop	measured	P0	야닉 네제 세갱	ok	앞 3초보다 -5dB
+165	fall-back	물러서는 곳	drop	listening-needed	P1	구스타보 두다멜	WARN	앞 3초보다 -3dB
+165	surge-again	다시 커지기 시작	rise	measured	P1	구스타보 두다멜	ok	+17dB/3초
+165	soft-before-coda	다시 여리게	drop	measured	P1	구스타보 두다멜	ok	앞 3초보다 -5dB
+165	fall-back	물러서는 곳	drop	listening-needed	P2	레너드 번스타인	ok	앞 3초보다 -6dB
+165	surge-again	다시 커지기 시작	rise	measured	P2	레너드 번스타인	ok	+13dB/3초
+165	soft-before-coda	다시 여리게	drop	measured	P2	레너드 번스타인	ok	앞 3초보다 -4dB
+166	strings-sigh	주제가 들어오는 곳	rise	measured	P0	클라우디오 아바도	ok	+7dB/3초
+166	build-to-pilgrims	커지기 시작	rise	measured	P0	클라우디오 아바도	ok	+4dB/3초
+166	soft-again	다시 여리게	drop	listening-needed	P0	클라우디오 아바도	WARN	앞 3초보다 -2dB
+166	strings-sigh	주제가 들어오는 곳	rise	measured	P1	마리스 얀손스	ok	+7dB/3초
+166	build-to-pilgrims	커지기 시작	rise	measured	P1	마리스 얀손스	ok	+6dB/3초
+166	soft-again	다시 여리게	drop	listening-needed	P1	마리스 얀손스	WARN	앞 3초보다 -1dB
+166	strings-sigh	주제가 들어오는 곳	rise	measured	P2	안드리스 넬손스	ok	+6dB/3초
+166	build-to-pilgrims	커지기 시작	rise	measured	P2	안드리스 넬손스	ok	+5dB/3초
+166	soft-again	다시 여리게	drop	listening-needed	P2	안드리스 넬손스	WARN	앞 3초보다 -1dB
+167	middle-hush	다시 여리게	dip	measured	P0	에리카 미클로샤	ok	±3초 최저보다 0.0dB
+167	surge-again	다시 커지기 시작	rise	measured	P0	에리카 미클로샤	ok	+5dB/3초
+167	final-climax	절정	peak	measured	P0	에리카 미클로샤	ok	가장 센 곳과 0.5초
+167	middle-hush	다시 여리게	dip	measured	P1	에디타 그루베로바	ok	±3초 최저보다 0.0dB
+167	surge-again	다시 커지기 시작	rise	measured	P1	에디타 그루베로바	ok	+10dB/3초
+167	final-climax	절정	peak	measured	P1	에디타 그루베로바	ok	가장 센 곳과 0.5초
+167	middle-hush	다시 여리게	dip	measured	P2	조수미	ok	±3초 최저보다 0.7dB
+167	surge-again	다시 커지기 시작	rise	measured	P2	조수미	ok	+6dB/3초
+167	final-climax	절정	peak	measured	P2	조수미	ok	가장 센 곳과 0.5초
+168	voice-enters	주제가 들어오는 곳	rise	measured	P0	요나스 카우프만	ok	+19dB/3초
+168	verse-one-high	첫 절정	peak	measured	P0	요나스 카우프만	ok	±8초 안 가장 센 곳과 1.0초
+168	final-climax	절정	peak	measured	P0	요나스 카우프만	ok	가장 센 곳과 0.0초
+168	voice-enters	주제가 들어오는 곳	rise	measured	P1	후안 디에고 플로레스	ok	+22dB/3초
+168	verse-one-high	첫 절정	peak	measured	P1	후안 디에고 플로레스	ok	±8초 안 가장 센 곳과 1.5초
+168	final-climax	절정	peak	measured	P1	후안 디에고 플로레스	ok	가장 센 곳과 0.0초
+168	voice-enters	주제가 들어오는 곳	rise	measured	P2	피오트르 베차와	ok	+14dB/3초
+168	verse-one-high	첫 절정	peak	measured	P2	피오트르 베차와	ok	±8초 안 가장 센 곳과 1.5초
+168	final-climax	절정	peak	measured	P2	피오트르 베차와	ok	가장 센 곳과 0.5초
+169	fanfare-b-major	주제가 들어오는 곳	rise	listening-needed	P0	안토니오 파파노	ok	+5dB/3초
+169	tutti-march	총주가 터지는 곳	rise	listening-needed	P0	안토니오 파파노	ok	+6dB/3초
+169	final-climax	절정	peak	measured	P0	안토니오 파파노	ok	가장 센 곳과 0.5초
+169	fanfare-b-major	주제가 들어오는 곳	rise	listening-needed	P1	리카르도 무티	ok	+7dB/3초
+169	tutti-march	총주가 터지는 곳	rise	listening-needed	P1	리카르도 무티	ok	+5dB/3초
+169	final-climax	절정	peak	measured	P1	리카르도 무티	ok	가장 센 곳과 0.5초
+169	fanfare-b-major	주제가 들어오는 곳	rise	listening-needed	P2	헤르베르트 폰 카라얀	WARN	+1dB/3초
+169	tutti-march	총주가 터지는 곳	rise	listening-needed	P2	헤르베르트 폰 카라얀	WARN	+1dB/3초
+169	final-climax	절정	peak	measured	P2	헤르베르트 폰 카라얀	ok	가장 센 곳과 0.5초
+170	alfredo-enters	주제가 들어오는 곳	rise	measured	P0	카를로스 클라이버	ok	+16dB/3초
+170	final-build	커지기 시작	rise	listening-needed	P0	카를로스 클라이버	WARN	+-1dB/3초
+170	final-chord	맺는 화음	end	measured	P0	카를로스 클라이버	ok	-2dB
+170	alfredo-enters	주제가 들어오는 곳	rise	measured	P1	게오르그 솔티	ok	+18dB/3초
+170	final-build	커지기 시작	rise	listening-needed	P1	게오르그 솔티	WARN	+-4dB/3초
+170	final-chord	맺는 화음	end	measured	P1	게오르그 솔티	ok	-1dB
+170	alfredo-enters	주제가 들어오는 곳	rise	measured	P2	리카르도 무티	ok	+13dB/3초
+170	final-build	커지기 시작	rise	listening-needed	P2	리카르도 무티	WARN	+-5dB/3초
+170	final-chord	맺는 화음	end	measured	P2	리카르도 무티	ok	-1dB
+171	tutti-returns	총주가 터지는 곳	rise	measured	P0	다니엘 바렌보임	ok	+13dB/3초
+171	quantus-tremor	다시 여리게	drop	measured	P0	다니엘 바렌보임	ok	앞 3초보다 -5dB
+171	quietest	가장 여린 곳	dip	listening-needed	P0	다니엘 바렌보임	ok	±3초 최저보다 0.1dB
+171	tutti-returns	총주가 터지는 곳	rise	measured	P1	레너드 번스타인	ok	+9dB/3초
+171	quantus-tremor	다시 여리게	drop	measured	P1	레너드 번스타인	ok	앞 3초보다 -4dB
+171	quietest	가장 여린 곳	dip	listening-needed	P1	레너드 번스타인	WARN	±3초 최저보다 1.9dB
+171	tutti-returns	총주가 터지는 곳	rise	measured	P2	헤르베르트 폰 카라얀	ok	+10dB/3초
+171	quantus-tremor	다시 여리게	drop	measured	P2	헤르베르트 폰 카라얀	ok	앞 3초보다 -3dB
+171	quietest	가장 여린 곳	dip	listening-needed	P2	헤르베르트 폰 카라얀	ok	±3초 최저보다 1.0dB
+172	middle-surge	커지기 시작	rise	measured	P0	헤르베르트 폰 카라얀	ok	+7dB/3초
+172	final-surge	다시 커지기 시작	rise	measured	P0	헤르베르트 폰 카라얀	ok	+7dB/3초
+172	soft-again	다시 여리게	drop	listening-needed	P0	헤르베르트 폰 카라얀	ok	앞 3초보다 -4dB
+172	middle-surge	커지기 시작	rise	measured	P1	클라우디오 아바도	ok	+8dB/3초
+172	final-surge	다시 커지기 시작	rise	measured	P1	클라우디오 아바도	ok	+5dB/3초
+172	soft-again	다시 여리게	drop	listening-needed	P1	클라우디오 아바도	ok	앞 3초보다 -4dB
+172	middle-surge	커지기 시작	rise	measured	P2	사이먼 래틀	ok	+8dB/3초
+172	final-surge	다시 커지기 시작	rise	measured	P2	사이먼 래틀	ok	+9dB/3초
+172	soft-again	다시 여리게	drop	listening-needed	P2	사이먼 래틀	ok	앞 3초보다 -5dB
+173	choir-entry	주제가 들어오는 곳	rise	measured	P0	헤르베르트 폰 카라얀	ok	+10dB/3초
+173	homo-reus-climax	절정	peak	measured	P0	헤르베르트 폰 카라얀	ok	가장 센 곳과 0.5초
+173	tutti-again	총주가 터지는 곳	rise	measured	P0	헤르베르트 폰 카라얀	ok	+11dB/3초
+173	choir-entry	주제가 들어오는 곳	rise	measured	P1	리카르도 무티	ok	+9dB/3초
+173	homo-reus-climax	절정	peak	measured	P1	리카르도 무티	ok	가장 센 곳과 1.0초
+173	tutti-again	총주가 터지는 곳	rise	measured	P1	리카르도 무티	ok	+16dB/3초
+173	choir-entry	주제가 들어오는 곳	rise	measured	P2	콜린 데이비스	ok	+14dB/3초
+173	homo-reus-climax	절정	peak	measured	P2	콜린 데이비스	ok	가장 센 곳과 0.5초
+173	tutti-again	총주가 터지는 곳	rise	measured	P2	콜린 데이비스	ok	+12dB/3초
+174	first-rise-top	거의 최대	peak	listening-needed	P0	잔안드레아 노세다	WARN	±8초 안 가장 센 곳과 3.5초
+174	second-rise	다시 커지기 시작	rise	measured	P0	잔안드레아 노세다	ok	+5dB/3초
+174	sinking	여려지기 시작	drop	listening-needed	P0	잔안드레아 노세다	WARN	앞 3초보다 -3dB
+174	first-rise-top	거의 최대	peak	listening-needed	P1	안드리스 넬손스	ok	±8초 안 가장 센 곳과 2.0초
+174	second-rise	다시 커지기 시작	rise	measured	P1	안드리스 넬손스	ok	+4dB/3초
+174	sinking	여려지기 시작	drop	listening-needed	P1	안드리스 넬손스	WARN	앞 3초보다 -2dB
+174	first-rise-top	거의 최대	peak	listening-needed	P2	레너드 번스타인	ok	±8초 안 가장 센 곳과 2.0초
+174	second-rise	다시 커지기 시작	rise	measured	P2	레너드 번스타인	ok	+5dB/3초
+174	sinking	여려지기 시작	drop	listening-needed	P2	레너드 번스타인	WARN	앞 3초보다 -2dB
+175	chord-after-gap	총주가 터지는 곳	rise	measured	P0	게오르그 솔티	ok	+12dB/3초
+175	middle-soft	다시 여리게	drop	measured	P0	게오르그 솔티	ok	앞 3초보다 -10dB
+175	climax	절정	peak	measured	P0	게오르그 솔티	ok	가장 센 곳과 2.0초
+175	chord-after-gap	총주가 터지는 곳	rise	measured	P1	마이클 틸슨 토머스	ok	+18dB/3초
+175	middle-soft	다시 여리게	drop	measured	P1	마이클 틸슨 토머스	ok	앞 3초보다 -12dB
+175	climax	절정	peak	measured	P1	마이클 틸슨 토머스	ok	가장 센 곳과 2.0초
+175	chord-after-gap	총주가 터지는 곳	rise	measured	P2	사이먼 래틀	ok	+7dB/3초
+175	middle-soft	다시 여리게	drop	measured	P2	사이먼 래틀	ok	앞 3초보다 -10dB
+175	climax	절정	peak	measured	P2	사이먼 래틀	ok	가장 센 곳과 1.5초
+176	brass-theme-recedes	여려지기 시작	drop	listening-needed	P0	안드리스 넬손스	WARN	앞 3초보다 -3dB
+176	final-build	다시 커지기 시작	rise	measured	P0	안드리스 넬손스	ok	+9dB/3초
+176	sudden-hush	가장 여린 곳	dip	listening-needed	P0	안드리스 넬손스	ok	±3초 최저보다 0.0dB
+176	brass-theme-recedes	여려지기 시작	drop	listening-needed	P1	베르나르트 하이팅크	WARN	앞 3초보다 -3dB
+176	final-build	다시 커지기 시작	rise	measured	P1	베르나르트 하이팅크	ok	+11dB/3초
+176	sudden-hush	가장 여린 곳	dip	listening-needed	P1	베르나르트 하이팅크	WARN	±3초 최저보다 1.7dB
+176	brass-theme-recedes	여려지기 시작	drop	listening-needed	P2	게오르그 솔티	WARN	앞 3초보다 -3dB
+176	final-build	다시 커지기 시작	rise	measured	P2	게오르그 솔티	ok	+8dB/3초
+176	sudden-hush	가장 여린 곳	dip	listening-needed	P2	게오르그 솔티	ok	±3초 최저보다 0.0dB
+177	light-burst	총주가 터지는 곳	rise	measured	P0	헤르베르트 폰 카라얀	ok	+35dB/3초
+177	after-light	다시 여리게	drop	listening-needed	P0	헤르베르트 폰 카라얀	ok	앞 3초보다 -5dB
+177	light-burst	총주가 터지는 곳	rise	measured	P1	게오르그 솔티	ok	+36dB/3초
+177	after-light	다시 여리게	drop	listening-needed	P1	게오르그 솔티	ok	앞 3초보다 -10dB
+177	light-burst	총주가 터지는 곳	rise	measured	P2	레너드 번스타인	ok	+42dB/3초
+177	after-light	다시 여리게	drop	listening-needed	P2	레너드 번스타인	ok	앞 3초보다 -13dB
+178	wind-starts	커지기 시작	rise	measured	P0	마티아스 괴르네	ok	+18dB/3초
+178	wind-climax	절정	peak	measured	P0	마티아스 괴르네	ok	가장 센 곳과 0.0초
+178	last-verse-rise	다시 커지기 시작	rise	listening-needed	P0	마티아스 괴르네	ok	+5dB/3초
+178	wind-starts	커지기 시작	rise	measured	P1	디트리히 피셔디스카우	ok	+14dB/3초
+178	wind-climax	절정	peak	measured	P1	디트리히 피셔디스카우	ok	가장 센 곳과 0.0초
+178	last-verse-rise	다시 커지기 시작	rise	listening-needed	P1	디트리히 피셔디스카우	ok	+4dB/3초
+178	wind-starts	커지기 시작	rise	measured	P2	크리스티안 게르하허	ok	+16dB/3초
+178	wind-climax	절정	peak	measured	P2	크리스티안 게르하허	ok	가장 센 곳과 0.5초
+178	last-verse-rise	다시 커지기 시작	rise	listening-needed	P2	크리스티안 게르하허	ok	+5dB/3초
+179	first-verse-top	첫 절정	peak	measured	P0	마티아스 괴르네	ok	±8초 안 가장 센 곳과 0.0초
+179	second-verse-top	절정	peak	measured	P0	마티아스 괴르네	ok	가장 센 곳과 0.0초
+179	first-verse-top	첫 절정	peak	measured	P1	크리스티안 게르하허	ok	±8초 안 가장 센 곳과 0.0초
+179	second-verse-top	절정	peak	measured	P1	크리스티안 게르하허	ok	가장 센 곳과 0.0초
+179	first-verse-top	첫 절정	peak	measured	P2	디트리히 피셔디스카우	ok	±8초 안 가장 센 곳과 0.5초
+179	second-verse-top	절정	peak	measured	P2	디트리히 피셔디스카우	ok	가장 센 곳과 0.5초
+180	near-max	거의 최대	level	measured	P0	오자와 세이지	ok	-1dB
+180	noise-subsides	다시 여리게	drop	listening-needed	P0	오자와 세이지	ok	앞 3초보다 -4dB
+180	near-max	거의 최대	level	measured	P1	샤를 뒤투아	ok	-2dB
+180	noise-subsides	다시 여리게	drop	listening-needed	P1	샤를 뒤투아	WARN	앞 3초보다 -3dB
+180	near-max	거의 최대	level	measured	P2	게오르그 솔티	ok	-1dB
+180	noise-subsides	다시 여리게	drop	listening-needed	P2	게오르그 솔티	ok	앞 3초보다 -4dB
+182	third-phrase	주제가 들어오는 곳	rise	measured	P0	헤르베르트 폰 카라얀	ok	+18dB/3초
+182	build-start	커지기 시작	rise	measured	P0	헤르베르트 폰 카라얀	ok	+24dB/3초
+182	first-tutti-peak	절정	peak	measured	P0	헤르베르트 폰 카라얀	ok	가장 센 곳과 1.5초
+182	third-phrase	주제가 들어오는 곳	rise	measured	P1	마리스 얀손스	ok	+13dB/3초
+182	build-start	커지기 시작	rise	measured	P1	마리스 얀손스	ok	+19dB/3초
+182	first-tutti-peak	절정	peak	measured	P1	마리스 얀손스	ok	가장 센 곳과 0.0초
+182	third-phrase	주제가 들어오는 곳	rise	measured	P2	게오르그 솔티	ok	+17dB/3초
+182	build-start	커지기 시작	rise	measured	P2	게오르그 솔티	ok	+5dB/3초
+182	first-tutti-peak	절정	peak	measured	P2	게오르그 솔티	ok	가장 센 곳과 0.5초
+184	closing-chord	맺는 화음	end	listening-needed	P0	마르크 앙드레 아멜린	ok	-4dB
+184	closing-chord	맺는 화음	end	listening-needed	P1	시프리앵 카차리스	ok	-2dB
+184	closing-chord	맺는 화음	end	listening-needed	P2	다니엘 바렌보임	ok	-1dB
+185	tutti-burst	총주가 터지는 곳	rise	measured	P0	에두아르트 판 베이눔	ok	+8dB/3초
+185	soft-again	다시 여리게	drop	listening-needed	P0	에두아르트 판 베이눔	WARN	앞 3초보다 -2dB
+185	theme-return	주제가 들어오는 곳	rise	measured	P0	에두아르트 판 베이눔	ok	+8dB/3초
+185	tutti-burst	총주가 터지는 곳	rise	measured	P1	카를 뮌힝거	ok	+14dB/3초
+185	soft-again	다시 여리게	drop	listening-needed	P1	카를 뮌힝거	ok	앞 3초보다 -3dB
+185	theme-return	주제가 들어오는 곳	rise	measured	P1	카를 뮌힝거	ok	+10dB/3초
+185	tutti-burst	총주가 터지는 곳	rise	measured	P2	데이비드 진먼	ok	+11dB/3초
+185	soft-again	다시 여리게	drop	listening-needed	P2	데이비드 진먼	ok	앞 3초보다 -6dB
+185	theme-return	주제가 들어오는 곳	rise	measured	P2	데이비드 진먼	ok	+10dB/3초
+186	choir-entry	주제가 들어오는 곳	rise	measured	P0	미하엘 슈나이더	ok	+8dB/3초
+186	climax	절정	peak	measured	P0	미하엘 슈나이더	ok	가장 센 곳과 1.5초
+186	rise-again	다시 커지기 시작	rise	measured	P0	미하엘 슈나이더	ok	+9dB/3초
+186	choir-entry	주제가 들어오는 곳	rise	measured	P1	한스크리스토프 라데만	ok	+7dB/3초
+186	climax	절정	peak	measured	P1	한스크리스토프 라데만	ok	가장 센 곳과 2.5초
+186	rise-again	다시 커지기 시작	rise	measured	P1	한스크리스토프 라데만	ok	+8dB/3초
+186	choir-entry	주제가 들어오는 곳	rise	measured	P2	마이클 알렉산더 윌런스	ok	+6dB/3초
+186	climax	절정	peak	measured	P2	마이클 알렉산더 윌런스	ok	가장 센 곳과 3.0초
+186	rise-again	다시 커지기 시작	rise	measured	P2	마이클 알렉산더 윌런스	ok	+6dB/3초
+189	first-call-rise	커지기 시작	rise	measured	P0	테레사 베르간사	ok	+10dB/3초
+189	melody-returns	주제가 들어오는 곳	dip	listening-needed	P0	테레사 베르간사	ok	±3초 최저보다 0.0dB
+189	near-max-ending	거의 최대	level	measured	P0	테레사 베르간사	ok	-4dB
+189	first-call-rise	커지기 시작	rise	measured	P1	프레데리카 폰 슈타데	ok	+8dB/3초
+189	melody-returns	주제가 들어오는 곳	dip	listening-needed	P1	프레데리카 폰 슈타데	WARN	±3초 최저보다 6.2dB
+189	near-max-ending	거의 최대	level	measured	P1	프레데리카 폰 슈타데	ok	-2dB
+189	first-call-rise	커지기 시작	rise	measured	P2	베셀리나 카사로바	ok	+21dB/3초
+189	melody-returns	주제가 들어오는 곳	dip	listening-needed	P2	베셀리나 카사로바	WARN	±3초 최저보다 2.9dB
+189	near-max-ending	거의 최대	level	measured	P2	베셀리나 카사로바	ok	-10dB
+191	intro-tutti	총주가 터지는 곳	rise	measured	P0	레너드 번스타인	ok	+22dB/3초
+191	crescendo-one	커지기 시작	rise	listening-needed	P0	레너드 번스타인	WARN	+-5dB/3초
+191	crescendo-two	다시 커지기 시작	rise	listening-needed	P0	레너드 번스타인	WARN	+2dB/3초
+191	intro-tutti	총주가 터지는 곳	rise	measured	P1	헤르베르트 폰 카라얀	ok	+22dB/3초
+191	crescendo-one	커지기 시작	rise	listening-needed	P1	헤르베르트 폰 카라얀	WARN	+-5dB/3초
+191	crescendo-two	다시 커지기 시작	rise	listening-needed	P1	헤르베르트 폰 카라얀	WARN	+3dB/3초
+191	intro-tutti	총주가 터지는 곳	rise	measured	P2	클라우디오 아바도	ok	+19dB/3초
+191	crescendo-one	커지기 시작	rise	listening-needed	P2	클라우디오 아바도	WARN	+-10dB/3초
+191	crescendo-two	다시 커지기 시작	rise	listening-needed	P2	클라우디오 아바도	ok	+4dB/3초
+192	timpani-intro	서주	level	listening-needed	P0	콜린 데이비스	ok	-32dB
+192	bass-theme	주제가 들어오는 곳	rise	listening-needed	P0	콜린 데이비스	ok	+12dB/3초
+192	tutti-burst	총주가 터지는 곳	rise	measured	P0	콜린 데이비스	ok	+18dB/3초
+192	timpani-intro	서주	level	listening-needed	P1	헤르베르트 폰 카라얀	ok	-24dB
+192	bass-theme	주제가 들어오는 곳	rise	listening-needed	P1	헤르베르트 폰 카라얀	ok	+7dB/3초
+192	tutti-burst	총주가 터지는 곳	rise	measured	P1	헤르베르트 폰 카라얀	ok	+18dB/3초
+192	timpani-intro	서주	level	listening-needed	P2	오자와 세이지	ok	-15dB
+192	bass-theme	주제가 들어오는 곳	rise	listening-needed	P2	오자와 세이지	ok	+6dB/3초
+192	tutti-burst	총주가 터지는 곳	rise	measured	P2	오자와 세이지	ok	+12dB/3초
+193	lowest	가장 여린 곳	dip	measured	P0	안드레아스 오텐잠머	ok	±3초 최저보다 0.0dB
+193	near-max	거의 최대	peak	listening-needed	P0	안드레아스 오텐잠머	ok	±8초 안 가장 센 곳과 0.5초
+193	lowest	가장 여린 곳	dip	measured	P1	Eduard Brunner	ok	±3초 최저보다 0.2dB
+193	near-max	거의 최대	peak	listening-needed	P1	Eduard Brunner	WARN	±8초 안 가장 센 곳과 6.5초
+193	lowest	가장 여린 곳	dip	measured	P2	자비네 마이어	ok	±3초 최저보다 1.3dB
+193	near-max	거의 최대	peak	listening-needed	P2	자비네 마이어	ok	±8초 안 가장 센 곳과 1.0초
+194	viola-entry	주제가 들어오는 곳	level	listening-needed	P0	루보미르 말리	ok	-2dB
+194	rise-again	다시 커지기 시작	rise	listening-needed	P0	루보미르 말리	ok	+5dB/3초
+194	viola-entry	주제가 들어오는 곳	level	listening-needed	P1	네마냐 라둘로비치	ok	-4dB
+194	rise-again	다시 커지기 시작	rise	listening-needed	P1	네마냐 라둘로비치	ok	+8dB/3초
+194	viola-entry	주제가 들어오는 곳	level	listening-needed	P2	볼프람 크리스트	ok	-1dB
+194	rise-again	다시 커지기 시작	rise	listening-needed	P2	볼프람 크리스트	ok	+4dB/3초
+195	hushed-before-crescendo	다시 여리게	drop	listening-needed	P0	사이먼 래틀	ok	앞 3초보다 -3dB
+195	tutti-burst	총주가 터지는 곳	rise	listening-needed	P0	사이먼 래틀	ok	+5dB/3초
+195	final-chord	맺는 화음	end	listening-needed	P0	사이먼 래틀	ok	-4dB
+195	hushed-before-crescendo	다시 여리게	drop	listening-needed	P1	콜린 데이비스	ok	앞 3초보다 -4dB
+195	tutti-burst	총주가 터지는 곳	rise	listening-needed	P1	콜린 데이비스	ok	+4dB/3초
+195	final-chord	맺는 화음	end	listening-needed	P1	콜린 데이비스	ok	-3dB
+195	hushed-before-crescendo	다시 여리게	drop	listening-needed	P2	헤르베르트 폰 카라얀	ok	앞 3초보다 -3dB
+195	tutti-burst	총주가 터지는 곳	rise	listening-needed	P2	헤르베르트 폰 카라얀	ok	+7dB/3초
+195	final-chord	맺는 화음	end	listening-needed	P2	헤르베르트 폰 카라얀	ok	-2dB
+196	verse-one	주제가 들어오는 곳	rise	measured	P0	갈리나 비슈넵스카야	ok	+26dB/3초
+196	verse-two	다시 커지기 시작	rise	measured	P0	갈리나 비슈넵스카야	ok	+26dB/3초
+196	verse-one	주제가 들어오는 곳	rise	measured	P1	갈리나 고르차코바	ok	+31dB/3초
+196	verse-two	다시 커지기 시작	rise	measured	P1	갈리나 고르차코바	ok	+30dB/3초
+196	verse-one	주제가 들어오는 곳	rise	measured	P2	율리아 숙마노바	ok	+28dB/3초
+196	verse-two	다시 커지기 시작	rise	measured	P2	율리아 숙마노바	ok	+36dB/3초
+197	english-horn-song	주제가 들어오는 곳	rise	listening-needed	P0	클라우디오 아바도	ok	+9dB/3초
+197	saltarello-tutti	총주가 터지는 곳	rise	listening-needed	P0	클라우디오 아바도	ok	+19dB/3초
+197	final-build	다시 커지기 시작	rise	measured	P0	클라우디오 아바도	ok	+13dB/3초
+197	english-horn-song	주제가 들어오는 곳	rise	listening-needed	P1	레너드 번스타인	ok	+16dB/3초
+197	saltarello-tutti	총주가 터지는 곳	rise	listening-needed	P1	레너드 번스타인	ok	+14dB/3초
+197	final-build	다시 커지기 시작	rise	measured	P1	레너드 번스타인	ok	+11dB/3초
+197	english-horn-song	주제가 들어오는 곳	rise	listening-needed	P2	샤를 뒤투아	ok	+12dB/3초
+197	saltarello-tutti	총주가 터지는 곳	rise	listening-needed	P2	샤를 뒤투아	ok	+12dB/3초
+197	final-build	다시 커지기 시작	rise	measured	P2	샤를 뒤투아	ok	+7dB/3초
+198	woodwind-chords	다시 여리게	drop	measured	P0	다니엘 바렌보임	ok	앞 3초보다 -6dB
+198	softest-before-sea	가장 여린 곳	dip	measured	P0	다니엘 바렌보임	ok	±3초 최저보다 0.0dB
+198	sea-rise	다시 커지기 시작	rise	measured	P0	다니엘 바렌보임	ok	+15dB/3초
+198	woodwind-chords	다시 여리게	drop	measured	P1	헤르베르트 폰 카라얀	ok	앞 3초보다 -6dB
+198	softest-before-sea	가장 여린 곳	dip	measured	P1	헤르베르트 폰 카라얀	ok	±3초 최저보다 0.0dB
+198	sea-rise	다시 커지기 시작	rise	measured	P1	헤르베르트 폰 카라얀	ok	+11dB/3초
+198	woodwind-chords	다시 여리게	drop	measured	P2	발레리 게르기예프	ok	앞 3초보다 -5dB
+198	softest-before-sea	가장 여린 곳	dip	measured	P2	발레리 게르기예프	ok	±3초 최저보다 0.0dB
+198	sea-rise	다시 커지기 시작	rise	measured	P2	발레리 게르기예프	ok	+16dB/3초
+199	first-climax	첫 절정	peak	listening-needed	P0	콜린 데이비스	WARN	±8초 안 가장 센 곳과 5.5초
+199	softest	가장 여린 곳	dip	measured	P0	콜린 데이비스	ok	±3초 최저보다 0.9dB
+199	final-climax	절정	peak	listening-needed	P0	콜린 데이비스	ok	가장 센 곳과 3.0초
+199	first-climax	첫 절정	peak	listening-needed	P1	클라우디오 아바도	WARN	±8초 안 가장 센 곳과 6.0초
+199	softest	가장 여린 곳	dip	measured	P1	클라우디오 아바도	ok	±3초 최저보다 0.0dB
+199	final-climax	절정	peak	listening-needed	P1	클라우디오 아바도	WARN	가장 센 곳과 4.5초
+199	first-climax	첫 절정	peak	listening-needed	P2	리카르도 무티	WARN	±8초 안 가장 센 곳과 5.0초
+199	softest	가장 여린 곳	dip	measured	P2	리카르도 무티	ok	±3초 최저보다 0.4dB
+199	final-climax	절정	peak	listening-needed	P2	리카르도 무티	ok	가장 센 곳과 2.0초
+200	rise-after-pause	커지기 시작	rise	measured	P0	조르주 프레트르	ok	+17dB/3초
+200	rise-again	다시 커지기 시작	rise	measured	P0	조르주 프레트르	ok	+11dB/3초
+200	bell-dawn	다시 여리게	drop	listening-needed	P0	조르주 프레트르	ok	앞 3초보다 -19dB
+200	rise-after-pause	커지기 시작	rise	measured	P1	프리츠 라이너	ok	+16dB/3초
+200	rise-again	다시 커지기 시작	rise	measured	P1	프리츠 라이너	ok	+17dB/3초
+200	bell-dawn	다시 여리게	drop	listening-needed	P1	프리츠 라이너	ok	앞 3초보다 -24dB
+200	rise-after-pause	커지기 시작	rise	measured	P2	로린 마젤	ok	+24dB/3초
+200	rise-again	다시 커지기 시작	rise	measured	P2	로린 마젤	ok	+12dB/3초
+200	bell-dawn	다시 여리게	drop	listening-needed	P2	로린 마젤	ok	앞 3초보다 -22dB
+202	first-swell	커지기 시작	rise	measured	P0	스티븐 이설리스	ok	+16dB/3초
+202	tutti	총주가 터지는 곳	rise	measured	P0	스티븐 이설리스	ok	+6dB/3초
+202	soft-again	다시 여리게	drop	measured	P0	스티븐 이설리스	ok	앞 3초보다 -6dB
+202	first-swell	커지기 시작	rise	measured	P1	트룰스 뫼르크	ok	+13dB/3초
+202	tutti	총주가 터지는 곳	rise	measured	P1	트룰스 뫼르크	ok	+4dB/3초
+202	soft-again	다시 여리게	drop	measured	P1	트룰스 뫼르크	ok	앞 3초보다 -6dB
+202	first-swell	커지기 시작	rise	measured	P2	므스티슬라프 로스트로포비치	ok	+8dB/3초
+202	tutti	총주가 터지는 곳	rise	measured	P2	므스티슬라프 로스트로포비치	ok	+7dB/3초
+202	soft-again	다시 여리게	drop	measured	P2	므스티슬라프 로스트로포비치	ok	앞 3초보다 -6dB
+203	soft-again	다시 여리게	drop	listening-needed	P0	타카치 4중주단	WARN	앞 3초보다 -3dB
+203	build-up	커지기 시작	rise	listening-needed	P0	타카치 4중주단	ok	+3dB/3초
+203	build-again	다시 커지기 시작	rise	measured	P0	타카치 4중주단	ok	+6dB/3초
+203	soft-again	다시 여리게	drop	listening-needed	P1	에머슨 현악 4중주단	ok	앞 3초보다 -9dB
+203	build-up	커지기 시작	rise	listening-needed	P1	에머슨 현악 4중주단	WARN	+3dB/3초
+203	build-again	다시 커지기 시작	rise	measured	P1	에머슨 현악 4중주단	ok	+8dB/3초
+203	soft-again	다시 여리게	drop	listening-needed	P2	알반 베르크 4중주단	ok	앞 3초보다 -4dB
+203	build-up	커지기 시작	rise	listening-needed	P2	알반 베르크 4중주단	ok	+6dB/3초
+203	build-again	다시 커지기 시작	rise	measured	P2	알반 베르크 4중주단	ok	+7dB/3초
+204	chord-climax	절정	peak	measured	P0	게오르그 솔티	ok	가장 센 곳과 0.0초
+204	english-horn-theme	주제가 들어오는 곳	rise	listening-needed	P0	게오르그 솔티	ok	+11dB/3초
+204	phrase-dip	물러서는 곳	dip	listening-needed	P0	게오르그 솔티	ok	±3초 최저보다 0.0dB
+204	chord-climax	절정	peak	measured	P1	클라우디오 아바도	ok	가장 센 곳과 0.5초
+204	english-horn-theme	주제가 들어오는 곳	rise	listening-needed	P1	클라우디오 아바도	ok	+7dB/3초
+204	phrase-dip	물러서는 곳	dip	listening-needed	P1	클라우디오 아바도	ok	±3초 최저보다 1.0dB
+204	chord-climax	절정	peak	measured	P2	헤르베르트 폰 카라얀	ok	가장 센 곳과 0.5초
+204	english-horn-theme	주제가 들어오는 곳	rise	listening-needed	P2	헤르베르트 폰 카라얀	ok	+8dB/3초
+204	phrase-dip	물러서는 곳	dip	listening-needed	P2	헤르베르트 폰 카라얀	WARN	±3초 최저보다 3.0dB
+205	minor-middle-rise	커지기 시작	rise	measured	P0	다니엘 바렌보임	ok	+17dB/3초
+205	minor-climax	절정	peak	measured	P0	다니엘 바렌보임	ok	가장 센 곳과 1.0초
+205	theme-return	주제가 들어오는 곳	dip	listening-needed	P0	다니엘 바렌보임	WARN	±3초 최저보다 1.9dB
+205	minor-middle-rise	커지기 시작	rise	measured	P1	모라 림파니	ok	+12dB/3초
+205	minor-climax	절정	peak	measured	P1	모라 림파니	ok	가장 센 곳과 1.5초
+205	theme-return	주제가 들어오는 곳	dip	listening-needed	P1	모라 림파니	ok	±3초 최저보다 0.0dB
+205	minor-middle-rise	커지기 시작	rise	measured	P2	루돌프 피르쿠슈니	ok	+10dB/3초
+205	minor-climax	절정	peak	measured	P2	루돌프 피르쿠슈니	ok	가장 센 곳과 2.0초
+205	theme-return	주제가 들어오는 곳	dip	listening-needed	P2	루돌프 피르쿠슈니	WARN	±3초 최저보다 3.3dB
+206	horn-call	주제가 들어오는 곳	rise	listening-needed	P0	리카르도 샤이	ok	+12dB/3초
+206	hush	물러서는 곳	dip	measured	P0	리카르도 샤이	ok	±3초 최저보다 0.0dB
+206	tutti	총주가 터지는 곳	rise	listening-needed	P0	리카르도 샤이	ok	+4dB/3초
+206	horn-call	주제가 들어오는 곳	rise	listening-needed	P1	카를 뵘	ok	+22dB/3초
+206	hush	물러서는 곳	dip	measured	P1	카를 뵘	ok	±3초 최저보다 0.0dB
+206	tutti	총주가 터지는 곳	rise	listening-needed	P1	카를 뵘	WARN	+2dB/3초
+206	horn-call	주제가 들어오는 곳	rise	listening-needed	P2	리카르도 무티	ok	+4dB/3초
+206	hush	물러서는 곳	dip	measured	P2	리카르도 무티	ok	±3초 최저보다 0.0dB
+206	tutti	총주가 터지는 곳	rise	listening-needed	P2	리카르도 무티	ok	+4dB/3초
+208	locus-again	주제가 들어오는 곳	rise	listening-needed	P0	라트비아 방송합창단	ok	+8dB/3초
+208	middle-hush	다시 여리게	drop	measured	P0	라트비아 방송합창단	ok	앞 3초보다 -24dB
+208	rise-again	다시 커지기 시작	rise	measured	P0	라트비아 방송합창단	ok	+14dB/3초
+208	locus-again	주제가 들어오는 곳	rise	listening-needed	P1	몬테베르디 합창단	WARN	+2dB/3초
+208	middle-hush	다시 여리게	drop	measured	P1	몬테베르디 합창단	ok	앞 3초보다 -32dB
+208	rise-again	다시 커지기 시작	rise	measured	P1	몬테베르디 합창단	ok	+15dB/3초
+208	locus-again	주제가 들어오는 곳	rise	listening-needed	P2	폴리포니	ok	+12dB/3초
+208	middle-hush	다시 여리게	drop	measured	P2	폴리포니	ok	앞 3초보다 -17dB
+208	rise-again	다시 커지기 시작	rise	measured	P2	폴리포니	ok	+17dB/3초
+209	tutti-cry	총주가 터지는 곳	rise	measured	P0	헤르베르트 폰 카라얀	ok	+10dB/3초
+209	soft-again	다시 여리게	drop	listening-needed	P0	헤르베르트 폰 카라얀	WARN	앞 3초보다 -2dB
+209	tutti-cry	총주가 터지는 곳	rise	measured	P1	마이클 틸슨 토머스	ok	+8dB/3초
+209	soft-again	다시 여리게	drop	listening-needed	P1	마이클 틸슨 토머스	ok	앞 3초보다 -4dB
+209	tutti-cry	총주가 터지는 곳	rise	measured	P2	오자와 세이지	ok	+13dB/3초
+209	soft-again	다시 여리게	drop	listening-needed	P2	오자와 세이지	ok	앞 3초보다 -3dB
+210	quietest	가장 여린 곳	dip	listening-needed	P0	클라우디오 아바도	WARN	±3초 최저보다 2.5dB
+210	climax	절정	peak	measured	P0	클라우디오 아바도	ok	가장 센 곳과 3.0초
+210	quietest	가장 여린 곳	dip	listening-needed	P1	주빈 메타	WARN	±3초 최저보다 3.3dB
+210	climax	절정	peak	measured	P1	주빈 메타	ok	가장 센 곳과 1.5초
+210	quietest	가장 여린 곳	dip	listening-needed	P2	게오르그 솔티	WARN	±3초 최저보다 2.8dB
+210	climax	절정	peak	measured	P2	게오르그 솔티	ok	가장 센 곳과 2.0초
+211	first-rise	커지기 시작	rise	measured	P0	오자와 세이지	ok	+12dB/3초
+211	rise-again	다시 커지기 시작	rise	listening-needed	P0	오자와 세이지	ok	+7dB/3초
+211	climax	절정	peak	measured	P0	오자와 세이지	ok	가장 센 곳과 2.5초
+211	first-rise	커지기 시작	rise	measured	P1	마이클 틸슨 토머스	ok	+9dB/3초
+211	rise-again	다시 커지기 시작	rise	listening-needed	P1	마이클 틸슨 토머스	ok	+8dB/3초
+211	climax	절정	peak	measured	P1	마이클 틸슨 토머스	ok	가장 센 곳과 2.5초
+211	first-rise	커지기 시작	rise	measured	P2	베르나르트 하이팅크	ok	+15dB/3초
+211	rise-again	다시 커지기 시작	rise	listening-needed	P2	베르나르트 하이팅크	ok	+13dB/3초
+211	climax	절정	peak	measured	P2	베르나르트 하이팅크	ok	가장 센 곳과 2.5초
+212	climax	절정	peak	measured	P0	게오르그 솔티	ok	가장 센 곳과 2.0초
+212	soft-start	여려지기 시작	drop	listening-needed	P0	게오르그 솔티	ok	앞 3초보다 -3dB
+212	climax	절정	peak	measured	P1	클라우디오 아바도	ok	가장 센 곳과 2.5초
+212	soft-start	여려지기 시작	drop	listening-needed	P1	클라우디오 아바도	ok	앞 3초보다 -4dB
+212	climax	절정	peak	measured	P2	구스타보 두다멜	ok	가장 센 곳과 2.5초
+212	soft-start	여려지기 시작	drop	listening-needed	P2	구스타보 두다멜	WARN	앞 3초보다 -2dB
+213	soft-start	여려지기 시작	drop	measured	P0	게오르그 솔티	ok	앞 3초보다 -6dB
+213	rise-again	다시 커지기 시작	rise	measured	P0	게오르그 솔티	ok	+13dB/3초
+213	soft-start	여려지기 시작	drop	measured	P1	헤르베르트 폰 카라얀	ok	앞 3초보다 -7dB
+213	rise-again	다시 커지기 시작	rise	measured	P1	헤르베르트 폰 카라얀	ok	+6dB/3초
+213	soft-start	여려지기 시작	drop	measured	P2	레너드 번스타인	ok	앞 3초보다 -5dB
+213	rise-again	다시 커지기 시작	rise	measured	P2	레너드 번스타인	ok	+12dB/3초
+215	intro-tutti	총주가 터지는 곳	rise	measured	P0	로린 마젤	ok	+12dB/3초
+215	waltz-theme	주제가 들어오는 곳	level	listening-needed	P0	로린 마젤	ok	-28dB
+215	waltz-end-climax	마지막 절정	peak	measured	P0	로린 마젤	ok	±8초 안 가장 센 곳과 1.0초
+215	intro-tutti	총주가 터지는 곳	rise	measured	P1	헤르베르트 폰 카라얀	ok	+14dB/3초
+215	waltz-theme	주제가 들어오는 곳	level	listening-needed	P1	헤르베르트 폰 카라얀	ok	-29dB
+215	waltz-end-climax	마지막 절정	peak	measured	P1	헤르베르트 폰 카라얀	ok	±8초 안 가장 센 곳과 1.0초
+215	intro-tutti	총주가 터지는 곳	rise	measured	P2	레너드 번스타인	ok	+11dB/3초
+215	waltz-theme	주제가 들어오는 곳	level	listening-needed	P2	레너드 번스타인	ok	-24dB
+215	waltz-end-climax	마지막 절정	peak	measured	P2	레너드 번스타인	ok	±8초 안 가장 센 곳과 0.0초
+216	violin-theme	주제가 들어오는 곳	rise	listening-needed	P0	안네 소피 무터	ok	+6dB/3초
+216	pull-back	물러서는 곳	dip	listening-needed	P0	안네 소피 무터	ok	±3초 최저보다 0.0dB
+216	near-max	거의 최대	level	measured	P0	안네 소피 무터	ok	-2dB
+216	violin-theme	주제가 들어오는 곳	rise	listening-needed	P1	르노 카퓌송	ok	+8dB/3초
+216	pull-back	물러서는 곳	dip	listening-needed	P1	르노 카퓌송	ok	±3초 최저보다 0.0dB
+216	near-max	거의 최대	level	measured	P1	르노 카퓌송	ok	-3dB
+216	violin-theme	주제가 들어오는 곳	rise	listening-needed	P2	조슈아 벨	WARN	+-1dB/3초
+216	pull-back	물러서는 곳	dip	listening-needed	P2	조슈아 벨	WARN	±3초 최저보다 1.8dB
+216	near-max	거의 최대	level	measured	P2	조슈아 벨	ok	-1dB
+218	first-loud-line	커지기 시작	rise	measured	P0	샤를 뒤투아	ok	+12dB/3초
+218	second-verse-rise	다시 커지기 시작	rise	measured	P0	샤를 뒤투아	ok	+7dB/3초
+218	late-loud-line	거의 최대	peak	listening-needed	P0	샤를 뒤투아	ok	±8초 안 가장 센 곳과 2.5초
+218	first-loud-line	커지기 시작	rise	measured	P1	콜린 데이비스	ok	+5dB/3초
+218	second-verse-rise	다시 커지기 시작	rise	measured	P1	콜린 데이비스	ok	+6dB/3초
+218	late-loud-line	거의 최대	peak	listening-needed	P1	콜린 데이비스	WARN	±8초 안 가장 센 곳과 4.0초
+218	first-loud-line	커지기 시작	rise	measured	P2	다니엘 바렌보임	ok	+12dB/3초
+218	second-verse-rise	다시 커지기 시작	rise	measured	P2	다니엘 바렌보임	ok	+12dB/3초
+218	late-loud-line	거의 최대	peak	listening-needed	P2	다니엘 바렌보임	ok	±8초 안 가장 센 곳과 2.5초
+219	voice-enters	주제가 들어오는 곳	rise	measured	P0	바버라 헨드릭스	ok	+15dB/3초
+219	second-stanza	커지기 시작	rise	measured	P0	바버라 헨드릭스	ok	+14dB/3초
+219	climax	절정	peak	measured	P0	바버라 헨드릭스	ok	가장 센 곳과 1.5초
+219	voice-enters	주제가 들어오는 곳	rise	measured	P1	사비네 드비엘헤	ok	+20dB/3초
+219	second-stanza	커지기 시작	rise	measured	P1	사비네 드비엘헤	ok	+10dB/3초
+219	climax	절정	peak	measured	P1	사비네 드비엘헤	ok	가장 센 곳과 1.5초
+219	voice-enters	주제가 들어오는 곳	rise	measured	P2	르네 플레밍	ok	+17dB/3초
+219	second-stanza	커지기 시작	rise	measured	P2	르네 플레밍	ok	+12dB/3초
+219	climax	절정	peak	measured	P2	르네 플레밍	ok	가장 센 곳과 1.5초
+220	tutti-enters	총주가 터지는 곳	rise	listening-needed	P0	마이클 틸슨 토머스	WARN	+-1dB/3초
+220	rise-again	다시 커지기 시작	rise	measured	P0	마이클 틸슨 토머스	ok	+17dB/3초
+220	tutti-enters	총주가 터지는 곳	rise	listening-needed	P1	유진 오르만디	WARN	+-1dB/3초
+220	rise-again	다시 커지기 시작	rise	measured	P1	유진 오르만디	ok	+7dB/3초
+220	tutti-enters	총주가 터지는 곳	rise	listening-needed	P2	네빌 마리너	WARN	+3dB/3초
+220	rise-again	다시 커지기 시작	rise	measured	P2	네빌 마리너	ok	+17dB/3초
+221	first-phrase-softer	다시 여리게	drop	listening-needed	P0	고티에 카푸송	WARN	앞 3초보다 0dB
+221	pull-back	물러서는 곳	drop	listening-needed	P0	고티에 카푸송	ok	앞 3초보다 -6dB
+221	first-phrase-softer	다시 여리게	drop	listening-needed	P1	스티븐 이설리스	WARN	앞 3초보다 -1dB
+221	pull-back	물러서는 곳	drop	listening-needed	P1	스티븐 이설리스	ok	앞 3초보다 -6dB
+221	first-phrase-softer	다시 여리게	drop	listening-needed	P2	요요 마	ok	앞 3초보다 -4dB
+221	pull-back	물러서는 곳	drop	listening-needed	P2	요요 마	WARN	앞 3초보다 -1dB
+222	trio-climax	절정	peak	measured	P0	램버트 오키스	ok	가장 센 곳과 0.0초
+222	rise-again	다시 커지기 시작	rise	measured	P0	램버트 오키스	ok	+6dB/3초
+222	soften	여려지기 시작	drop	listening-needed	P0	램버트 오키스	WARN	앞 3초보다 -1dB
+222	trio-climax	절정	peak	measured	P1	라그나 시르머	ok	가장 센 곳과 2.5초
+222	rise-again	다시 커지기 시작	rise	measured	P1	라그나 시르머	ok	+5dB/3초
+222	soften	여려지기 시작	drop	listening-needed	P1	라그나 시르머	WARN	앞 3초보다 -1dB
+222	trio-climax	절정	peak	measured	P2	메나헴 프레슬러	ok	가장 센 곳과 2.0초
+222	rise-again	다시 커지기 시작	rise	measured	P2	메나헴 프레슬러	ok	+11dB/3초
+222	soften	여려지기 시작	drop	listening-needed	P2	메나헴 프레슬러	WARN	앞 3초보다 -0dB
+223	first-climax	첫 절정	peak	listening-needed	P0	베르나르트 하이팅크	WARN	±8초 안 가장 센 곳과 8.0초
+223	second-climax	두 번째 절정	peak	listening-needed	P0	베르나르트 하이팅크	WARN	±8초 안 가장 센 곳과 4.0초
+223	third-climax	세 번째 절정	peak	listening-needed	P0	베르나르트 하이팅크	WARN	±8초 안 가장 센 곳과 3.5초
+223	first-climax	첫 절정	peak	listening-needed	P1	레너드 번스타인	WARN	±8초 안 가장 센 곳과 8.0초
+223	second-climax	두 번째 절정	peak	listening-needed	P1	레너드 번스타인	WARN	±8초 안 가장 센 곳과 4.0초
+223	third-climax	세 번째 절정	peak	listening-needed	P1	레너드 번스타인	WARN	±8초 안 가장 센 곳과 3.5초
+223	first-climax	첫 절정	peak	listening-needed	P2	샤를 뒤투아	WARN	±8초 안 가장 센 곳과 3.5초
+223	second-climax	두 번째 절정	peak	listening-needed	P2	샤를 뒤투아	WARN	±8초 안 가장 센 곳과 5.0초
+223	third-climax	세 번째 절정	peak	listening-needed	P2	샤를 뒤투아	WARN	±8초 안 가장 센 곳과 8.0초
+224	first-rise	커지기 시작	rise	measured	P0	이사타 카네메이슨	ok	+14dB/3초
+224	rise-again	다시 커지기 시작	rise	measured	P0	이사타 카네메이슨	ok	+6dB/3초
+224	softest	가장 여린 곳	dip	listening-needed	P0	이사타 카네메이슨	WARN	±3초 최저보다 2.8dB
+224	first-rise	커지기 시작	rise	measured	P1	루시 파럼	ok	+16dB/3초
+224	rise-again	다시 커지기 시작	rise	measured	P1	루시 파럼	ok	+6dB/3초
+224	softest	가장 여린 곳	dip	listening-needed	P1	루시 파럼	ok	±3초 최저보다 0.0dB
+224	first-rise	커지기 시작	rise	measured	P2	하워드 셸리	ok	+14dB/3초
+224	rise-again	다시 커지기 시작	rise	measured	P2	하워드 셸리	ok	+8dB/3초
+224	softest	가장 여린 곳	dip	listening-needed	P2	하워드 셸리	WARN	±3초 최저보다 8.8dB
+225	first-dip	물러서는 곳	dip	listening-needed	P0	강주미	ok	±3초 최저보다 0.0dB
+225	near-max	거의 최대	level	measured	P0	강주미	ok	-3dB
+225	soft-again	다시 여리게	dip	listening-needed	P0	강주미	ok	±3초 최저보다 0.0dB
+225	first-dip	물러서는 곳	dip	listening-needed	P1	리사 바티아슈빌리	WARN	±3초 최저보다 3.4dB
+225	near-max	거의 최대	level	measured	P1	리사 바티아슈빌리	ok	-3dB
+225	soft-again	다시 여리게	dip	listening-needed	P1	리사 바티아슈빌리	WARN	±3초 최저보다 2.6dB
+225	first-dip	물러서는 곳	dip	listening-needed	P2	야닌 얀센	ok	±3초 최저보다 0.0dB
+225	near-max	거의 최대	level	measured	P2	야닌 얀센	ok	-3dB
+225	soft-again	다시 여리게	dip	listening-needed	P2	야닌 얀센	ok	±3초 최저보다 0.3dB
+226	hush-after-chords	가장 여린 곳	dip	measured	P0	이츠하크 펄만	ok	±3초 최저보다 0.0dB
+226	tutti-burst	총주가 터지는 곳	rise	measured	P0	이츠하크 펄만	ok	+10dB/3초
+226	soft-again	다시 여리게	drop	measured	P0	이츠하크 펄만	ok	앞 3초보다 -8dB
+226	hush-after-chords	가장 여린 곳	dip	measured	P1	미도리	ok	±3초 최저보다 0.1dB
+226	tutti-burst	총주가 터지는 곳	rise	measured	P1	미도리	ok	+4dB/3초
+226	soft-again	다시 여리게	drop	measured	P1	미도리	ok	앞 3초보다 -9dB
+226	hush-after-chords	가장 여린 곳	dip	measured	P2	조슈아 벨	ok	±3초 최저보다 0.0dB
+226	tutti-burst	총주가 터지는 곳	rise	measured	P2	조슈아 벨	ok	+6dB/3초
+226	soft-again	다시 여리게	drop	measured	P2	조슈아 벨	ok	앞 3초보다 -13dB
+227	soft-again	다시 여리게	drop	listening-needed	P0	크리스토프 바라티	WARN	앞 3초보다 -2dB
+227	tutti-burst	총주가 터지는 곳	rise	measured	P0	크리스토프 바라티	ok	+8dB/3초
+227	step-back	물러서는 곳	dip	measured	P0	크리스토프 바라티	ok	±3초 최저보다 0.0dB
+227	soft-again	다시 여리게	drop	listening-needed	P1	살바토레 아카르도	ok	앞 3초보다 -4dB
+227	tutti-burst	총주가 터지는 곳	rise	measured	P1	살바토레 아카르도	ok	+6dB/3초
+227	step-back	물러서는 곳	dip	measured	P1	살바토레 아카르도	ok	±3초 최저보다 0.6dB
+227	soft-again	다시 여리게	drop	listening-needed	P2	슈무엘 아슈케나시	WARN	앞 3초보다 -2dB
+227	tutti-burst	총주가 터지는 곳	rise	measured	P2	슈무엘 아슈케나시	ok	+5dB/3초
+227	step-back	물러서는 곳	dip	measured	P2	슈무엘 아슈케나시	ok	±3초 최저보다 0.0dB
+228	first-build	커지기 시작	rise	measured	P0	장 에플람 바부제	ok	+10dB/3초
+228	middle-softest	가장 여린 곳	dip	measured	P0	장 에플람 바부제	ok	±3초 최저보다 0.0dB
+228	final-build	다시 커지기 시작	rise	measured	P0	장 에플람 바부제	ok	+7dB/3초
+228	first-build	커지기 시작	rise	measured	P1	장이브 티보데	ok	+7dB/3초
+228	middle-softest	가장 여린 곳	dip	measured	P1	장이브 티보데	ok	±3초 최저보다 0.0dB
+228	final-build	다시 커지기 시작	rise	measured	P1	장이브 티보데	ok	+7dB/3초
+228	first-build	커지기 시작	rise	measured	P2	조성진	ok	+6dB/3초
+228	middle-softest	가장 여린 곳	dip	measured	P2	조성진	ok	±3초 최저보다 1.4dB
+228	final-build	다시 커지기 시작	rise	measured	P2	조성진	ok	+8dB/3초
+229	motto-entry	주제가 들어오는 곳	rise	listening-needed	P0	베르나르트 하이팅크	ok	+10dB/3초
+229	build	커지기 시작	rise	measured	P0	베르나르트 하이팅크	ok	+11dB/3초
+229	climax	절정	peak	measured	P0	베르나르트 하이팅크	ok	가장 센 곳과 0.0초
+229	motto-entry	주제가 들어오는 곳	rise	listening-needed	P1	헤르베르트 폰 카라얀	ok	+7dB/3초
+229	build	커지기 시작	rise	measured	P1	헤르베르트 폰 카라얀	ok	+10dB/3초
+229	climax	절정	peak	measured	P1	헤르베르트 폰 카라얀	ok	가장 센 곳과 0.0초
+229	motto-entry	주제가 들어오는 곳	rise	listening-needed	P2	샤를 뒤투아	ok	+9dB/3초
+229	build	커지기 시작	rise	measured	P2	샤를 뒤투아	ok	+12dB/3초
+229	climax	절정	peak	measured	P2	샤를 뒤투아	ok	가장 센 곳과 0.0초
+230	harp-horns	커지기 시작	rise	measured	P0	샤를 뒤투아	ok	+11dB/3초
+230	silence-before-flute	가장 여린 곳	dip	measured	P0	샤를 뒤투아	ok	±3초 최저보다 0.0dB
+230	first-climax	절정	peak	measured	P0	샤를 뒤투아	ok	가장 센 곳과 0.0초
+230	harp-horns	커지기 시작	rise	measured	P1	베르나르트 하이팅크	ok	+14dB/3초
+230	silence-before-flute	가장 여린 곳	dip	measured	P1	베르나르트 하이팅크	ok	±3초 최저보다 0.0dB
+230	first-climax	절정	peak	measured	P1	베르나르트 하이팅크	ok	가장 센 곳과 0.0초
+230	harp-horns	커지기 시작	rise	measured	P2	클라우디오 아바도	ok	+15dB/3초
+230	silence-before-flute	가장 여린 곳	dip	measured	P2	클라우디오 아바도	ok	±3초 최저보다 0.7dB
+230	first-climax	절정	peak	measured	P2	클라우디오 아바도	ok	가장 센 곳과 1.5초
+231	middle-song	주제가 들어오는 곳	rise	listening-needed	P0	하워드 셸리	ok	+13dB/3초
+231	middle-sinks	여려지기 시작	drop	measured	P0	하워드 셸리	ok	앞 3초보다 -4dB
+231	march-full	거의 최대	level	measured	P0	하워드 셸리	ok	-2dB
+231	middle-song	주제가 들어오는 곳	rise	listening-needed	P1	니콜라이 루간스키	WARN	+2dB/3초
+231	middle-sinks	여려지기 시작	drop	measured	P1	니콜라이 루간스키	ok	앞 3초보다 -6dB
+231	march-full	거의 최대	level	measured	P1	니콜라이 루간스키	ok	-2dB
+231	middle-song	주제가 들어오는 곳	rise	listening-needed	P2	얀 리시에츠키	ok	+5dB/3초
+231	middle-sinks	여려지기 시작	drop	measured	P2	얀 리시에츠키	ok	앞 3초보다 -4dB
+231	march-full	거의 최대	level	measured	P2	얀 리시에츠키	ok	-1dB
+232	soft-before-climax	다시 여리게	drop	listening-needed	P0	랑랑	ok	앞 3초보다 -5dB
+232	after-climax	물러서는 곳	drop	listening-needed	P0	랑랑	WARN	앞 3초보다 -1dB
+232	softest-before-close	가장 여린 곳	dip	listening-needed	P0	랑랑	WARN	±3초 최저보다 1.9dB
+232	soft-before-climax	다시 여리게	drop	listening-needed	P1	다닐 트리포노프	ok	앞 3초보다 -5dB
+232	after-climax	물러서는 곳	drop	listening-needed	P1	다닐 트리포노프	ok	앞 3초보다 -3dB
+232	softest-before-close	가장 여린 곳	dip	listening-needed	P1	다닐 트리포노프	WARN	±3초 최저보다 18.6dB
+232	soft-before-climax	다시 여리게	drop	listening-needed	P2	유자 왕	ok	앞 3초보다 -5dB
+232	after-climax	물러서는 곳	drop	listening-needed	P2	유자 왕	WARN	앞 3초보다 -3dB
+232	softest-before-close	가장 여린 곳	dip	listening-needed	P2	유자 왕	WARN	±3초 최저보다 7.1dB
+233	climax	절정	peak	measured	P0	마르타 아르헤리치	ok	가장 센 곳과 1.5초
+233	soft-again	다시 여리게	drop	listening-needed	P0	마르타 아르헤리치	ok	앞 3초보다 -3dB
+233	softest	가장 여린 곳	dip	listening-needed	P0	마르타 아르헤리치	ok	±3초 최저보다 0.0dB
+233	climax	절정	peak	measured	P1	파스칼 로제	ok	가장 센 곳과 1.0초
+233	soft-again	다시 여리게	drop	listening-needed	P1	파스칼 로제	WARN	앞 3초보다 -1dB
+233	softest	가장 여린 곳	dip	listening-needed	P1	파스칼 로제	WARN	±3초 최저보다 3.5dB
+233	climax	절정	peak	measured	P2	조성진	ok	가장 센 곳과 1.5초
+233	soft-again	다시 여리게	drop	listening-needed	P2	조성진	WARN	앞 3초보다 -3dB
+233	softest	가장 여린 곳	dip	listening-needed	P2	조성진	ok	±3초 최저보다 0.0dB
+234	flute-theme	주제가 들어오는 곳	rise	measured	P0	게오르그 솔티	ok	+10dB/3초
+234	clarinet-step	커지기 시작	rise	measured	P0	게오르그 솔티	ok	+13dB/3초
+234	bassoon-theme	다시 커지기 시작	rise	measured	P0	게오르그 솔티	ok	+6dB/3초
+234	flute-theme	주제가 들어오는 곳	rise	measured	P1	클라우디오 아바도	ok	+6dB/3초
+234	clarinet-step	커지기 시작	rise	measured	P1	클라우디오 아바도	ok	+11dB/3초
+234	bassoon-theme	다시 커지기 시작	rise	measured	P1	클라우디오 아바도	ok	+8dB/3초
+234	flute-theme	주제가 들어오는 곳	rise	measured	P2	헤르베르트 폰 카라얀	ok	+17dB/3초
+234	clarinet-step	커지기 시작	rise	measured	P2	헤르베르트 폰 카라얀	ok	+10dB/3초
+234	bassoon-theme	다시 커지기 시작	rise	measured	P2	헤르베르트 폰 카라얀	ok	+14dB/3초
+235	climax	절정	peak	measured	P0	브루스 리우	ok	가장 센 곳과 1.5초
+235	theme-return	주제가 들어오는 곳	rise	measured	P0	브루스 리우	ok	+18dB/3초
+235	final-chord	맺는 화음	end	measured	P0	브루스 리우	ok	-23dB
+235	climax	절정	peak	measured	P1	장이브 티보데	ok	가장 센 곳과 3.0초
+235	theme-return	주제가 들어오는 곳	rise	measured	P1	장이브 티보데	ok	+16dB/3초
+235	final-chord	맺는 화음	end	measured	P1	장이브 티보데	ok	-36dB
+235	climax	절정	peak	measured	P2	알리스 사라 오트	ok	가장 센 곳과 3.0초
+235	theme-return	주제가 들어오는 곳	rise	measured	P2	알리스 사라 오트	ok	+9dB/3초
+235	final-chord	맺는 화음	end	measured	P2	알리스 사라 오트	ok	-27dB
+236	verse1-grow	커지기 시작	rise	measured	P0	제임스 러바인	ok	+12dB/3초
+236	verse2-soft	다시 여리게	drop	listening-needed	P0	제임스 러바인	WARN	앞 3초보다 -1dB
+236	verse3-soft	물러서는 곳	drop	listening-needed	P0	제임스 러바인	WARN	앞 3초보다 -0dB
+236	verse1-grow	커지기 시작	rise	measured	P1	사이먼 래틀	ok	+11dB/3초
+236	verse2-soft	다시 여리게	drop	listening-needed	P1	사이먼 래틀	ok	앞 3초보다 -3dB
+236	verse3-soft	물러서는 곳	drop	listening-needed	P1	사이먼 래틀	WARN	앞 3초보다 -1dB
+236	verse1-grow	커지기 시작	rise	measured	P2	리카르도 무티	ok	+13dB/3초
+236	verse2-soft	다시 여리게	drop	listening-needed	P2	리카르도 무티	WARN	앞 3초보다 -1dB
+236	verse3-soft	물러서는 곳	drop	listening-needed	P2	리카르도 무티	WARN	앞 3초보다 0dB
+237	strain-return	주제가 들어오는 곳	rise	listening-needed	P0	장이브 티보데	ok	+9dB/3초
+237	soft-again	다시 여리게	drop	listening-needed	P0	장이브 티보데	WARN	앞 3초보다 2dB
+237	strain-return	주제가 들어오는 곳	rise	listening-needed	P1	파스칼 로제	ok	+6dB/3초
+237	soft-again	다시 여리게	drop	listening-needed	P1	파스칼 로제	WARN	앞 3초보다 4dB
+237	strain-return	주제가 들어오는 곳	rise	listening-needed	P2	알도 치콜리니	ok	+8dB/3초
+237	soft-again	다시 여리게	drop	listening-needed	P2	알도 치콜리니	WARN	앞 3초보다 -0dB
+238	semper-crescis-hush	다시 여리게	drop	listening-needed	P0	제임스 러바인	ok	앞 3초보다 -3dB
+238	last-verse-burst	총주가 터지는 곳	rise	measured	P0	제임스 러바인	ok	+17dB/3초
+238	final-chord	맺는 화음	end	listening-needed	P0	제임스 러바인	ok	-1dB
+238	semper-crescis-hush	다시 여리게	drop	listening-needed	P1	리카르도 무티	WARN	앞 3초보다 -2dB
+238	last-verse-burst	총주가 터지는 곳	rise	measured	P1	리카르도 무티	ok	+19dB/3초
+238	final-chord	맺는 화음	end	listening-needed	P1	리카르도 무티	ok	-1dB
+238	semper-crescis-hush	다시 여리게	drop	listening-needed	P2	사이먼 래틀	ok	앞 3초보다 -10dB
+238	last-verse-burst	총주가 터지는 곳	rise	measured	P2	사이먼 래틀	ok	+14dB/3초
+238	final-chord	맺는 화음	end	listening-needed	P2	사이먼 래틀	ok	-0dB
+240	deep-pause	가장 여린 곳	dip	listening-needed	P0	살바토레 아카르도	ok	±3초 최저보다 0.0dB
+240	rebuild	다시 커지기 시작	rise	measured	P0	살바토레 아카르도	ok	+12dB/3초
+240	deep-pause	가장 여린 곳	dip	listening-needed	P1	정경화	WARN	±3초 최저보다 5.6dB
+240	rebuild	다시 커지기 시작	rise	measured	P1	정경화	ok	+12dB/3초
+240	deep-pause	가장 여린 곳	dip	listening-needed	P2	이츠하크 펄만	ok	±3초 최저보다 0.0dB
+240	rebuild	다시 커지기 시작	rise	measured	P2	이츠하크 펄만	ok	+10dB/3초
+242	middle-sinks	다시 여리게	drop	listening-needed	P0	마르크 앙드레 아멜린	ok	앞 3초보다 -5dB
+242	rises-again	다시 커지기 시작	rise	measured	P0	마르크 앙드레 아멜린	ok	+8dB/3초
+242	middle-sinks	다시 여리게	drop	listening-needed	P1	피에르로랑 에마르	WARN	앞 3초보다 -2dB
+242	rises-again	다시 커지기 시작	rise	measured	P1	피에르로랑 에마르	ok	+5dB/3초
+242	middle-sinks	다시 여리게	drop	listening-needed	P2	제러미 뎅크	WARN	앞 3초보다 -3dB
+242	rises-again	다시 커지기 시작	rise	measured	P2	제러미 뎅크	ok	+12dB/3초
+243	after-opening	커지기 시작	rise	measured	P0	앤드루 리턴	ok	+23dB/3초
+243	final-build	다시 커지기 시작	rise	measured	P0	앤드루 리턴	ok	+9dB/3초
+243	climax	절정	peak	measured	P0	앤드루 리턴	ok	가장 센 곳과 0.0초
+243	after-opening	커지기 시작	rise	measured	P1	오자와 세이지	ok	+21dB/3초
+243	final-build	다시 커지기 시작	rise	measured	P1	오자와 세이지	ok	+10dB/3초
+243	climax	절정	peak	measured	P1	오자와 세이지	ok	가장 센 곳과 1.0초
+243	after-opening	커지기 시작	rise	measured	P2	마이클 틸슨 토머스	ok	+23dB/3초
+243	final-build	다시 커지기 시작	rise	measured	P2	마이클 틸슨 토머스	ok	+9dB/3초
+243	climax	절정	peak	measured	P2	마이클 틸슨 토머스	ok	가장 센 곳과 2.5초
+245	deepest-hush	가장 여린 곳	dip	measured	P0	사이먼 래틀	ok	±3초 최저보다 0.0dB
+245	build-begins	커지기 시작	rise	listening-needed	P0	사이먼 래틀	ok	+6dB/3초
+245	first-climax	절정	peak	measured	P0	사이먼 래틀	ok	가장 센 곳과 0.5초
+245	deepest-hush	가장 여린 곳	dip	measured	P1	마리스 얀손스	ok	±3초 최저보다 0.4dB
+245	build-begins	커지기 시작	rise	listening-needed	P1	마리스 얀손스	ok	+4dB/3초
+245	first-climax	절정	peak	measured	P1	마리스 얀손스	ok	가장 센 곳과 1.5초
+245	deepest-hush	가장 여린 곳	dip	measured	P2	잔안드레아 노세다	ok	±3초 최저보다 0.1dB
+245	build-begins	커지기 시작	rise	listening-needed	P2	잔안드레아 노세다	ok	+12dB/3초
+245	first-climax	절정	peak	measured	P2	잔안드레아 노세다	ok	가장 센 곳과 2.5초
+246	woodwinds-take-over	다시 여리게	drop	measured	P0	앙드레 프레빈	ok	앞 3초보다 -4dB
+246	brass-theme	주제가 들어오는 곳	rise	measured	P0	앙드레 프레빈	ok	+14dB/3초
+246	final-tutti	총주가 터지는 곳	rise	listening-needed	P0	앙드레 프레빈	ok	+6dB/3초
+246	woodwinds-take-over	다시 여리게	drop	measured	P1	레너드 슬래트킨	ok	앞 3초보다 -3dB
+246	brass-theme	주제가 들어오는 곳	rise	measured	P1	레너드 슬래트킨	ok	+16dB/3초
+246	final-tutti	총주가 터지는 곳	rise	listening-needed	P1	레너드 슬래트킨	WARN	+2dB/3초
+246	woodwinds-take-over	다시 여리게	drop	measured	P2	유진 오르만디	ok	앞 3초보다 -4dB
+246	brass-theme	주제가 들어오는 곳	rise	measured	P2	유진 오르만디	ok	+15dB/3초
+246	final-tutti	총주가 터지는 곳	rise	listening-needed	P2	유진 오르만디	WARN	+1dB/3초
+247	front-rise	커지기 시작	rise	measured	P0	므스티슬라프 로스트로포비치	ok	+14dB/3초
+247	pullback	물러서는 곳	dip	listening-needed	P0	므스티슬라프 로스트로포비치	WARN	±3초 최저보다 9.5dB
+247	final-rise	다시 커지기 시작	rise	listening-needed	P0	므스티슬라프 로스트로포비치	ok	+21dB/3초
+247	front-rise	커지기 시작	rise	measured	P1	트룰스 뫼르크	ok	+5dB/3초
+247	pullback	물러서는 곳	dip	listening-needed	P1	트룰스 뫼르크	ok	±3초 최저보다 0.0dB
+247	final-rise	다시 커지기 시작	rise	listening-needed	P1	트룰스 뫼르크	ok	+26dB/3초
+247	front-rise	커지기 시작	rise	measured	P2	알반 게르하르트	ok	+24dB/3초
+247	pullback	물러서는 곳	dip	listening-needed	P2	알반 게르하르트	WARN	±3초 최저보다 6.9dB
+247	final-rise	다시 커지기 시작	rise	listening-needed	P2	알반 게르하르트	WARN	+-11dB/3초
+248	first-swell	커지기 시작	rise	measured	P0	라살 4중주단	ok	+3dB/3초
+248	climax	절정	peak	listening-needed	P0	라살 4중주단	WARN	가장 센 곳과 4.0초
+248	soft-after-climax	다시 여리게	drop	measured	P0	라살 4중주단	ok	앞 3초보다 -8dB
+248	first-swell	커지기 시작	rise	measured	P1	알반 베르크 4중주단	ok	+6dB/3초
+248	climax	절정	peak	listening-needed	P1	알반 베르크 4중주단	WARN	가장 센 곳과 4.5초
+248	soft-after-climax	다시 여리게	drop	measured	P1	알반 베르크 4중주단	ok	앞 3초보다 -10dB
+248	first-swell	커지기 시작	rise	measured	P2	에머슨 현악 4중주단	ok	+8dB/3초
+248	climax	절정	peak	listening-needed	P2	에머슨 현악 4중주단	WARN	가장 센 곳과 5.0초
+248	soft-after-climax	다시 여리게	drop	measured	P2	에머슨 현악 4중주단	ok	앞 3초보다 -9dB
+249	soft-again	다시 여리게	drop	listening-needed	P0	안네 소피 무터	ok	앞 3초보다 -4dB
+249	final-build	커지기 시작	rise	listening-needed	P0	안네 소피 무터	ok	+6dB/3초
+249	soft-again	다시 여리게	drop	listening-needed	P1	르노 카퓌송	ok	앞 3초보다 -6dB
+249	final-build	커지기 시작	rise	listening-needed	P1	르노 카퓌송	WARN	+-0dB/3초
+249	soft-again	다시 여리게	drop	listening-needed	P2	이츠하크 펄만	WARN	앞 3초보다 -1dB
+249	final-build	커지기 시작	rise	listening-needed	P2	이츠하크 펄만	ok	+8dB/3초
+250	opening-rise	커지기 시작	rise	listening-needed	P0	마이클 틸슨 토머스	ok	+15dB/3초
+250	middle-rise	다시 커지기 시작	rise	measured	P0	마이클 틸슨 토머스	ok	+26dB/3초
+250	tutti-burst	총주가 터지는 곳	rise	listening-needed	P0	마이클 틸슨 토머스	ok	+12dB/3초
+250	opening-rise	커지기 시작	rise	listening-needed	P1	레너드 슬래트킨	ok	+14dB/3초
+250	middle-rise	다시 커지기 시작	rise	measured	P1	레너드 슬래트킨	ok	+26dB/3초
+250	tutti-burst	총주가 터지는 곳	rise	listening-needed	P1	레너드 슬래트킨	ok	+5dB/3초
+250	opening-rise	커지기 시작	rise	listening-needed	P2	쿠르트 마주어	WARN	+2dB/3초
+250	middle-rise	다시 커지기 시작	rise	measured	P2	쿠르트 마주어	ok	+24dB/3초
+250	tutti-burst	총주가 터지는 곳	rise	listening-needed	P2	쿠르트 마주어	ok	+10dB/3초
+251	whisper-again	다시 여리게	drop	measured	P0	에머슨 현악 4중주단	ok	앞 3초보다 -20dB
+251	outburst	커지기 시작	rise	measured	P0	에머슨 현악 4중주단	ok	+31dB/3초
+251	final-build	다시 커지기 시작	rise	listening-needed	P0	에머슨 현악 4중주단	ok	+8dB/3초
+251	whisper-again	다시 여리게	drop	measured	P1	아르디티 4중주단	ok	앞 3초보다 -17dB
+251	outburst	커지기 시작	rise	measured	P1	아르디티 4중주단	ok	+32dB/3초
+251	final-build	다시 커지기 시작	rise	listening-needed	P1	아르디티 4중주단	ok	+9dB/3초
+251	whisper-again	다시 여리게	drop	measured	P2	이탈리아 4중주단	ok	앞 3초보다 -12dB
+251	outburst	커지기 시작	rise	measured	P2	이탈리아 4중주단	ok	+15dB/3초
+251	final-build	다시 커지기 시작	rise	listening-needed	P2	이탈리아 4중주단	WARN	+2dB/3초
+252	climax	절정	peak	listening-needed	P0	헤르베르트 폰 카라얀	WARN	가장 센 곳과 6.0초
+252	loud-again	다시 커지기 시작	rise	measured	P0	헤르베르트 폰 카라얀	ok	+19dB/3초
+252	closing-soft	다시 여리게	drop	listening-needed	P0	헤르베르트 폰 카라얀	WARN	앞 3초보다 0dB
+252	climax	절정	peak	listening-needed	P1	피에르 불레즈	WARN	가장 센 곳과 6.0초
+252	loud-again	다시 커지기 시작	rise	measured	P1	피에르 불레즈	ok	+24dB/3초
+252	closing-soft	다시 여리게	drop	listening-needed	P1	피에르 불레즈	ok	앞 3초보다 -5dB
+252	climax	절정	peak	listening-needed	P2	크리스토프 폰 도흐나니	WARN	가장 센 곳과 8.0초
+252	loud-again	다시 커지기 시작	rise	measured	P2	크리스토프 폰 도흐나니	ok	+19dB/3초
+252	closing-soft	다시 여리게	drop	listening-needed	P2	크리스토프 폰 도흐나니	ok	앞 3초보다 -4dB
+253	quiet-again	다시 여리게	drop	listening-needed	P0	이본 로리오	WARN	앞 3초보다 0dB
+253	layers-rise	다시 커지기 시작	rise	measured	P0	이본 로리오	ok	+19dB/3초
+253	climax	절정	peak	listening-needed	P0	이본 로리오	ok	가장 센 곳과 1.5초
+253	quiet-again	다시 여리게	drop	listening-needed	P1	유자 왕	WARN	앞 3초보다 2dB
+253	layers-rise	다시 커지기 시작	rise	measured	P1	유자 왕	ok	+22dB/3초
+253	climax	절정	peak	listening-needed	P1	유자 왕	WARN	가장 센 곳과 5.5초
+253	quiet-again	다시 여리게	drop	listening-needed	P2	장이브 티보데	WARN	앞 3초보다 1dB
+253	layers-rise	다시 커지기 시작	rise	measured	P2	장이브 티보데	ok	+12dB/3초
+253	climax	절정	peak	listening-needed	P2	장이브 티보데	WARN	가장 센 곳과 3.5초
+255	pullback	물러서는 곳	dip	measured	P0	데이비드 크라카워	ok	±3초 최저보다 0.0dB
+255	climax	절정	peak	listening-needed	P0	데이비드 크라카워	WARN	가장 센 곳과 3.5초
+255	pullback	물러서는 곳	dip	measured	P1	마르틴 프뢰스트	ok	±3초 최저보다 0.2dB
+255	climax	절정	peak	listening-needed	P1	마르틴 프뢰스트	ok	가장 센 곳과 1.0초
+255	pullback	물러서는 곳	dip	measured	P2	길 샤함	ok	±3초 최저보다 0.4dB
+255	climax	절정	peak	listening-needed	P2	길 샤함	WARN	가장 센 곳과 3.5초
+256	middle-tune	주제가 들어오는 곳	drop	listening-needed	P0	로리스 체크나보리안	ok	앞 3초보다 -3dB
+256	tutti-return	총주가 터지는 곳	rise	measured	P0	로리스 체크나보리안	ok	+12dB/3초
+256	climax	절정	peak	measured	P0	로리스 체크나보리안	ok	가장 센 곳과 0.5초
+256	middle-tune	주제가 들어오는 곳	drop	listening-needed	P1	유진 오르만디	WARN	앞 3초보다 -3dB
+256	tutti-return	총주가 터지는 곳	rise	measured	P1	유진 오르만디	ok	+5dB/3초
+256	climax	절정	peak	measured	P1	유진 오르만디	ok	가장 센 곳과 0.5초
+256	middle-tune	주제가 들어오는 곳	drop	listening-needed	P2	겐나디 로즈데스트벤스키	ok	앞 3초보다 -3dB
+256	tutti-return	총주가 터지는 곳	rise	measured	P2	겐나디 로즈데스트벤스키	ok	+12dB/3초
+256	climax	절정	peak	measured	P2	겐나디 로즈데스트벤스키	ok	가장 센 곳과 1.0초
+257	solo-theme	주제가 들어오는 곳	drop	listening-needed	P0	네마냐 라둘로비치	ok	앞 3초보다 -3dB
+257	build-again	커지기 시작	rise	listening-needed	P0	네마냐 라둘로비치	ok	+7dB/3초
+257	softer-again	다시 여리게	drop	listening-needed	P0	네마냐 라둘로비치	WARN	앞 3초보다 -2dB
+257	solo-theme	주제가 들어오는 곳	drop	listening-needed	P1	리디아 모르드코비치	WARN	앞 3초보다 -1dB
+257	build-again	커지기 시작	rise	listening-needed	P1	리디아 모르드코비치	ok	+8dB/3초
+257	softer-again	다시 여리게	drop	listening-needed	P1	리디아 모르드코비치	WARN	앞 3초보다 -3dB
+257	solo-theme	주제가 들어오는 곳	drop	listening-needed	P2	루지에로 리치	WARN	앞 3초보다 -2dB
+257	build-again	커지기 시작	rise	listening-needed	P2	루지에로 리치	ok	+3dB/3초
+257	softer-again	다시 여리게	drop	listening-needed	P2	루지에로 리치	WARN	앞 3초보다 -2dB
+258	tutti-theme	총주가 터지는 곳	rise	measured	P0	스탠리 블랙	ok	+8dB/3초
+258	softer-again	다시 여리게	dip	listening-needed	P0	스탠리 블랙	ok	±3초 최저보다 0.0dB
+258	final-chord	맺는 화음	end	measured	P0	스탠리 블랙	ok	-9dB
+258	tutti-theme	총주가 터지는 곳	rise	measured	P1	네메 예르비	ok	+10dB/3초
+258	softer-again	다시 여리게	dip	listening-needed	P1	네메 예르비	WARN	±3초 최저보다 1.6dB
+258	final-chord	맺는 화음	end	measured	P1	네메 예르비	ok	-11dB
+258	tutti-theme	총주가 터지는 곳	rise	measured	P2	로리스 체크나보리안	ok	+7dB/3초
+258	softer-again	다시 여리게	dip	listening-needed	P2	로리스 체크나보리안	ok	±3초 최저보다 0.0dB
+258	final-chord	맺는 화음	end	measured	P2	로리스 체크나보리안	ok	-8dB
+262	first-swell	커지기 시작	rise	measured	P0	비토리오 그리골로	ok	+4dB/3초
+262	second-verse	다시 여리게	drop	listening-needed	P0	비토리오 그리골로	ok	앞 3초보다 -9dB
+262	near-max	거의 최대	peak	listening-needed	P0	비토리오 그리골로	ok	±8초 안 가장 센 곳과 2.5초
+262	first-swell	커지기 시작	rise	measured	P1	플라시도 도밍고	ok	+9dB/3초
+262	second-verse	다시 여리게	drop	listening-needed	P1	플라시도 도밍고	ok	앞 3초보다 -4dB
+262	near-max	거의 최대	peak	listening-needed	P1	플라시도 도밍고	WARN	±8초 안 가장 센 곳과 4.0초
+262	first-swell	커지기 시작	rise	measured	P2	호세 카레라스	ok	+11dB/3초
+262	second-verse	다시 여리게	drop	listening-needed	P2	호세 카레라스	ok	앞 3초보다 -12dB
+262	near-max	거의 최대	peak	listening-needed	P2	호세 카레라스	ok	±8초 안 가장 센 곳과 2.0초
+380	first-tutti	총주가 터지는 곳	rise	listening-needed	P0	안드리스 넬손스	WARN	+2dB/3초
+380	fade-start	여려지기 시작	drop	listening-needed	P0	안드리스 넬손스	ok	앞 3초보다 -4dB
+380	swell-again	다시 커지기 시작	rise	measured	P0	안드리스 넬손스	ok	+11dB/3초
+380	first-tutti	총주가 터지는 곳	rise	listening-needed	P1	클라우디오 아바도	ok	+3dB/3초
+380	fade-start	여려지기 시작	drop	listening-needed	P1	클라우디오 아바도	ok	앞 3초보다 -5dB
+380	swell-again	다시 커지기 시작	rise	measured	P1	클라우디오 아바도	ok	+8dB/3초
+380	first-tutti	총주가 터지는 곳	rise	listening-needed	P2	게오르그 솔티	WARN	+1dB/3초
+380	fade-start	여려지기 시작	drop	listening-needed	P2	게오르그 솔티	WARN	앞 3초보다 -2dB
+380	swell-again	다시 커지기 시작	rise	measured	P2	게오르그 솔티	ok	+7dB/3초
+401	horn-theme	주제가 들어오는 곳	rise	listening-needed	P0	크리스티안 틸레만	ok	+12dB/3초
+401	second-surge	절정	peak	measured	P0	크리스티안 틸레만	ok	가장 센 곳과 0.0초
+401	c-minor-close	맺는 화음	rise	listening-needed	P0	크리스티안 틸레만	ok	+4dB/3초
+401	horn-theme	주제가 들어오는 곳	rise	listening-needed	P1	정명훈	ok	+12dB/3초
+401	second-surge	절정	peak	measured	P1	정명훈	ok	가장 센 곳과 0.5초
+401	c-minor-close	맺는 화음	rise	listening-needed	P1	정명훈	ok	+7dB/3초
+401	horn-theme	주제가 들어오는 곳	rise	listening-needed	P2	카를로스 클라이버	ok	+7dB/3초
+401	second-surge	절정	peak	measured	P2	카를로스 클라이버	ok	가장 센 곳과 1.0초
+401	c-minor-close	맺는 화음	rise	listening-needed	P2	카를로스 클라이버	ok	+6dB/3초
+402	fanfare	총주가 터지는 곳	rise	listening-needed	P0	정명훈	ok	+9dB/3초
+402	last-chord	맺는 화음	end	listening-needed	P0	정명훈	ok	-1dB
+402	fanfare	총주가 터지는 곳	rise	listening-needed	P1	카를로스 클라이버	ok	+24dB/3초
+402	last-chord	맺는 화음	end	listening-needed	P1	카를로스 클라이버	ok	-0dB
+402	fanfare	총주가 터지는 곳	rise	listening-needed	P2	크리스티안 틸레만	ok	+14dB/3초
+402	last-chord	맺는 화음	end	listening-needed	P2	크리스티안 틸레만	ok	-1dB
