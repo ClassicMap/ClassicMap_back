@@ -2,6 +2,7 @@ use serde::{Deserialize, Serialize};
 use sqlx::FromRow;
 use std::{collections::HashMap, fmt, str::FromStr};
 
+use crate::notation::Tonality;
 use crate::screen::model::ScreenRecordingUse;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -617,6 +618,15 @@ pub struct ComparisonPiece {
     pub cover_video_id: Option<String>,
     #[sqlx(skip)]
     pub performers: Vec<ComparisonPiecePerformer>,
+    /// 오선지 머리에 그릴 작품 조성. 출처가 있는 것만 있고 없으면 null 이다
+    #[sqlx(skip)]
+    pub tonality: Option<Tonality>,
+    #[sqlx(default)]
+    #[serde(skip)]
+    pub tonality_tonic: Option<String>,
+    #[sqlx(default)]
+    #[serde(skip)]
+    pub tonality_mode: Option<String>,
 }
 
 /// 카탈로그 카드에 얼굴로 보여 줄 연주자. 작품마다 최대 4명.

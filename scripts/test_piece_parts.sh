@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 묶음 작품 part 조회·작곡가 작품 목록·목록 숨김 통합 테스트. 임시 MySQL 에 최소 표와 새 migration 만 올려 돌린다.
+# 묶음 작품 part 조회·작곡가 작품 목록·목록 숨김·조성 박자 적재 통합 테스트. 임시 MySQL 에 최소 표와 새 migration 만 올려 돌린다.
 set -euo pipefail
 
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
@@ -7,7 +7,7 @@ container_name="classicmap-piece-parts-${$}"
 database_password=${TEST_DB_PASSWORD:-$(openssl rand -hex 16)}
 
 cleanup() {
-  docker rm -f "$container_name" >/dev/null 2>&1 || true
+  docker rm -f -v "$container_name" >/dev/null 2>&1 || true
 }
 trap cleanup EXIT
 
@@ -29,7 +29,8 @@ done
 
 for file in scripts/fixtures/piece_parts_minimal_schema.sql \
   migrations/202610120001_add_piece_part_linked_piece.sql \
-  migrations/202610120035_add_catalog_hidden_reason.sql; do
+  migrations/202610120035_add_catalog_hidden_reason.sql \
+  migrations/202612100601_add_piece_tonality_and_part_meter.sql; do
   docker exec --interactive --env MYSQL_PWD="$database_password" "$container_name" \
     mysql --user=root classicmap < "$repo_root/$file"
 done
