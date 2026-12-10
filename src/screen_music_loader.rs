@@ -108,7 +108,9 @@ pub struct CueRecord {
     pub arranged: bool,
     #[serde(default)]
     pub approx_at_sec: Option<u32>,
-    pub scene_note: String,
+    /// 그 곡이 나오는 장면. 모르면 비워 두고 곡만 공개한다(12/10 사용자 결정)
+    #[serde(default)]
+    pub scene_note: Option<String>,
     pub spoiler: bool,
     #[serde(default)]
     pub official_clip: Option<OfficialClip>,
@@ -283,7 +285,7 @@ impl CueRecord {
         not_blank("composerName", &self.composer_name, 100).map_err(context)?;
         not_blank("workTitle", &self.work_title, 200).map_err(context)?;
         optional_text("part", &self.part, 200).map_err(context)?;
-        not_blank("sceneNote", &self.scene_note, MAX_SCENE_NOTE_CHARS).map_err(context)?;
+        optional_text("sceneNote", &self.scene_note, MAX_SCENE_NOTE_CHARS).map_err(context)?;
         one_of("usage", &self.usage, &USAGES).map_err(context)?;
         one_of("status", &self.status, &STATUSES).map_err(context)?;
         for id in [self.composer_id, self.piece_id].into_iter().flatten() {
@@ -610,7 +612,7 @@ struct StoredCue {
     usage_kind: String,
     arranged: bool,
     approx_at_sec: Option<u32>,
-    scene_note: String,
+    scene_note: Option<String>,
     spoiler: bool,
     official_clip: Option<String>,
     evidence: String,
@@ -1083,6 +1085,18 @@ mod tests {
         let records = parse_records(LINE, None).expect("적재 입력");
         assert_eq!(records.len(), 1);
         assert_eq!(records[0].cues[0].sector_key.as_deref(), Some("mv3-finale"));
+    }
+
+    #[test]
+    fn scene_note_may_be_left_out_but_not_blank() {
+        let note = "\"sceneNote\":\"참가자들이 자는 숙소에 아침마다 기상 음악으로 틀어요.\",";
+        assert!(LINE.contains(note));
+        let without = parse_records(&LINE.replace(note, ""), None).expect("장면 없는 곡");
+        assert_eq!(without[0].cues[0].scene_note, None);
+        let null = parse_records(&LINE.replace(note, "\"sceneNote\":null,"), None).expect("null");
+        assert_eq!(null[0].cues[0].scene_note, None);
+        assert!(parse_records(&LINE.replace(note, "\"sceneNote\":\"\","), None).is_err());
+        assert!(parse_records(&LINE.replace(note, "\"sceneNote\":\" 앞 공백\","), None).is_err());
     }
 
     #[test]

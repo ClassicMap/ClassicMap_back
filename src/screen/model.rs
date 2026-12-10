@@ -110,7 +110,8 @@ pub struct ScreenCue {
     pub usage: String,
     pub arranged: bool,
     pub approx_at_sec: Option<u32>,
-    pub scene_note: String,
+    /// 장면을 모르는 곡은 null 이다. 옛 앱(1.4.x)은 문자열이 아니면 빈 글로 바꿔 읽는다
+    pub scene_note: Option<String>,
     pub scene_note_en: Option<String>,
     pub spoiler: bool,
     pub official_clip: Option<OfficialClip>,
