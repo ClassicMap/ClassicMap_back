@@ -1,7 +1,11 @@
 //! `scripts/test_media_loudness.sh` 가 최소 표와 원본 파일·음량 migration 을 올린 격리 MySQL 에서 돈다.
 
 use serde_json::{json, Value};
-use std::{fs, path::PathBuf, time::SystemTime};
+use std::{
+    fs,
+    path::{Path, PathBuf},
+    time::SystemTime,
+};
 use ClassicMap_back::{
     comparison::repository::ComparisonRepository,
     db,
@@ -82,11 +86,11 @@ fn media_line(media_file_id: u64, sha: &str, curve: &[f64]) -> Value {
     })
 }
 
-async fn load(pool: &db::DbPool, input: &PathBuf, dry_run: bool) -> LoudnessLoadReport {
+async fn load(pool: &db::DbPool, input: &Path, dry_run: bool) -> LoudnessLoadReport {
     LoudnessProfileLoader::load(
         pool,
         &LoudnessLoadOptions {
-            input_path: input.clone(),
+            input_path: input.to_path_buf(),
             dry_run,
             limit: None,
             run_id: Some("media-loudness-test".to_string()),
