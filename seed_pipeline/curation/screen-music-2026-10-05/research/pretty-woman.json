@@ -6,6 +6,7 @@
   "releaseYear": 1990,
   "countryCode": "US",
   "creditLine": "게리 마셜 감독",
+  "creditLineEn": "Directed by Garry Marshall",
   "ids": { "wikidata": "Q207954", "imdb": "tt0100405", "tmdbMovie": 114, "tmdbTv": null, "kmdb": null, "anilist": null },
   "replacedFrom": null,
   "cues": [

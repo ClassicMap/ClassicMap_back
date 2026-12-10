@@ -17,6 +17,7 @@
 | `scene-frames.json` | 곡이 나오는 장면 그림(`frame`)·곡 시작 시점(`startSec`)과, 조사 때 없던 공식 장면 클립(`clip`). `build_titles.py` 가 `officialClip` 의 `sceneFrame`·`startSec` 으로 싣는다 |
 | `clip-match.json` · `apply_clip_match.py` | 공식 클립이 그 장면을 그대로 담았는지(`scene`) 관련 영상인지(`related`)와 이유. 화면은 `scene` 만 곡 줄 안에서 재생한다. 2026-12-03 판정 기준은 아래 「장면 영상 기준」 |
 | `probe_thumbs.py` · `thumbs.json` | 공식 클립 영상마다 있는 가장 높은 jpg·webp 썸네일 화질. `build_titles.py` 가 `thumbJpg`·`thumbWebp` 로 싣는다 |
+| `credit-lines-en.json` | 작품 정보 줄 영어(`creditLineEn`)를 만든 기록. 작품마다 Wikidata P57(감독) 영어 라벨과, 영어를 비운 작품은 그 이유 |
 
 ## 공개 기준
 
@@ -74,6 +75,15 @@
 - `usedRecording.source`(비교 영상)는 같은 녹음일 때만 단다. 지금 비교 화면의 마리너·ASMF 영상(구간 329·330·358·75)은 모두 OST 와 다른 음반이라 하나도 달지 않았다
 - 적재는 백엔드 #134(마이그레이션 202612100301, `usedRecording`·usage NULL·큐 상한 30)가 운영에 반영된 뒤에 한다
 - 영어: 새 공개 13개는 큐에 `partEn`·`sceneNoteEn` 을 같이 적고 적재기가 `part_label_en`·`scene_note_en` 에 쓴다(백엔드 #137). 새 큐는 적재 전에 행이 없어서, 배포 때 먼저 도는 영어 채우기 마이그레이션(202612049005 꼴)으로는 넣을 수 없다. 영어를 안 적은 큐는 표의 영어를 그대로 둔다. 장면이 없는 「Rex tremendae」는 `partEn` 만 있다. 곡 이름·작곡가 영어는 카탈로그(pieces·composers)에서, 연주자 영어(`performerLineEn`)는 `usedRecording` 의 `nameEn` 에서 온다. DRAFT 큐는 공개할 때 영어를 같이 적는다
+
+## 작품 정보 줄 영어 (2026-12-10)
+
+- 영어판은 `creditLineEn` 을 보이고, 없으면 한국어 `creditLine` 을 그대로 보인다. 적재기는 안 적은 작품의 영어를 건드리지 않는다
+- 감독 이름은 Wikidata P57(감독)의 영어 라벨만 쓴다(리드 결정, TMDB 키는 쓰지 않음). 한국어 줄의 이름 하나하나가 그 작품 P57 라벨에 있을 때만 채운다
+- 꼴은 한국어 줄을 그대로 옮긴다: 「X 감독」·「X 연출」 → `Directed by X`, 「X 외」 → `X et al.`, 두 사람은 한국어 줄 순서대로 `X and Y`, ` · 방송사·제작사` 는 고유 이름 표(Netflix, Fuji TV noitamina, Walt Disney Productions 등)로 옮긴다
+- 40편 채움, 9편 비움(한국어 줄 그대로 보임): 브람스를 좋아하세요?·펜트하우스·키스 투 더 하트·명탐정 코난·노다메 칸타빌레(애니)·은하영웅전설·포핸즈·마에스트라(P57 없음), 피아노의 숲(시즌별 감독)
+- 감독이 여럿인 작품: 환타지아(P57 12명, 한국어 줄대로 Ben Sharpsteen et al.), 환타지아 2000(P57 8명, Hendel Butoy et al.), 고양이 협주곡(William Hanna and Joseph Barbera)
+- 표기는 Wikidata 그대로다. TMDB 공개 페이지와 몇 개 맞대 보면 다른 것이 있다: 황동혁(Wikidata Hwang Dong-hyeok, TMDB Hwang Dong-hyuk), 봉준호(Bong Joon-ho, TMDB Bong Joon Ho)
 
 ## 차례
 

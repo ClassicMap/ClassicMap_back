@@ -6,6 +6,7 @@
   "releaseYear": 1968,
   "countryCode": "US",
   "creditLine": "스탠리 큐브릭 감독",
+  "creditLineEn": "Directed by Stanley Kubrick",
   "ids": { "wikidata": "Q103474", "imdb": "tt0062622", "tmdbMovie": 62, "tmdbTv": null, "kmdb": null, "anilist": null },
   "replacedFrom": null,
   "cues": [

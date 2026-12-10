@@ -439,6 +439,7 @@ def main() -> int:
             "releaseYear": data.get("releaseYear"),
             "countryCode": data.get("countryCode"),
             "creditLine": (data.get("creditLine") or "").strip() or None,
+            "creditLineEn": (data.get("creditLineEn") or "").strip() or None,
             "coverClip": cover,
             "posterUrl": poster.get("posterUrl"),
             "posterCredit": poster.get("posterCredit"),
