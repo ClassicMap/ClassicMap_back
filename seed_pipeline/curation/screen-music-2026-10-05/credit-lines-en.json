@@ -17,16 +17,18 @@
   "parasite": {
     "wikidata": "Q61448040",
     "creditLine": "봉준호 감독",
-    "creditLineEn": "Directed by Bong Joon-ho",
+    "creditLineEn": "Directed by Bong Joon Ho",
     "directors": [
       {
         "ko": "봉준호",
-        "en": "Bong Joon-ho",
-        "basis": "Wikidata P57",
+        "en": "Bong Joon Ho",
+        "basis": "NEON(미국 배급사) 작품 페이지",
         "sources": [
-          "https://www.wikidata.org/wiki/Q61448040",
+          "https://www.neonrated.com/films/parasite",
           "https://www.kmdb.or.kr/db/per/00001843"
-        ]
+        ],
+        "kmdb": "Bong Joon-ho",
+        "wikidata": "Bong Joon-ho"
       }
     ]
   },
@@ -110,15 +112,17 @@
   "your-lie-in-april": {
     "wikidata": "Q91333870",
     "creditLine": "이시구로 교헤이 감독 · 후지TV 노이타미나",
-    "creditLineEn": "Directed by Kyōhei Ishiguro · Fuji TV noitamina",
+    "creditLineEn": "Directed by Kyohei Ishiguro · Fuji TV noitamina",
     "directors": [
       {
         "ko": "이시구로 교헤이",
-        "en": "Kyōhei Ishiguro",
-        "basis": "Wikidata P57",
+        "en": "Kyohei Ishiguro",
+        "basis": "넷플릭스 같은 감독 다른 작품 directors",
         "sources": [
-          "https://www.wikidata.org/wiki/Q91333870"
-        ]
+          "https://www.netflix.com/kr-en/title/81400497",
+          "https://www.netflix.com/kr-en/title/81001990"
+        ],
+        "wikidata": "Kyōhei Ishiguro"
       }
     ]
   },
@@ -155,15 +159,16 @@
   "beethoven-virus": {
     "wikidata": "Q486093",
     "creditLine": "이재규 연출 · MBC",
-    "creditLineEn": "Directed by Lee Jae-gyu · MBC",
+    "creditLineEn": "Directed by Lee Jae-kyoo · MBC",
     "directors": [
       {
         "ko": "이재규",
-        "en": "Lee Jae-gyu",
-        "basis": "Wikidata P57",
+        "en": "Lee Jae-kyoo",
+        "basis": "영어 위키백과 작품 표기(리드 결정: 2008 작품이라 Lee JQ 대신 당시 표기)",
         "sources": [
-          "https://www.wikidata.org/wiki/Q486093"
-        ]
+          "https://en.wikipedia.org/wiki/Beethoven_Virus"
+        ],
+        "wikidata": "Lee Jae-gyu"
       }
     ]
   },
@@ -664,34 +669,35 @@
   "for-horowitz": {
     "wikidata": "Q16178189",
     "creditLine": "권형진 감독",
-    "creditLineEn": "Directed by Gwon Hyeong-jin",
+    "creditLineEn": "Directed by Kwon Hyung-jin",
     "directors": [
       {
         "ko": "권형진",
-        "en": "Gwon Hyeong-jin",
-        "basis": "Wikidata P57",
+        "en": "Kwon Hyung-jin",
+        "basis": "KMDb 인물 페이지",
         "sources": [
-          "https://www.wikidata.org/wiki/Q16178189",
-          "https://www.kmdb.or.kr/db/per/00042237"
+          "https://www.kmdb.or.kr/db/per/00042237",
+          "https://www.wikidata.org/wiki/Q16178189"
         ],
-        "kmdb": "Kwon Hyung-jin"
+        "wikidata": "Gwon Hyeong-jin"
       }
     ]
   },
   "harmony": {
     "wikidata": "Q5659453",
     "creditLine": "강대규 감독",
-    "creditLineEn": "Directed by Kang Dae-gyu",
+    "creditLineEn": "Directed by Kang Dae-kyu",
     "directors": [
       {
         "ko": "강대규",
-        "en": "Kang Dae-gyu",
-        "basis": "Wikidata P57",
+        "en": "Kang Dae-kyu",
+        "basis": "KMDb 인물 페이지",
         "sources": [
-          "https://www.wikidata.org/wiki/Q5659453",
-          "https://www.kmdb.or.kr/db/per/00050817"
+          "https://www.kmdb.or.kr/db/per/00050817",
+          "https://www.wikidata.org/wiki/Q5659453"
         ],
-        "kmdb": "KANG DAE KYU"
+        "kmdbRaw": "KANG DAE KYU",
+        "wikidata": "Kang Dae-gyu"
       }
     ]
   },
