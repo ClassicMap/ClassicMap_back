@@ -1,3 +1,4 @@
+use super::media_alignment::{build_media_alignment_set, MediaAlignmentRow, MediaAlignmentSet};
 use super::model::{
     build_media, note_file_moments, note_moments, pair_file_moments, pair_moments, parse_json_list,
     sector_part, ClipAlignment, ClipAlignmentRow, ComparisonCredit, ComparisonCreditRow,
@@ -377,6 +378,80 @@ impl ComparisonRepository {
             .flatten();
 
         Ok(ComparisonPerformancePage { items, next_cursor })
+    }
+
+    /// 작품의 전곡 악장 정렬 지도. 작품이 없으면 `None`, 지도가 없으면 빈 `parts` 를 준다.
+    /// 이 원본과 기준 원본 모두 지금 공개 파일의 해시가 지도를 만든 파일과 같고, 두 원본의 이 악장 원본 구간이
+    /// 공개돼 있고, 기준 범위가 기준 원본의 원본 구간과 같을 때만 낸다. 기준 원본 파일이 바뀌면 그 악장이 통째로 빠진다
+    pub async fn find_media_alignments(
+        pool: &DbPool,
+        piece_id: i32,
+    ) -> Result<Option<MediaAlignmentSet>, ComparisonContractError> {
+        let piece_exists =
+            sqlx::query_scalar::<_, i64>("SELECT EXISTS(SELECT 1 FROM pieces WHERE id = ?)")
+                .bind(piece_id)
+                .fetch_one(pool)
+                .await?
+                == 1;
+        if !piece_exists {
+            return Ok(None);
+        }
+
+        let rows = sqlx::query_as::<_, MediaAlignmentRow>(
+            "SELECT alignment.piece_part_id,
+                    alignment.performance_source_id,
+                    alignment.reference_source_id,
+                    alignment.analyzer_version,
+                    alignment.step_ms,
+                    alignment.reference_start_ms,
+                    alignment.reference_end_ms,
+                    CAST(alignment.runs AS CHAR CHARACTER SET utf8mb4) AS runs,
+                    CAST(alignment.invalid AS CHAR CHARACTER SET utf8mb4) AS invalid,
+                    CAST(alignment.cost AS DOUBLE) AS cost,
+                    segment.start_ms AS segment_start_ms,
+                    segment.end_ms AS segment_end_ms
+             FROM media_alignments alignment
+             JOIN piece_parts part
+               ON part.id = alignment.piece_part_id
+             JOIN media_files file
+               ON file.performance_source_id = alignment.performance_source_id
+              AND file.status = 'PUBLISHED'
+              AND file.is_current = TRUE
+              AND file.sha256 = alignment.media_sha256
+             JOIN source_segments segment
+               ON segment.performance_source_id = alignment.performance_source_id
+              AND segment.piece_id = alignment.piece_id
+              AND segment.piece_part_id = alignment.piece_part_id
+              AND segment.editorial_status = 'PUBLISHED'
+             JOIN media_files reference_file
+               ON reference_file.performance_source_id = alignment.reference_source_id
+              AND reference_file.status = 'PUBLISHED'
+              AND reference_file.is_current = TRUE
+              AND reference_file.sha256 = alignment.reference_media_sha256
+             JOIN source_segments reference_segment
+               ON reference_segment.performance_source_id = alignment.reference_source_id
+              AND reference_segment.piece_id = alignment.piece_id
+              AND reference_segment.piece_part_id = alignment.piece_part_id
+              AND reference_segment.editorial_status = 'PUBLISHED'
+              AND reference_segment.start_ms = alignment.reference_start_ms
+              AND reference_segment.end_ms = alignment.reference_end_ms
+             WHERE alignment.piece_id = ?
+             ORDER BY part.sequence_number, part.id, alignment.performance_source_id",
+        )
+        .bind(piece_id)
+        .fetch_all(pool)
+        .await?;
+
+        let (set, dropped) = build_media_alignment_set(piece_id, &rows);
+        for (part_id, source_id, reason) in dropped {
+            Logger::warn(
+                "COMPARISON",
+                &format!(
+                    "작품 {piece_id} 악장 {part_id} 원본 {source_id} 정렬 지도를 내보내지 않음: {reason}"
+                ),
+            );
+        }
+        Ok(Some(set))
     }
 
     /// 작품이 없으면 `None`, 작품은 있는데 공개 섹터가 없으면 빈 목록을 준다.

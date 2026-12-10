@@ -1,4 +1,5 @@
 use super::{
+    media_alignment::MediaAlignmentSet,
     model::{
         summarize_genres, ComparisonGenreSummary, ComparisonPerformance, ComparisonPerformancePage,
         ComparisonPiece, ComparisonSector,
@@ -25,6 +26,13 @@ impl ComparisonService {
         piece_id: i32,
     ) -> Result<Option<Vec<ComparisonSector>>, ComparisonContractError> {
         ComparisonRepository::find_public_sectors_by_piece(pool, piece_id).await
+    }
+
+    pub async fn get_piece_media_alignments(
+        pool: &DbPool,
+        piece_id: i32,
+    ) -> Result<Option<MediaAlignmentSet>, ComparisonContractError> {
+        ComparisonRepository::find_media_alignments(pool, piece_id).await
     }
 
     pub async fn get_sector_performances(
