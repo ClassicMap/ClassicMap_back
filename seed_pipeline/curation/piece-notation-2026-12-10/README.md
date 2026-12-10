@@ -9,7 +9,8 @@
   출처가 없거나 하나로 안 정해지면 null 이고 까닭(`nullReason`·`tonalityNullReason`·`meterNullReason`)을 적어요. 화면은 음자리표만 그려요.
 - 작품 조성 출처 순서: Wikidata P826 → IMSLP 작품 페이지 Key 칸(또는 곡 목록의 `{{K|x}}`) → 위키백과 문장·표·분류(조 분류가 하나뿐일 때).
   오페라·모음곡·곡집처럼 조 하나로 안 정해지는 작품, 출처끼리 다르거나 판본마다 다른 작품은 null 이에요.
-- Wikidata 항목은 운영 `piece_identifiers` 의 MusicBrainz 작품 id 로 찾았어요(P435 역조회). 항목 이름·작곡가가 맞는 것만 썼어요.
+- Wikidata 항목은 운영 `piece_identifiers` 의 MusicBrainz 작품 id 로 찾았어요(P435 역조회). 항목 이름·작곡가가 맞는 것만 썼고,
+  근거 문구에 찾은 길(MusicBrainz 작품 id → 항목), 항목 작곡가(P86)와 우리 작곡가, 대조한 영어 제목을 줄마다 남겨요.
 - 악장은 첫머리 값만 둬요(악장 안에서 바뀌어도). 박자는 악보 그림(IMSLP·archive.org·Commons 의 공개 판본)에서 읽은 것이 대부분이고,
   악보가 4/4 를 C, 2/2 를 ¢ 로 찍었을 때만 `symbol` 을 `common`·`cut` 으로 둬요. 위키백과 LilyPond 악보 예시는 4/4 를 늘 C 로 찍어서 기호 근거로 쓰지 않아요.
 - tonic 철자는 프론트 `smufl.ts` 조표 표 키와 같아요(`Bb`·`Eb`·`F#`·`C#` …). 소문자 IMSLP 조(`{{K|c}}`)는 단조예요.
