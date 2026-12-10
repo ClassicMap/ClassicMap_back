@@ -659,3 +659,114 @@ async fn used_recording_links_only_the_same_public_source() {
         .expect("구간 정리");
     let _ = fs::remove_file(&path);
 }
+
+const ENGLISH_SLUG: &str = "screen-music-english";
+
+fn english_line(piece_id: i32, composer_id: i32, first_english: &str) -> String {
+    format!(
+        r#"{{"slug":"{ENGLISH_SLUG}","kind":"MOVIE","titleKo":"영어 칸 통합","titleOriginal":"English Integration","releaseYear":1984,"countryCode":"US","displayOrder":1,"status":"DRAFT","identifiers":{{"tmdb_movie":"999999003"}},"cues":[{{"key":"first","order":1,"composerId":{composer_id},"composerName":"작곡가","pieceId":{piece_id},"workTitle":"테스트 곡","part":"1악장","sceneNote":"장면이에요.","usage":"SCORE","arranged":false,"spoiler":false,"evidence":[{{"grade":"1","kind":"credits","url":"https://example.com/credits","note":"크레딧"}}],"status":"DRAFT"{first_english}}},{{"key":"second","order":2,"composerName":"작곡가","workTitle":"카탈로그 밖 곡","part":"2악장","sceneNote":"두 번째 장면이에요.","usage":"SCORE","arranged":false,"spoiler":false,"evidence":[{{"grade":"1","kind":"credits","url":"https://example.com/credits","note":"크레딧"}}],"status":"DRAFT"}}]}}"#
+    )
+}
+
+async fn english_of(pool: &sqlx::MySqlPool, key: &str) -> (Option<String>, Option<String>) {
+    sqlx::query_as(
+        "SELECT cue.part_label_en, cue.scene_note_en
+         FROM screen_music_cues cue
+         JOIN screen_titles title ON title.id = cue.screen_title_id
+         WHERE title.slug = ? AND cue.cue_key = ?",
+    )
+    .bind(ENGLISH_SLUG)
+    .bind(key)
+    .fetch_one(pool)
+    .await
+    .expect("영어 칸")
+}
+
+/// 기록에 적은 영어는 같이 쓰고, 안 적은 영어(마이그레이션이 채운 것)는 그대로 둔다
+#[tokio::test]
+#[ignore = "격리 MySQL 에서 실행: scripts/test_screen_music.sh"]
+async fn english_text_is_written_with_the_cue_and_kept_when_absent() {
+    let pool = db::connect_pool().await.expect("DB 연결");
+    sqlx::query("DELETE FROM screen_titles WHERE slug = ?")
+        .bind(ENGLISH_SLUG)
+        .execute(&pool)
+        .await
+        .expect("이전 작품 정리");
+    let (piece_id, composer_id): (i32, i32) =
+        sqlx::query_as("SELECT id, composer_id FROM pieces ORDER BY id LIMIT 1")
+            .fetch_one(&pool)
+            .await
+            .expect("작품");
+    let path = std::env::temp_dir().join(format!("screen-music-en-{}.jsonl", std::process::id()));
+    let english = r#","partEn":"1st movement","sceneNoteEn":"A scene.""#;
+    fs::write(&path, english_line(piece_id, composer_id, english)).expect("입력");
+
+    let applied = ScreenMusicLoader::load(&pool, &options(&path, false))
+        .await
+        .expect("적재");
+    assert_eq!(applied.mutations.cues_inserted, 2);
+    assert_eq!(
+        english_of(&pool, "first").await,
+        (
+            Some("1st movement".to_string()),
+            Some("A scene.".to_string())
+        )
+    );
+    assert_eq!(english_of(&pool, "second").await, (None, None));
+    let again = ScreenMusicLoader::load(&pool, &options(&path, true))
+        .await
+        .expect("두 번째 dry-run");
+    assert_eq!(
+        again.planned_mutations.total, 0,
+        "{:?}",
+        again.planned_mutations
+    );
+
+    // 마이그레이션이 채운 영어는 기록에 영어가 없어도 남고, 바뀐 것으로 치지 않는다
+    sqlx::query(
+        "UPDATE screen_music_cues cue
+         JOIN screen_titles title ON title.id = cue.screen_title_id
+         SET cue.scene_note_en = 'Filled by a migration.'
+         WHERE title.slug = ? AND cue.cue_key = 'second'",
+    )
+    .bind(ENGLISH_SLUG)
+    .execute(&pool)
+    .await
+    .expect("마이그레이션처럼 채우기");
+    fs::write(&path, english_line(piece_id, composer_id, "")).expect("영어 뺀 입력");
+    let without = ScreenMusicLoader::load(&pool, &options(&path, true))
+        .await
+        .expect("영어 뺀 dry-run");
+    assert_eq!(
+        without.planned_mutations.total, 0,
+        "{:?}",
+        without.planned_mutations
+    );
+    assert_eq!(
+        english_of(&pool, "second").await.1.as_deref(),
+        Some("Filled by a migration.")
+    );
+
+    // 영어를 고치면 그 큐만 다시 쓴다
+    let changed = r#","partEn":"1st movement","sceneNoteEn":"A better scene.""#;
+    fs::write(&path, english_line(piece_id, composer_id, changed)).expect("고친 입력");
+    let rewritten = ScreenMusicLoader::load(&pool, &options(&path, false))
+        .await
+        .expect("고친 적재");
+    assert_eq!(rewritten.mutations.cues_updated, 1);
+    assert_eq!(
+        english_of(&pool, "first").await.1.as_deref(),
+        Some("A better scene.")
+    );
+    assert_eq!(
+        english_of(&pool, "second").await.1.as_deref(),
+        Some("Filled by a migration.")
+    );
+
+    sqlx::query("DELETE FROM screen_titles WHERE slug = ?")
+        .bind(ENGLISH_SLUG)
+        .execute(&pool)
+        .await
+        .expect("정리");
+    let _ = fs::remove_file(&path);
+}
