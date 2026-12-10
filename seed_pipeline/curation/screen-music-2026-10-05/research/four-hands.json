@@ -109,7 +109,7 @@
       "evidence": [
         { "grade": "1", "kind": "ost", "url": "https://music.bugs.co.kr/album/4156050", "note": "공식 클래식 OST 소개: 정요의 숨겨진 상처를 대변하는 '베토벤 피아노 소나타 8번 비창 1악장' 수록" },
         { "grade": "ref", "kind": "other", "url": "https://www.youtube.com/watch?v=Ne53J-N3avk", "note": "피아니스트 박종훈 채널: 4화 엔딩에서 정요가 연주하고 비오가 멀리서 바라본 곡이라고 소개" },
-        { "grade": "1", "kind": "clip", "url": "https://www.youtube.com/watch?v=jUt2u51Mtqg", "note": "tvN DRAMA 공식 4회 클립(260906 방송): 269.5~292초가 OST 6번 비창 1악장 녹음과 같은 소리(오디오 정렬 비용 0.001~0.010, comparison-film-f18-2026-10-10 review-report). 영상 제목에는 곡 이름이 안 나옴" }
+        { "grade": "1", "kind": "clip", "url": "https://www.youtube.com/watch?v=jUt2u51Mtqg", "note": "tvN DRAMA 공식 4회 클립(2026-09-06 방송): 4분 30초~4분 52초 무렵 연주가 OST 6번 비창 1악장 녹음과 같은 소리임을 소리 맞춤으로 확인. 영상 제목에는 곡 이름이 안 나옴" }
       ],
       "confidence": "medium"
     },
