@@ -58,7 +58,8 @@
 ## 차례
 
 1. `research/*.json` 을 고치거나 `build_titles.py` 의 `MAP` 을 고친 뒤 `python3 build_titles.py titles.jsonl`(운영 API 로 받은 `composers.json`·`pieces.json`·`composer-map.json` 스냅숏이 옆에 있어야 한다). 공식 클립을 더했으면 먼저 `python3 probe_thumbs.py`
-2. 확인 표에서 승인한 큐와 작품만 `status` 를 `PUBLISHED` 로 둔다(`build_titles.py` 의 `STATUS`)
+   스냅숏은 저장소에 없다. 2026-12-10 에는 지금 `titles.jsonl` 과 `research/` 를 맞대 되살리고 새 작품만 운영 공개 API 로 받았다(`seed-runs/ost-o1-2026-12-10/batch1/make_snapshots.py`). 되살린 스냅숏으로 바꾸기 전 `titles.jsonl` 이 바이트까지 같게 다시 만들어지는지 먼저 본다
+2. 확인 표에서 승인한 큐와 작품만 `status` 를 `PUBLISHED` 로 둔다. 작품과 2026-10-05 큐는 `build_titles.py` 의 `STATUS`, 그 뒤 배치는 `research/` 큐마다 적은 `status` 를 따른다(보류는 `DRAFT`)
 3. 커밋·배포 뒤 `deploy/screen-music-load-job.yaml` 로 dry-run → 적재 → dry-run(계획 변경 0)
 4. 포스터·스틸은 `deploy/screen-images-refresh-cronjob.yaml` 로 받는다(TMDB 읽기 토큰 시크릿 필요)
 

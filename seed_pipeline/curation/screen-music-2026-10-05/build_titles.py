@@ -220,8 +220,10 @@ DEAD_URLS = {
     "https://www.animationmagazine.net/top-stories/the-case-of-the-copycat-concerto/",
 }
 
-# 2026-10-05 사용자가 확인 표의 149개를 모두 승인했다
+# 2026-10-05 사용자가 확인 표의 149개를 모두 승인했다. 작품과, status 를 따로 적지 않은 큐의 상태다.
+# 이후 배치는 큐마다 research 의 status(DRAFT·PUBLISHED)로 정한다(보류한 큐는 DRAFT)
 STATUS = "PUBLISHED"
+CUE_STATUSES = ("DRAFT", "PUBLISHED")
 
 COVERS = json.loads((HERE / "covers.json").read_text()) if (HERE / "covers.json").exists() else {}
 # 영상마다 있는 가장 높은 썸네일 화질(probe_thumbs.py 가 잰다)
@@ -345,6 +347,9 @@ def main() -> int:
                 clip = dict(clip, sceneFrame=scene["frame"])
             if clip and isinstance(scene.get("startSec"), int):
                 clip = dict(clip, startSec=scene["startSec"])
+            cue_status = cue.get("status") or STATUS
+            if cue_status not in CUE_STATUSES:
+                problems.append(f"큐 상태가 이상함: {ref} {cue_status}")
             judged = CLIP_MATCH.get(f"{slug}/{key}")
             if clip and judged:
                 clip = dict(clip, match=judged["match"])
@@ -358,16 +363,20 @@ def main() -> int:
                 "workTitle": work_title,
                 "part": part,
                 "sectorKey": sector_key,
-                "usage": cue["usage"],
+                # 쓰임을 모르면 비운다(적재기가 NULL 로 둔다)
+                "usage": cue.get("usage") or None,
                 "arranged": bool(cue.get("arranged")),
                 "approxAtSec": (
                     cue.get("approxAtSec") if cue.get("approxAtSec") not in (0,) else None
                 ),
-                "sceneNote": cue["sceneNote"].strip(),
+                # 장면을 모르면 비우고 곡만 공개한다(2026-12-10 O2=B)
+                "sceneNote": (cue.get("sceneNote") or "").strip() or None,
                 "spoiler": bool(cue.get("spoiler")),
                 "officialClip": clip,
                 "evidence": evidence,
-                "status": STATUS,
+                # 영화에 실제로 쓰인 녹음(O5). source 는 같은 녹음임을 확인한 비교 영상일 때만
+                "usedRecording": cue.get("usedRecording"),
+                "status": cue_status,
             }
             cues.append({k: v for k, v in entry.items() if v is not None or k in ("pieceId",)})
             if cues[-1].get("pieceId") is None:
