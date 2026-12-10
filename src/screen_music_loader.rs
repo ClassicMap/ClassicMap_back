@@ -33,7 +33,19 @@ pub const NAMESPACES: [&str; 7] = [
 const EVIDENCE_GRADES: [&str; 2] = ["1", "2"];
 const MAX_SCENE_NOTE_CHARS: usize = 200;
 const MAX_KEY_LEN: usize = 100;
-const MAX_CUES_PER_TITLE: usize = 12;
+/// 한 작품의 큐 상한. 노다메 칸타빌레처럼 클래식이 끝없이 나오는 작품도 OST 기준 30곡 안에 든다
+const MAX_CUES_PER_TITLE: usize = 30;
+/// 쓰인 녹음 근거. ost 는 OST 음반 트랙, credits 는 영화 크레딧이 밝힌 녹음
+pub const RECORDING_BASES: [&str; 2] = ["ost", "credits"];
+pub const RECORDING_ROLES: [&str; 6] = [
+    "soloist",
+    "singer",
+    "conductor",
+    "orchestra",
+    "choir",
+    "ensemble",
+];
+const MAX_RECORDING_PERFORMERS: usize = 16;
 
 #[derive(Debug, Clone)]
 pub struct ScreenMusicLoadOptions {
@@ -87,6 +99,125 @@ pub struct Evidence {
     pub note: String,
 }
 
+/// 영화에 실제로 쓰인 녹음(12/10 사용자 결정 O5). 같은 녹음이라고 밝힌 근거가 있을 때만 적는다.
+/// `source` 를 빼고 그대로 `used_recording` JSON 에 둔다
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct UsedRecording {
+    pub performers: Vec<RecordingPerformer>,
+    pub album: RecordingAlbum,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mb: Option<RecordingMusicBrainz>,
+    /// 음반 안 위치(예: `1-6` 은 디스크 1 트랙 6)
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub track: Option<String>,
+    pub basis: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub note: Option<String>,
+    /// 비교 화면에 있는 같은 녹음. 같은 녹음임을 확인했을 때만 적는다.
+    /// 같은 연주자의 다른 녹음이면 비워 둔다. 표에는 `used_performance_source_id` 로 둔다
+    #[serde(default, skip_serializing)]
+    pub source: Option<RecordingSource>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct RecordingPerformer {
+    pub name: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name_en: Option<String>,
+    pub role: String,
+    /// 우리 연주자 페이지가 있으면 그 id
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub artist_id: Option<i32>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct RecordingAlbum {
+    pub title: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub year: Option<u16>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub label: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub catalog_number: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct RecordingMusicBrainz {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub release_group: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub release: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub recording: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct RecordingSource {
+    pub provider: String,
+    pub video_id: String,
+}
+
+fn is_mbid(value: &str) -> bool {
+    value.len() == 36
+        && value.bytes().enumerate().all(|(index, byte)| match index {
+            8 | 13 | 18 | 23 => byte == b'-',
+            _ => byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte),
+        })
+}
+
+impl UsedRecording {
+    fn validate(&self) -> Result<(), String> {
+        if self.performers.is_empty() || self.performers.len() > MAX_RECORDING_PERFORMERS {
+            return Err(format!(
+                "usedRecording.performers 는 1~{MAX_RECORDING_PERFORMERS}명이어야 함"
+            ));
+        }
+        for performer in &self.performers {
+            not_blank("usedRecording.performers.name", &performer.name, 100)?;
+            optional_text("usedRecording.performers.nameEn", &performer.name_en, 100)?;
+            one_of(
+                "usedRecording.performers.role",
+                &performer.role,
+                &RECORDING_ROLES,
+            )?;
+            if performer.artist_id.is_some_and(|id| id <= 0) {
+                return Err("usedRecording.performers.artistId 는 양수여야 함".to_string());
+            }
+        }
+        not_blank("usedRecording.album.title", &self.album.title, 200)?;
+        optional_text("usedRecording.album.label", &self.album.label, 100)?;
+        optional_text(
+            "usedRecording.album.catalogNumber",
+            &self.album.catalog_number,
+            64,
+        )?;
+        if let Some(mb) = &self.mb {
+            for (field, value) in [
+                ("releaseGroup", &mb.release_group),
+                ("release", &mb.release),
+                ("recording", &mb.recording),
+            ] {
+                if value.as_deref().is_some_and(|value| !is_mbid(value)) {
+                    return Err(format!("usedRecording.mb.{field} 가 MBID 꼴이 아님"));
+                }
+            }
+        }
+        optional_text("usedRecording.track", &self.track, 16)?;
+        one_of("usedRecording.basis", &self.basis, &RECORDING_BASES)?;
+        optional_text("usedRecording.note", &self.note, 300)?;
+        if let Some(source) = &self.source {
+            not_blank("usedRecording.source.provider", &source.provider, 32)?;
+            not_blank("usedRecording.source.videoId", &source.video_id, 255)?;
+        }
+        Ok(())
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct CueRecord {
@@ -104,7 +235,9 @@ pub struct CueRecord {
     pub part: Option<String>,
     #[serde(default)]
     pub sector_key: Option<String>,
-    pub usage: String,
+    /// 쓰임을 모르면 비워 둔다(12/10 리드 결정). 빈 값을 따로 두지 않는다
+    #[serde(default)]
+    pub usage: Option<String>,
     pub arranged: bool,
     #[serde(default)]
     pub approx_at_sec: Option<u32>,
@@ -115,6 +248,8 @@ pub struct CueRecord {
     #[serde(default)]
     pub official_clip: Option<OfficialClip>,
     pub evidence: Vec<Evidence>,
+    #[serde(default)]
+    pub used_recording: Option<UsedRecording>,
     pub status: String,
 }
 
@@ -286,7 +421,17 @@ impl CueRecord {
         not_blank("workTitle", &self.work_title, 200).map_err(context)?;
         optional_text("part", &self.part, 200).map_err(context)?;
         optional_text("sceneNote", &self.scene_note, MAX_SCENE_NOTE_CHARS).map_err(context)?;
-        one_of("usage", &self.usage, &USAGES).map_err(context)?;
+        if let Some(usage) = &self.usage {
+            one_of("usage", usage, &USAGES).map_err(context)?;
+        }
+        if let Some(recording) = &self.used_recording {
+            recording.validate().map_err(context)?;
+            if recording.source.is_some() && self.piece_id.is_none() {
+                return Err(context(
+                    "usedRecording.source 는 pieceId 가 있을 때만 쓸 수 있음".to_string(),
+                ));
+            }
+        }
         one_of("status", &self.status, &STATUSES).map_err(context)?;
         for id in [self.composer_id, self.piece_id].into_iter().flatten() {
             if id <= 0 {
@@ -609,13 +754,15 @@ struct StoredCue {
     work_title: String,
     part_label: Option<String>,
     sector_id: Option<i32>,
-    usage_kind: String,
+    usage_kind: Option<String>,
     arranged: bool,
     approx_at_sec: Option<u32>,
     scene_note: Option<String>,
     spoiler: bool,
     official_clip: Option<String>,
     evidence: String,
+    used_recording: Option<String>,
+    used_performance_source_id: Option<u64>,
     editorial_status: String,
 }
 
@@ -624,6 +771,8 @@ struct WantedCue<'a> {
     sector_id: Option<i32>,
     official_clip: Option<Value>,
     evidence: Value,
+    used_recording: Option<Value>,
+    used_source_id: Option<u64>,
 }
 
 impl StoredCue {
@@ -644,6 +793,8 @@ impl StoredCue {
             && self.spoiler == record.spoiler
             && parse_json(self.official_clip.as_deref()) == wanted.official_clip
             && parse_json(Some(&self.evidence)) == Some(wanted.evidence.clone())
+            && parse_json(self.used_recording.as_deref()) == wanted.used_recording
+            && self.used_performance_source_id == wanted.used_source_id
             && self.editorial_status == record.status
     }
 }
@@ -652,6 +803,7 @@ enum CuePlan {
     Write {
         insert: bool,
         sector_id: Option<i32>,
+        used_source_id: Option<u64>,
     },
     Unchanged,
     Skip(&'static str),
@@ -706,8 +858,13 @@ impl ScreenMusicLoader {
                         reason,
                     }),
                     CuePlan::Unchanged => unchanged_cues += 1,
-                    CuePlan::Write { insert, sector_id } => {
-                        Self::write_cue(&mut transaction, title_id, cue, sector_id).await?;
+                    CuePlan::Write {
+                        insert,
+                        sector_id,
+                        used_source_id,
+                    } => {
+                        Self::write_cue(&mut transaction, title_id, cue, sector_id, used_source_id)
+                            .await?;
                         if insert {
                             planned.cues_inserted += 1;
                         } else {
@@ -951,6 +1108,56 @@ impl ScreenMusicLoader {
             }
             _ => None,
         };
+        let used_source_id = match (
+            cue.used_recording
+                .as_ref()
+                .and_then(|recording| recording.source.as_ref()),
+            cue.piece_id,
+        ) {
+            (Some(source), Some(piece_id)) => {
+                let found = sqlx::query_scalar::<_, u64>(
+                    "SELECT id FROM performance_sources
+                     WHERE provider = ? AND provider_video_id = ?",
+                )
+                .bind(&source.provider)
+                .bind(&source.video_id)
+                .fetch_optional(&mut **transaction)
+                .await?;
+                let Some(source_id) = found else {
+                    return Ok(CuePlan::Skip("USED_SOURCE_NOT_FOUND"));
+                };
+                // 다른 곡의 영상을 잘못 짚지 않게, 그 영상에 이 곡 연주가 있어야 한다
+                let plays_piece = sqlx::query_scalar::<_, i64>(
+                    "SELECT EXISTS(SELECT 1 FROM performances
+                                   WHERE performance_source_id = ? AND piece_id = ?)",
+                )
+                .bind(source_id)
+                .bind(piece_id)
+                .fetch_one(&mut **transaction)
+                .await?
+                    == 1;
+                if !plays_piece {
+                    return Ok(CuePlan::Skip("USED_SOURCE_PIECE_MISMATCH"));
+                }
+                Some(source_id)
+            }
+            _ => None,
+        };
+        let artist_ids = cue
+            .used_recording
+            .iter()
+            .flat_map(|recording| &recording.performers)
+            .filter_map(|performer| performer.artist_id)
+            .collect::<HashSet<_>>();
+        for artist_id in artist_ids {
+            let found = sqlx::query_scalar::<_, i32>("SELECT id FROM artists WHERE id = ?")
+                .bind(artist_id)
+                .fetch_optional(&mut **transaction)
+                .await?;
+            if found.is_none() {
+                return Ok(CuePlan::Skip("ARTIST_NOT_FOUND"));
+            }
+        }
 
         let stored = sqlx::query_as::<_, StoredCue>(
             "SELECT CAST(cue_key AS CHAR CHARACTER SET utf8mb4) AS cue_key, display_order,
@@ -959,7 +1166,8 @@ impl ScreenMusicLoader {
                     scene_note, spoiler,
                     CAST(official_clip AS CHAR CHARACTER SET utf8mb4) AS official_clip,
                     CAST(evidence AS CHAR CHARACTER SET utf8mb4) AS evidence,
-                    editorial_status
+                    CAST(used_recording AS CHAR CHARACTER SET utf8mb4) AS used_recording,
+                    used_performance_source_id, editorial_status
              FROM screen_music_cues
              WHERE screen_title_id = ? AND cue_key = ?
              FOR UPDATE",
@@ -974,11 +1182,14 @@ impl ScreenMusicLoader {
             sector_id,
             official_clip: clip_json(cue)?,
             evidence: evidence_json(cue)?,
+            used_recording: recording_json(cue)?,
+            used_source_id,
         };
         Ok(match stored {
             None => CuePlan::Write {
                 insert: true,
                 sector_id,
+                used_source_id,
             },
             Some(stored) if stored.cue_key == cue.key && stored.matches(&wanted) => {
                 CuePlan::Unchanged
@@ -986,6 +1197,7 @@ impl ScreenMusicLoader {
             Some(_) => CuePlan::Write {
                 insert: false,
                 sector_id,
+                used_source_id,
             },
         })
     }
@@ -995,16 +1207,19 @@ impl ScreenMusicLoader {
         title_id: i32,
         cue: &CueRecord,
         sector_id: Option<i32>,
+        used_source_id: Option<u64>,
     ) -> Result<(), ScreenMusicLoadError> {
         let clip = clip_json(cue)?;
         let evidence = evidence_json(cue)?;
+        let recording = recording_json(cue)?;
         sqlx::query(
             "INSERT INTO screen_music_cues
                  (screen_title_id, cue_key, display_order, episode_label, composer_id,
                   composer_name, piece_id, work_title, part_label, sector_id, usage_kind,
                   arranged, approx_at_sec, scene_note, spoiler, official_clip, evidence,
-                  editorial_status)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CAST(? AS JSON), CAST(? AS JSON), ?)
+                  used_recording, used_performance_source_id, editorial_status)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CAST(? AS JSON), CAST(? AS JSON),
+                     CAST(? AS JSON), ?, ?)
              ON DUPLICATE KEY UPDATE
                  display_order = VALUES(display_order),
                  episode_label = VALUES(episode_label),
@@ -1021,6 +1236,8 @@ impl ScreenMusicLoader {
                  spoiler = VALUES(spoiler),
                  official_clip = VALUES(official_clip),
                  evidence = VALUES(evidence),
+                 used_recording = VALUES(used_recording),
+                 used_performance_source_id = VALUES(used_performance_source_id),
                  editorial_status = VALUES(editorial_status)",
         )
         .bind(title_id)
@@ -1040,6 +1257,8 @@ impl ScreenMusicLoader {
         .bind(cue.spoiler)
         .bind(clip.as_ref().map(Value::to_string))
         .bind(evidence.to_string())
+        .bind(recording.as_ref().map(Value::to_string))
+        .bind(used_source_id)
         .bind(&cue.status)
         .execute(&mut **transaction)
         .await?;
@@ -1060,6 +1279,16 @@ fn title_clip_json(record: &TitleRecord) -> Option<Value> {
 
 fn clip_json(cue: &CueRecord) -> Result<Option<Value>, ScreenMusicLoadError> {
     cue.official_clip
+        .as_ref()
+        .map(serde_json::to_value)
+        .transpose()
+        .map_err(|error| {
+            ScreenMusicLoadError::input("SERIALIZATION_ERROR", error.to_string(), None)
+        })
+}
+
+fn recording_json(cue: &CueRecord) -> Result<Option<Value>, ScreenMusicLoadError> {
+    cue.used_recording
         .as_ref()
         .map(serde_json::to_value)
         .transpose()
@@ -1107,6 +1336,78 @@ mod tests {
         assert!(parse_records(&LINE.replace("squid-game", "Squid Game"), None).is_err());
         let extra = LINE.replacen('{', r#"{"extra":1,"#, 1);
         assert!(parse_records(&extra, None).is_err());
+    }
+
+    const RECORDING: &str = r#""usedRecording":{"performers":[{"name":"네빌 마리너","nameEn":"Neville Marriner","role":"conductor","artistId":577},{"name":"아카데미 오브 세인트 마틴 인 더 필즈","role":"orchestra"}],"album":{"title":"Amadeus","year":2002,"label":"Fantasy","catalogNumber":"2WAMCD-4435-25"},"mb":{"release":"3ef22e9f-d89f-4aa3-aea5-1ad7ec297120"},"track":"1-6","basis":"ost","source":{"provider":"youtube","videoId":"HMtm_P7Z3iM"}},"#;
+
+    fn with_recording(recording: &str) -> String {
+        LINE.replace(
+            r#""status":"DRAFT"}]}"#,
+            &format!(r#"{recording}"status":"DRAFT"}}]}}"#),
+        )
+    }
+
+    #[test]
+    fn used_recording_is_parsed_and_source_is_not_stored_in_json() {
+        let records = parse_records(&with_recording(RECORDING), None).expect("쓰인 녹음");
+        let recording = records[0].cues[0].used_recording.as_ref().expect("녹음");
+        assert_eq!(recording.performers.len(), 2);
+        assert_eq!(
+            recording
+                .source
+                .as_ref()
+                .map(|source| source.video_id.as_str()),
+            Some("HMtm_P7Z3iM")
+        );
+        let json = super::recording_json(&records[0].cues[0])
+            .expect("직렬화")
+            .expect("값");
+        assert!(json.get("source").is_none());
+        assert_eq!(json["album"]["catalogNumber"], "2WAMCD-4435-25");
+        assert!(json["performers"][1].get("artistId").is_none());
+    }
+
+    #[test]
+    fn used_recording_values_are_checked() {
+        for (from, to) in [
+            (r#""basis":"ost""#, r#""basis":"guess""#),
+            (r#""role":"conductor""#, r#""role":"composer""#),
+            ("3ef22e9f-d89f-4aa3-aea5-1ad7ec297120", "3ef22e9f"),
+            (r#""artistId":577"#, r#""artistId":0"#),
+            (r#""title":"Amadeus""#, r#""title":"""#),
+            (r#""track":"1-6","#, r#""track":"1-6","extra":1,"#),
+        ] {
+            let line = with_recording(&RECORDING.replace(from, to));
+            assert!(parse_records(&line, None).is_err(), "{to}");
+        }
+        let no_performers = RECORDING.split(r#""album""#).collect::<Vec<_>>();
+        let empty = format!(
+            r#""usedRecording":{{"performers":[],"album"{}"#,
+            no_performers[1]
+        );
+        assert!(parse_records(&with_recording(&empty), None).is_err());
+        let no_piece = with_recording(RECORDING)
+            .replace("\"pieceId\":88,", "")
+            .replace("\"sectorKey\":\"mv3-finale\",", "");
+        assert!(parse_records(&no_piece, None).is_err());
+        let no_source = RECORDING.replace(
+            r#","source":{"provider":"youtube","videoId":"HMtm_P7Z3iM"}"#,
+            "",
+        );
+        let line = with_recording(&no_source)
+            .replace("\"pieceId\":88,", "")
+            .replace("\"sectorKey\":\"mv3-finale\",", "");
+        assert!(parse_records(&line, None).is_ok());
+    }
+
+    #[test]
+    fn usage_may_be_left_out() {
+        let records =
+            parse_records(&LINE.replace("\"usage\":\"SOURCE\",", ""), None).expect("쓰임 모름");
+        assert_eq!(records[0].cues[0].usage, None);
+        let null = LINE.replace("\"usage\":\"SOURCE\",", "\"usage\":null,");
+        assert_eq!(parse_records(&null, None).expect("null").len(), 1);
+        assert!(parse_records(&LINE.replace("\"SOURCE\"", "\"\""), None).is_err());
     }
 
     #[test]
