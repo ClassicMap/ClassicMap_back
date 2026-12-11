@@ -6,6 +6,8 @@
   "releaseYear": 2022,
   "countryCode": "US",
   "creditLine": "팀 버튼 연출 · 넷플릭스",
+  "creditLineEn": "Directed by Tim Burton · Netflix",
+  "creditLineEnSources": ["https://www.wikidata.org/wiki/Q105553568"],
   "ids": {
     "wikidata": "Q105553568",
     "imdb": "tt13443470",

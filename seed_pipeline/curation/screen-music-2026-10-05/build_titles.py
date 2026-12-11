@@ -54,6 +54,13 @@ MAP = {
     "the-pianist#1": (445, "whole-work", None),
     "the-pianist#2": (26036, "grande-polonaise-opening", None),
     "the-pianist#4": (129, "whole-work", None),
+    # 2026-12-10 OST 첫 배치. 모두 보류(DRAFT): 소니 보도자료가 음반 보너스·역사 녹음이라고 밝힘
+    "the-pianist#5": (26121, None, None),
+    "the-pianist#6": (26101, None, None),
+    "the-pianist#7": (26091, None, None),
+    "the-pianist#8": (26088, None, None),
+    "the-pianist#9": (465, None, None),
+    "the-pianist#10": (26075, None, None),
     "your-lie-in-april#3": (463, "no5-whole", None),
     "your-lie-in-april#5": (129, "whole-work", None),
     # 모차르트
@@ -63,6 +70,29 @@ MAP = {
     "amadeus#4": (71, "confutatis", None),
     "amadeus#5": (71, "lacrimosa", None),
     "amadeus#6": (72, "mv2-romanze", None),
+    # 2026-12-10 OST 첫 배치(감독판·1991 완전판 음반 트랙).
+    # 대목이 비교 구간과 같은 것은 밤의 여왕 아리아뿐
+    "amadeus#7": (66, None, None),
+    "amadeus#8": (26558, None, None),
+    "amadeus#9": (26610, None, None),
+    "amadeus#10": (26558, None, None),
+    "amadeus#11": (26508, None, None),
+    "amadeus#12": (26237, None, None),
+    "amadeus#13": (26188, None, None),
+    "amadeus#14": (26391, None, None),
+    "amadeus#15": (26206, None, None),
+    "amadeus#16": (26242, None, None),
+    "amadeus#17": (26556, None, None),
+    "amadeus#18": (26216, None, None),
+    "amadeus#19": (69, None, None),
+    "amadeus#20": (69, None, None),
+    "amadeus#21": (70, None, None),
+    "amadeus#22": (70, "der-holle-rache", None),
+    "amadeus#24": (26460, None, None),
+    "amadeus#25": (71, None, None),
+    "amadeus#26": (71, None, None),
+    "amadeus#27": (71, None, None),
+    "amadeus#28": (72, None, None),
     "elvira-madigan#1": (26058, "mv2-andante", None),
     "nodame-cantabile-anime#1": (26046, "mv1-allegro-con-spirito", None),
     "secret-affair#5": (26035, "mv1-allegro", None),
@@ -220,8 +250,10 @@ DEAD_URLS = {
     "https://www.animationmagazine.net/top-stories/the-case-of-the-copycat-concerto/",
 }
 
-# 2026-10-05 사용자가 확인 표의 149개를 모두 승인했다
+# 2026-10-05 사용자가 확인 표의 149개를 모두 승인했다. 작품과, status 를 따로 적지 않은 큐의 상태다.
+# 이후 배치는 큐마다 research 의 status(DRAFT·PUBLISHED)로 정한다(보류한 큐는 DRAFT)
 STATUS = "PUBLISHED"
+CUE_STATUSES = ("DRAFT", "PUBLISHED")
 
 COVERS = json.loads((HERE / "covers.json").read_text()) if (HERE / "covers.json").exists() else {}
 # 영상마다 있는 가장 높은 썸네일 화질(probe_thumbs.py 가 잰다)
@@ -345,6 +377,9 @@ def main() -> int:
                 clip = dict(clip, sceneFrame=scene["frame"])
             if clip and isinstance(scene.get("startSec"), int):
                 clip = dict(clip, startSec=scene["startSec"])
+            cue_status = cue.get("status") or STATUS
+            if cue_status not in CUE_STATUSES:
+                problems.append(f"큐 상태가 이상함: {ref} {cue_status}")
             judged = CLIP_MATCH.get(f"{slug}/{key}")
             if clip and judged:
                 clip = dict(clip, match=judged["match"])
@@ -357,17 +392,24 @@ def main() -> int:
                 "pieceId": piece_id,
                 "workTitle": work_title,
                 "part": part,
+                # 영어는 적재기가 같이 쓴다. 안 적으면 표의 영어(마이그레이션이 채운 것)를 둔다
+                "partEn": cue.get("partEn") if part else None,
                 "sectorKey": sector_key,
-                "usage": cue["usage"],
+                # 쓰임을 모르면 비운다(적재기가 NULL 로 둔다)
+                "usage": cue.get("usage") or None,
                 "arranged": bool(cue.get("arranged")),
                 "approxAtSec": (
                     cue.get("approxAtSec") if cue.get("approxAtSec") not in (0,) else None
                 ),
-                "sceneNote": cue["sceneNote"].strip(),
+                # 장면을 모르면 비우고 곡만 공개한다(2026-12-10 O2=B)
+                "sceneNote": (cue.get("sceneNote") or "").strip() or None,
+                "sceneNoteEn": cue.get("sceneNoteEn") if cue.get("sceneNote") else None,
                 "spoiler": bool(cue.get("spoiler")),
                 "officialClip": clip,
                 "evidence": evidence,
-                "status": STATUS,
+                # 영화에 실제로 쓰인 녹음(O5). source 는 같은 녹음임을 확인한 비교 영상일 때만
+                "usedRecording": cue.get("usedRecording"),
+                "status": cue_status,
             }
             cues.append({k: v for k, v in entry.items() if v is not None or k in ("pieceId",)})
             if cues[-1].get("pieceId") is None:
@@ -397,6 +439,7 @@ def main() -> int:
             "releaseYear": data.get("releaseYear"),
             "countryCode": data.get("countryCode"),
             "creditLine": (data.get("creditLine") or "").strip() or None,
+            "creditLineEn": (data.get("creditLineEn") or "").strip() or None,
             "coverClip": cover,
             "posterUrl": poster.get("posterUrl"),
             "posterCredit": poster.get("posterCredit"),

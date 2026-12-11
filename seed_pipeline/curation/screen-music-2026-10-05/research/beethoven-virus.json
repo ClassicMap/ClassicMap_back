@@ -6,6 +6,8 @@
   "releaseYear": 2008,
   "countryCode": "KR",
   "creditLine": "이재규 연출 · MBC",
+  "creditLineEn": "Directed by Lee Jae-kyoo · MBC",
+  "creditLineEnSources": ["https://en.wikipedia.org/wiki/Beethoven_Virus"],
   "ids": {
     "wikidata": "Q486093",
     "imdb": "tt1690398",

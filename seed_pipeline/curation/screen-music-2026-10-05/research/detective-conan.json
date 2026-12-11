@@ -6,6 +6,8 @@
   "releaseYear": 1996,
   "countryCode": "JP",
   "creditLine": "고다마 겐지 감독 · 요미우리TV",
+  "creditLineEn": "Directed by Kenji Kodama · Yomiuri TV",
+  "creditLineEnSources": ["https://en.wikipedia.org/wiki/Case_Closed_(TV_series)", "https://www.wikidata.org/wiki/Q2293429"],
   "ids": {
     "wikidata": "Q5363072",
     "imdb": "tt0131179",

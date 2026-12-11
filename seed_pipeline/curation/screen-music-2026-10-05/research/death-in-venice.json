@@ -6,6 +6,8 @@
   "releaseYear": 1971,
   "countryCode": "IT",
   "creditLine": "루키노 비스콘티 감독",
+  "creditLineEn": "Directed by Luchino Visconti",
+  "creditLineEnSources": ["https://www.wikidata.org/wiki/Q742308"],
   "ids": { "wikidata": "Q742308", "imdb": "tt0067445", "tmdbMovie": 6619, "tmdbTv": null, "kmdb": null, "anilist": null },
   "replacedFrom": null,
   "cues": [
@@ -27,7 +29,8 @@
       "evidence": [
         { "grade": "1", "kind": "ost", "url": "https://musicbrainz.org/release/9038ac83-3cdc-4b40-853b-b31bfae106d6", "note": "1971 OST LP 1번 'Adagio from the 5th Symphony'(프랑코 마니노/산타 체칠리아 관현악단), 작품 5번 4악장 Adagietto 연결" },
         { "grade": "2", "kind": "wikipedia", "url": "https://de.wikipedia.org/wiki/Tod_in_Venedig_(Film)", "note": "독일어판(출처 달림): 증기선이 새벽 석호로 들어올 때 Adagietto가 들리고, 첫 장면부터 죽음 장면까지 네 번 길게 나온다고 기술" },
-        { "grade": "ref", "kind": "wikipedia", "url": "https://en.wikipedia.org/wiki/Death_in_Venice_(film)", "note": "영어판: Adagietto가 영화의 처음과 끝에 나온다고 기술(해당 문장 출처 없음)" }
+        { "grade": "ref", "kind": "wikipedia", "url": "https://en.wikipedia.org/wiki/Death_in_Venice_(film)", "note": "영어판: Adagietto가 영화의 처음과 끝에 나온다고 기술(해당 문장 출처 없음)" },
+        { "grade": "2", "kind": "article", "url": "https://daily.jstor.org/in-the-film-death-in-venice-music-is-the-narrator/", "note": "JSTOR Daily(2026-02-12, Larner 2009/10 논문 소개): 아다지에토가 네 번 나오며 베네치아로 가는 첫 장면과 해변에서 아셴바흐가 죽는 끝 장면에 쓰인다고 씀" }
       ],
       "confidence": "high"
     },
@@ -48,7 +51,8 @@
       "officialClip": null,
       "evidence": [
         { "grade": "1", "kind": "ost", "url": "https://musicbrainz.org/release/9038ac83-3cdc-4b40-853b-b31bfae106d6", "note": "1971 OST LP 4번 '4th Movement from the 3rd Symphony'(알토 루크레치아 웨스트)" },
-        { "grade": "2", "kind": "wikipedia", "url": "https://de.wikipedia.org/wiki/Tod_in_Venedig_(Film)", "note": "독일어판(크레머·바게 논문 출처): 해변에서 타지오를 지켜보며 작곡에 영감을 얻는 장면에 3번 4악장 Misterioso가 나온다고 기술" }
+        { "grade": "2", "kind": "wikipedia", "url": "https://de.wikipedia.org/wiki/Tod_in_Venedig_(Film)", "note": "독일어판(크레머·바게 논문 출처): 해변에서 타지오를 지켜보며 작곡에 영감을 얻는 장면에 3번 4악장 Misterioso가 나온다고 기술" },
+        { "grade": "2", "kind": "article", "url": "https://daily.jstor.org/in-the-film-death-in-venice-music-is-the-narrator/", "note": "JSTOR Daily(2026-02-12): 말러 3번 4악장(「차라투스트라의 밤 노래」)이 베네치아에서 해 뜰 무렵 아셴바흐가 깨어나 풍경을 보는 장면에 쓰인다고 씀" }
       ],
       "confidence": "high"
     },
@@ -70,7 +74,8 @@
       "evidence": [
         { "grade": "1", "kind": "ost", "url": "https://musicbrainz.org/release/9038ac83-3cdc-4b40-853b-b31bfae106d6", "note": "1971 OST LP 2번 'Für Elise'(피아노 클라우디오 지치)" },
         { "grade": "ref", "kind": "wikipedia", "url": "https://de.wikipedia.org/wiki/Tod_in_Venedig_(Film)", "note": "독일어판 줄거리: 타지오가 '엘리제를 위하여'를 쳐 보고, 아셴바흐가 같은 곡을 치던 창부 에스메랄다를 떠올린다고 기술" },
-        { "grade": "ref", "kind": "wikipedia", "url": "https://it.wikipedia.org/wiki/Morte_a_Venezia_(film)", "note": "이탈리아어판: 두 장면에서 피아노로 연주된다고 기술(출처 없음)" }
+        { "grade": "ref", "kind": "wikipedia", "url": "https://it.wikipedia.org/wiki/Morte_a_Venezia_(film)", "note": "이탈리아어판: 두 장면에서 피아노로 연주된다고 기술(출처 없음)" },
+        { "grade": "2", "kind": "article", "url": "https://daily.jstor.org/in-the-film-death-in-venice-music-is-the-narrator/", "note": "JSTOR Daily(2026-02-12): 호텔 로비에서 타지오가 「엘리제를 위하여」 첫머리를 치고, 이어 아셴바흐가 사창가에서 같은 곡을 듣던 회상으로 넘어간다고 씀" }
       ],
       "confidence": "high"
     },
@@ -92,7 +97,8 @@
       "evidence": [
         { "grade": "1", "kind": "ost", "url": "https://musicbrainz.org/release/9038ac83-3cdc-4b40-853b-b31bfae106d6", "note": "1971 OST LP 3번 'Lullaby - (Ninna Nanna)'(노래 마샤 프레디트), MusicBrainz 작품명 'Колыбельная песня'" },
         { "grade": "2", "kind": "wikipedia", "url": "https://de.wikipedia.org/wiki/Tod_in_Venedig_(Film)", "note": "독일어판(찬더 책 출처): 마지막에 해변으로 갈 때 러시아 부인이 무반주로 자장가를 부른다고 기술. 다만 곡을 「죽음의 노래와 춤」 1번으로 보고 있어 OST·이탈리아어판(오스트롭스키 시)과 곡 식별이 엇갈림" },
-        { "grade": "ref", "kind": "wikipedia", "url": "https://it.wikipedia.org/wiki/Morte_a_Venezia_(film)", "note": "이탈리아어판: 오스트롭스키 시에 붙인 무소륵스키 자장가를 마샤 프레디트가 무반주로 부르고 주인공의 죽음 직전에 나온다고 기술(출처 없음)" }
+        { "grade": "ref", "kind": "wikipedia", "url": "https://it.wikipedia.org/wiki/Morte_a_Venezia_(film)", "note": "이탈리아어판: 오스트롭스키 시에 붙인 무소륵스키 자장가를 마샤 프레디트가 무반주로 부르고 주인공의 죽음 직전에 나온다고 기술(출처 없음)" },
+        { "grade": "2", "kind": "article", "url": "https://daily.jstor.org/in-the-film-death-in-venice-music-is-the-narrator/", "note": "JSTOR Daily(2026-02-12): 해변에 앉은 노부인이 무소륵스키 「자장가」(Kolïbel'naya)를 러시아어로 반주 없이 부른다고 씀. 인용한 가사 「선조들도 이런 불행은 못 보았다」는 오스트롭스키 시 자장가의 「Допреж деды не видали беды」라 곡은 오스트롭스키 시 자장가로 본다" }
       ],
       "confidence": "medium"
     }

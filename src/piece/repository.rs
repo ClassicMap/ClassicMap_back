@@ -372,14 +372,24 @@ impl PieceRepository {
         .await
     }
 
+    /// 작품 하나. 비교 화면 오선지에 쓰는 조성(`tonality`)도 싣는다
     pub async fn find_by_id(pool: &DbPool, id: i32) -> Result<Option<Piece>, Error> {
-        sqlx::query_as::<_, Piece>(&format!(
-            "SELECT piece.*, {} FROM pieces piece WHERE piece.id = ?",
+        let piece = sqlx::query_as::<_, Piece>(&format!(
+            "SELECT piece.*, {},
+                    CAST(tonality.tonic AS CHAR CHARACTER SET utf8mb4) AS tonality_tonic,
+                    CAST(tonality.key_mode AS CHAR CHARACTER SET utf8mb4) AS tonality_mode
+             FROM pieces piece
+             LEFT JOIN piece_tonalities tonality ON tonality.piece_id = piece.id
+             WHERE piece.id = ?",
             part_summary_columns()
         ))
         .bind(id)
         .fetch_optional(pool)
-        .await
+        .await?;
+        Ok(piece.map(|mut piece| {
+            piece.take_tonality();
+            piece
+        }))
     }
 
     /// 작곡가 작품 목록. 다른 작품의 part 로 이어진 작품은 묶음 안에서 보이므로 뺀다.
@@ -652,9 +662,15 @@ impl PieceRepository {
                     linked.apple_music_url AS linked_apple_music_url,
                     part.notable AS notable,
                     part.apple_music_url AS apple_music_url,
-                    part.spotify_url AS spotify_url
+                    part.spotify_url AS spotify_url,
+                    CAST(notation.tonic AS CHAR CHARACTER SET utf8mb4) AS tonic,
+                    CAST(notation.key_mode AS CHAR CHARACTER SET utf8mb4) AS key_mode,
+                    notation.meter_beats,
+                    notation.meter_unit,
+                    CAST(notation.meter_symbol AS CHAR CHARACTER SET utf8mb4) AS meter_symbol
              FROM piece_parts part
              LEFT JOIN pieces linked ON linked.id = part.linked_piece_id
+             LEFT JOIN piece_part_notations notation ON notation.piece_part_id = part.id
              WHERE part.piece_id = ?
                AND {VISIBLE_PART}"
         ))

@@ -3,6 +3,9 @@ use ClassicMap_back::{
     composer::{repository::ComposerRepository, service::ComposerSort},
     db,
     piece::repository::PieceRepository,
+    piece_notation_loader::{
+        PieceNotationLoadOptions, PieceNotationLoadReport, PieceNotationLoader,
+    },
 };
 
 const COMPOSER_EN: &str = "Piece Parts Integration";
@@ -1020,4 +1023,268 @@ async fn curated_pieces_come_before_link_only_pieces() {
     );
 
     cleanup_composers(&pool, &format!("{CURATED_EN}%")).await;
+}
+
+const NOTATION_EN: &str = "Piece Notation Integration";
+
+fn notation_input(lines: &[String]) -> std::path::PathBuf {
+    let path = std::env::temp_dir().join(format!(
+        "piece-notation-integration-{}-{}.jsonl",
+        std::process::id(),
+        lines.len()
+    ));
+    std::fs::write(&path, lines.join("\n")).expect("입력 파일");
+    path
+}
+
+async fn load_notation(
+    pool: &db::DbPool,
+    lines: &[String],
+    dry_run: bool,
+) -> PieceNotationLoadReport {
+    let path = notation_input(lines);
+    let report = PieceNotationLoader::load(
+        pool,
+        &PieceNotationLoadOptions {
+            input_path: path.clone(),
+            dry_run,
+            run_id: None,
+        },
+    )
+    .await
+    .expect("적재");
+    std::fs::remove_file(path).expect("입력 파일 정리");
+    report
+}
+
+async fn notation_rows(pool: &db::DbPool, piece_id: i32) -> (i64, i64) {
+    let pieces: i64 =
+        sqlx::query_scalar("SELECT COUNT(*) FROM piece_tonalities WHERE piece_id = ?")
+            .bind(piece_id)
+            .fetch_one(pool)
+            .await
+            .expect("작품 조성 수");
+    let parts: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM piece_part_notations notation
+         JOIN piece_parts part ON part.id = notation.piece_part_id
+         WHERE part.piece_id = ?",
+    )
+    .bind(piece_id)
+    .fetch_one(pool)
+    .await
+    .expect("악장 조성·박자 수");
+    (pieces, parts)
+}
+
+#[tokio::test]
+#[ignore = "격리 MySQL 에서 실행: scripts/test_piece_parts.sh"]
+async fn notation_loader_fills_piece_and_movement_heads() {
+    let pool = db::connect_pool().await.expect("DB 연결");
+    cleanup_performances(&pool).await;
+    cleanup_composers(&pool, &format!("{NOTATION_EN}%")).await;
+
+    let composer = insert_composer(&pool, NOTATION_EN).await;
+    let piece = insert_piece(
+        &pool,
+        composer,
+        "교향곡 C단조",
+        None,
+        None,
+        Listening::Nothing,
+    )
+    .await;
+    let title = "파츠 통합 교향곡 C단조";
+    for (key, sequence, movement, name) in [
+        ("notation-i", 1, "I", "I. Allegro con brio"),
+        ("notation-ii", 2, "II", "II. Andante con moto"),
+        ("notation-iii", 3, "III", "III. Scherzo"),
+    ] {
+        insert_part(
+            &pool,
+            piece,
+            NewPart {
+                movement: Some(movement),
+                name_en: Some(name),
+                ..part(key, sequence)
+            },
+        )
+        .await;
+    }
+
+    let piece_line = |tonality: &str, source: &str, evidence: &str, reason: &str| {
+        format!(
+            r#"{{"kind":"piece","pieceId":{piece},"pieceTitle":"{title}","tonality":{tonality},"tonalitySource":{source},"tonalityEvidence":{evidence}{reason}}}"#
+        )
+    };
+    let with_key = piece_line(
+        r#"{"tonic":"C","mode":"minor"}"#,
+        r#""https://www.wikidata.org/wiki/Q188709""#,
+        r#""P826 = C minor""#,
+        "",
+    );
+    let lines = vec![
+        with_key.clone(),
+        format!(
+            r#"{{"kind":"part","pieceId":{piece},"partKey":"piece-parts-integration:notation-i","partName":"I. Allegro con brio","tonality":{{"tonic":"C","mode":"minor"}},"tonalitySource":"https://imslp.org/wiki/x","tonalityEvidence":"Allegro con brio ({{{{K|c}}}})","meter":{{"beats":2,"unit":4,"symbol":null}},"meterSource":"https://archive.org/download/x/x.pdf","meterSourceKind":"score","meterEvidence":"p.1: 2/4"}}"#
+        ),
+        format!(
+            r#"{{"kind":"part","pieceId":{piece},"partKey":"piece-parts-integration:notation-ii","partName":"II. Andante con moto","tonality":null,"tonalitySource":null,"tonalityEvidence":null,"tonalityNullReason":"출처 없음","meter":{{"beats":4,"unit":4,"symbol":"common"}},"meterSource":"https://archive.org/download/x/x.pdf","meterSourceKind":"score","meterEvidence":"p.31: C"}}"#
+        ),
+        format!(
+            r#"{{"kind":"part","pieceId":{piece},"partKey":"piece-parts-integration:notation-iii","partName":"III. Scherzo","tonality":null,"tonalitySource":null,"tonalityEvidence":null,"tonalityNullReason":"출처 없음","meter":null,"meterSource":null,"meterSourceKind":null,"meterEvidence":null,"meterNullReason":"출처 없음"}}"#
+        ),
+        // 다른 DB 에 없는 작품, 이름이 바뀐 악장은 건너뛴다
+        format!(
+            r#"{{"kind":"piece","pieceId":{},"pieceTitle":"없는 작품","tonality":null,"tonalitySource":null,"tonalityEvidence":null,"nullReason":"없음"}}"#,
+            i32::MAX
+        ),
+        format!(
+            r#"{{"kind":"part","pieceId":{piece},"partKey":"piece-parts-integration:notation-i","partName":"I. Allegro","tonality":null,"tonalitySource":null,"tonalityEvidence":null,"tonalityNullReason":"x","meter":null,"meterSource":null,"meterSourceKind":null,"meterEvidence":null,"meterNullReason":"x"}}"#
+        )
+        .replace("notation-i\"", "notation-x\""),
+    ];
+
+    let dry = load_notation(&pool, &lines, true).await;
+    assert_eq!(dry.planned_piece_tonalities.inserted, 1);
+    assert_eq!(dry.planned_part_notations.inserted, 2);
+    assert_eq!(
+        dry.planned_part_notations.unchanged, 1,
+        "둘 다 없는 악장은 행이 없다"
+    );
+    assert_eq!(dry.piece_tonalities.inserted, 0, "dry-run 은 쓰지 않는다");
+    assert_eq!(
+        dry.skipped
+            .iter()
+            .map(|skip| skip.reason)
+            .collect::<Vec<_>>(),
+        vec!["PIECE_NOT_FOUND", "PART_NOT_FOUND"]
+    );
+    assert_eq!(notation_rows(&pool, piece).await, (0, 0));
+
+    let applied = load_notation(&pool, &lines, false).await;
+    assert_eq!(applied.piece_tonalities.inserted, 1);
+    assert_eq!(applied.part_notations.inserted, 2);
+    assert_eq!(notation_rows(&pool, piece).await, (1, 2));
+    let again = load_notation(&pool, &lines, true).await;
+    assert_eq!(again.planned_piece_tonalities.unchanged, 1);
+    assert_eq!(again.planned_part_notations.unchanged, 3);
+    assert_eq!(
+        again.planned_part_notations.inserted + again.planned_part_notations.updated,
+        0,
+        "같은 입력을 다시 넣으면 바뀌는 것이 없다"
+    );
+
+    // 이름이 바뀐 악장은 건너뛴다
+    let renamed = lines[1].replace("I. Allegro con brio", "I. Allegro");
+    let report = load_notation(&pool, &[renamed], true).await;
+    assert_eq!(report.skipped[0].reason, "PART_NAME_CHANGED");
+
+    // 응답: 작품 상세·악장 목록
+    let single = PieceRepository::find_by_id(&pool, piece)
+        .await
+        .expect("작품")
+        .expect("있는 작품");
+    let json = serde_json::to_value(&single).expect("직렬화");
+    assert_eq!(
+        json["tonality"],
+        serde_json::json!({ "tonic": "C", "mode": "minor" })
+    );
+    assert!(
+        json.get("tonalityTonic").is_none(),
+        "DB 칸은 내보내지 않는다"
+    );
+    let parts = PieceRepository::find_parts(&pool, piece)
+        .await
+        .expect("악장");
+    let parts_json = serde_json::to_value(&parts).expect("직렬화");
+    assert_eq!(
+        parts_json[0]["tonality"],
+        serde_json::json!({ "tonic": "C", "mode": "minor" })
+    );
+    assert_eq!(
+        parts_json[0]["meter"],
+        serde_json::json!({ "beats": 2, "unit": 4, "symbol": null })
+    );
+    assert_eq!(parts_json[1]["tonality"], serde_json::Value::Null);
+    assert_eq!(
+        parts_json[1]["meter"],
+        serde_json::json!({ "beats": 4, "unit": 4, "symbol": "common" })
+    );
+    assert_eq!(parts_json[2]["tonality"], serde_json::Value::Null);
+    assert_eq!(parts_json[2]["meter"], serde_json::Value::Null);
+
+    // 목록 응답(작곡가 작품)은 조성을 읽지 않으므로 칸을 싣지 않는다
+    let listed = PieceRepository::find_by_composer_id(&pool, composer)
+        .await
+        .expect("작품 목록");
+    let listed_json = serde_json::to_value(&listed).expect("직렬화");
+    assert!(listed_json[0].get("tonality").is_none());
+
+    // 비교 카탈로그도 작품 조성을 싣는다
+    let sector_id = sqlx::query(
+        "INSERT INTO performance_sectors (piece_id, sector_name, editorial_status)
+         VALUES (?, '조성 통합 구간', 'EDITOR_REVIEWED')",
+    )
+    .bind(piece)
+    .execute(&pool)
+    .await
+    .expect("구간")
+    .last_insert_id() as i32;
+    for index in 1..=3 {
+        insert_ready_performance(&pool, piece, sector_id, index).await;
+    }
+    let catalog = ComparisonRepository::find_public_pieces(&pool, Some(composer), 0, 50)
+        .await
+        .expect("비교 카탈로그");
+    let catalog_json = serde_json::to_value(&catalog).expect("직렬화");
+    assert_eq!(
+        catalog_json[0]["tonality"],
+        serde_json::json!({ "tonic": "C", "mode": "minor" })
+    );
+    assert!(catalog_json[0].get("tonalityMode").is_none());
+
+    // 값을 null 로 바꾸면 행을 지우고 응답은 null 이다
+    let cleared = piece_line("null", "null", "null", r#","nullReason":"출처 다시 봄""#);
+    let report = load_notation(&pool, &[cleared], false).await;
+    assert_eq!(report.piece_tonalities.deleted, 1);
+    let single = PieceRepository::find_by_id(&pool, piece)
+        .await
+        .expect("작품")
+        .expect("있는 작품");
+    let json = serde_json::to_value(&single).expect("직렬화");
+    assert_eq!(json["tonality"], serde_json::Value::Null);
+    let catalog = ComparisonRepository::find_public_pieces(&pool, Some(composer), 0, 50)
+        .await
+        .expect("비교 카탈로그");
+    assert_eq!(catalog[0].tonality, None);
+
+    // DB 제약: 기호는 4/4·2/2 에만, 출처 없는 값은 못 넣는다
+    let first_part: u64 = sqlx::query_scalar(
+        "SELECT id FROM piece_parts WHERE piece_id = ? AND part_key = 'piece-parts-integration:notation-iii'",
+    )
+    .bind(piece)
+    .fetch_one(&pool)
+    .await
+    .expect("악장 id");
+    for sql in [
+        "INSERT INTO piece_part_notations (piece_part_id, meter_beats, meter_unit, meter_symbol, meter_source_url)
+         VALUES (?, 3, 4, 'common', 'https://x')",
+        "INSERT INTO piece_part_notations (piece_part_id, tonic, key_mode) VALUES (?, 'C', 'major')",
+        "INSERT INTO piece_part_notations (piece_part_id, tonic, key_mode, tonality_source_url)
+         VALUES (?, 'c', 'major', 'https://x')",
+        "INSERT INTO piece_part_notations (piece_part_id) VALUES (?)",
+        "INSERT INTO piece_part_notations (piece_part_id, meter_beats, meter_unit) VALUES (?, 3, 4)",
+        "INSERT INTO piece_part_notations (piece_part_id, meter_beats, meter_source_url)
+         VALUES (?, 3, 'https://x')",
+        "INSERT INTO piece_part_notations (piece_part_id, tonic, tonality_source_url)
+         VALUES (?, 'C', 'https://x')",
+    ] {
+        assert!(
+            sqlx::query(sql).bind(first_part).execute(&pool).await.is_err(),
+            "제약이 막아야 함: {sql}"
+        );
+    }
+
+    cleanup_performances(&pool).await;
+    cleanup_composers(&pool, &format!("{NOTATION_EN}%")).await;
 }

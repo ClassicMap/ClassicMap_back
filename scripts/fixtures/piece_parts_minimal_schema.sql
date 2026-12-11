@@ -68,3 +68,11 @@ CREATE TABLE clip_assets (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, perform
   public_url VARCHAR(1000) NULL, encoding_profile_version VARCHAR(64) NOT NULL, file_size BIGINT UNSIGNED NULL,
   duration_ms INT UNSIGNED NULL, sha256 CHAR(64) NULL, ffprobe_result JSON NULL,
   range_verified BOOLEAN NOT NULL DEFAULT FALSE, is_current BOOLEAN NOT NULL DEFAULT FALSE) ENGINE=InnoDB;
+-- 이 fixture 를 만든 뒤 조회가 읽게 된 열(202611072001 장르, 202611072101 형식·대표곡, 202611082101·2202 곡 링크,
+-- 202611090001 영어 칸). migration 은 piece_forms FK·다른 표까지 건드려서 열만 그 정의대로 얹는다.
+ALTER TABLE composers ADD COLUMN bio_en TEXT NULL, ADD COLUMN style_en TEXT NULL, ADD COLUMN influence_en TEXT NULL;
+ALTER TABLE pieces ADD COLUMN genre VARCHAR(16) NULL, ADD COLUMN form_key VARCHAR(32) NULL,
+  ADD COLUMN notable BOOLEAN NOT NULL DEFAULT FALSE, ADD COLUMN description_en TEXT NULL;
+ALTER TABLE piece_parts ADD COLUMN notable BOOLEAN NOT NULL DEFAULT FALSE,
+  ADD COLUMN apple_music_url VARCHAR(500) NULL, ADD COLUMN spotify_url VARCHAR(500) NULL;
+ALTER TABLE performance_sectors ADD COLUMN display_order INT NULL DEFAULT 0;
