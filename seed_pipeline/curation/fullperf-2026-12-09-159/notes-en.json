@@ -1,0 +1,96 @@
+{
+ "sector": {
+  "mv1-opening": "The opening of Piano Concerto No. 1, where a theme in D-flat major unfolds rather than the B-flat minor of the work's title. The horns play a short theme in B-flat minor, the orchestral chords soon move to a lyrical theme in D-flat major, and the piano plays big chords while the orchestra plays the theme. The performances differ in **how long they take to unfold the theme the first time**: it takes from 46 to 52 sec before the theme starts a second time.",
+  "mv2-opening": "The start of the second movement, where the flute first plays the theme. It is an Andantino semplice in D-flat major and 6/8 time: after a short pizzicato introduction the flute plays the theme and the piano takes it over. The performances differ in **how long the flute takes over the theme**, from 25 to 36 sec, so the point where the piano enters varies widely.",
+  "mv3-coda": "The coda that closes the third movement, reached in B-flat major after a short general pause. The last B-flat major melody comes with the orchestra, then the music speeds up to Allegro vivo and ends on a full cadence. The performances differ in **length**: this passage takes from 1 min 11 sec to 1 min 24 sec."
+ },
+ "performance": {
+  "mv1-opening|sGJfHwSe7Sg": [
+   "An unhurried theme",
+   "It takes 52 sec from the start of the theme to its second entry, the longest of the six. Counting from the first horn note, it uses about 6 sec more than Trifonov."
+  ],
+  "mv1-opening|03i3EfH3CVo": [
+   "A theme that moves forward",
+   "It never slows as it first unfolds the theme. It reaches the second start in 46 sec, about 6 sec sooner than Kissin."
+  ],
+  "mv1-opening|2DmfJu3oNDM": [
+   "Reopening the theme softly",
+   "Where the theme starts a second time, it brings the sound right down and reopens it. It gets there about 4 sec sooner than Kissin."
+  ],
+  "mv1-opening|_dUj6lRclok": [
+   "A theme with a light step",
+   "It spends about 4 sec less than Kissin unfolding the theme the first time. From the first horn note to the second start it is about 3 sec shorter than Cliburn."
+  ],
+  "mv1-opening|w2xGStX7ppU": [
+   "Reaching the second entry a step early",
+   "It opens the theme together with the piano chords and takes about 49 sec to reach the second entry. It gets there about 3 sec sooner than Kissin."
+  ],
+  "mv1-opening|6qROema2MDI": [
+   "A broad step",
+   "It unfolds the D-flat major theme broadly. It reaches the second start at about 51 sec, about 4 sec later than Trifonov."
+  ],
+  "mv2-opening|sGJfHwSe7Sg": [
+   "Plenty of time for the flute",
+   "It lets the flute play the theme for 36 sec, the longest of the six. The piano's turn also takes 33 sec, about 4 sec longer than Son."
+  ],
+  "mv2-opening|2DmfJu3oNDM": [
+   "The piano comes straight in",
+   "The flute hands over the theme after 25 sec, so the piano enters 11 sec sooner than with Kissin. The piano's turn is also 26 sec, about 4 sec shorter than Son."
+  ],
+  "mv2-opening|6qROema2MDI": [
+   "Only the flute is short",
+   "The flute's turn is 25 sec, 6 sec shorter than Cho. Once the piano takes over, it spends 27 sec, the same as Cho."
+  ],
+  "mv2-opening|_dUj6lRclok": [
+   "The same pace as Trifonov",
+   "Both turns are almost the same length as Trifonov's, under the same conductor. The piano's turn is 27 sec, 6 sec shorter than Kissin."
+  ],
+  "mv2-opening|03i3EfH3CVo": [
+   "30 sec for the flute",
+   "It gives the flute's turn 30 sec, 5 sec longer than Argerich. From the flute's entry to the end of the passage it takes 58 sec, 12 sec less than Kissin."
+  ],
+  "mv2-opening|w2xGStX7ppU": [
+   "Two turns of equal length",
+   "It gives the flute's turn and the piano's turn the same length, about 29 sec each. The piano's turn is 4 sec longer than Argerich and 4 sec shorter than Kissin."
+  ],
+  "mv3-coda|03i3EfH3CVo": [
+   "9 sec shorter than Kissin",
+   "It takes about 38 sec to reach the soft middle passage, 5 sec later than Cliburn. It reaches the final chord 9 sec sooner than Kissin."
+  ],
+  "mv3-coda|6qROema2MDI": [
+   "Hurrying to the soft passage",
+   "It reaches the soft middle passage at about 33 sec, 5 sec ahead of Trifonov. From there to the final chord it takes about 37 sec, the same as Trifonov."
+  ],
+  "mv3-coda|_dUj6lRclok": [
+   "Level with Trifonov at first",
+   "It takes about 39 sec to reach the soft middle passage, 6 sec later than Cliburn. From there to the final chord it uses about 4 sec more than Argerich."
+  ],
+  "mv3-coda|sGJfHwSe7Sg": [
+   "A coda held long",
+   "At 1 min 24 sec it is the longest of the six. Both before and after the soft middle passage it uses 4 sec more than Trifonov."
+  ],
+  "mv3-coda|2DmfJu3oNDM": [
+   "Short after the soft passage",
+   "It reaches the soft middle passage at about 38 sec, the same as Trifonov. From there to the final chord it takes about 35 sec, 7 sec faster than Kissin."
+  ],
+  "mv3-coda|w2xGStX7ppU": [
+   "The same pace as Cho",
+   "At every point it stays within a second of Cho. It reaches the final chord at 1 min 18 sec, 7 sec longer than Cliburn."
+  ]
+ },
+ "pair": {
+  "mv1-opening": [
+   "Quick-stepping Trifonov, spacious Kissin",
+   "Trifonov takes 46 sec and Kissin 52 sec before the theme enters a second time. Trifonov moves through the theme without slowing, while Kissin unfolds it at leisure."
+  ],
+  "mv2-opening": [
+   "Relaxed Kissin, hurrying Argerich",
+   "Kissin gives the flute 36 sec for the theme, Argerich 25 sec. After the piano takes over, Kissin still runs about 8 sec longer."
+  ],
+  "mv3-coda": [
+   "Kissin holding on, Cliburn hurrying",
+   "Cliburn reaches the soft middle passage 9 sec before Kissin. He reaches the final chord in 1 min 11 sec, 13 sec sooner than Kissin."
+  ]
+ },
+ "facts": {}
+}

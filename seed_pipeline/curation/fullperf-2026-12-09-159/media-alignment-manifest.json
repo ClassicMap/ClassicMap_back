@@ -1,0 +1,184 @@
+{
+ "pieceId": 159,
+ "sources": [
+  {
+   "sourceId": 56,
+   "videoId": "2DmfJu3oNDM",
+   "audio": "2DmfJu3oNDM.aac",
+   "mediaSha256": "2acf4939257ae77ae689732b55225fdeef25cbac4d26c36100ff42878496b450"
+  },
+  {
+   "sourceId": 63,
+   "videoId": "w2xGStX7ppU",
+   "audio": "w2xGStX7ppU.aac",
+   "mediaSha256": "4541a0f5accae13fb26aa08ecf598fee1e37ceb5c546c5c1b28e1c9e4b111ce8"
+  },
+  {
+   "sourceId": 900001,
+   "videoId": "_dUj6lRclok",
+   "audio": "_dUj6lRclok.aac",
+   "mediaSha256": "54384b40e57b88e5adcd90fc8b009d2d421ef8621350218e8e50b7d3bb2ab2d1"
+  },
+  {
+   "sourceId": 900002,
+   "videoId": "03i3EfH3CVo",
+   "audio": "03i3EfH3CVo.aac",
+   "mediaSha256": "5bcdf7e1f31ecb55c656248019c640b3a6955224c522013109cb15ec7add577c"
+  },
+  {
+   "sourceId": 900003,
+   "videoId": "6qROema2MDI",
+   "audio": "6qROema2MDI.aac",
+   "mediaSha256": "8101808793d8ba02203b1e53373a414eab695a094182473033b13e6a29044bca"
+  },
+  {
+   "sourceId": 900004,
+   "videoId": "sGJfHwSe7Sg",
+   "audio": "sGJfHwSe7Sg.aac",
+   "mediaSha256": "4a8b736ef14fa670f0f04d747da9dccf8825ac10e5aeebe18108c7c55cfc09d5"
+  }
+ ],
+ "parts": [
+  {
+   "partId": 44074,
+   "label": "I. Allegro non troppo e molto maestoso – Allegro con spirito",
+   "segments": {
+    "56": [
+     19000,
+     1233200
+    ],
+    "63": [
+     71000,
+     1311300
+    ],
+    "900001": [
+     2000,
+     1261900
+    ],
+    "900002": [
+     36000,
+     1241000
+    ],
+    "900003": [
+     100000,
+     1304100
+    ],
+    "900004": [
+     3000,
+     1424300
+    ]
+   }
+  },
+  {
+   "partId": 44075,
+   "label": "II. Andantino semplice",
+   "segments": {
+    "56": [
+     1238000,
+     1659000
+    ],
+    "63": [
+     1335000,
+     1758500
+    ],
+    "900001": [
+     1278000,
+     1685600
+    ],
+    "900002": [
+     1269000,
+     1678700
+    ],
+    "900003": [
+     1328000,
+     1721800
+    ],
+    "900004": [
+     1430000,
+     1949500
+    ]
+   }
+  },
+  {
+   "partId": 44076,
+   "label": "III. Allegro con fuoco",
+   "segments": {
+    "56": [
+     1659000,
+     2054000
+    ],
+    "63": [
+     1759000,
+     2166000
+    ],
+    "900001": [
+     1687000,
+     2094000
+    ],
+    "900002": [
+     1679000,
+     2083000
+    ],
+    "900003": [
+     1722000,
+     2123000
+    ],
+    "900004": [
+     1959000,
+     2413000
+    ]
+   }
+  }
+ ],
+ "overrides": [
+  {
+   "partId": 44075,
+   "sourceId": 63,
+   "partOffsetStartMs": 5500,
+   "partOffsetEndMs": 19000,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 44075,
+   "sourceId": 900001,
+   "partOffsetStartMs": 3000,
+   "partOffsetEndMs": 19500,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 44075,
+   "sourceId": 900002,
+   "partOffsetStartMs": 0,
+   "partOffsetEndMs": 19500,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 44075,
+   "sourceId": 900003,
+   "partOffsetStartMs": 5500,
+   "partOffsetEndMs": 19500,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 44075,
+   "sourceId": 900004,
+   "partOffsetStartMs": 0,
+   "partOffsetEndMs": 17000,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 44076,
+   "sourceId": 900002,
+   "partOffsetStartMs": 398000,
+   "partOffsetEndMs": 410500,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 44076,
+   "sourceId": 900004,
+   "partOffsetStartMs": 398000,
+   "partOffsetEndMs": 410500,
+   "reason": "clip-map"
+  }
+ ]
+}

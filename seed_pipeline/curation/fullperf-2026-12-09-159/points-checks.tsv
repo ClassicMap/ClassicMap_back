@@ -1,0 +1,37 @@
+sector	key	label	perf	ok	why
+159-mv1-opening	theme-in	주제가 들어오는 곳	P0 Yeol Eum Son	True	3초 안 +3.2dB
+159-mv1-opening	theme-in	주제가 들어오는 곳	P1 Evgeny Kissin	True	3초 안 +4.6dB
+159-mv1-opening	theme-in	주제가 들어오는 곳	P2 Daniil Trifonov	True	3초 안 +3.2dB
+159-mv1-opening	theme-in	주제가 들어오는 곳	P3 Martha Argerich	True	3초 안 +4.2dB
+159-mv1-opening	theme-in	주제가 들어오는 곳	P4 Seong-Jin Cho	True	3초 안 +3.2dB
+159-mv1-opening	theme-in	주제가 들어오는 곳	P5 Van Cliburn	False	3초 안 +1.6dB
+159-mv1-opening	theme-again	다시 커지기 시작	P0 Yeol Eum Son	False	3초 안 +2.7dB
+159-mv1-opening	theme-again	다시 커지기 시작	P1 Evgeny Kissin	True	3초 안 +3.5dB
+159-mv1-opening	theme-again	다시 커지기 시작	P2 Daniil Trifonov	True	3초 안 +3.8dB
+159-mv1-opening	theme-again	다시 커지기 시작	P3 Martha Argerich	True	3초 안 +7.6dB
+159-mv1-opening	theme-again	다시 커지기 시작	P4 Seong-Jin Cho	True	3초 안 +3.7dB
+159-mv1-opening	theme-again	다시 커지기 시작	P5 Van Cliburn	True	3초 안 +4.9dB
+159-mv2-opening	piano-theme	주제가 들어오는 곳	P0 Daniil Trifonov	True	3초 안 +7.1dB
+159-mv2-opening	piano-theme	주제가 들어오는 곳	P1 Evgeny Kissin	False	3초 안 +7.1dB; 지도 비용 0.113
+159-mv2-opening	piano-theme	주제가 들어오는 곳	P2 Martha Argerich	True	3초 안 +10.0dB
+159-mv2-opening	piano-theme	주제가 들어오는 곳	P3 Van Cliburn	True	3초 안 +8.7dB
+159-mv2-opening	piano-theme	주제가 들어오는 곳	P4 Seong-Jin Cho	True	3초 안 +10.2dB
+159-mv2-opening	piano-theme	주제가 들어오는 곳	P5 Yeol Eum Son	True	3초 안 +4.4dB
+159-mv2-opening	phrase-climax	절정	P0 Daniil Trifonov	True	가장 센 곳 66.0
+159-mv2-opening	phrase-climax	절정	P1 Evgeny Kissin	False	가장 센 곳 79.5; 지도 비용 0.113
+159-mv2-opening	phrase-climax	절정	P2 Martha Argerich	True	가장 센 곳 58.0
+159-mv2-opening	phrase-climax	절정	P3 Van Cliburn	True	가장 센 곳 57.0
+159-mv2-opening	phrase-climax	절정	P4 Seong-Jin Cho	True	가장 센 곳 64.0
+159-mv2-opening	phrase-climax	절정	P5 Yeol Eum Son	True	가장 센 곳 68.0
+159-mv3-coda	soft-middle	여려지기 시작	P0 Daniil Trifonov	True	앞 3초보다 -5.1dB
+159-mv3-coda	soft-middle	여려지기 시작	P1 Van Cliburn	True	앞 3초보다 -3.5dB
+159-mv3-coda	soft-middle	여려지기 시작	P2 Seong-Jin Cho	True	앞 3초보다 -7.1dB
+159-mv3-coda	soft-middle	여려지기 시작	P3 Evgeny Kissin	True	앞 3초보다 -6.7dB
+159-mv3-coda	soft-middle	여려지기 시작	P4 Martha Argerich	True	앞 3초보다 -5.1dB
+159-mv3-coda	soft-middle	여려지기 시작	P5 Yeol Eum Son	True	앞 3초보다 -5.6dB
+159-mv3-coda	final-chords	맺는 화음	P0 Daniil Trifonov	False	모양 점검 없음
+159-mv3-coda	final-chords	맺는 화음	P1 Van Cliburn	False	모양 점검 없음
+159-mv3-coda	final-chords	맺는 화음	P2 Seong-Jin Cho	False	모양 점검 없음
+159-mv3-coda	final-chords	맺는 화음	P3 Evgeny Kissin	False	모양 점검 없음
+159-mv3-coda	final-chords	맺는 화음	P4 Martha Argerich	False	모양 점검 없음
+159-mv3-coda	final-chords	맺는 화음	P5 Yeol Eum Son	False	모양 점검 없음
