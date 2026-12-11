@@ -2,31 +2,94 @@
  "sector": {
   "mv1-piano-entry": "The passage where the piano enters for the first time in the first movement. After the orchestra has presented the three themes, the piano comes in with the first theme and then sings the lyrical second theme, with a motif from the first theme following in the bass. The performances differ in **how long they take over the second theme**: from 1 min 25 sec to 1 min 34 sec to the end of the passage.",
   "mv2-romance": "The opening of the slow movement of Chopin's Concerto No. 1, the Romance (Larghetto, E major). Muted strings quietly lead the way, then the piano enters singing the theme in E major. Chopin described this movement as something like \"a reverie in the moonlight on a beautiful spring evening\". The performances differ in **how long the piano takes to sing the theme**: from 48 sec to 1 min 2 sec up to the first cadence.",
-  "mv3-rondo-opening": "The opening of the last movement of Chopin's Piano Concerto No. 1, the Rondo (Vivace, E major). After a short orchestral opening, the piano presents for the first time the rondo theme, with the rhythm of the krakowiak, a dance from Kraków. The performances differ in **tempo**: this passage takes from 43 to 49 sec."
+  "mv3-rondo-opening": "The opening of the last movement of Chopin's Piano Concerto No. 1, the Rondo (Vivace, E major). After a short orchestral opening, the piano presents for the first time the rondo theme, with the rhythm of the krakowiak, a dance from Kraków. The performances differ in **tempo**: from the first note to the close of the theme takes from 43 to 47 sec."
  },
  "performance": {
-  "mv1-piano-entry|614oSsDS734": ["A second theme that keeps moving", "It does not slow down while singing the second theme. From the second theme to the end of the passage it is about 8 sec shorter than Kissin."],
-  "mv1-piano-entry|UcOjKXIR8Iw": ["A pace close to Cho's", "The flow from the first theme into the second is almost the same as Cho's. It sings the second theme about 8 sec shorter than Argerich."],
-  "mv1-piano-entry|GI4kddnwrSY": ["An unhurried first theme", "From the piano's entry to the second theme it takes about 4 sec more than Cho. It takes 2 min 1 sec to the end of the passage."],
-  "mv1-piano-entry|ZR9HayZcZ2o": ["A long-sung second theme", "It sings the second theme about 9 sec longer than Liu. From the piano's entry to the end of the passage it takes 2 min 3 sec."],
-  "mv1-piano-entry|qmhg5v9nk-k": ["Taking time over the second theme", "It sings the second theme about 7 sec longer than Cho. The flow is almost the same as Kissin's."],
-  "mv1-piano-entry|gSoK988NAiM": ["A slightly more relaxed pace", "It takes about 3 sec more than Cho to reach the second theme. It sings the second theme about 6 sec longer than Liu."],
-  "mv2-romance|614oSsDS734": ["A piano that comes straight in", "The muted-string introduction is about 5 sec shorter than Argerich's. It sings the piano theme about 8 sec shorter than Lu."],
-  "mv2-romance|UcOjKXIR8Iw": ["The same pace as Cho", "The introduction and the piano theme flow almost the same as Cho's. It sings the piano theme about 4 sec shorter than Lang Lang."],
-  "mv2-romance|GI4kddnwrSY": ["The slowest Romance", "Even the muted-string introduction is about 6 sec longer than Argerich's. From the piano's entry to the first cadence it sings for 1 min 2 sec."],
-  "mv2-romance|ZR9HayZcZ2o": ["A Romance that moves forward", "From the piano's entry to the first cadence it takes 48 sec, about 15 sec shorter than Lu. It does not hold on to the theme for long and keeps moving."],
-  "mv2-romance|qmhg5v9nk-k": ["A long-held introduction", "It holds the muted-string introduction about 5 sec longer than Cho. Once the piano is in, it sings for about as long as Liu."],
-  "mv2-romance|gSoK988NAiM": ["A theme sung at length", "From the piano's entry to the first cadence it takes 57 sec, about 10 sec longer than Kissin. After Lu, it sings the piano theme the longest."],
-  "mv3-rondo-opening|614oSsDS734": ["An even-paced Rondo", "The pace of the orchestral opening and the piano theme is almost the same as Liu's and Lang Lang's. It takes about 3 sec longer than Argerich to round off the theme."],
-  "mv3-rondo-opening|UcOjKXIR8Iw": ["A spacious rondo theme", "The piano takes about 3 sec more than Argerich to round off the theme. The whole passage takes 49 sec."],
-  "mv3-rondo-opening|GI4kddnwrSY": ["A pace that overlaps Liu's", "After the orchestral opening, the piano takes 33 sec to round off the theme, about 3 sec longer than Argerich. The pace is almost the same as Liu's."],
-  "mv3-rondo-opening|ZR9HayZcZ2o": ["A Rondo brought forward", "The whole passage takes 45 sec, about 4 sec shorter than Liu. The length of the piano theme is close to Cho's."],
-  "mv3-rondo-opening|qmhg5v9nk-k": ["A rondo theme that presses on", "The piano rounds off the rondo theme about 3 sec sooner than Cho. The whole passage, 43 sec, is also 6 sec shorter than Liu."],
-  "mv3-rondo-opening|gSoK988NAiM": ["A pace that overlaps Cho's", "The whole passage takes 47 sec, 4 sec longer than Argerich. The lengths of the introduction and the theme are almost the same as Cho's."]
+  "mv1-piano-entry|614oSsDS734": [
+   "A second theme that keeps moving",
+   "It does not slow down while singing the second theme. From the second theme to the end of the passage it is about 8 sec shorter than Kissin."
+  ],
+  "mv1-piano-entry|UcOjKXIR8Iw": [
+   "A pace close to Cho's",
+   "The flow from the first theme into the second is almost the same as Cho's. It sings the second theme about 8 sec shorter than Argerich."
+  ],
+  "mv1-piano-entry|GI4kddnwrSY": [
+   "An unhurried first theme",
+   "From the piano's entry to the second theme it takes about 4 sec more than Cho. It takes 2 min 1 sec to the end of the passage."
+  ],
+  "mv1-piano-entry|ZR9HayZcZ2o": [
+   "A long-sung second theme",
+   "It sings the second theme about 9 sec longer than Liu. From the piano's entry to the end of the passage it takes 2 min 3 sec."
+  ],
+  "mv1-piano-entry|qmhg5v9nk-k": [
+   "Taking time over the second theme",
+   "It sings the second theme about 7 sec longer than Cho. The flow is almost the same as Kissin's."
+  ],
+  "mv1-piano-entry|gSoK988NAiM": [
+   "A slightly more relaxed pace",
+   "It takes about 3 sec more than Cho to reach the second theme. It sings the second theme about 6 sec longer than Liu."
+  ],
+  "mv2-romance|614oSsDS734": [
+   "A piano that comes straight in",
+   "The muted-string introduction is about 5 sec shorter than Argerich's. It sings the piano theme about 8 sec shorter than Lu."
+  ],
+  "mv2-romance|UcOjKXIR8Iw": [
+   "The same pace as Cho",
+   "The introduction and the piano theme flow almost the same as Cho's. It sings the piano theme about 4 sec shorter than Lang Lang."
+  ],
+  "mv2-romance|GI4kddnwrSY": [
+   "The slowest Romance",
+   "Even the muted-string introduction is about 6 sec longer than Argerich's. From the piano's entry to the first cadence it sings for 1 min 2 sec."
+  ],
+  "mv2-romance|ZR9HayZcZ2o": [
+   "A Romance that moves forward",
+   "From the piano's entry to the first cadence it takes 48 sec, about 15 sec shorter than Lu. It does not hold on to the theme for long and keeps moving."
+  ],
+  "mv2-romance|qmhg5v9nk-k": [
+   "A long-held introduction",
+   "It holds the muted-string introduction about 5 sec longer than Cho. Once the piano is in, it sings for about as long as Liu."
+  ],
+  "mv2-romance|gSoK988NAiM": [
+   "A theme sung at length",
+   "From the piano's entry to the first cadence it takes 57 sec, about 10 sec longer than Kissin. After Lu, it sings the piano theme the longest."
+  ],
+  "mv3-rondo-opening|614oSsDS734": [
+   "An even-paced Rondo",
+   "The pace of the orchestral opening and the piano theme is almost the same as Liu's and Lang Lang's. It takes about 3 sec longer than Argerich to round off the theme."
+  ],
+  "mv3-rondo-opening|UcOjKXIR8Iw": [
+   "A spacious rondo theme",
+   "The piano takes about 3 sec more than Argerich to round off the theme. From the first note to the close of the theme it takes 47 sec."
+  ],
+  "mv3-rondo-opening|GI4kddnwrSY": [
+   "A pace that overlaps Liu's",
+   "After the orchestral opening, the piano takes 33 sec to round off the theme, about 3 sec longer than Argerich. The pace is almost the same as Liu's."
+  ],
+  "mv3-rondo-opening|ZR9HayZcZ2o": [
+   "A Rondo brought forward",
+   "From the first note to the close of the theme it takes 44 sec, about 3 sec shorter than Lu. The length of the piano theme is close to Cho's."
+  ],
+  "mv3-rondo-opening|qmhg5v9nk-k": [
+   "A rondo theme that presses on",
+   "The piano rounds off the rondo theme about 3 sec sooner than Cho. Counted from the first note it is also 43 sec, about 4 sec shorter than Lu."
+  ],
+  "mv3-rondo-opening|gSoK988NAiM": [
+   "A pace that overlaps Cho's",
+   "From the first note to the close of the theme it takes 47 sec, about 4 sec longer than Argerich. The lengths of the introduction and the theme are almost the same as Cho's."
+  ]
  },
  "pair": {
-  "mv1-piano-entry": ["Direct Liu, long-singing Kissin", "Kissin sings the second theme about 9 sec longer than Liu. From the piano's entry to the second theme, the two are close."],
-  "mv2-romance": ["Forward-moving Kissin, long-singing Lu", "From the piano's entry to the first cadence, Lu takes about 15 sec longer than Kissin. Lu also holds the muted-string introduction longer."],
-  "mv3-rondo-opening": ["Pressing Argerich, spacious Liu", "Liu takes about 3 sec longer than Argerich for the piano to round off the rondo theme. Over the whole passage the gap is 6 sec."]
+  "mv1-piano-entry": [
+   "Direct Liu, long-singing Kissin",
+   "Kissin sings the second theme about 9 sec longer than Liu. From the piano's entry to the second theme, the two are close."
+  ],
+  "mv2-romance": [
+   "Forward-moving Kissin, long-singing Lu",
+   "From the piano's entry to the first cadence, Lu takes about 15 sec longer than Kissin. Kissin does not hold on to the theme for long."
+  ],
+  "mv3-rondo-opening": [
+   "Pressing Argerich, spacious Liu",
+   "Liu takes about 3 sec longer than Argerich for the piano to round off the rondo theme. Counted from the first note, the gap is about 4 sec."
+  ]
  }
 }
