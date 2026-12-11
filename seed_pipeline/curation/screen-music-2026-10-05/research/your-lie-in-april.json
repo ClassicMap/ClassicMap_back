@@ -6,6 +6,8 @@
   "releaseYear": 2014,
   "countryCode": "JP",
   "creditLine": "이시구로 교헤이 감독 · 후지TV 노이타미나",
+  "creditLineEn": "Directed by Kyohei Ishiguro · Fuji TV noitamina",
+  "creditLineEnSources": ["https://www.netflix.com/kr-en/title/81001990", "https://www.netflix.com/kr-en/title/81400497"],
   "ids": { "wikidata": "Q91333870", "imdb": "tt3895150", "tmdbMovie": null, "tmdbTv": 61663, "kmdb": null, "anilist": 20665 },
   "replacedFrom": null,
   "cues": [
@@ -73,7 +75,8 @@
       "evidence": [
         { "grade": "1", "kind": "ost", "url": "https://musicbrainz.org/release/bfd0bae4-34db-4851-b948-4e3483170143", "note": "공식 클래식 음반 ESCL-4302 6번 트랙 '에튀드 마단조 작품 25-5'" },
         { "grade": "1", "kind": "other", "url": "https://www.kimiuso.jp/story/10.html", "note": "공식 사이트 10화 줄거리: 코세이의 콩쿠르 연주가 중반에 흐트러진다고 적음(곡명은 없음)" },
-        { "grade": "ref", "kind": "wikipedia", "url": "https://en.wikipedia.org/wiki/List_of_Your_Lie_in_April_episodes", "note": "9·10화 줄거리: 콩쿠르에서 코세이가 쇼팽 '틀린 음' 에튀드(Op.25-5)를 연주(출처 각주 없음)" }
+        { "grade": "ref", "kind": "wikipedia", "url": "https://en.wikipedia.org/wiki/List_of_Your_Lie_in_April_episodes", "note": "9·10화 줄거리: 콩쿠르에서 코세이가 쇼팽 '틀린 음' 에튀드(Op.25-5)를 연주(출처 각주 없음)" },
+        { "grade": "2", "kind": "other", "url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=16108", "note": "Anime News Network 백과 삽입곡 크레딧: 'Étude Op. 25 No. 5' by Frédéric Chopin (eps 6-10-15)" }
       ],
       "confidence": "medium"
     },
@@ -119,7 +122,8 @@
         { "grade": "1", "kind": "ost", "url": "https://musicbrainz.org/release/bfd0bae4-34db-4851-b948-4e3483170143", "note": "공식 클래식 음반 ESCL-4302 14번 트랙 '발라드 1번 사단조 작품 23'" },
         { "grade": "2", "kind": "article", "url": "https://www.animenewsnetwork.com/review/your-lie-in-april/episode-22/.86164", "note": "ANN 22화 리뷰: 마지막 무대 연주곡이 쇼팽이라고 적음(곡 번호는 없음)" },
         { "grade": "1", "kind": "other", "url": "https://www.kimiuso.jp/story/22.html", "note": "공식 사이트 22화 줄거리: 코세이가 무대에서 카오리에게 닿도록 연주한다고 적음(곡명은 없음)" },
-        { "grade": "ref", "kind": "wikipedia", "url": "https://en.wikipedia.org/wiki/List_of_Your_Lie_in_April_episodes", "note": "22화 줄거리: 본선에서 코세이가 쇼팽 발라드 1번을 연주(출처 각주 없음)" }
+        { "grade": "ref", "kind": "wikipedia", "url": "https://en.wikipedia.org/wiki/List_of_Your_Lie_in_April_episodes", "note": "22화 줄거리: 본선에서 코세이가 쇼팽 발라드 1번을 연주(출처 각주 없음)" },
+        { "grade": "2", "kind": "other", "url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=16108", "note": "Anime News Network 백과 삽입곡 크레딧: 'Ballade No. 1 in G minor, Op. 23' by Frédéric Chopin (eps 21-22)" }
       ],
       "confidence": "high"
     }

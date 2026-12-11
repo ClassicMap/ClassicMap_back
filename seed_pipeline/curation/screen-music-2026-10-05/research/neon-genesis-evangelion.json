@@ -6,6 +6,8 @@
   "releaseYear": 1995,
   "countryCode": "JP",
   "creditLine": "안노 히데아키 감독 · TV 도쿄",
+  "creditLineEn": "Directed by Hideaki Anno · TV Tokyo",
+  "creditLineEnSources": ["https://www.wikidata.org/wiki/Q662"],
   "ids": { "wikidata": "Q662", "imdb": "tt0112159", "tmdbMovie": null, "tmdbTv": 890, "kmdb": null, "anilist": 30 },
   "replacedFrom": null,
   "cues": [

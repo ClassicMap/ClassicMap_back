@@ -90,7 +90,7 @@ fn parse_args(args: &[String]) -> Result<Option<CliOptions>, String> {
 
 fn print_help() {
     println!(
-        "사용법:\n  load_loudness_profiles --input <loudness-profiles.jsonl> [옵션]\n\n옵션:\n  --dry-run                DB 검증까지 하고 쓰지 않음\n  --limit <n>              입력이 n줄을 넘으면 적재하지 않음\n  --run-id <id>            보고서에 남길 실행 id\n  --resume                 다시 돌려도 결과가 같아 따로 하는 일이 없음\n  --json-report <path>     구조화 JSON 보고서 파일\n  --help                   도움말\n\n환경변수:\n  DATABASE_URL (또는 MYSQL_HOST·MYSQL_PASSWORD)"
+        "사용법:\n  load_loudness_profiles --input <loudness-profiles.jsonl> [옵션]\n\n  clipAssetId 줄은 클립 곡선, mediaFileId 줄은 원본 파일 곡선으로 넣는다.\n\n옵션:\n  --dry-run                DB 검증까지 하고 쓰지 않음\n  --limit <n>              입력이 n줄을 넘으면 적재하지 않음\n  --run-id <id>            보고서에 남길 실행 id\n  --resume                 다시 돌려도 결과가 같아 따로 하는 일이 없음\n  --json-report <path>     구조화 JSON 보고서 파일\n  --help                   도움말\n\n환경변수:\n  DATABASE_URL (또는 MYSQL_HOST·MYSQL_PASSWORD)"
     );
 }
 

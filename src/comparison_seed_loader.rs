@@ -931,6 +931,16 @@ fn known_measure(value: &str) -> Option<&str> {
     (!value.is_empty() && !value.eq_ignore_ascii_case("unknown")).then_some(value)
 }
 
+/// 기존 구간과 후보의 악장 연결이 어긋나는지. 후보가 작품 단위(None)로 들어오고 구간이 이미 악장에
+/// 이어져 있으면(나중에 손으로 이은 구간) 기존 연결을 그대로 쓴다. 둘 다 있고 다를 때만 충돌이다.
+/// 구간이 비어 있는데 후보가 악장을 가리키는 것도 자동으로 잇지 않고 충돌로 둔다.
+fn sector_part_conflicts(existing: Option<u64>, candidate: Option<u64>) -> bool {
+    match (existing, candidate) {
+        (Some(_), None) => false,
+        (existing, candidate) => existing != candidate,
+    }
+}
+
 async fn ensure_sector(
     transaction: &mut Transaction<'_, MySql>,
     candidate: &ValidatedCandidate,
@@ -949,7 +959,7 @@ async fn ensure_sector(
     .fetch_optional(&mut **transaction)
     .await?;
     if let Some((id, existing_piece_part_id)) = existing {
-        if existing_piece_part_id != piece_part_id {
+        if sector_part_conflicts(existing_piece_part_id, piece_part_id) {
             return Err(ComparisonSeedLoadError::input(
                 "SECTOR_PART_CONFLICT",
                 "기존 비교 구간의 작품 부분 연결이 후보 bundle과 다르므로 자동 변경하지 않음",
@@ -1747,9 +1757,19 @@ fn is_youtube_video_id(value: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::{
-        known_measure, parse_bundle, validate_resume, ComparisonSeedLoadError,
-        ComparisonSeedLoadOptions, ExistingSeedRun, COMMAND, RUN_KIND,
+        known_measure, parse_bundle, sector_part_conflicts, validate_resume,
+        ComparisonSeedLoadError, ComparisonSeedLoadOptions, ExistingSeedRun, COMMAND, RUN_KIND,
     };
+
+    #[test]
+    fn work_level_candidate_keeps_existing_sector_part() {
+        assert!(!sector_part_conflicts(None, None));
+        assert!(!sector_part_conflicts(Some(7), Some(7)));
+        // 손으로 이은 구간에 작품 단위 후보가 오면 기존 연결을 쓴다
+        assert!(!sector_part_conflicts(Some(7), None));
+        assert!(sector_part_conflicts(Some(7), Some(8)));
+        assert!(sector_part_conflicts(None, Some(7)));
+    }
 
     #[test]
     fn unknown_measure_is_stored_as_null() {

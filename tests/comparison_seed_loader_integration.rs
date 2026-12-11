@@ -348,6 +348,62 @@ async fn load_is_atomic_idempotent_and_rights_gated() {
     .await
     .expect("악장 범위 연결 확인");
     assert_eq!(part_scope, (piece_id, Some(part_id), piece_id));
+
+    // 악장에 이어진 구간에 작품 단위 후보(같은 sectorKey)가 오면 기존 연결을 그대로 쓴다
+    let work_level_bundle = write_bundle(
+        "comparison-part-work-level.jsonl",
+        &[candidate_for_work(
+            "partvid0002",
+            ARTIST_WIKIDATA_ID,
+            WORK_MBID,
+            "first-movement",
+        )],
+    );
+    ComparisonSeedLoader::load(
+        &pool,
+        &options(
+            work_level_bundle.clone(),
+            "20000000-0000-4000-8000-000000000011",
+            false,
+        ),
+    )
+    .await
+    .expect("이어진 구간에 작품 단위 후보 적재");
+    let linked_sectors = sqlx::query_as::<_, (i64, Option<u64>)>(
+        "SELECT COUNT(*), MAX(piece_part_id) FROM performance_sectors
+         WHERE piece_id = ? AND sector_key = 'first-movement'",
+    )
+    .bind(piece_id)
+    .fetch_one(&pool)
+    .await
+    .expect("이어진 구간 확인");
+    assert_eq!(
+        linked_sectors,
+        (1, Some(part_id)),
+        "구간을 새로 만들거나 연결을 지우지 않는다"
+    );
+
+    // 비어 있는 구간(whole-work)에 악장 후보가 오면 자동으로 잇지 않고 지금처럼 충돌이다
+    let part_on_work_sector = write_bundle(
+        "comparison-part-on-work-sector.jsonl",
+        &[candidate_for_work(
+            "partvid0003",
+            ARTIST_WIKIDATA_ID,
+            PART_WORK_MBID,
+            "whole-work",
+        )],
+    );
+    let conflict = ComparisonSeedLoader::load(
+        &pool,
+        &options(
+            part_on_work_sector.clone(),
+            "20000000-0000-4000-8000-000000000012",
+            false,
+        ),
+    )
+    .await
+    .expect_err("비어 있는 구간에 악장 후보 거절");
+    assert_eq!(conflict.code(), "SECTOR_PART_CONFLICT");
     let cli = Command::new(env!("CARGO_BIN_EXE_load_comparison_candidates"))
         .args([
             "--bundle",
