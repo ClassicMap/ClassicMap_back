@@ -1,0 +1,177 @@
+{
+ "pieceId": 225,
+ "sources": [
+  {
+   "sourceId": 6,
+   "videoId": "rEGOihjqO9w",
+   "audio": "rEGOihjqO9w.aac",
+   "mediaSha256": "9df65b6d619d2006c463aefacfcd8a4a909bc5c410f201482ebb985d34fc8f67"
+  },
+  {
+   "sourceId": 7,
+   "videoId": "YviN1tuXbzc",
+   "audio": "YviN1tuXbzc.aac",
+   "mediaSha256": "edf8bcf3b0caebe106447bf7765d2b7ee9b766863dbdd3822e324007b848fae9"
+  },
+  {
+   "sourceId": 8,
+   "videoId": "NsqXCO0ADwM",
+   "audio": "NsqXCO0ADwM.aac",
+   "mediaSha256": "d11e0dc0fa4a9a549c1f3b7faa345d7f1a0309a12614607d5dd044bf42307e9a"
+  },
+  {
+   "sourceId": 900001,
+   "videoId": "bj7MPRG7Zn0",
+   "audio": "bj7MPRG7Zn0.aac",
+   "mediaSha256": "6f231d184fb267b047c05dfeda3b7138183e20905e9177c0296915da716c2038"
+  },
+  {
+   "sourceId": 900002,
+   "videoId": "IWZR9be0Fgc",
+   "audio": "IWZR9be0Fgc.aac",
+   "mediaSha256": "48c742474d87064139881b3f4018e2281a9e47aa57d79a8b514b236e1ca0fc7e"
+  },
+  {
+   "sourceId": 900003,
+   "videoId": "w3g-q6G7f5g",
+   "audio": "w3g-q6G7f5g.aac",
+   "mediaSha256": "e7eae15651986e20c071c33378e8c25e3072cdc478ef91710b24f549ba0a86f0"
+  }
+ ],
+ "parts": [
+  {
+   "partId": 53691,
+   "label": "I. Moderato",
+   "segments": {
+    "7": [
+     24000,
+     700600
+    ],
+    "6": [
+     7000,
+     682800
+    ],
+    "8": [
+     7000,
+     644100
+    ],
+    "900002": [
+     2000,
+     645500
+    ],
+    "900003": [
+     3000,
+     697400
+    ],
+    "900001": [
+     1000,
+     664800
+    ]
+   }
+  },
+  {
+   "partId": 53692,
+   "label": "II. Adagio sostenuto",
+   "segments": {
+    "7": [
+     735000,
+     1433000
+    ],
+    "6": [
+     699000,
+     1423900
+    ],
+    "8": [
+     650000,
+     1315200
+    ],
+    "900002": [
+     653000,
+     1356500
+    ],
+    "900003": [
+     705000,
+     1438500
+    ],
+    "900001": [
+     667000,
+     1372000
+    ]
+   }
+  },
+  {
+   "partId": 53693,
+   "label": "III. Allegro scherzando",
+   "segments": {
+    "7": [
+     1437000,
+     2128000
+    ],
+    "6": [
+     1430000,
+     2148000
+    ],
+    "8": [
+     1321000,
+     1962000
+    ],
+    "900002": [
+     1356500,
+     2015000
+    ],
+    "900003": [
+     1440000,
+     2127000
+    ],
+    "900001": [
+     1372000,
+     2106000
+    ]
+   }
+  }
+ ],
+ "overrides": [
+  {
+   "partId": 53691,
+   "sourceId": 7,
+   "partOffsetStartMs": 20000,
+   "partOffsetEndMs": 31500,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 53691,
+   "sourceId": 900002,
+   "partOffsetStartMs": 117000,
+   "partOffsetEndMs": 130000,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 53691,
+   "sourceId": 900003,
+   "partOffsetStartMs": 20000,
+   "partOffsetEndMs": 31500,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 53691,
+   "sourceId": 900003,
+   "partOffsetStartMs": 117000,
+   "partOffsetEndMs": 130000,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 53693,
+   "sourceId": 900001,
+   "partOffsetStartMs": 684000,
+   "partOffsetEndMs": 694500,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 53693,
+   "sourceId": 900002,
+   "partOffsetStartMs": 607500,
+   "partOffsetEndMs": 618000,
+   "reason": "clip-map"
+  }
+ ]
+}
