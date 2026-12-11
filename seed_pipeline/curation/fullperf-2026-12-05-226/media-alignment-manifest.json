@@ -1,0 +1,219 @@
+{
+ "pieceId": 226,
+ "sources": [
+  {
+   "sourceId": 9,
+   "videoId": "DPJL488cfRw",
+   "audio": "DPJL488cfRw.aac",
+   "mediaSha256": "28f5b97cebf578038203f4e63eafa595759dea116c8915d623ba112d64a31fb3"
+  },
+  {
+   "sourceId": 11,
+   "videoId": "5bX_yRzCuM4",
+   "audio": "5bX_yRzCuM4.aac",
+   "mediaSha256": "7774a332c3eaa3898ae3ccae2c0ceb6a099ee1ff82be97f47590a2ada730be68"
+  },
+  {
+   "sourceId": 900001,
+   "videoId": "1TJvJXyWDYw",
+   "audio": "1TJvJXyWDYw.aac",
+   "mediaSha256": "34c417b8da0cfbc2f3e5f809a6a0bbdcf1db26582819c062c0bb40faecab780f"
+  },
+  {
+   "sourceId": 900002,
+   "videoId": "D2XmAkB8mk0",
+   "audio": "D2XmAkB8mk0.aac",
+   "mediaSha256": "d09e50a114698dc19680c1530f8993871aa7fc1c315aa950d0b94f77f86f276c"
+  },
+  {
+   "sourceId": 900003,
+   "videoId": "TLpufG9s0QY",
+   "audio": "TLpufG9s0QY.aac",
+   "mediaSha256": "5fb9b1be0eaf96b1ea537468341f5c4c699e21a8a8d94f2324f1f67687beff72"
+  },
+  {
+   "sourceId": 900004,
+   "videoId": "v7QALY4aBK4",
+   "audio": "v7QALY4aBK4.aac",
+   "mediaSha256": "9186dd2b0105d8417424933d80be3f4931dca0833a7e72553610652ab92eb3d8"
+  }
+ ],
+ "parts": [
+  {
+   "partId": 53714,
+   "label": "I. Allegro ma non tanto",
+   "segments": {
+    "9": [
+     32000,
+     1061700
+    ],
+    "11": [
+     17000,
+     1047400
+    ],
+    "900003": [
+     18000,
+     1012900
+    ],
+    "900001": [
+     18000,
+     1125600
+    ],
+    "900004": [
+     53000,
+     1040400
+    ],
+    "900002": [
+     0,
+     988000
+    ]
+   }
+  },
+  {
+   "partId": 53715,
+   "label": "II. 간주곡. Adagio",
+   "segments": {
+    "9": [
+     1078000,
+     1731000
+    ],
+    "11": [
+     1056000,
+     1741000
+    ],
+    "900003": [
+     1016000,
+     1581000
+    ],
+    "900001": [
+     1148000,
+     1815000
+    ],
+    "900004": [
+     1042000,
+     1707000
+    ],
+    "900002": [
+     1007000,
+     1626000
+    ]
+   }
+  },
+  {
+   "partId": 53716,
+   "label": "III. 피날레. Alla breve",
+   "segments": {
+    "9": [
+     1731000,
+     2553000
+    ],
+    "11": [
+     1741000,
+     2624500
+    ],
+    "900003": [
+     1581000,
+     2379000
+    ],
+    "900001": [
+     1815000,
+     2702000
+    ],
+    "900004": [
+     1707000,
+     2582000
+    ],
+    "900002": [
+     1626000,
+     2486000
+    ]
+   }
+  }
+ ],
+ "overrides": [
+  {
+   "partId": 53714,
+   "sourceId": 900003,
+   "partOffsetStartMs": 633000,
+   "partOffsetEndMs": 703000,
+   "reason": "cadenza-version"
+  },
+  {
+   "partId": 53714,
+   "sourceId": 900001,
+   "partOffsetStartMs": 633000,
+   "partOffsetEndMs": 703000,
+   "reason": "cadenza-version"
+  },
+  {
+   "partId": 53714,
+   "sourceId": 900002,
+   "partOffsetStartMs": 633000,
+   "partOffsetEndMs": 703000,
+   "reason": "cadenza-version"
+  },
+  {
+   "partId": 53715,
+   "sourceId": 900002,
+   "partOffsetStartMs": 445000,
+   "partOffsetEndMs": 455000,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 53716,
+   "sourceId": 9,
+   "partOffsetStartMs": 747000,
+   "partOffsetEndMs": 763000,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 53716,
+   "sourceId": 9,
+   "partOffsetStartMs": 863500,
+   "partOffsetEndMs": 875000,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 53716,
+   "sourceId": 11,
+   "partOffsetStartMs": 0,
+   "partOffsetEndMs": 6500,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 53716,
+   "sourceId": 900002,
+   "partOffsetStartMs": 714500,
+   "partOffsetEndMs": 726000,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 53716,
+   "sourceId": 900002,
+   "partOffsetStartMs": 747000,
+   "partOffsetEndMs": 763000,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 53716,
+   "sourceId": 900002,
+   "partOffsetStartMs": 863500,
+   "partOffsetEndMs": 875000,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 53716,
+   "sourceId": 900003,
+   "partOffsetStartMs": 0,
+   "partOffsetEndMs": 6500,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 53716,
+   "sourceId": 900003,
+   "partOffsetStartMs": 714500,
+   "partOffsetEndMs": 726000,
+   "reason": "clip-map"
+  }
+ ]
+}

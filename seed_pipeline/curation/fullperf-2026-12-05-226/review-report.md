@@ -351,3 +351,73 @@ PR 본문의 「머지 뒤 바로 할 것」과 같아요. #121(원본 파일·�
 | mv3-climax | 유자 왕 「끝 화음까지 아끼는 힘」 | 관현악이 끊기는 곳이 맞는지. 2622초 가장 센 곳이 마지막 네 음 리듬인지 | [물러서는 곳 2499.7](https://www.youtube.com/watch?v=5bX_yRzCuM4&t=2496s) [절정 2622](https://www.youtube.com/watch?v=5bX_yRzCuM4&t=2619s) |
 | mv3-climax | 페도로바 「끊긴 뒤 20초 더」 | 관현악이 끊기는 곳이 맞는지. 노트 두 문장대로 들리는지 | [물러서는 곳 2583.3](https://www.youtube.com/watch?v=1TJvJXyWDYw&t=2580s) [절정 2679](https://www.youtube.com/watch?v=1TJvJXyWDYw&t=2676s) |
 | mv3-climax | 추천 비교 「앞을 서두르는 임윤찬, 앞을 길게 두는 안스네스」 | 두 자리가 같은 성격인지 | [임윤찬 물러서는 곳 2440.4](https://www.youtube.com/watch?v=DPJL488cfRw&t=2437s) [안스네스 물러서는 곳 2386.9](https://www.youtube.com/watch?v=D2XmAkB8mk0&t=2383s) |
+
+## 2026-12-11 전곡 악장 정렬 지도와 구간 공통 들을 곳
+
+사용자 결정(12/11): 전곡 모드를 넓힐 때 이 시범을 청취 없이 먼저 넣어요. 그래서 두 가지를 더했어요. 12/10 에 정한 규칙(#143 정렬 지도, #145 공통 들을 곳)을 이 묶음에도 맞춘 거예요.
+
+### 전곡 악장 정렬 지도(`media_alignments`)
+
+- `scripts/build_media_alignments.py` 를 `media-alignment-manifest.json` 으로 돌렸어요. 결과는 `media-alignments.pending.jsonl`, 보고서는 `media-alignment-report.json` 이에요.
+- 소리는 공개할 원본 파일(`media-files*.jsonl` 의 키, 맥미니 `clipper-cache/media/`)에서 뽑았어요. 18개 파일 모두 sha256 이 번들과 같았어요. 소리는 ADTS 로 받아서 AAC 앞 무음(20~50ms)만큼 모든 원본이 같이 늦어요. 지도 간격 500ms 보다 작아요.
+- 새 원본은 아직 운영 id 가 없어 임시 id(900001~)로 돌렸어요. `fill_ids.py sources` 가 manifest 의 videoId 로 운영 id 를 채워 `media-alignments.jsonl` 을 써요.
+- 악장마다 기준 연주(반복이 가장 많은 연주, 같으면 길이 가운데)와 무효 구간이에요. 맥에서 181초 걸렸어요.
+
+| 악장 | 기준 | 지도 비용 | 무효(자동) | 무효 길이 |
+|---|---|---|---|---|
+| 53714 | Yunchan Lim | 0.050~0.054 | cadenza-version 3, chroma 6, landmark 11 | 380초 |
+| 53715 | Nikolai Lugansky | 0.047~0.051 | chroma 2, clip-map 1, landmark 3 | 60초 |
+| 53716 | Nikolai Lugansky | 0.044~0.048 | chroma 6, clip-map 8, landmark 2 | 171초 |
+
+무효 이유: `landmark`·`chroma` 는 스크립트 자동 점검(이정표·국소 크로마가 2초 넘게 어긋난 곳 앞뒤 5초)이에요. `clip-map` 은 이 묶음의 클립 정렬 지도와 띠 안에서 2초 넘게 어긋난 곳 앞뒤 5초예요(manifest `overrides`). `cadenza-version` 은 오시아 세 연주의 1악장 카덴차 판이 갈리는 구간(`version-spans.jsonl`, 기준 임윤찬 665~735초)이에요. 오시아 세 원본의 그 경계 위치가 판 갈림 구간을 모두 감싸는 것을 확인했어요. D4 대로 무효는 무효로 두고 듣지 않았어요. 화면은 무효 안에서 악장 길이 비율로 맞춰요.
+
+클립 정렬 지도와 대조(띠 안, 2초 간격, 무효 밖, 마지막 지도 기준)예요. 운명 시범은 중앙 0.07초 이하였어요.
+
+```
+mv1-cadenza ref Lim | Lugansky med 0.03 p90 0.06 max 0.64 n52; Wang med 0.01 p90 0.09 max 1.81 n52
+mv1-cadenza-ossia ref Andsnes | Buniatishvili med 0.12 p90 0.52 max 0.56 n11; Fedorova med 0.07 p90 0.28 max 0.44 n11
+mv2-highlight ref Andsnes | Lugansky med 0.11 p90 0.20 max 0.56 n43; Buniatishvili med 0.15 p90 0.31 max 0.42 n43; Fedorova med 0.17 p90 0.37 max 0.56 n43; Lim med 0.16 p90 0.30 max 0.59 n43; Wang med 0.14 p90 0.38 max 0.60 n43
+mv3-opening ref Buniatishvili | Wang med 0.16 p90 0.37 max 0.80 n35; Andsnes med 0.16 p90 0.50 max 0.90 n35; Fedorova med 0.18 p90 0.39 max 1.06 n35; Lim med 0.18 p90 0.43 max 1.11 n35; Lugansky med 0.14 p90 0.27 max 0.99 n35
+mv3-climax ref Andsnes | Lim med 0.16 p90 0.44 max 0.73 n125; Lugansky med 0.12 p90 0.42 max 0.96 n125; Buniatishvili med 0.20 p90 0.50 max 1.90 n120; Wang med 0.19 p90 0.39 max 1.58 n125; Fedorova med 0.19 p90 0.43 max 1.50 n124
+```
+
+- 무효 밖에서 2초 넘게 어긋난 점은 0개예요.
+- 지도 줄은 원본 id 와 원본 파일 sha256 으로 묶여요. 원본 파일·원본 구간이 공개된 뒤에 적재해요.
+
+### 구간 공통 들을 곳
+
+12/9 노트는 연주마다 자기 가장 센 곳에 칩을 단 옛 규칙이었어요. 12/10 규칙(`references/08-listening-notes.md` 「구간 공통 지점」)대로 구간마다 같은 음악 지점·같은 이름으로 다시 골랐어요. 방법은 `listening-points-2026-12-10` 과 같아요.
+
+- 카드: 이 묶음의 클립 정렬 지도·클립 음량 곡선(없으면 운영 곡선)으로 모든 연주를 기준 클립 축에 놓았어요.
+- Opus 서브에이전트가 3구간씩 골랐어요(지시문은 `listening-points-2026-12-10/BRIEF.md` 에 묶음 사정만 더함). 소리는 듣지 않았어요.
+- 조립하며 지점마다 모든 연주의 곡선 모양을 점검했어요(`points-checks.tsv`). 아래면 `measured` 를 `listening-needed` 로 내렸어요.
+  - 한 연주라도 이름과 모양이 안 맞을 때
+  - 모양으로 잴 수 없는 이름(맺는 화음 등)일 때
+  - 그 연주의 클립 지도 비용이 0.11 을 넘을 때, 또는 새 악장 지도와 2초 넘게 어긋날 때
+- 연주마다 옮긴 칩이 모두 띠 안(처음 1.3초 밖)이고, 칩 사이가 10초 넘어요.
+
+| 구간 | 지점(기준 클립 초) |
+|---|---|
+| `mv1-cadenza` | 물러서는 곳 33, 다시 커지기 시작 46, 거의 최대 60 |
+| `mv1-cadenza-ossia` | 가장 여린 곳 9 (들어서 확인), 다시 커지기 시작 95 (들어서 확인), 거의 최대 107 |
+| `mv2-highlight` | 거의 최대 34.5 (들어서 확인), 다시 커지기 시작 50 (들어서 확인) |
+| `mv3-opening` | 커지기 시작 38.5 (들어서 확인), 거의 최대 62 |
+| `mv3-climax` | 물러서는 곳 195 (들어서 확인), 총주가 터지는 곳 266.5, 맺는 화음 289 (들어서 확인) |
+
+- 지점 13개 중 `measured` 6개예요. 나머지 구간 노트 줄에는 `{"kind":"listening","status":"needed"}` 가 붙어요. 모든 줄에 `commonPoints` evidence 가 있어요.
+- 글은 옛 「절정」 칩 이름에 기댄 줄만 고쳤어요(연주 노트 4줄, 추가 쌍 2줄). 영어는 `notes-en.json` 에 같이 고쳤어요.
+- `pairs-extra.jsonl`(적재 안 함)도 같은 지점으로 맞췄어요.
+
+```bash
+python3 .claude/skills/comparison-seed/scripts/lint_listening_notes.py seed_pipeline/curation/fullperf-2026-12-05-226/notes.jsonl \
+  --points seed_pipeline/curation/fullperf-2026-12-05-226/points.jsonl --clips seed_pipeline/curation/fullperf-2026-12-05-226/lint-clips.tsv \
+  --alignment seed_pipeline/curation/fullperf-2026-12-05-226/lint-alignment-maps.jsonl
+# 문제 0개. pairs-extra 를 한 줄씩 추천 비교 자리에 넣어 돌려도 모두 0개
+```
+
+`lint-clips.tsv`·`lint-alignment-maps.jsonl` 의 clipAssetId(990000~)는 lint 용 임시 번호예요. 클립 해시로 묶었어요.
+
+### 적재 차례에 더해지는 것
+
+- 「원본 파일·원본 구간 Job」 다음 `fill_ids.py sources` 가 `media-alignments.jsonl` 도 써요. 같은 커밋으로 이미지를 구운 뒤 `deploy/media-alignments-load-job.yaml`(`__RUN__`=fullperf-2026-12-05-226)을 dry → apply → dry(0) 로 돌려요.
+- 원본 파일 음량 곡선(`media.loudness`)은 운영 `media_files` id 가 있어야 해요. 원본 파일을 공개한 뒤 `deploy/media-loudness-measure-job.yaml` 로 재서 후속 PR 로 넣어요(12/10 `media-loudness-2026-12-10` 과 같은 방법).
