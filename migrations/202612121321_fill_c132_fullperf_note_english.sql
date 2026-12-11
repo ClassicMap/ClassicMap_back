@@ -186,16 +186,16 @@ WHERE s.piece_id = 132 AND s.sector_key = 'mv2-romance'
 UPDATE sector_featured_pairs fp
 JOIN performance_sectors s ON s.id = fp.sector_id
 SET fp.title_en = 'Forward-moving Kissin, long-singing Lu',
-    fp.note_en = 'From the piano''s entry to the first cadence, Lu takes about 15 sec longer than Kissin. Lu also holds the muted-string introduction longer.'
+    fp.note_en = 'From the piano''s entry to the first cadence, Lu takes about 15 sec longer than Kissin. Kissin does not hold on to the theme for long.'
 WHERE s.piece_id = 132 AND s.sector_key = 'mv2-romance'
   AND SHA2(fp.title, 256) = '4cc9430d90ff0cc8dc06ffb922c8e9ad4cd4ebbcac6456550eb14b0d8862e659'
-  AND SHA2(fp.note, 256) = '88bbe11bb98df68b5e82eb25622d845a9d23d562ecf8da3bec1bc98e9d5612a4';
+  AND SHA2(fp.note, 256) = 'e8407e6fcb7331502419a37f7bfb246caad639bb24a30d65a738930eb9a2e1ee';
 
 UPDATE performance_sectors
-SET description_en = 'The opening of the last movement of Chopin''s Piano Concerto No. 1, the Rondo (Vivace, E major). After a short orchestral opening, the piano presents for the first time the rondo theme, with the rhythm of the krakowiak, a dance from Kraków. The performances differ in **tempo**: this passage takes from 43 to 49 sec.'
+SET description_en = 'The opening of the last movement of Chopin''s Piano Concerto No. 1, the Rondo (Vivace, E major). After a short orchestral opening, the piano presents for the first time the rondo theme, with the rhythm of the krakowiak, a dance from Kraków. The performances differ in **tempo**: from the first note to the close of the theme takes from 43 to 47 sec.'
 WHERE piece_id = 132 AND sector_key = 'mv3-rondo-opening'
   AND origin = 'seed' AND editor_locked = FALSE
-  AND SHA2(description, 256) = 'b3be17aedbc872d9815ac617b8c666a2d837530f23c4413adea82e021193fc3a';
+  AND SHA2(description, 256) = '6df820774e4e890697b7022feba160d430c78e119091dff1b631c968292d8207';
 
 -- mv3-rondo-opening 조성진
 UPDATE performance_listening_notes n
@@ -216,12 +216,12 @@ JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'A spacious rondo theme',
-    n.note_en = 'The piano takes about 3 sec more than Argerich to round off the theme. The whole passage takes 49 sec.'
+    n.note_en = 'The piano takes about 3 sec more than Argerich to round off the theme. From the first note to the close of the theme it takes 47 sec.'
 WHERE s.piece_id = 132 AND s.sector_key = 'mv3-rondo-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'UcOjKXIR8Iw'
   AND p.retired_at IS NULL
   AND SHA2(n.headline, 256) = 'cdddd02742f12b50fc298f5566ea45d70f8f5d7f2684664076a53c83952c0486'
-  AND SHA2(n.note, 256) = '9e6a6ab1932af1101ecdbedb0794cbb7f16890331c73442ab144e57256a90a2f';
+  AND SHA2(n.note, 256) = 'ea0f18cb321711c297712e51e101aac49040ce6561b39017dbd9058c4a7d7d44';
 
 -- mv3-rondo-opening 루
 UPDATE performance_listening_notes n
@@ -242,12 +242,12 @@ JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'A Rondo brought forward',
-    n.note_en = 'The whole passage takes 45 sec, about 4 sec shorter than Liu. The length of the piano theme is close to Cho''s.'
+    n.note_en = 'From the first note to the close of the theme it takes 44 sec, about 3 sec shorter than Lu. The length of the piano theme is close to Cho''s.'
 WHERE s.piece_id = 132 AND s.sector_key = 'mv3-rondo-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'ZR9HayZcZ2o'
   AND p.retired_at IS NULL
   AND SHA2(n.headline, 256) = 'caea9630f99edb2cce1d2d075fe4e6c7150c4a2d1c94e16d21afb3598c2c4a3e'
-  AND SHA2(n.note, 256) = '0a92303ebcb0381dc03ddb9aafd95522fd164cc78590fd1b5daa5717dd29911c';
+  AND SHA2(n.note, 256) = 'ae973c060fd0faa7a98c5e1121d460d22d1ad9a4486c19e7dd6791c7c19def5c';
 
 -- mv3-rondo-opening 아르헤리치
 UPDATE performance_listening_notes n
@@ -255,12 +255,12 @@ JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'A rondo theme that presses on',
-    n.note_en = 'The piano rounds off the rondo theme about 3 sec sooner than Cho. The whole passage, 43 sec, is also 6 sec shorter than Liu.'
+    n.note_en = 'The piano rounds off the rondo theme about 3 sec sooner than Cho. Counted from the first note it is also 43 sec, about 4 sec shorter than Lu.'
 WHERE s.piece_id = 132 AND s.sector_key = 'mv3-rondo-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'qmhg5v9nk-k'
   AND p.retired_at IS NULL
   AND SHA2(n.headline, 256) = '7cf047bf315a21e15157887bb1a6258d8c749491b0de96f1490aece89ec7c630'
-  AND SHA2(n.note, 256) = 'eb8763e2f3fe9e5a909c561ac153aaa1b392c7434311ee12eaf4a5a764e59414';
+  AND SHA2(n.note, 256) = 'cb40ddbcff375d224648f27d930690868e56af722b3055a8e83f9d2d7e1f29cd';
 
 -- mv3-rondo-opening 랑랑
 UPDATE performance_listening_notes n
@@ -268,18 +268,18 @@ JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'A pace that overlaps Cho''s',
-    n.note_en = 'The whole passage takes 47 sec, 4 sec longer than Argerich. The lengths of the introduction and the theme are almost the same as Cho''s.'
+    n.note_en = 'From the first note to the close of the theme it takes 47 sec, about 4 sec longer than Argerich. The lengths of the introduction and the theme are almost the same as Cho''s.'
 WHERE s.piece_id = 132 AND s.sector_key = 'mv3-rondo-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'gSoK988NAiM'
   AND p.retired_at IS NULL
   AND SHA2(n.headline, 256) = '0f6fcbc1088dcf2773adeecdc3970bddc855680a79c7c6043d48e55259a569bd'
-  AND SHA2(n.note, 256) = 'f8d50a42f1eb0b175b5904b896907df64c9084e563d7651ac08bf5f2baeef000';
+  AND SHA2(n.note, 256) = '805a03a05a1bf6b3a9b386d3ccefd8d39387f74ed8ea3d0d55cd5f6c7e76b7d5';
 
 -- mv3-rondo-opening 추천 비교
 UPDATE sector_featured_pairs fp
 JOIN performance_sectors s ON s.id = fp.sector_id
 SET fp.title_en = 'Pressing Argerich, spacious Liu',
-    fp.note_en = 'Liu takes about 3 sec longer than Argerich for the piano to round off the rondo theme. Over the whole passage the gap is 6 sec.'
+    fp.note_en = 'Liu takes about 3 sec longer than Argerich for the piano to round off the rondo theme. Counted from the first note, the gap is about 4 sec.'
 WHERE s.piece_id = 132 AND s.sector_key = 'mv3-rondo-opening'
   AND SHA2(fp.title, 256) = 'b49ab4b33addbcebf6078a4379dcf95693767d79229771463a297910f3f34c02'
-  AND SHA2(fp.note, 256) = 'c8d6c47dcde81ca62334008989af919a0fe93ed1132fc16a9e4ba2b1ba56f465';
+  AND SHA2(fp.note, 256) = 'c591a667b934d63654aacf9fbce5c35993cfe131004be03cbafeb1b38febc1c3';
