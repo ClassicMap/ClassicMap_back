@@ -6,6 +6,8 @@
   "releaseYear": 2020,
   "countryCode": "KR",
   "creditLine": "주동민 연출 · SBS",
+  "creditLineEn": "Directed by Joo Dong-min · SBS",
+  "creditLineEnSources": ["https://www.netflix.com/kr-en/title/81552562"],
   "ids": { "wikidata": "Q85987403", "imdb": "tt13067118", "tmdbMovie": null, "tmdbTv": 99489, "kmdb": null, "anilist": null },
   "replacedFrom": null,
   "cues": [

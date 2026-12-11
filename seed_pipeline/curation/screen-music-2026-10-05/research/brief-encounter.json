@@ -6,6 +6,8 @@
   "releaseYear": 1945,
   "countryCode": "GB",
   "creditLine": "데이비드 린 감독",
+  "creditLineEn": "Directed by David Lean",
+  "creditLineEnSources": ["https://www.wikidata.org/wiki/Q814296"],
   "ids": { "wikidata": "Q814296", "imdb": "tt0037558", "tmdbMovie": 851, "tmdbTv": null, "kmdb": null, "anilist": null },
   "replacedFrom": null,
   "cues": [

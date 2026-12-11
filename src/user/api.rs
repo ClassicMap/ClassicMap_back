@@ -1,10 +1,11 @@
 use super::model::{
     FavoriteArtistItem, FavoriteArtistRequest, FavoriteComposerItem, FavoriteComposerRequest,
-    FavoriteConcertItem, FavoriteConcertRequest, FavoritePieceItem, FavoritePieceRequest,
-    FavoriteRecordingItem, FavoriteRecordingRequest, PublicProfileResponse, RatedConcertListItem,
-    UpdateProfileVisibility, UpdateUser, User, UserPublicProfile,
+    FavoriteConcertItem, FavoriteConcertRequest, FavoritePerformanceItem,
+    FavoritePerformanceRequest, FavoritePieceItem, FavoritePieceRequest, FavoriteRecordingItem,
+    FavoriteRecordingRequest, PublicProfileResponse, RatedConcertListItem, UpdateProfileVisibility,
+    UpdateUser, User, UserPublicProfile,
 };
-use super::service::UserService;
+use super::service::{UserService, FAVORITE_PERFORMANCE_NOT_FOUND};
 use crate::auth::{AdminUser, AuthenticatedUser};
 use crate::db::DbPool;
 use crate::logger::Logger;
@@ -373,6 +374,66 @@ pub async fn delete_my_favorite_recording(
             Logger::error(
                 "API",
                 &format!("Failed to delete favorite recording: {}", e),
+            );
+            if e.contains("must be positive") {
+                Err(Status::BadRequest)
+            } else {
+                Err(Status::InternalServerError)
+            }
+        }
+    }
+}
+
+#[get("/me/favorites/performances")]
+pub async fn get_my_favorite_performances(
+    pool: &State<DbPool>,
+    user: AuthenticatedUser,
+) -> Result<Json<Vec<FavoritePerformanceItem>>, Status> {
+    match UserService::get_favorite_performances(pool, user.user.id).await {
+        Ok(favorites) => Ok(Json(favorites)),
+        Err(e) => {
+            Logger::error(
+                "API",
+                &format!("Failed to get favorite performances: {}", e),
+            );
+            Err(Status::InternalServerError)
+        }
+    }
+}
+
+/// 비교 화면에 올라 있지 않은 (작품, 원본) 쌍이면 404
+#[post("/me/favorites/performances", data = "<favorite>")]
+pub async fn add_my_favorite_performance(
+    pool: &State<DbPool>,
+    user: AuthenticatedUser,
+    favorite: Json<FavoritePerformanceRequest>,
+) -> Result<Status, Status> {
+    let result = UserService::add_favorite_performance(
+        pool,
+        user.user.id,
+        favorite.piece_id,
+        favorite.source_id,
+    )
+    .await;
+    if matches!(&result, Err(e) if e == FAVORITE_PERFORMANCE_NOT_FOUND) {
+        return Err(Status::NotFound);
+    }
+    mutation_status(result, "add favorite performance")
+}
+
+#[delete("/me/favorites/performances/<piece_id>/<source_id>")]
+pub async fn delete_my_favorite_performance(
+    pool: &State<DbPool>,
+    user: AuthenticatedUser,
+    piece_id: i32,
+    source_id: u64,
+) -> Result<Status, Status> {
+    match UserService::delete_favorite_performance(pool, user.user.id, piece_id, source_id).await {
+        Ok(_) => Ok(Status::NoContent),
+        Err(e) => {
+            Logger::error(
+                "API",
+                &format!("Failed to delete favorite performance: {}", e),
             );
             if e.contains("must be positive") {
                 Err(Status::BadRequest)

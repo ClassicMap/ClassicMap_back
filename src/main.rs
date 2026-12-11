@@ -130,6 +130,7 @@ async fn rocket() -> _ {
                 comparison::get_comparison_genres,
                 comparison::get_comparison_pieces,
                 comparison::get_piece_comparison_sectors,
+                comparison::get_piece_media_alignments,
                 comparison::get_sector_comparison_performances,
                 // Taste & recommendation routes
                 taste::get_my_taste,
@@ -213,6 +214,9 @@ async fn rocket() -> _ {
                 user::get_my_favorite_recordings,
                 user::add_my_favorite_recording,
                 user::delete_my_favorite_recording,
+                user::get_my_favorite_performances,
+                user::add_my_favorite_performance,
+                user::delete_my_favorite_performance,
                 user::get_my_profile_visibility,
                 user::update_my_profile_visibility,
                 user::get_public_profile,

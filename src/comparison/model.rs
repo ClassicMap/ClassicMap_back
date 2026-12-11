@@ -2,6 +2,9 @@ use serde::{Deserialize, Serialize};
 use sqlx::FromRow;
 use std::{collections::HashMap, fmt, str::FromStr};
 
+use crate::notation::Tonality;
+use crate::screen::model::ScreenRecordingUse;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
 pub enum EditorialStatus {
@@ -185,11 +188,14 @@ pub struct ComparisonPerformance {
     pub alignment: Option<ClipAlignment>,
     /// 원본 파일로 작품 전체를 틀 수 있으면 그 파일과 범위. 아직 없으면 null(클립으로 튼다)
     pub media: Option<PerformanceMedia>,
+    /// 이 녹음이 그대로 쓰인 영화·드라마. 구간 연주 목록에서만 채우고, 다른 목록에는 빠진다
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub screen_uses: Option<Vec<ScreenRecordingUse>>,
 }
 
 /// 원본 파일 재생 정보. 시각은 모두 원본 좌표이고, 파일 안 시각 = 원본 시각 - `source_start_ms` 다.
 /// 반쯤 채운 모양은 내보내지 않는다. 조건이 하나라도 빠지면 연주의 `media` 가 null 이다
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PerformanceMedia {
     /// 인코딩 프로필(예: `v2-fs720`)
@@ -204,6 +210,20 @@ pub struct PerformanceMedia {
     pub part: Option<MediaPart>,
     /// 이 원본의 최상위 악장 범위. 시작 순
     pub parts: Vec<MediaPart>,
+    /// 원본 파일 전체의 음량 곡선. 아직 안 쟀거나, 잰 파일이 지금 파일과 다르거나,
+    /// 파일이 둘 이상이면(파일마다 따로 0dB 를 잡아 이어 붙일 수 없다) null
+    pub loudness: Option<MediaLoudness>,
+}
+
+/// 원본 파일 음량 곡선. `curve_rel_db[i]` 는 원본 시각 `start_ms + i * step_ms` 가 가운데인
+/// 창의 세기이고, 파일 전체(작품 앞뒤 박수·무음 포함)에서 가장 센 곳이 0dB 다
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MediaLoudness {
+    pub step_ms: u16,
+    /// `curve_rel_db[0]` 의 원본 좌표(ms). 파일의 `source_start_ms` 와 같다
+    pub start_ms: u32,
+    pub curve_rel_db: Vec<f64>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -272,6 +292,9 @@ pub struct SectorPart {
     pub number: Option<String>,
     pub label: Option<String>,
     pub label_en: Option<String>,
+    /// 구간에 적힌 악장 그 자체의 id. 하위 파트(레퀴엠 Lacrimosa 처럼 Sequenz 아래)에 걸린 구간이면 그 하위 파트,
+    /// 최상위 악장에 걸렸거나 하위 파트가 숨김이면 `part_id` 와 같다. 오선 머리의 조성·박자는 이 id 로 찾는다
+    pub notation_part_id: u64,
 }
 
 /// 정렬 지도. 기준 연주의 `step_ms` 마다 이 연주의 같은 지점(클립 안 ms)이다.
@@ -598,6 +621,15 @@ pub struct ComparisonPiece {
     pub cover_video_id: Option<String>,
     #[sqlx(skip)]
     pub performers: Vec<ComparisonPiecePerformer>,
+    /// 오선지 머리에 그릴 작품 조성. 출처가 있는 것만 있고 없으면 null 이다
+    #[sqlx(skip)]
+    pub tonality: Option<Tonality>,
+    #[sqlx(default)]
+    #[serde(skip)]
+    pub tonality_tonic: Option<String>,
+    #[sqlx(default)]
+    #[serde(skip)]
+    pub tonality_mode: Option<String>,
 }
 
 /// 카탈로그 카드에 얼굴로 보여 줄 연주자. 작품마다 최대 4명.
@@ -680,6 +712,7 @@ pub(crate) struct ClipAlignmentRow {
 /// 지금 공개된 원본 파일 한 줄
 #[derive(Debug, Clone, FromRow)]
 pub(crate) struct MediaFileRow {
+    pub id: u64,
     pub performance_source_id: u64,
     pub public_url: String,
     pub encoding_profile_version: String,
@@ -723,6 +756,23 @@ pub(crate) struct PiecePartRow {
     pub name_en: Option<String>,
 }
 
+/// 구간 악장 칸. 묶음은 보이는 최상위 악장으로, 조성·박자는 구간에 적힌 악장(보이면)으로 잡는다
+pub(crate) fn sector_part(parts: &HashMap<u64, PiecePartRow>, part_id: u64) -> Option<SectorPart> {
+    let top = visible_top_level_part(parts, part_id)?;
+    let notation_part_id = parts
+        .get(&part_id)
+        .filter(|part| part.visible)
+        .map_or(top.id, |part| part.id);
+    Some(SectorPart {
+        part_id: top.id,
+        ordinal: top.ordinal,
+        number: top.movement_number.clone(),
+        label: top.name_ko.clone(),
+        label_en: top.name_en.clone(),
+        notation_part_id,
+    })
+}
+
 /// 최상위 악장을 찾아 보이는 것일 때만 돌려준다. 하위 파트는 보이지 않아도 따라 올라간다
 pub(crate) fn visible_top_level_part(
     parts: &HashMap<u64, PiecePartRow>,
@@ -756,15 +806,26 @@ pub(crate) fn top_level_part(parts: &HashMap<u64, PiecePartRow>, part_id: u64) -
     None
 }
 
+/// 지금 파일을 잰 음량 곡선 한 줄(해시가 지금 파일과 같은 것만)
+#[derive(Debug, FromRow)]
+pub(crate) struct MediaLoudnessRow {
+    pub media_file_id: u64,
+    pub step_ms: u16,
+    pub curve_rel_db: String,
+}
+
 /// 공개된 파일·구간으로 연주의 `media` 를 만든다. 아래가 모두 맞을 때만 Some 이다
 /// - 지금 공개된 파일이 있고 프로필이 하나이며, 파일들이 이어져 WORK 를 덮는다
 /// - 그 원본·작품의 WORK 줄이 공개됐고 띠가 WORK 안이다
+///
+/// `curves` 는 파일 id 별 음량 곡선(점 간격, 곡선)이다. 파일이 하나일 때만 붙는다
 pub(crate) fn build_media(
     target: MediaTarget,
     sector_part_id: Option<u64>,
     files: &[MediaFileRow],
     segments: &[SourceSegmentRow],
     parts: &HashMap<u64, PiecePartRow>,
+    curves: &HashMap<u64, (u16, Vec<f64>)>,
 ) -> Option<PerformanceMedia> {
     let first = files.first()?;
     if files
@@ -836,6 +897,23 @@ pub(crate) fn build_media(
         work,
         part,
         parts: media_parts,
+        loudness: media_loudness(files, curves),
+    })
+}
+
+/// 파일이 하나이고 그 파일을 잰 곡선이 있으면 원본 좌표로 옮긴 곡선
+fn media_loudness(
+    files: &[MediaFileRow],
+    curves: &HashMap<u64, (u16, Vec<f64>)>,
+) -> Option<MediaLoudness> {
+    let [file] = files else {
+        return None;
+    };
+    let (step_ms, curve) = curves.get(&file.id)?;
+    Some(MediaLoudness {
+        step_ms: *step_ms,
+        start_ms: file.source_start_ms,
+        curve_rel_db: curve.clone(),
     })
 }
 
@@ -904,9 +982,9 @@ impl From<ComparisonCreditRow> for ComparisonCredit {
 #[cfg(test)]
 mod tests {
     use super::{
-        build_media, note_file_moments, pair_file_moments, top_level_part, ComparisonPerformance,
-        FeaturedPairFileMoment, FileMoment, MediaFileRow, MediaRange, MediaTarget, PiecePartRow,
-        SourceSegmentRow,
+        build_media, note_file_moments, pair_file_moments, sector_part, top_level_part,
+        ComparisonPerformance, FeaturedPairFileMoment, FileMoment, MediaFileRow, MediaRange,
+        MediaTarget, PiecePartRow, SourceSegmentRow,
     };
     use super::{
         clip_offset, is_piece_genre, note_moments, pair_moments, parse_json_list, ClipStatus,
@@ -934,6 +1012,7 @@ mod tests {
 
     fn file(start_ms: u32, end_ms: u32, profile: &str) -> MediaFileRow {
         MediaFileRow {
+            id: u64::from(start_ms) + 1,
             performance_source_id: 31,
             public_url: format!("https://example.test/media/{start_ms}.mp4"),
             encoding_profile_version: profile.to_string(),
@@ -979,6 +1058,10 @@ mod tests {
         .collect()
     }
 
+    fn no_curves() -> HashMap<u64, (u16, Vec<f64>)> {
+        HashMap::new()
+    }
+
     fn movement_segments() -> Vec<SourceSegmentRow> {
         vec![
             segment(Some(4321), 1_336_000, 1_886_000),
@@ -990,8 +1073,15 @@ mod tests {
     #[test]
     fn media_is_built_only_when_file_and_work_cover_the_band() {
         let files = [file(0, 1_899_000, "v2-fs720")];
-        let media = build_media(target(), Some(9001), &files, &movement_segments(), &parts())
-            .expect("파일과 WORK 가 있으면 media");
+        let media = build_media(
+            target(),
+            Some(9001),
+            &files,
+            &movement_segments(),
+            &parts(),
+            &no_curves(),
+        )
+        .expect("파일과 WORK 가 있으면 media");
         assert_eq!(media.profile, "v2-fs720");
         assert_eq!(media.highlight, BAND);
         assert_eq!(
@@ -1017,8 +1107,15 @@ mod tests {
         assert!(part.attacca_in);
 
         // 구간에 악장이 없으면 띠를 담는 악장 줄을 쓴다
-        let by_band =
-            build_media(target(), None, &files, &movement_segments(), &parts()).expect("media");
+        let by_band = build_media(
+            target(),
+            None,
+            &files,
+            &movement_segments(),
+            &parts(),
+            &no_curves(),
+        )
+        .expect("media");
         assert_eq!(by_band.part.map(|part| part.part_id), Some(4321));
         // 구간 악장의 줄이 공개 전이면 다른 악장으로 대신하지 않는다
         let unpublished = build_media(
@@ -1027,6 +1124,7 @@ mod tests {
             &files,
             &movement_segments()[..2],
             &parts(),
+            &no_curves(),
         )
         .expect("media");
         assert!(unpublished.part.is_none());
@@ -1034,17 +1132,30 @@ mod tests {
         // 파일 끝은 잰 길이로 본다. 적은 끝(source_end_ms)과 달라도 적재기와 같은 기준이다
         let mut measured = file(0, 1_884_000, "v2-fs720");
         measured.duration_ms = 1_886_500;
-        let by_measured = build_media(target(), None, &[measured], &movement_segments(), &parts())
-            .expect("잰 길이가 WORK 를 덮음");
+        let by_measured = build_media(
+            target(),
+            None,
+            &[measured],
+            &movement_segments(),
+            &parts(),
+            &no_curves(),
+        )
+        .expect("잰 길이가 WORK 를 덮음");
         assert_eq!(by_measured.files[0].source_end_ms, 1_886_500);
         assert!(by_measured.files[0].source_end_ms >= by_measured.work.end_ms);
 
         // 보이지 않는 악장은 part 와 parts 에서 빠진다
         let mut hidden = parts();
         hidden.get_mut(&4321).expect("4악장").visible = false;
-        let without_hidden =
-            build_media(target(), Some(9001), &files, &movement_segments(), &hidden)
-                .expect("media");
+        let without_hidden = build_media(
+            target(),
+            Some(9001),
+            &files,
+            &movement_segments(),
+            &hidden,
+            &no_curves(),
+        )
+        .expect("media");
         assert!(without_hidden.part.is_none());
         assert_eq!(
             without_hidden
@@ -1062,6 +1173,7 @@ mod tests {
             &files,
             &[segment(None, 4_000, 1_886_000)],
             &parts(),
+            &no_curves(),
         )
         .expect("단악장 media");
         assert!(single.part.is_none());
@@ -1069,10 +1181,72 @@ mod tests {
     }
 
     #[test]
+    fn media_loudness_is_in_source_coordinates_for_a_single_file_only() {
+        let curve = || vec![-20.0, 0.0, -4.0];
+        // 원본 4초부터 담은 파일이면 곡선 첫 점은 원본 4초다
+        let late = file(4_000, 1_899_000, "v2-fs720");
+        let curves = HashMap::from([(late.id, (1_000, curve()))]);
+        let media = build_media(
+            target(),
+            None,
+            &[late],
+            &movement_segments(),
+            &parts(),
+            &curves,
+        )
+        .expect("media");
+        let loudness = media.loudness.expect("잰 파일이면 곡선");
+        assert_eq!(loudness.start_ms, 4_000);
+        assert_eq!(loudness.step_ms, 1_000);
+        assert_eq!(loudness.curve_rel_db, curve());
+
+        // 곡선이 없는 파일(안 쟀거나 해시가 달라 빠짐)이면 media 는 그대로, 곡선만 null
+        let unmeasured = build_media(
+            target(),
+            None,
+            &[file(0, 1_899_000, "v2-fs720")],
+            &movement_segments(),
+            &parts(),
+            &curves,
+        )
+        .expect("media");
+        assert!(unmeasured.loudness.is_none());
+
+        // 파일이 둘이면 둘 다 잰 곡선이 있어도 null(파일마다 0dB 기준이 다르다)
+        let split = [
+            file(0, 900_000, "v2-fs720"),
+            file(900_000, 1_899_000, "v2-fs720"),
+        ];
+        let both = split
+            .iter()
+            .map(|file| (file.id, (1_000, curve())))
+            .collect::<HashMap<_, _>>();
+        let media = build_media(
+            target(),
+            None,
+            &split,
+            &movement_segments(),
+            &parts(),
+            &both,
+        )
+        .expect("이어진 두 파일도 media");
+        assert_eq!(media.files.len(), 2);
+        assert!(media.loudness.is_none());
+    }
+
+    #[test]
     fn media_is_null_when_any_condition_is_missing() {
         let files = [file(0, 1_899_000, "v2-fs720")];
         assert!(
-            build_media(target(), None, &[], &movement_segments(), &parts()).is_none(),
+            build_media(
+                target(),
+                None,
+                &[],
+                &movement_segments(),
+                &parts(),
+                &no_curves()
+            )
+            .is_none(),
             "파일 없음"
         );
         assert!(
@@ -1081,7 +1255,8 @@ mod tests {
                 None,
                 &files,
                 &[segment(Some(4321), 1_336_000, 1_886_000)],
-                &parts()
+                &parts(),
+                &no_curves(),
             )
             .is_none(),
             "WORK 없음"
@@ -1092,7 +1267,8 @@ mod tests {
                 None,
                 &files,
                 &[segment(None, 1_400_000, 1_886_000)],
-                &parts()
+                &parts(),
+                &no_curves(),
             )
             .is_none(),
             "띠가 WORK 밖"
@@ -1103,7 +1279,8 @@ mod tests {
                 None,
                 &[file(0, 1_000_000, "v2-fs720")],
                 &movement_segments(),
-                &parts()
+                &parts(),
+                &no_curves(),
             )
             .is_none(),
             "파일이 WORK 를 덮지 않음"
@@ -1117,7 +1294,8 @@ mod tests {
                     file(1_000_000, 1_899_000, "v1-copy")
                 ],
                 &movement_segments(),
-                &parts()
+                &parts(),
+                &no_curves(),
             )
             .is_none(),
             "프로필이 섞임"
@@ -1131,7 +1309,8 @@ mod tests {
                     file(1_000_500, 1_899_000, "v2-fs720")
                 ],
                 &movement_segments(),
-                &parts()
+                &parts(),
+                &no_curves(),
             )
             .is_none(),
             "파일 사이에 틈"
@@ -1145,11 +1324,37 @@ mod tests {
                     file(990_000, 1_899_000, "v2-fs720")
                 ],
                 &movement_segments(),
-                &parts()
+                &parts(),
+                &no_curves(),
             )
             .is_some(),
             "이어진 두 파일은 덮음"
         );
+    }
+
+    #[test]
+    fn sector_part_groups_by_top_level_and_keeps_own_part_for_notation() {
+        let mut parts = parts();
+        // 최상위 악장에 걸린 구간: 두 id 가 같다
+        let first = sector_part(&parts, 4318).expect("1악장");
+        assert_eq!((first.part_id, first.notation_part_id), (4318, 4318));
+        // 하위 파트에 걸린 구간: 묶음·이름은 최상위, 조성·박자는 하위 파트
+        let coda = sector_part(&parts, 9001).expect("4악장 코다");
+        assert_eq!((coda.part_id, coda.notation_part_id), (4321, 9001));
+        assert_eq!(coda.label.as_deref(), Some("4악장"));
+        let json = serde_json::to_value(&coda).expect("직렬화");
+        assert_eq!(json["partId"], 4321);
+        assert_eq!(json["notationPartId"], 9001);
+        // 하위 파트가 숨김이면 최상위 id 를 쓴다(악장 목록에 없는 id 를 내지 않음)
+        parts.get_mut(&9001).expect("코다").visible = false;
+        assert_eq!(
+            sector_part(&parts, 9001).map(|part| part.notation_part_id),
+            Some(4321)
+        );
+        // 최상위가 숨김이면 칸이 없다
+        parts.get_mut(&4321).expect("4악장").visible = false;
+        assert!(sector_part(&parts, 9001).is_none());
+        assert!(sector_part(&parts, 1).is_none());
     }
 
     #[test]
@@ -1227,6 +1432,7 @@ mod tests {
             loudness: None,
             alignment: None,
             media,
+            screen_uses: None,
         }
     }
 
@@ -1244,6 +1450,7 @@ mod tests {
             &[file(0, 1_899_000, "v2-fs720")],
             &movement_segments(),
             &parts(),
+            &HashMap::from([(1, (1_000, vec![-3.5, 0.0, -1.2]))]),
         );
         let value = serde_json::to_value(performance(media)).expect("연주 직렬화");
         assert_eq!(
@@ -1258,6 +1465,7 @@ mod tests {
                 }],
                 "highlight": {"startMs": 1_367_000, "endMs": 1_431_000},
                 "work": {"startMs": 4_000, "endMs": 1_886_000},
+                "loudness": {"stepMs": 1_000, "startMs": 0, "curveRelDb": [-3.5, 0.0, -1.2]},
                 "part": {
                     "partId": 4321, "ordinal": 4, "number": "IV", "label": "4악장", "labelEn": null,
                     "startMs": 1_336_000, "endMs": 1_886_000,

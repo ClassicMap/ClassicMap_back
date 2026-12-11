@@ -1,13 +1,14 @@
+use super::media_alignment::{build_media_alignment_set, MediaAlignmentRow, MediaAlignmentSet};
 use super::model::{
     build_media, note_file_moments, note_moments, pair_file_moments, pair_moments, parse_json_list,
-    visible_top_level_part, ClipAlignment, ClipAlignmentRow, ComparisonCredit, ComparisonCreditRow,
+    sector_part, ClipAlignment, ClipAlignmentRow, ComparisonCredit, ComparisonCreditRow,
     ComparisonGenrePieceRow, ComparisonPerformance, ComparisonPerformancePage,
     ComparisonPerformanceRow, ComparisonPiece, ComparisonPiecePerformer, ComparisonSector,
     FeaturedPair, FeaturedPairRow, ListeningNoteRow, LoudnessProfile, LoudnessProfileRow,
-    MediaFileRow, MediaRange, MediaTarget, PerformanceListeningNote, PerformanceMedia,
-    PiecePartRow, SectorPart, SourceSegmentRow, StoredMoment,
+    MediaFileRow, MediaLoudnessRow, MediaRange, MediaTarget, PerformanceListeningNote,
+    PerformanceMedia, PiecePartRow, SourceSegmentRow, StoredMoment,
 };
-use crate::{db::DbPool, logger::Logger};
+use crate::{db::DbPool, logger::Logger, notation::Tonality};
 use sqlx::{FromRow, MySql, QueryBuilder, Transaction};
 use std::{collections::HashMap, error::Error, fmt};
 
@@ -235,7 +236,9 @@ impl ComparisonRepository {
                     composer.avatar_url AS composer_avatar_url,
                     piece.genre,
                     COUNT(DISTINCT public_sector.sector_id) AS sector_count,
-                    COUNT(DISTINCT credit.artist_id) AS performer_count
+                    COUNT(DISTINCT credit.artist_id) AS performer_count,
+                    CAST(tonality.tonic AS CHAR CHARACTER SET utf8mb4) AS tonality_tonic,
+                    CAST(tonality.key_mode AS CHAR CHARACTER SET utf8mb4) AS tonality_mode
              FROM public_sector
              JOIN performance_sectors sector ON sector.id = public_sector.sector_id
              JOIN pieces piece ON piece.id = sector.piece_id
@@ -244,10 +247,12 @@ impl ComparisonRepository {
              LEFT JOIN performance_credits credit
                ON credit.performance_source_id = ready.performance_source_id
               AND credit.is_primary = TRUE
+             LEFT JOIN piece_tonalities tonality ON tonality.piece_id = piece.id
              WHERE (? IS NULL OR composer.id = ?)
                AND (? IS NULL OR piece.genre = ?)
              GROUP BY piece.id, piece.title, piece.title_en, piece.opus_number, piece.genre,
-                      composer.id, composer.name, composer.english_name, composer.avatar_url
+                      composer.id, composer.name, composer.english_name, composer.avatar_url,
+                      tonality.tonic, tonality.key_mode
              ORDER BY performer_count DESC, sector_count DESC, piece.id ASC
              LIMIT ? OFFSET ?"
         );
@@ -262,6 +267,10 @@ impl ComparisonRepository {
             .await?;
         if pieces.is_empty() {
             return Ok(pieces);
+        }
+        for piece in &mut pieces {
+            piece.tonality =
+                Tonality::from_columns(piece.tonality_tonic.take(), piece.tonality_mode.take());
         }
 
         let mut builder = QueryBuilder::<MySql>::new(format!(
@@ -371,6 +380,80 @@ impl ComparisonRepository {
         Ok(ComparisonPerformancePage { items, next_cursor })
     }
 
+    /// 작품의 전곡 악장 정렬 지도. 작품이 없으면 `None`, 지도가 없으면 빈 `parts` 를 준다.
+    /// 이 원본과 기준 원본 모두 지금 공개 파일의 해시가 지도를 만든 파일과 같고, 두 원본의 이 악장 원본 구간이
+    /// 공개돼 있고, 기준 범위가 기준 원본의 원본 구간과 같을 때만 낸다. 기준 원본 파일이 바뀌면 그 악장이 통째로 빠진다
+    pub async fn find_media_alignments(
+        pool: &DbPool,
+        piece_id: i32,
+    ) -> Result<Option<MediaAlignmentSet>, ComparisonContractError> {
+        let piece_exists =
+            sqlx::query_scalar::<_, i64>("SELECT EXISTS(SELECT 1 FROM pieces WHERE id = ?)")
+                .bind(piece_id)
+                .fetch_one(pool)
+                .await?
+                == 1;
+        if !piece_exists {
+            return Ok(None);
+        }
+
+        let rows = sqlx::query_as::<_, MediaAlignmentRow>(
+            "SELECT alignment.piece_part_id,
+                    alignment.performance_source_id,
+                    alignment.reference_source_id,
+                    alignment.analyzer_version,
+                    alignment.step_ms,
+                    alignment.reference_start_ms,
+                    alignment.reference_end_ms,
+                    CAST(alignment.runs AS CHAR CHARACTER SET utf8mb4) AS runs,
+                    CAST(alignment.invalid AS CHAR CHARACTER SET utf8mb4) AS invalid,
+                    CAST(alignment.cost AS DOUBLE) AS cost,
+                    segment.start_ms AS segment_start_ms,
+                    segment.end_ms AS segment_end_ms
+             FROM media_alignments alignment
+             JOIN piece_parts part
+               ON part.id = alignment.piece_part_id
+             JOIN media_files file
+               ON file.performance_source_id = alignment.performance_source_id
+              AND file.status = 'PUBLISHED'
+              AND file.is_current = TRUE
+              AND file.sha256 = alignment.media_sha256
+             JOIN source_segments segment
+               ON segment.performance_source_id = alignment.performance_source_id
+              AND segment.piece_id = alignment.piece_id
+              AND segment.piece_part_id = alignment.piece_part_id
+              AND segment.editorial_status = 'PUBLISHED'
+             JOIN media_files reference_file
+               ON reference_file.performance_source_id = alignment.reference_source_id
+              AND reference_file.status = 'PUBLISHED'
+              AND reference_file.is_current = TRUE
+              AND reference_file.sha256 = alignment.reference_media_sha256
+             JOIN source_segments reference_segment
+               ON reference_segment.performance_source_id = alignment.reference_source_id
+              AND reference_segment.piece_id = alignment.piece_id
+              AND reference_segment.piece_part_id = alignment.piece_part_id
+              AND reference_segment.editorial_status = 'PUBLISHED'
+              AND reference_segment.start_ms = alignment.reference_start_ms
+              AND reference_segment.end_ms = alignment.reference_end_ms
+             WHERE alignment.piece_id = ?
+             ORDER BY part.sequence_number, part.id, alignment.performance_source_id",
+        )
+        .bind(piece_id)
+        .fetch_all(pool)
+        .await?;
+
+        let (set, dropped) = build_media_alignment_set(piece_id, &rows);
+        for (part_id, source_id, reason) in dropped {
+            Logger::warn(
+                "COMPARISON",
+                &format!(
+                    "작품 {piece_id} 악장 {part_id} 원본 {source_id} 정렬 지도를 내보내지 않음: {reason}"
+                ),
+            );
+        }
+        Ok(Some(set))
+    }
+
     /// 작품이 없으면 `None`, 작품은 있는데 공개 섹터가 없으면 빈 목록을 준다.
     pub async fn find_public_sectors_by_piece(
         pool: &DbPool,
@@ -421,14 +504,7 @@ impl ComparisonRepository {
             sector.featured_pair = pairs.remove(&sector.id);
             sector.part = sector
                 .piece_part_id
-                .and_then(|part_id| visible_top_level_part(&parts, part_id))
-                .map(|part| SectorPart {
-                    part_id: part.id,
-                    ordinal: part.ordinal,
-                    number: part.movement_number.clone(),
-                    label: part.name_ko.clone(),
-                    label_en: part.name_en.clone(),
-                });
+                .and_then(|part_id| sector_part(&parts, part_id));
         }
 
         Ok(Some(sectors))
@@ -500,7 +576,8 @@ impl ComparisonRepository {
                 )
             })
             .collect::<Vec<_>>();
-        let media = Self::find_media(pool, &targets, Some(parts)).await?;
+        // 들을 곳을 거르는 데 WORK 범위만 쓰므로 음량 곡선은 읽지 않는다
+        let media = Self::find_media(pool, &targets, Some(parts), false).await?;
         let work_of = |performance_id: i32| media.get(&performance_id).map(|media| media.work);
 
         Ok(rows
@@ -614,7 +691,7 @@ impl ComparisonRepository {
                 },
             })
             .collect::<Vec<_>>();
-        let mut media = Self::find_media(pool, &targets, None).await?;
+        let mut media = Self::find_media(pool, &targets, None, true).await?;
 
         Ok(rows
             .into_iter()
@@ -651,6 +728,7 @@ impl ComparisonRepository {
                     loudness: profiles.remove(&row.id),
                     alignment: alignments.remove(&row.id),
                     media,
+                    screen_uses: None,
                 }
             })
             .collect())
@@ -864,17 +942,20 @@ impl ComparisonRepository {
     }
 
     /// 연주마다 원본 파일 정보. 공개된 지금 파일과 공개된 원본 구간이 있을 때만 들어간다
-    /// `parts` 를 이미 읽었으면 넘긴다. 없으면 대상 작품들의 악장을 읽는다
+    /// `parts` 를 이미 읽었으면 넘긴다. 없으면 대상 작품들의 악장을 읽는다.
+    /// `with_loudness` 가 거짓이면 원본 파일 음량 곡선을 읽지 않는다(`loudness` 가 null)
     async fn find_media(
         pool: &DbPool,
         targets: &[MediaTarget],
         parts: Option<&HashMap<u64, PiecePartRow>>,
+        with_loudness: bool,
     ) -> Result<HashMap<i32, PerformanceMedia>, sqlx::Error> {
         if targets.is_empty() {
             return Ok(HashMap::new());
         }
         let mut files_query = QueryBuilder::<MySql>::new(
-            "SELECT performance_source_id,
+            "SELECT id,
+                    performance_source_id,
                     public_url,
                     CAST(encoding_profile_version AS CHAR CHARACTER SET utf8mb4)
                         AS encoding_profile_version,
@@ -975,6 +1056,18 @@ impl ComparisonRepository {
             .into_iter()
             .collect();
 
+        let curves = if with_loudness {
+            let file_ids = targets
+                .iter()
+                .filter_map(|target| files.get(&target.source_id))
+                .flatten()
+                .map(|file| file.id)
+                .collect::<Vec<_>>();
+            Self::find_current_media_loudness(pool, &file_ids).await?
+        } else {
+            HashMap::new()
+        };
+
         Ok(targets
             .iter()
             .filter_map(|target| {
@@ -984,9 +1077,63 @@ impl ComparisonRepository {
                     files.get(&target.source_id)?,
                     segments.get(&(target.source_id, target.piece_id))?,
                     parts,
+                    &curves,
                 )?;
                 Some((target.performance_id, media))
             })
+            .collect())
+    }
+
+    /// 지금 원본 파일을 잰 음량 곡선(파일 id → 점 간격, 곡선). 잰 파일의 해시가 지금 파일과
+    /// 같을 때만 준다. 통합 시험이 해시 조건을 직접 보도록 공개한다
+    pub async fn find_current_media_loudness(
+        pool: &DbPool,
+        file_ids: &[u64],
+    ) -> Result<HashMap<u64, (u16, Vec<f64>)>, sqlx::Error> {
+        let mut file_ids = file_ids.to_vec();
+        file_ids.sort_unstable();
+        file_ids.dedup();
+        if file_ids.is_empty() {
+            return Ok(HashMap::new());
+        }
+
+        let mut query = QueryBuilder::<MySql>::new(
+            "SELECT profile.media_file_id,
+                    profile.step_ms,
+                    CAST(profile.curve_rel_db AS CHAR CHARACTER SET utf8mb4) AS curve_rel_db
+             FROM media_loudness_profiles profile
+             JOIN media_files file
+               ON file.id = profile.media_file_id
+              AND file.sha256 = profile.media_sha256
+             WHERE profile.media_file_id IN (",
+        );
+        let mut separated = query.separated(", ");
+        for file_id in &file_ids {
+            separated.push_bind(file_id);
+        }
+        separated.push_unseparated(")");
+
+        let rows = query
+            .build_query_as::<MediaLoudnessRow>()
+            .fetch_all(pool)
+            .await?;
+        Ok(rows
+            .into_iter()
+            .filter_map(
+                |row| match serde_json::from_str::<Vec<f64>>(&row.curve_rel_db) {
+                    Ok(curve) => Some((row.media_file_id, (row.step_ms, curve))),
+                    Err(error) => {
+                        Logger::warn(
+                            "COMPARISON",
+                            &format!(
+                                "원본 파일 {} 음량 곡선을 읽지 못함: {error}",
+                                row.media_file_id
+                            ),
+                        );
+                        None
+                    }
+                },
+            )
             .collect())
     }
 

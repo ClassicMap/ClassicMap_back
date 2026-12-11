@@ -6,6 +6,8 @@
   "releaseYear": 1986,
   "countryCode": "US",
   "creditLine": "올리버 스톤 감독",
+  "creditLineEn": "Directed by Oliver Stone",
+  "creditLineEnSources": ["https://www.wikidata.org/wiki/Q190643"],
   "ids": { "wikidata": "Q190643", "imdb": "tt0091763", "tmdbMovie": 792, "tmdbTv": null, "kmdb": null, "anilist": null },
   "replacedFrom": null,
   "cues": [

@@ -4,10 +4,14 @@ use std::collections::HashMap;
 
 use super::model::{
     CueEvidence, CueListen, FeaturedScreenCue, OfficialClip, PieceScreenCue, ScreenCue,
-    ScreenCueStill, ScreenStillCandidates, ScreenTitleDetail, ScreenTitlePage, ScreenTitleSummary,
-    ScreenWork, ScreenWorkPage, ScreenWorkTitle, StreamingLinks,
+    ScreenCueStill, ScreenRecordingPerformer, ScreenRecordingUse, ScreenStillCandidates,
+    ScreenTitleDetail, ScreenTitlePage, ScreenTitleSummary, ScreenUsedPerformance,
+    ScreenUsedRecording, ScreenWork, ScreenWorkPage, ScreenWorkTitle, StreamingLinks,
 };
-use crate::{comparison::repository::PUBLIC_COMPARISON_CTE, db::DbPool, search::SearchText};
+use crate::{
+    comparison::repository::PUBLIC_COMPARISON_CTE, db::DbPool, screen_music_loader::UsedRecording,
+    search::SearchText,
+};
 
 pub const MAX_PAGE_SIZE: u32 = 50;
 
@@ -51,7 +55,8 @@ fn summary_select() -> String {
     format!(
         "SELECT t.id, CAST(t.slug AS CHAR CHARACTER SET utf8mb4) AS slug, t.kind, t.title_ko, t.title_original,
             {title_en} AS title_en,
-            t.release_year, t.country_code, t.credit_line, t.poster_path, t.backdrop_path,
+            t.release_year, t.country_code, t.credit_line, t.credit_line_en, t.poster_path,
+            t.backdrop_path,
             t.poster_url, t.poster_credit,
             (SELECT COUNT(*) FROM screen_music_cues cue
              WHERE cue.screen_title_id = t.id AND cue.editorial_status = 'PUBLISHED') AS cue_count,
@@ -70,6 +75,8 @@ const CUE_SELECT: &str = "SELECT c.id, c.display_order, c.episode_label, c.compo
             c.arranged, c.approx_at_sec, c.scene_note, c.scene_note_en, c.spoiler,
             CAST(c.official_clip AS CHAR CHARACTER SET utf8mb4) AS official_clip,
             CAST(c.evidence AS CHAR CHARACTER SET utf8mb4) AS evidence,
+            CAST(c.used_recording AS CHAR CHARACTER SET utf8mb4) AS used_recording,
+            c.used_performance_source_id,
             c.still_path, piece.apple_music_url, piece.spotify_url, piece.youtube_music_url
      FROM screen_music_cues c
      LEFT JOIN pieces piece ON piece.id = c.piece_id
@@ -177,15 +184,17 @@ struct CueRow {
     #[sqlx(default)]
     part_label_en: Option<String>,
     sector_id: Option<i32>,
-    usage_kind: String,
+    usage_kind: Option<String>,
     arranged: bool,
     approx_at_sec: Option<u32>,
-    scene_note: String,
+    scene_note: Option<String>,
     #[sqlx(default)]
     scene_note_en: Option<String>,
     spoiler: bool,
     official_clip: Option<String>,
     evidence: String,
+    used_recording: Option<String>,
+    used_performance_source_id: Option<u64>,
     still_path: Option<String>,
     apple_music_url: Option<String>,
     spotify_url: Option<String>,
@@ -243,6 +252,87 @@ fn listen_for(row: &CueRow, sectors: &HashMap<i32, Vec<(i32, i64)>>) -> CueListe
         ready_performance_count: None,
         links: None,
     }
+}
+
+#[derive(Debug, FromRow)]
+struct RecordingUseRow {
+    source_id: u64,
+    title_id: i32,
+    title_ko: String,
+    #[sqlx(default)]
+    title_en: Option<String>,
+    cue_id: u64,
+}
+
+#[derive(Debug, FromRow)]
+struct UsedPerformanceRow {
+    performance_id: i32,
+    sector_id: i32,
+    piece_id: i32,
+    source_id: u64,
+}
+
+/// 쓰인 녹음과 같은 영상의 공개 연주. 큐의 구간이 먼저, 없으면 같은 곡의 첫 공개 구간
+fn used_performance(
+    rows: &[UsedPerformanceRow],
+    source_id: u64,
+    piece_id: Option<i32>,
+    sector_id: Option<i32>,
+) -> Option<ScreenUsedPerformance> {
+    let piece_id = piece_id?;
+    let mut candidates = rows
+        .iter()
+        .filter(|row| row.source_id == source_id && row.piece_id == piece_id);
+    let first = candidates.clone().next()?;
+    let chosen = candidates
+        .find(|row| Some(row.sector_id) == sector_id)
+        .unwrap_or(first);
+    Some(ScreenUsedPerformance {
+        performance_id: chosen.performance_id,
+        sector_id: chosen.sector_id,
+    })
+}
+
+/// 적재기가 넣은 녹음 JSON 을 화면 모양으로. 모양이 다르면 버린다
+fn parse_used_recording(
+    text: Option<&str>,
+    performance: Option<ScreenUsedPerformance>,
+) -> Option<ScreenUsedRecording> {
+    let recording = serde_json::from_str::<UsedRecording>(text?).ok()?;
+    if recording.performers.is_empty() {
+        return None;
+    }
+    let performer_line = recording
+        .performers
+        .iter()
+        .map(|performer| performer.name.as_str())
+        .collect::<Vec<_>>()
+        .join(" · ");
+    let performer_line_en = recording
+        .performers
+        .iter()
+        .map(|performer| performer.name_en.as_deref())
+        .collect::<Option<Vec<_>>>()
+        .map(|names| names.join(" · "));
+    Some(ScreenUsedRecording {
+        performers: recording
+            .performers
+            .into_iter()
+            .map(|performer| ScreenRecordingPerformer {
+                name: performer.name,
+                name_en: performer.name_en,
+                role: performer.role,
+                artist_id: performer.artist_id,
+            })
+            .collect(),
+        performer_line,
+        performer_line_en,
+        album_title: recording.album.title,
+        album_year: recording.album.year,
+        album_label: recording.album.label,
+        basis: recording.basis,
+        performance,
+    })
 }
 
 fn parse_clip(text: Option<&str>) -> Option<OfficialClip> {
@@ -406,11 +496,22 @@ impl ScreenRepository {
             .filter_map(|row| row.piece_id)
             .collect::<Vec<_>>();
         let sectors = Self::public_sectors(pool, &piece_ids).await?;
+        let source_ids = rows
+            .iter()
+            .filter(|row| row.used_recording.is_some())
+            .filter_map(|row| row.used_performance_source_id)
+            .collect::<Vec<_>>();
+        let used_performances = Self::public_performances_of_sources(pool, &source_ids).await?;
 
         let cues = rows
             .into_iter()
             .map(|row| {
                 let listen = listen_for(&row, &sectors);
+                let performance = row.used_performance_source_id.and_then(|source_id| {
+                    used_performance(&used_performances, source_id, row.piece_id, row.sector_id)
+                });
+                let used_recording =
+                    parse_used_recording(row.used_recording.as_deref(), performance);
                 ScreenCue {
                     id: row.id,
                     order: row.display_order,
@@ -426,18 +527,84 @@ impl ScreenRepository {
                     usage: row.usage_kind,
                     arranged: row.arranged,
                     approx_at_sec: row.approx_at_sec,
+                    // 한국어 장면이 없으면 영어도 내지 않는다(영어만 남은 옛 값이 화면에 나오지 않게)
+                    scene_note_en: row.scene_note.as_ref().and(row.scene_note_en),
                     scene_note: row.scene_note,
-                    scene_note_en: row.scene_note_en,
                     spoiler: row.spoiler,
                     official_clip: parse_clip(row.official_clip.as_deref()),
                     evidence: parse_evidence(&row.evidence),
                     still_path: row.still_path,
                     listen,
+                    used_recording,
                 }
             })
             .collect();
 
         Ok(Some(ScreenTitleDetail { title, cues }))
+    }
+
+    /// 영상들의 공개 연주. 비교 화면에 실제로 보이는 구간(`public_sector`)의 것만, 구간 순서대로
+    async fn public_performances_of_sources(
+        pool: &DbPool,
+        source_ids: &[u64],
+    ) -> Result<Vec<UsedPerformanceRow>, sqlx::Error> {
+        if source_ids.is_empty() {
+            return Ok(Vec::new());
+        }
+        let placeholders = vec!["?"; source_ids.len()].join(", ");
+        let sql = format!(
+            "{PUBLIC_COMPARISON_CTE}
+             SELECT ready.id AS performance_id, ready.sector_id, ready.piece_id,
+                    ready.performance_source_id AS source_id
+             FROM ready_performance ready
+             JOIN public_sector ON public_sector.sector_id = ready.sector_id
+             JOIN performance_sectors sector ON sector.id = ready.sector_id
+             WHERE ready.performance_source_id IN ({placeholders})
+             ORDER BY sector.display_order ASC, sector.id ASC, ready.id ASC"
+        );
+        let mut statement = sqlx::query_as::<_, UsedPerformanceRow>(&sql);
+        for source_id in source_ids {
+            statement = statement.bind(source_id);
+        }
+        statement.fetch_all(pool).await
+    }
+
+    /// 영상마다 그 녹음이 영화에 쓰인 공개 작품. 같은 곡의 큐만(같은 영상의 다른 곡은 잇지 않는다)
+    pub async fn find_recording_uses(
+        pool: &DbPool,
+        piece_id: i32,
+        source_ids: &[u64],
+    ) -> Result<HashMap<u64, Vec<ScreenRecordingUse>>, sqlx::Error> {
+        if source_ids.is_empty() {
+            return Ok(HashMap::new());
+        }
+        let placeholders = vec!["?"; source_ids.len()].join(", ");
+        let sql = format!(
+            "SELECT c.used_performance_source_id AS source_id, t.id AS title_id, t.title_ko,
+                    {TITLE_EN_SQL} AS title_en, c.id AS cue_id
+             FROM screen_music_cues c
+             JOIN screen_titles t ON t.id = c.screen_title_id AND {VISIBLE_TITLE_SQL}
+             WHERE c.editorial_status = 'PUBLISHED' AND c.piece_id = ?
+               AND c.used_recording IS NOT NULL
+               AND c.used_performance_source_id IN ({placeholders})
+             ORDER BY t.display_order ASC, c.display_order ASC, c.id ASC"
+        );
+        let mut statement = sqlx::query_as::<_, RecordingUseRow>(&sql).bind(piece_id);
+        for source_id in source_ids {
+            statement = statement.bind(source_id);
+        }
+        let mut uses: HashMap<u64, Vec<ScreenRecordingUse>> = HashMap::new();
+        for row in statement.fetch_all(pool).await? {
+            uses.entry(row.source_id)
+                .or_default()
+                .push(ScreenRecordingUse {
+                    title_id: row.title_id,
+                    title_ko: row.title_ko,
+                    title_en: row.title_en,
+                    cue_id: row.cue_id,
+                });
+        }
+        Ok(uses)
     }
 
     /// 작품별 공개 비교 구간과 공개 연주 수. 구간 순서대로
@@ -635,14 +802,16 @@ mod tests {
             part_label: None,
             part_label_en: None,
             sector_id,
-            usage_kind: "SOURCE".to_string(),
+            usage_kind: Some("SOURCE".to_string()),
             arranged: false,
             approx_at_sec: None,
-            scene_note: "장면".to_string(),
+            scene_note: Some("장면".to_string()),
             scene_note_en: None,
             spoiler: false,
             official_clip: None,
             evidence: "[]".to_string(),
+            used_recording: None,
+            used_performance_source_id: None,
             still_path: None,
             apple_music_url: apple.map(str::to_string),
             spotify_url: None,
