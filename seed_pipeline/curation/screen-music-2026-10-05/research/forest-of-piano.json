@@ -6,6 +6,8 @@
   "releaseYear": 2018,
   "countryCode": "JP",
   "creditLine": "나카타니 가쿠(1기)·야마가 히로유키(2기) 감독 · NHK",
+  "creditLineEn": "Directed by Gaku Nakatani (Season 1) and Hiroyuki Yamaga (Season 2) · NHK",
+  "creditLineEnSources": ["https://ja.wikipedia.org/wiki/%E3%83%94%E3%82%A2%E3%83%8E%E3%81%AE%E6%A3%AE", "https://www.wikidata.org/wiki/Q55524254", "https://www.wikidata.org/wiki/Q5771603"],
   "ids": { "wikidata": "Q57262487", "imdb": "tt8043492", "tmdbMovie": null, "tmdbTv": 78471, "kmdb": null, "anilist": 100401 },
   "replacedFrom": null,
   "cues": [

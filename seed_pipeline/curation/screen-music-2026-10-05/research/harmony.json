@@ -6,6 +6,8 @@
   "releaseYear": 2010,
   "countryCode": "KR",
   "creditLine": "강대규 감독",
+  "creditLineEn": "Directed by Kang Dae-kyu",
+  "creditLineEnSources": ["https://www.kmdb.or.kr/db/per/00050817", "https://www.wikidata.org/wiki/Q5659453"],
   "ids": { "wikidata": "Q5659453", "imdb": "tt1588356", "tmdbMovie": 40167, "tmdbTv": null, "kmdb": "K/10897", "anilist": null },
   "replacedFrom": null,
   "cues": [

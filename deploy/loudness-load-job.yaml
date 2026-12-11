@@ -1,6 +1,7 @@
 # 잰 음량 곡선(loudness-profiles.jsonl)을 clip_loudness_profiles 에 넣는다.
 # 입력은 seed_pipeline/curation/<RUN>/loudness-profiles.jsonl 로 커밋돼 이미지의
-# /app/seed/<RUN>/ 에 들어 있다. 재는 Job 은 loudness-measure-job.yaml 이다.
+# /app/seed/<RUN>/ 에 들어 있다. 재는 Job 은 loudness-measure-job.yaml(클립)과
+# media-loudness-measure-job.yaml(원본 파일, mediaFileId 줄 → media_loudness_profiles)이다.
 #
 #   RUN=loudness-2026-10-01
 #   # 먼저 dry-run: 계획 변경 수와 건너뛴 클립을 본다

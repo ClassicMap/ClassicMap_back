@@ -6,6 +6,8 @@
   "releaseYear": 2019,
   "countryCode": "KR",
   "creditLine": "봉준호 감독",
+  "creditLineEn": "Directed by Bong Joon Ho",
+  "creditLineEnSources": ["https://www.kmdb.or.kr/db/per/00001843", "https://www.neonrated.com/films/parasite"],
   "ids": { "wikidata": "Q61448040", "imdb": "tt6751668", "tmdbMovie": 496243, "tmdbTv": null, "kmdb": "K/17748", "anilist": null },
   "replacedFrom": null,
   "cues": [

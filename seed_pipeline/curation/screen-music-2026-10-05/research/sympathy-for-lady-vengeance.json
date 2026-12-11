@@ -6,6 +6,8 @@
   "releaseYear": 2005,
   "countryCode": "KR",
   "creditLine": "박찬욱 감독",
+  "creditLineEn": "Directed by Park Chan-wook",
+  "creditLineEnSources": ["https://www.kmdb.or.kr/db/per/00001274", "https://www.wikidata.org/wiki/Q495134"],
   "ids": { "wikidata": "Q495134", "imdb": "tt0451094", "tmdbMovie": 4550, "tmdbTv": null, "kmdb": "K/06626", "anilist": null },
   "replacedFrom": null,
   "cues": [

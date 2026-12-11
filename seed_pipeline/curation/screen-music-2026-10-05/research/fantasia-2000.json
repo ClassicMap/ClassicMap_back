@@ -6,6 +6,8 @@
   "releaseYear": 1999,
   "countryCode": "US",
   "creditLine": "핸들 부토이 외 감독 · 월트 디즈니 픽처스",
+  "creditLineEn": "Directed by Hendel Butoy et al. · Walt Disney Pictures",
+  "creditLineEnSources": ["https://www.wikidata.org/wiki/Q30937"],
   "ids": {
     "wikidata": "Q30937",
     "imdb": "tt0120910",
@@ -49,6 +51,12 @@
           "kind": "article",
           "url": "https://clevelandclassical.com/the-cleveland-orchestra-disney-fantasia-live-in-concert-dec-11/",
           "note": "클리블랜드 오케스트라 판타지아 상영 공연 리뷰에서 2000년판에 쓰인 곡을 5번 교향곡 Allegro con brio 로 적음"
+        },
+        {
+          "grade": "1",
+          "kind": "official",
+          "url": "https://d23.com/a-to-z/fantasia2000-film/",
+          "note": "디즈니 공식 D23 「Disney A to Z」: 베토벤 5번, 쇼스타코비치 피아노 협주곡 2번 Allegro(주석 병정), 「로마의 소나무」(나는 고래), 「위풍당당 행진곡」 1~4번(노아의 방주), 「랩소디 인 블루」, 「불새」 1919년판 모음곡으로 시퀀스를 만들었다고 적음"
         }
       ],
       "confidence": "high"
@@ -80,6 +88,12 @@
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Fantasia_2000#Program",
           "note": "날아다니는 혹등고래 가족 이야기라고 적고, Music 절에서 2악장을 빼고 3·4악장을 줄여 다시 엮었다고 적음"
+        },
+        {
+          "grade": "1",
+          "kind": "official",
+          "url": "https://d23.com/a-to-z/fantasia2000-film/",
+          "note": "디즈니 공식 D23 「Disney A to Z」: 베토벤 5번, 쇼스타코비치 피아노 협주곡 2번 Allegro(주석 병정), 「로마의 소나무」(나는 고래), 「위풍당당 행진곡」 1~4번(노아의 방주), 「랩소디 인 블루」, 「불새」 1919년판 모음곡으로 시퀀스를 만들었다고 적음"
         }
       ],
       "confidence": "high"
@@ -111,6 +125,12 @@
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Fantasia_2000#Program",
           "note": "1930년대 뉴욕, 알 허슈펠드 화풍으로 네 인물의 바람을 엮은 구간이라고 적음. 그로페 편곡판을 줄여 썼다는 서술 포함"
+        },
+        {
+          "grade": "1",
+          "kind": "official",
+          "url": "https://d23.com/a-to-z/fantasia2000-film/",
+          "note": "디즈니 공식 D23 「Disney A to Z」: 베토벤 5번, 쇼스타코비치 피아노 협주곡 2번 Allegro(주석 병정), 「로마의 소나무」(나는 고래), 「위풍당당 행진곡」 1~4번(노아의 방주), 「랩소디 인 블루」, 「불새」 1919년판 모음곡으로 시퀀스를 만들었다고 적음"
         }
       ],
       "confidence": "high"
@@ -142,6 +162,12 @@
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Fantasia_2000#Program",
           "note": "안데르센 「꿋꿋한 주석 병정」을 바탕으로 한 구간이며 피아노는 예핌 브론프만이라고 적음"
+        },
+        {
+          "grade": "1",
+          "kind": "official",
+          "url": "https://d23.com/a-to-z/fantasia2000-film/",
+          "note": "디즈니 공식 D23 「Disney A to Z」: 베토벤 5번, 쇼스타코비치 피아노 협주곡 2번 Allegro(주석 병정), 「로마의 소나무」(나는 고래), 「위풍당당 행진곡」 1~4번(노아의 방주), 「랩소디 인 블루」, 「불새」 1919년판 모음곡으로 시퀀스를 만들었다고 적음"
         }
       ],
       "confidence": "high"
@@ -173,6 +199,12 @@
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Fantasia_2000#Program",
           "note": "노아의 방주 이야기에 도널드·데이지 덕이 나오는 구간이라고 적고, Music 절에서 피터 시클리 편곡과 캐슬린 배틀 독창을 적음"
+        },
+        {
+          "grade": "1",
+          "kind": "official",
+          "url": "https://d23.com/a-to-z/fantasia2000-film/",
+          "note": "디즈니 공식 D23 「Disney A to Z」: 베토벤 5번, 쇼스타코비치 피아노 협주곡 2번 Allegro(주석 병정), 「로마의 소나무」(나는 고래), 「위풍당당 행진곡」 1~4번(노아의 방주), 「랩소디 인 블루」, 「불새」 1919년판 모음곡으로 시퀀스를 만들었다고 적음"
         }
       ],
       "confidence": "high"
@@ -204,6 +236,12 @@
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Fantasia_2000#Program",
           "note": "마지막 곡. 요정과 엘크, 화산의 불의 정령 이야기라고 적고, 1919년판 네 부분으로 편곡했다고 적음"
+        },
+        {
+          "grade": "1",
+          "kind": "official",
+          "url": "https://d23.com/a-to-z/fantasia2000-film/",
+          "note": "디즈니 공식 D23 「Disney A to Z」: 베토벤 5번, 쇼스타코비치 피아노 협주곡 2번 Allegro(주석 병정), 「로마의 소나무」(나는 고래), 「위풍당당 행진곡」 1~4번(노아의 방주), 「랩소디 인 블루」, 「불새」 1919년판 모음곡으로 시퀀스를 만들었다고 적음"
         }
       ],
       "confidence": "high"

@@ -16,6 +16,8 @@ pub struct ScreenTitleSummary {
     pub release_year: Option<u16>,
     pub country_code: Option<String>,
     pub credit_line: Option<String>,
+    /// 영어판 작품 정보 줄. 없으면 null(앱은 credit_line 을 쓴다)
+    pub credit_line_en: Option<String>,
     /// TMDB 이미지 파일 경로. 주소는 앱이 크기를 골라 붙인다
     pub poster_path: Option<String>,
     pub backdrop_path: Option<String>,
@@ -107,16 +109,66 @@ pub struct ScreenCue {
     pub work_title_en: Option<String>,
     pub part_label: Option<String>,
     pub part_label_en: Option<String>,
-    pub usage: String,
+    /// 쓰임을 모르면 null. 옛 앱(1.4.x)은 목록에 없는 값을 SCORE(배경음악)로 읽는다
+    pub usage: Option<String>,
     pub arranged: bool,
     pub approx_at_sec: Option<u32>,
-    pub scene_note: String,
+    /// 장면을 모르는 곡은 null 이다. 옛 앱(1.4.x)은 문자열이 아니면 빈 글로 바꿔 읽는다
+    pub scene_note: Option<String>,
     pub scene_note_en: Option<String>,
     pub spoiler: bool,
     pub official_clip: Option<OfficialClip>,
     pub evidence: Vec<CueEvidence>,
     pub still_path: Option<String>,
     pub listen: CueListen,
+    /// 영화에 실제로 쓰인 녹음. 밝힌 근거가 없으면 null
+    pub used_recording: Option<ScreenUsedRecording>,
+}
+
+/// 영화에 실제로 쓰인 녹음(OST 음반이나 영화 크레딧이 밝힌 것)
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ScreenUsedRecording {
+    pub performers: Vec<ScreenRecordingPerformer>,
+    /// 연주자 이름을 ' · ' 로 이은 한 줄
+    pub performer_line: String,
+    /// 영어 이름이 모두 있을 때만
+    pub performer_line_en: Option<String>,
+    pub album_title: String,
+    pub album_year: Option<u16>,
+    pub album_label: Option<String>,
+    /// ost(OST 음반 트랙) · credits(영화 크레딧)
+    pub basis: String,
+    /// 같은 녹음이 비교 화면에 공개돼 있으면 그 연주. 같은 연주자의 다른 녹음은 잇지 않는다
+    pub performance: Option<ScreenUsedPerformance>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ScreenRecordingPerformer {
+    pub name: String,
+    pub name_en: Option<String>,
+    /// soloist · singer · conductor · orchestra · choir · ensemble
+    pub role: String,
+    /// 연주자 페이지가 있으면 그 id
+    pub artist_id: Option<i32>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ScreenUsedPerformance {
+    pub performance_id: i32,
+    pub sector_id: i32,
+}
+
+/// 비교 연주 한 칸의 '이 녹음이 쓰인 작품'. 영화에 쓰인 바로 그 녹음일 때만
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ScreenRecordingUse {
+    pub title_id: i32,
+    pub title_ko: String,
+    pub title_en: Option<String>,
+    pub cue_id: u64,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -147,7 +199,8 @@ pub struct PieceScreenCue {
     pub episode_label: Option<String>,
     /// 영화에 나온 대목과 같은 비교 구간. 다른 대목이면 null
     pub sector_id: Option<i32>,
-    pub usage: String,
+    /// 쓰임을 모르면 null
+    pub usage: Option<String>,
     /// 작품의 대표 장면 클립 id
     pub cover_video_id: Option<String>,
     pub cover_thumb_jpg: Option<String>,
