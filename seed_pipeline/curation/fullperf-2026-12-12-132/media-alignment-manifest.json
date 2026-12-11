@@ -1,0 +1,149 @@
+{
+ "pieceId": 132,
+ "sources": [
+  {
+   "sourceId": 900001,
+   "videoId": "614oSsDS734",
+   "audio": "614oSsDS734.aac",
+   "mediaSha256": "0f0f8bfbdbc7da6b9c15cf6e131964900ddb203c6204c7521fcc5246f26493c5"
+  },
+  {
+   "sourceId": 900002,
+   "videoId": "UcOjKXIR8Iw",
+   "audio": "UcOjKXIR8Iw.aac",
+   "mediaSha256": "5e243f127e29f996cf70a75c91cf481d85ab0b3344c48816e509b7d8c6664c04"
+  },
+  {
+   "sourceId": 900003,
+   "videoId": "GI4kddnwrSY",
+   "audio": "GI4kddnwrSY.aac",
+   "mediaSha256": "d36ab6c8a97063c29c1628689d48c69333c1d7babc277039eff7e4470bb167c5"
+  },
+  {
+   "sourceId": 900004,
+   "videoId": "ZR9HayZcZ2o",
+   "audio": "ZR9HayZcZ2o.aac",
+   "mediaSha256": "a16597cb99aed65b465c69e780c192c82f4af3329f70cacbd7a3a41ece5d4a98"
+  },
+  {
+   "sourceId": 900005,
+   "videoId": "qmhg5v9nk-k",
+   "audio": "qmhg5v9nk-k.aac",
+   "mediaSha256": "fc8a66773eaab6d88f8b8d277b9ff5601580b93496fdacc198b013aa9dddddbc"
+  },
+  {
+   "sourceId": 900006,
+   "videoId": "gSoK988NAiM",
+   "audio": "gSoK988NAiM.aac",
+   "mediaSha256": "f7afeb8f5863e75b2fa00be3f7a0c3897dcea9b9fdd5843f857d64b9ef5c31b4"
+  }
+ ],
+ "parts": [
+  {
+   "partId": 38608,
+   "label": "I. Allegro maestoso",
+   "segments": {
+    "900001": [
+     34000,
+     1259700
+    ],
+    "900002": [
+     41000,
+     1234400
+    ],
+    "900003": [
+     40000,
+     1304600
+    ],
+    "900004": [
+     9000,
+     1240200
+    ],
+    "900005": [
+     33000,
+     1249500
+    ],
+    "900006": [
+     60000,
+     1293600
+    ]
+   }
+  },
+  {
+   "partId": 38609,
+   "label": "II. Romance. Larghetto",
+   "segments": {
+    "900001": [
+     1282000,
+     1842000
+    ],
+    "900002": [
+     1271000,
+     1853000
+    ],
+    "900003": [
+     1327000,
+     1947000
+    ],
+    "900004": [
+     1257000,
+     1838000
+    ],
+    "900005": [
+     1260000,
+     1848000
+    ],
+    "900006": [
+     1326000,
+     1957000
+    ]
+   }
+  },
+  {
+   "partId": 38610,
+   "label": "III. Rondo. Vivace",
+   "segments": {
+    "900001": [
+     1842000,
+     2419000
+    ],
+    "900002": [
+     1853000,
+     2425000
+    ],
+    "900003": [
+     1947000,
+     2515000
+    ],
+    "900004": [
+     1838000,
+     2385000
+    ],
+    "900005": [
+     1848000,
+     2393000
+    ],
+    "900006": [
+     1957000,
+     2546000
+    ]
+   }
+  }
+ ],
+ "overrides": [
+  {
+   "partId": 38608,
+   "sourceId": 900003,
+   "partOffsetStartMs": 235500,
+   "partOffsetEndMs": 245500,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 38608,
+   "sourceId": 900005,
+   "partOffsetStartMs": 235500,
+   "partOffsetEndMs": 245500,
+   "reason": "clip-map"
+  }
+ ]
+}

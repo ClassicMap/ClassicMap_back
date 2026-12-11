@@ -1,0 +1,25 @@
+{
+ "pieceId": 132,
+ "title": "쇼팽 피아노 협주곡 1번 E단조, Op. 11",
+ "readAt": "2026-12-12",
+ "readFrom": "운영 DB(읽기만)",
+ "parts": [
+  {"id": 38608, "number": "I", "name": "Allegro maestoso", "mbid": "d969c022-6d25-3dbb-8102-95a3d9d3de83"},
+  {"id": 38609, "number": "II", "name": "Romance. Larghetto", "mbid": "e84bb55d-522e-3ec1-890a-ae64fe417f53"},
+  {"id": 38610, "number": "III", "name": "Rondo. Vivace", "mbid": "e3e7c7e4-ec65-35af-a42d-b698daadcc01"}
+ ],
+ "sources": [
+  {"id": 256, "videoId": "W77ADpSwUZQ", "soloist": "츠지이 노부유키", "problem": "2악장만 담은 영상"},
+  {"id": 259, "videoId": "fI2ndj3drNE", "soloist": "조성진", "problem": "2악장만 담은 영상"},
+  {"id": 261, "videoId": "z3AFO__LODs", "soloist": "랑랑", "problem": "2악장만 담은 영상"},
+  {"id": 944, "videoId": "RD6TDJjiFyg", "soloist": "랑랑", "problem": "3악장만 담은 영상"},
+  {"id": 948, "videoId": "cpNnGa2hoqw", "soloist": "조성진", "problem": "3악장만 담은 영상"},
+  {"id": 954, "videoId": "wCa9Zs7NPjo", "soloist": "마르타 아르헤리치", "problem": "3악장만 담은 영상"}
+ ],
+ "sectors": [
+  {"id": 118, "key": "mv2-romance", "part": 38609, "performances": {"256": 344, "259": 347, "261": 349}},
+  {"id": 350, "key": "mv3-rondo-opening", "part": 38610, "performances": {"944": 1032, "948": 1036, "954": 1042}},
+  {"id": null, "key": "mv1-piano-entry", "part": 38608, "performances": {}}
+ ],
+ "lockedManualSectors": []
+}
