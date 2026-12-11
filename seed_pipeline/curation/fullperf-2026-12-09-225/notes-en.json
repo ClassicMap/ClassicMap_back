@@ -1,0 +1,125 @@
+{
+ "sector": {
+  "mv1-opening": "The opening of the first movement, from the piano's chords to the first theme. The piano sounds bell-like chords that move chromatically and build tension, then the violins, violas and first clarinet play the first theme while the piano accompanies in its lowest register. The performances differ widely in **how long they let the bell-like chords ring**: from 17 to 34 sec.",
+  "mv1-excerpt": "A passage of almost two minutes in the middle of the first movement, starting about five minutes in. The movement runs from the second theme, introduced by the piano, to a climax reached on the piano's dissonant fortissimo chords, and on to the recapitulation, where the piano plays the theme as a march. The performances differ in **tempo**: this passage takes from 1 min 47 sec to 1 min 59 sec.",
+  "mv2-excerpt": "A passage of 45 to 55 sec that ends 25 to 55 sec before the close of the second movement. In this movement the flute introduces the theme and the clarinet continues it; after a short climax and a piano cadenza, it ends in E major with the piano left alone. The performances differ in **tempo**: the time to pass through the same music differs by more than 8 sec.",
+  "mv3-excerpt": "The end of the third movement, which closes Rachmaninoff's Piano Concerto No. 2, running a little over a minute to the final chord. The movement begins in E major, passes through C minor, and reaches a C major climax in the coda before closing in the major. What divides the performances most is **tempo**: the same passage takes from 1 min 8 sec to about 1 min 20 sec."
+ },
+ "performance": {
+  "mv1-opening|YviN1tuXbzc": [
+   "Long bell-like chords",
+   "It lets the chords ring for 34 sec before the first theme, the longest of the six. After the first theme it also runs 15 sec longer than Zimerman."
+  ],
+  "mv1-opening|IWZR9be0Fgc": [
+   "Straight to the first theme",
+   "It keeps the bell-like chords short and moves straight to the first theme. The chords ring for 17 sec, half as long as Cho."
+  ],
+  "mv1-opening|w3g-q6G7f5g": [
+   "Long chords, a hurried theme",
+   "It lets the bell-like chords ring long, then hurries from the first theme on. Compared with Fedorova, the chords are 10 sec longer and the part after the first theme 11 sec shorter."
+  ],
+  "mv1-opening|rEGOihjqO9w": [
+   "Unhurried after the first theme",
+   "It moves past the chords early and takes its time after the first theme. From the first theme to the end of the passage it runs 10 sec longer than Yunchan Lim."
+  ],
+  "mv1-opening|bj7MPRG7Zn0": [
+   "An earlier first theme than Zimerman",
+   "It lets the bell-like chords ring for 23 sec, then enters the first theme. The first theme comes 9 sec earlier than Zimerman, and the rest runs 6 sec longer."
+  ],
+  "mv1-opening|NsqXCO0ADwM": [
+   "Longer chords than Trifonov",
+   "It lets the bell-like chords ring 6 sec longer than Trifonov. After the first theme the two run at a similar length."
+  ],
+  "mv1-excerpt|NsqXCO0ADwM": [
+   "Dropping once and running ahead",
+   "It brings the sound right down once early in the passage. It reaches the midpoint about 5 sec before Yunchan Lim."
+  ],
+  "mv1-excerpt|YviN1tuXbzc": [
+   "A long last third",
+   "After the midpoint it slows the last third. The gap with Zimerman grows from 3 sec at the midpoint to 10 sec at the end."
+  ],
+  "mv1-excerpt|rEGOihjqO9w": [
+   "A long 1:58",
+   "It reaches the middle of the passage 6 sec after Yuja Wang. By the close the gap has grown to 11 sec, at 1 min 58 sec."
+  ],
+  "mv1-excerpt|IWZR9be0Fgc": [
+   "A medium-paced 1:54",
+   "Up to two-thirds of the way it passes the same points as Cho. At 1 min 54 sec it is 7 sec longer than Yuja Wang and Zimerman."
+  ],
+  "mv1-excerpt|bj7MPRG7Zn0": [
+   "Slowing after the midpoint",
+   "Up to the middle of the passage it keeps the same pace as Yunchan Lim. It slows after that and reaches the four-fifths point 5 sec later."
+  ],
+  "mv1-excerpt|w3g-q6G7f5g": [
+   "An early-arriving 1:47",
+   "It reaches the four-fifths point 7 sec before Fedorova. At 1 min 47 sec it is the same length as Yuja Wang."
+  ],
+  "mv2-excerpt|w3g-q6G7f5g": [
+   "Slowing from the start",
+   "It slows from the very start and reaches each point later and later than Cho. At 55 sec it is the longest of the six, 10 sec longer than Cho."
+  ],
+  "mv2-excerpt|YviN1tuXbzc": [
+   "An unhurried middle pace",
+   "It reaches the same points around the middle of the six. It comes about 3 sec ahead of Fedorova and about 7 sec ahead of Zimerman."
+  ],
+  "mv2-excerpt|IWZR9be0Fgc": [
+   "A pace that pushes ahead",
+   "In the later part of the passage it reaches the same musical point about 9 sec before Zimerman and about 6 sec before Fedorova. At 45 sec it is 10 sec shorter than Zimerman."
+  ],
+  "mv2-excerpt|bj7MPRG7Zn0": [
+   "Earlier than Zimerman",
+   "It reaches the same musical points about 7 sec before Zimerman. The passage takes 47 sec, 2 sec longer than Cho."
+  ],
+  "mv2-excerpt|NsqXCO0ADwM": [
+   "Side by side with Cho",
+   "It reaches the same points about 6 sec before Zimerman. To the end of the passage it stays within a second of Cho."
+  ],
+  "mv2-excerpt|rEGOihjqO9w": [
+   "Lingering at the start",
+   "It lingers at the start and falls about 3 sec behind Yunchan Lim within the first few seconds. After that it keeps about 3 sec from Cho."
+  ],
+  "mv3-excerpt|NsqXCO0ADwM": [
+   "A fast close",
+   "It hurries from the start and finishes at the final chord in 1 min 8 sec. It reaches in 39 sec the point Cho reaches in 47."
+  ],
+  "mv3-excerpt|YviN1tuXbzc": [
+   "Side by side with Fedorova",
+   "It passes the same points 1 to 2 sec from Fedorova and closes with her on the final chord. At 1 min 19 sec it is 11 sec longer than Yuja Wang."
+  ],
+  "mv3-excerpt|rEGOihjqO9w": [
+   "Loud playing up front",
+   "It plays loud in the first half of the passage, then reaches the same points as Cho later on. It reaches the final chord 9 sec later than Yunchan Lim."
+  ],
+  "mv3-excerpt|IWZR9be0Fgc": [
+   "The same pace as Yuja Wang",
+   "It passes the same points 1 to 2 sec from Yuja Wang. It reaches the final chord in 1 min 10 sec, 9 sec sooner than Cho."
+  ],
+  "mv3-excerpt|bj7MPRG7Zn0": [
+   "A broad middle",
+   "It takes the middle broadly and reaches the same point about 3 sec after Zimerman. It reaches the final chord at about 1 min 20 sec, 12 sec longer than Yuja Wang."
+  ],
+  "mv3-excerpt|w3g-q6G7f5g": [
+   "Slowing at the end",
+   "In the middle it runs about 3 sec ahead of Trifonov, then slows before the final chord. It takes about 1 min 18 sec until the sound dies away."
+  ]
+ },
+ "pair": {
+  "mv1-opening": [
+   "Cho holding the chords, Yunchan Lim moving on",
+   "Cho lets the bell-like chords ring for 34 sec before bringing in the first theme. Yunchan Lim moves to the first theme in half that time, 17 sec."
+  ],
+  "mv1-excerpt": [
+   "Yuja Wang running ahead, Trifonov slowing",
+   "There is already a 5-sec gap at the middle of the passage. Trifonov slows further after that and ends 12 sec longer than Yuja Wang."
+  ],
+  "mv2-excerpt": [
+   "Trifonov moving ahead, Zimerman slowing",
+   "Trifonov passes through the same passage in 47 sec, Zimerman in 55. Zimerman gradually slows and reaches the same musical point about 7 sec after Trifonov."
+  ],
+  "mv3-excerpt": [
+   "Hurrying Yuja Wang, broad Trifonov",
+   "Yuja Wang finishes the same passage in 1 min 8 sec, Trifonov in about 1 min 20 sec. In the middle section Trifonov takes 5 sec more."
+  ]
+ },
+ "facts": {}
+}
