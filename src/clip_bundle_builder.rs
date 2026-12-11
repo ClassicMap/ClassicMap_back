@@ -129,11 +129,25 @@ pub fn storage_key(video_id: &str, start_ms: u32, end_ms: u32, profile: &str) ->
 }
 
 /// 질의 문자열은 알파벳 차례다. `load_clip_assets` 가 등록된 공개 주소와 대조한다.
+///
+/// 초는 밀리초까지 그대로 적는다(`1375300` → `1375.3`). 정수 초로 자르면 클리퍼는 잘린
+/// 구간을 만들고 `storage_key` 는 밀리초 길이로 찾아서 사이드카를 못 찾는다.
 pub fn public_url(base: &str, video_id: &str, start_ms: u32, end_ms: u32, profile: &str) -> String {
     let base = base.trim_end_matches('/');
-    let start = start_ms / 1000;
-    let end = end_ms / 1000;
+    let start = seconds(start_ms);
+    let end = seconds(end_ms);
     format!("{base}/{video_id}?end={end}&profile={profile}&start={start}")
+}
+
+/// 밀리초를 초로 적는다. 소수부가 없으면 정수로, 있으면 끝의 0 을 뺀다.
+fn seconds(ms: u32) -> String {
+    let (whole, fraction) = (ms / 1000, ms % 1000);
+    if fraction == 0 {
+        return whole.to_string();
+    }
+    format!("{whole}.{fraction:03}")
+        .trim_end_matches('0')
+        .to_string()
 }
 
 fn clip_url(base: &str, video_id: &str, start_ms: u32, end_ms: u32, profile: &str) -> String {
@@ -343,6 +357,23 @@ mod tests {
             storage_key("EpP4UsviQPA", 0, 121000, "v1-copy"),
             "EpP4UsviQPA-0-121000-v1-copy.mp4"
         );
+    }
+
+    #[test]
+    fn public_url_keeps_milliseconds() {
+        assert_eq!(
+            public_url(
+                "https://kang1027.com/classicmap/clips",
+                "5bX_yRzCuM4",
+                2317000,
+                2624500,
+                "v1-copy"
+            ),
+            "https://kang1027.com/classicmap/clips/5bX_yRzCuM4?end=2624.5&profile=v1-copy&start=2317"
+        );
+        assert_eq!(seconds(1375300), "1375.3");
+        assert_eq!(seconds(1375030), "1375.03");
+        assert_eq!(seconds(1375001), "1375.001");
     }
 
     #[test]

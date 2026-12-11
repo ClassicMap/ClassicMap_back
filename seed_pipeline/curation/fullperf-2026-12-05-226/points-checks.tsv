@@ -1,0 +1,61 @@
+sector	key	label	perf	ok	why
+226-mv1-cadenza	middle-drop	물러서는 곳	P0 Yunchan Lim	True	앞 3초보다 -3.8dB
+226-mv1-cadenza	middle-drop	물러서는 곳	P1 Nikolai Lugansky	True	앞 3초보다 -7.7dB
+226-mv1-cadenza	middle-drop	물러서는 곳	P2 Yuja Wang	True	앞 3초보다 -7.9dB
+226-mv1-cadenza	rise-again	다시 커지기 시작	P0 Yunchan Lim	True	3초 안 +12.0dB
+226-mv1-cadenza	rise-again	다시 커지기 시작	P1 Nikolai Lugansky	True	3초 안 +7.5dB
+226-mv1-cadenza	rise-again	다시 커지기 시작	P2 Yuja Wang	True	3초 안 +8.1dB
+226-mv1-cadenza	versions-meet	거의 최대	P0 Yunchan Lim	True	±8초 가장 센 곳 61.5
+226-mv1-cadenza	versions-meet	거의 최대	P1 Nikolai Lugansky	True	±8초 가장 센 곳 63.0
+226-mv1-cadenza	versions-meet	거의 최대	P2 Yuja Wang	True	±8초 가장 센 곳 58.0
+226-mv1-cadenza-ossia	quietest	가장 여린 곳	P0 Leif Ove Andsnes	True	±3초 최저와 1.1dB
+226-mv1-cadenza-ossia	quietest	가장 여린 곳	P1 Khatia Buniatishvili	True	±3초 최저와 0.3dB
+226-mv1-cadenza-ossia	quietest	가장 여린 곳	P2 Anna Fedorova	False	±3초 최저와 1.7dB; 악장 지도와 -3.9초
+226-mv1-cadenza-ossia	rise-again	다시 커지기 시작	P0 Leif Ove Andsnes	False	3초 안 +2.7dB
+226-mv1-cadenza-ossia	rise-again	다시 커지기 시작	P1 Khatia Buniatishvili	True	3초 안 +10.3dB
+226-mv1-cadenza-ossia	rise-again	다시 커지기 시작	P2 Anna Fedorova	True	3초 안 +5.8dB
+226-mv1-cadenza-ossia	versions-meet	거의 최대	P0 Leif Ove Andsnes	True	±8초 가장 센 곳 109.0
+226-mv1-cadenza-ossia	versions-meet	거의 최대	P1 Khatia Buniatishvili	True	±8초 가장 센 곳 99.5
+226-mv1-cadenza-ossia	versions-meet	거의 최대	P2 Anna Fedorova	True	±8초 가장 센 곳 134.0
+226-mv2-highlight	near-max	거의 최대	P0 Leif Ove Andsnes	True	±8초 가장 센 곳 36.0
+226-mv2-highlight	near-max	거의 최대	P1 Nikolai Lugansky	True	±8초 가장 센 곳 37.5
+226-mv2-highlight	near-max	거의 최대	P2 Khatia Buniatishvili	True	±8초 가장 센 곳 32.5
+226-mv2-highlight	near-max	거의 최대	P3 Anna Fedorova	True	±8초 가장 센 곳 36.0
+226-mv2-highlight	near-max	거의 최대	P4 Yunchan Lim	False	±8초 가장 센 곳 37.5
+226-mv2-highlight	near-max	거의 최대	P5 Yuja Wang	False	±8초 가장 센 곳 43.0
+226-mv2-highlight	rise-again	다시 커지기 시작	P0 Leif Ove Andsnes	True	3초 안 +7.4dB
+226-mv2-highlight	rise-again	다시 커지기 시작	P1 Nikolai Lugansky	True	3초 안 +6.8dB
+226-mv2-highlight	rise-again	다시 커지기 시작	P2 Khatia Buniatishvili	False	3초 안 +2.7dB
+226-mv2-highlight	rise-again	다시 커지기 시작	P3 Anna Fedorova	True	3초 안 +5.0dB
+226-mv2-highlight	rise-again	다시 커지기 시작	P4 Yunchan Lim	False	3초 안 +1.0dB
+226-mv2-highlight	rise-again	다시 커지기 시작	P5 Yuja Wang	True	3초 안 +3.7dB
+226-mv3-opening	lift	커지기 시작	P0 Khatia Buniatishvili	True	3초 안 +9.8dB
+226-mv3-opening	lift	커지기 시작	P1 Yuja Wang	True	3초 안 +6.0dB
+226-mv3-opening	lift	커지기 시작	P2 Leif Ove Andsnes	True	3초 안 +5.2dB
+226-mv3-opening	lift	커지기 시작	P3 Anna Fedorova	False	3초 안 +2.9dB
+226-mv3-opening	lift	커지기 시작	P4 Yunchan Lim	True	3초 안 +5.1dB
+226-mv3-opening	lift	커지기 시작	P5 Nikolai Lugansky	False	3초 안 +2.2dB
+226-mv3-opening	near-max	거의 최대	P0 Khatia Buniatishvili	True	±8초 가장 센 곳 63.5
+226-mv3-opening	near-max	거의 최대	P1 Yuja Wang	True	±8초 가장 센 곳 59.5
+226-mv3-opening	near-max	거의 최대	P2 Leif Ove Andsnes	True	±8초 가장 센 곳 70.5
+226-mv3-opening	near-max	거의 최대	P3 Anna Fedorova	True	±8초 가장 센 곳 69.0
+226-mv3-opening	near-max	거의 최대	P4 Yunchan Lim	True	±8초 가장 센 곳 63.5
+226-mv3-opening	near-max	거의 최대	P5 Nikolai Lugansky	True	±8초 가장 센 곳 66.5
+226-mv3-climax	orchestra-cut	물러서는 곳	P0 Leif Ove Andsnes	False	앞 3초보다 -3.0dB
+226-mv3-climax	orchestra-cut	물러서는 곳	P1 Yunchan Lim	True	앞 3초보다 -8.0dB
+226-mv3-climax	orchestra-cut	물러서는 곳	P2 Nikolai Lugansky	False	앞 3초보다 -0.9dB
+226-mv3-climax	orchestra-cut	물러서는 곳	P3 Khatia Buniatishvili	True	앞 3초보다 -5.0dB
+226-mv3-climax	orchestra-cut	물러서는 곳	P4 Yuja Wang	True	앞 3초보다 -5.4dB
+226-mv3-climax	orchestra-cut	물러서는 곳	P5 Anna Fedorova	True	앞 3초보다 -3.6dB
+226-mv3-climax	tutti-burst	총주가 터지는 곳	P0 Leif Ove Andsnes	True	3초 안 +7.9dB
+226-mv3-climax	tutti-burst	총주가 터지는 곳	P1 Yunchan Lim	True	3초 안 +5.5dB
+226-mv3-climax	tutti-burst	총주가 터지는 곳	P2 Nikolai Lugansky	True	3초 안 +5.4dB
+226-mv3-climax	tutti-burst	총주가 터지는 곳	P3 Khatia Buniatishvili	True	3초 안 +8.5dB
+226-mv3-climax	tutti-burst	총주가 터지는 곳	P4 Yuja Wang	True	3초 안 +9.0dB
+226-mv3-climax	tutti-burst	총주가 터지는 곳	P5 Anna Fedorova	True	3초 안 +7.0dB
+226-mv3-climax	final-chords	맺는 화음	P0 Leif Ove Andsnes	False	모양 점검 없음
+226-mv3-climax	final-chords	맺는 화음	P1 Yunchan Lim	False	모양 점검 없음; 악장 지도와 -2.3초
+226-mv3-climax	final-chords	맺는 화음	P2 Nikolai Lugansky	False	모양 점검 없음
+226-mv3-climax	final-chords	맺는 화음	P3 Khatia Buniatishvili	False	모양 점검 없음
+226-mv3-climax	final-chords	맺는 화음	P4 Yuja Wang	False	모양 점검 없음
+226-mv3-climax	final-chords	맺는 화음	P5 Anna Fedorova	False	모양 점검 없음

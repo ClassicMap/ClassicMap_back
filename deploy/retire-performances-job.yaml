@@ -1,0 +1,60 @@
+# 연주를 퇴역(RETIRED)시킨다. 연주 행은 지우지 않고 노트도 함께 RETIRED 로 내린다.
+# 입력은 seed_pipeline/curation/<RUN>/retire.jsonl 로 커밋돼 이미지의 /app/seed/<RUN>/ 에 들어 있다.
+# 한 구간의 공개 주 연주자가 3명 밑으로 떨어지면 적재기가 전체를 되돌린다(종료 코드 2).
+# 그래서 같은 구간의 새 연주를 먼저 발행(seed-publish-job.yaml)한 뒤에 돌린다.
+#
+#   RUN=fullperf-2026-12-05-226
+#   # 먼저 dry-run: 보고서 sectors 의 primaryArtistCount 가 모두 3 이상인지 본다
+#   sed "s|__RUN__|$RUN|g; s|__MODE__|dry|g; s|__FLAGS__|--dry-run|g" deploy/retire-performances-job.yaml | kubectl apply -f -
+#   kubectl -n homeserver logs -f job/retire-performances-$RUN-dry
+#   # 그다음 적용, 끝나면 dry-run 을 한 번 더 돌려 계획 변경 수가 0 인지 본다
+#   sed "s|__RUN__|$RUN|g; s|__MODE__|apply|g; s|__FLAGS__||g" deploy/retire-performances-job.yaml | kubectl apply -f -
+#
+# 끝나면 지운다(하루 뒤 스스로 지워지기도 한다).
+#   kubectl -n homeserver delete job retire-performances-$RUN-dry retire-performances-$RUN-apply
+#
+# DB 자격증명은 seed-publish-job.yaml 과 같은 방식으로 부품만 받는다.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: retire-performances-__RUN__-__MODE__
+  namespace: homeserver
+  labels:
+    app: classicmap-retire-performances
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels:
+        app: classicmap-retire-performances
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: retire
+          image: ghcr.io/classicmap/classicmap-back:latest
+          imagePullPolicy: Always
+          command:
+            - /bin/sh
+            - -c
+            - /app/retire_performances --manifest /app/seed/__RUN__/retire.jsonl --run-id __RUN__ __FLAGS__
+          env:
+            - name: MYSQL_HOST
+              value: classicmap-mysql
+            - name: MYSQL_PORT
+              value: "3306"
+            - name: MYSQL_DATABASE
+              value: classicmap
+            - name: MYSQL_USER
+              value: root
+            - name: MYSQL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: db-credentials
+                  key: CLASSICMAP_MYSQL_ROOT_PASSWORD
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              memory: 256Mi
