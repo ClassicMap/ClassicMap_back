@@ -11,7 +11,7 @@
     SELECT CAST(sha256 AS CHAR), id FROM clip_assets
     WHERE status = 'PUBLISHED' AND sha256 IN (…pending 의 해시…);
 
-    python3 fill_ids.py sources <sources.tsv>          # segments·media-files
+    python3 fill_ids.py sources <sources.tsv>          # segments·media-files·media-alignments
     python3 fill_ids.py clips <clips.tsv> [--partial]  # 음량 곡선·정렬 지도
 
 못 찾은 id 가 있으면 아무것도 쓰지 않고 2 로 끝난다. --partial 이면 id 를 다 찾은 줄만 쓴다.
@@ -68,6 +68,31 @@ def fill_sources(ids: dict[str, int]) -> None:
         print(f"{name}: 원래 {len(kept)} + 채운 {len(rows)}")
 
 
+def fill_media_alignments(ids: dict[str, int]) -> None:
+    """전곡 악장 정렬 지도의 임시 원본 id(900000 대)를 운영 id 로 바꾼다.
+
+    임시 id 는 media-alignment-manifest.json 의 sources 에 videoId 와 함께 적혀 있다.
+    """
+    rows = read_jsonl("media-alignments.pending.jsonl")
+    if not rows:
+        return
+    manifest = json.loads((HERE / "media-alignment-manifest.json").read_text(encoding="utf-8"))
+    video_of = {source["sourceId"]: source["videoId"] for source in manifest["sources"]}
+    provisional = {
+        i for row in rows for i in (row["sourceId"], row["referenceSourceId"]) if i >= 900000
+    }
+    missing = sorted({video_of[i] for i in provisional} - set(ids))
+    if missing:
+        print("performance_sources 에 없는 videoId:", *missing, file=sys.stderr)
+        sys.exit(2)
+    for row in rows:
+        for key in ("sourceId", "referenceSourceId"):
+            if row[key] in provisional:
+                row[key] = ids[video_of[row[key]]]
+    write_jsonl("media-alignments.jsonl", rows)
+    print(f"media-alignments.jsonl: 채운 {len(rows)}")
+
+
 def fill_clips(ids: dict[str, int], partial: bool) -> None:
     loud = read_jsonl("loudness-profiles.pending.jsonl")
     maps = read_jsonl("alignment-maps.pending.jsonl")
@@ -99,6 +124,7 @@ def main() -> None:
     ids = read_tsv(sys.argv[2])
     if sys.argv[1] == "sources":
         fill_sources(ids)
+        fill_media_alignments(ids)
     else:
         fill_clips(ids, "--partial" in sys.argv[3:])
 
