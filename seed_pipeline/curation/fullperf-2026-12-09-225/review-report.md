@@ -184,3 +184,71 @@ PR 본문의 「머지 뒤 바로 할 것」과 같아요.
 ## 확인할 것
 
 `listening-links.md` 의 10곳이에요. 특히 1번(임윤찬 첫 주제 자리)은 구간 270 안내·노트·추천 비교가 모두 기대는 값이에요.
+
+## 2026-12-11 전곡 악장 정렬 지도와 구간 공통 들을 곳
+
+사용자 결정(12/11): 전곡 모드를 넓힐 때 이 시범을 청취 없이 먼저 넣어요. 그래서 두 가지를 더했어요. 12/10 에 정한 규칙(#143 정렬 지도, #145 공통 들을 곳)을 이 묶음에도 맞춘 거예요.
+
+### 전곡 악장 정렬 지도(`media_alignments`)
+
+- `scripts/build_media_alignments.py` 를 `media-alignment-manifest.json` 으로 돌렸어요. 결과는 `media-alignments.pending.jsonl`, 보고서는 `media-alignment-report.json` 이에요.
+- 소리는 공개할 원본 파일(`media-files*.jsonl` 의 키, 맥미니 `clipper-cache/media/`)에서 뽑았어요. 18개 파일 모두 sha256 이 번들과 같았어요. 소리는 ADTS 로 받아서 AAC 앞 무음(20~50ms)만큼 모든 원본이 같이 늦어요. 지도 간격 500ms 보다 작아요.
+- 새 원본은 아직 운영 id 가 없어 임시 id(900001~)로 돌렸어요. `fill_ids.py sources` 가 manifest 의 videoId 로 운영 id 를 채워 `media-alignments.jsonl` 을 써요.
+- 악장마다 기준 연주(반복이 가장 많은 연주, 같으면 길이 가운데)와 무효 구간이에요. 맥에서 134초 걸렸어요.
+
+| 악장 | 기준 | 지도 비용 | 무효(자동) | 무효 길이 |
+|---|---|---|---|---|
+| 53691 | Anna Fedorova | 0.038~0.056 | chroma 2, clip-map 4, landmark 3 | 99초 |
+| 53692 | Daniil Trifonov | 0.039~0.047 | chroma 5, landmark 2, landmark+chroma 1 | 78초 |
+| 53693 | Seong-Jin Cho | 0.039~0.049 | chroma 5, clip-map 2, landmark 5 | 117초 |
+
+무효 이유: `landmark`·`chroma` 는 스크립트 자동 점검(이정표·국소 크로마가 2초 넘게 어긋난 곳 앞뒤 5초)이에요. `clip-map` 은 이 묶음의 클립 정렬 지도와 띠 안에서 2초 넘게 어긋난 곳 앞뒤 5초예요(manifest `overrides`). D4 대로 무효는 무효로 두고 듣지 않았어요. 화면은 무효 안에서 악장 길이 비율로 맞춰요.
+
+클립 정렬 지도와 대조(띠 안, 2초 간격, 무효 밖, 마지막 지도 기준)예요. 운명 시범은 중앙 0.07초 이하였어요.
+
+```
+mv1-opening ref Zimerman | Cho med 0.18 p90 0.53 max 1.32 n52; Lim med 0.13 p90 0.27 max 0.39 n52; Fedorova med 0.13 p90 0.24 max 0.36 n52; Trifonov med 0.14 p90 0.27 max 0.60 n52; Wang med 0.13 p90 0.38 max 0.92 n52
+mv1-excerpt ref Lim | Wang med 0.13 p90 0.36 max 0.61 n58; Cho med 0.13 p90 0.37 max 1.36 n58; Fedorova med 0.13 p90 0.25 max 0.53 n58; Trifonov med 0.12 p90 0.37 max 0.64 n58; Zimerman med 0.14 p90 0.25 max 0.37 n58
+mv2-excerpt ref Trifonov | Zimerman med 0.07 p90 0.33 max 1.34 n24; Cho med 0.07 p90 0.35 max 0.86 n24; Lim med 0.07 p90 0.12 max 0.49 n24; Wang med 0.04 p90 0.16 max 0.33 n24; Fedorova med 0.04 p90 0.18 max 1.95 n24
+mv3-excerpt ref Cho | Wang med 0.04 p90 0.15 max 1.45 n40; Fedorova med 0.05 p90 0.16 max 1.41 n40; Lim med 0.04 p90 0.13 max 0.26 n36; Trifonov med 0.04 p90 0.15 max 1.62 n36; Zimerman med 0.05 p90 0.17 max 1.36 n40
+```
+
+- 무효 밖에서 2초 넘게 어긋난 점은 0개예요.
+- 지도 줄은 원본 id 와 원본 파일 sha256 으로 묶여요. 원본 파일·원본 구간이 공개된 뒤에 적재해요.
+
+### 구간 공통 들을 곳
+
+12/9 노트는 연주마다 자기 가장 센 곳에 칩을 단 옛 규칙이었어요. 12/10 규칙(`references/08-listening-notes.md` 「구간 공통 지점」)대로 구간마다 같은 음악 지점·같은 이름으로 다시 골랐어요. 방법은 `listening-points-2026-12-10` 과 같아요.
+
+- 카드: 이 묶음의 클립 정렬 지도·클립 음량 곡선(없으면 운영 곡선)으로 모든 연주를 기준 클립 축에 놓았어요.
+- Opus 서브에이전트가 3구간씩 골랐어요(지시문은 `listening-points-2026-12-10/BRIEF.md` 에 묶음 사정만 더함). 소리는 듣지 않았어요.
+- 조립하며 지점마다 모든 연주의 곡선 모양을 점검했어요(`points-checks.tsv`). 아래면 `measured` 를 `listening-needed` 로 내렸어요.
+  - 한 연주라도 이름과 모양이 안 맞을 때
+  - 모양으로 잴 수 없는 이름(맺는 화음 등)일 때
+  - 그 연주의 클립 지도 비용이 0.11 을 넘을 때, 또는 새 악장 지도와 2초 넘게 어긋날 때
+- 연주마다 옮긴 칩이 모두 띠 안(처음 1.3초 밖)이고, 칩 사이가 10초 넘어요.
+
+| 구간 | 지점(기준 클립 초) |
+|---|---|
+| `mv1-opening` | 주제가 들어오는 곳 31 (들어서 확인), 다시 여리게 62 (들어서 확인), 거의 최대 83 (들어서 확인) |
+| `mv1-excerpt` | 총주가 터지는 곳 57.5 (들어서 확인), 다시 커지기 시작 77 (들어서 확인) |
+| `mv2-excerpt` | 다시 커지기 시작 20, 여려지기 시작 37.5 (들어서 확인) |
+| `mv3-excerpt` | 가장 여린 곳 56.5 (들어서 확인), 맺는 화음 74 (들어서 확인) |
+
+- 지점 9개 중 `measured` 1개예요. 나머지 구간 노트 줄에는 `{"kind":"listening","status":"needed"}` 가 붙어요. 모든 줄에 `commonPoints` evidence 가 있어요.
+- 칩 이름·시각에 기대는 글이 없어 노트 글은 고치지 않았어요.
+- `pairs-extra.jsonl`(적재 안 함)도 같은 지점으로 맞췄어요.
+
+```bash
+python3 .claude/skills/comparison-seed/scripts/lint_listening_notes.py seed_pipeline/curation/fullperf-2026-12-09-225/notes.jsonl \
+  --points seed_pipeline/curation/fullperf-2026-12-09-225/points.jsonl --clips seed_pipeline/curation/fullperf-2026-12-09-225/lint-clips.tsv \
+  --alignment seed_pipeline/curation/fullperf-2026-12-09-225/lint-alignment-maps.jsonl
+# 문제 0개. pairs-extra 를 한 줄씩 추천 비교 자리에 넣어 돌려도 모두 0개
+```
+
+`lint-clips.tsv`·`lint-alignment-maps.jsonl` 의 clipAssetId(990000~)는 lint 용 임시 번호예요. 클립 해시로 묶었어요.
+
+### 적재 차례에 더해지는 것
+
+- 「원본 파일·원본 구간 Job」 다음 `fill_ids.py sources` 가 `media-alignments.jsonl` 도 써요. 같은 커밋으로 이미지를 구운 뒤 `deploy/media-alignments-load-job.yaml`(`__RUN__`=fullperf-2026-12-09-225)을 dry → apply → dry(0) 로 돌려요.
+- 원본 파일 음량 곡선(`media.loudness`)은 운영 `media_files` id 가 있어야 해요. 원본 파일을 공개한 뒤 `deploy/media-loudness-measure-job.yaml` 로 재서 후속 PR 로 넣어요(12/10 `media-loudness-2026-12-10` 과 같은 방법).
