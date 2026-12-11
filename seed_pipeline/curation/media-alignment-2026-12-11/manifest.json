@@ -1,0 +1,13 @@
+{"pieceId": 75,
+ "sources": [
+  {"sourceId": 57, "videoId": "NWWbA5H5pEs", "audio": "NWWbA5H5pEs.m4a", "mediaSha256": "04ea397cea129a494d0e948decc0accb17112dc1ae11b75917d5b6973e412170"},
+  {"sourceId": 58, "videoId": "PPl8nIbzMj0", "audio": "PPl8nIbzMj0.m4a", "mediaSha256": "756b696fb81d4a682c3cdf9643a651efee9b6de8a93a1ad441dea193b3fa1cef"},
+  {"sourceId": 62, "videoId": "q_kw904K2bw", "audio": "q_kw904K2bw.m4a", "mediaSha256": "52c4d61b3748e3783adf89371e7c1b882b8fe75a92d9db8fb7fdc88c141dae7c"}
+ ],
+ "parts": [
+  {"partId": 40501, "label": "I. Allegro con brio", "segments": {"57": [9000, 443300], "58": [2000, 439000], "62": [50000, 491900]}},
+  {"partId": 40502, "label": "II. Andante con moto", "segments": {"57": [474000, 1060300], "58": [443000, 1037500], "62": [511000, 1150700]}},
+  {"partId": 40503, "label": "III. Scherzo. Allegro", "segments": {"57": [1088000, 1375000], "58": [1043000, 1351000], "62": [1173000, 1510000]}},
+  {"partId": 40504, "label": "IV. Allegro", "segments": {"57": [1375000, 1858800], "58": [1351000, 2000500], "62": [1510000, 2125000]}}
+ ],
+ "overrides": []}
