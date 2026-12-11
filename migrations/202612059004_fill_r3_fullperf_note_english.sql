@@ -74,13 +74,13 @@ UPDATE performance_listening_notes n
 JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
-SET n.headline_en = 'Peak where the versions meet',
+SET n.headline_en = 'Loudest where the versions meet',
     n.note_en = 'It finishes the part where the versions differ in 100 sec, 7 sec sooner than Andsnes. It plays loudest right where the two versions become the same music.',
     n.facts_en = '["Ossia"]'
 WHERE s.piece_id = 226 AND s.sector_key = 'mv1-cadenza-ossia'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'TLpufG9s0QY'
   AND p.retired_at IS NULL
-  AND SHA2(n.headline, 256) = '1157a0041c56cb09f92ca55d3687062c7fc0f8e513a04c9fbf3f6bb252dc119d'
+  AND SHA2(n.headline, 256) = '7277c7b4f457f20d481fd0df946682d9490461cd4051f14e5b1add84f6253157'
   AND SHA2(n.note, 256) = 'c5624cd9fe57624b5f450363e4e91186143bafb052122598b22a02bfca52b517';
 
 -- mv1-cadenza-ossia 페도로바
@@ -171,12 +171,12 @@ JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = '1:28, the same as Yunchan Lim',
-    n.note_en = 'At 1 min 28 sec, it is the same length as Yunchan Lim. It reaches the same climax 9 sec sooner than Yuja Wang.'
+    n.note_en = 'At 1 min 28 sec, it is the same length as Yunchan Lim. It reaches its loudest spot 9 sec before Yuja Wang does.'
 WHERE s.piece_id = 226 AND s.sector_key = 'mv2-highlight'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'D2XmAkB8mk0'
   AND p.retired_at IS NULL
   AND SHA2(n.headline, 256) = 'd99c77c7dea0c655df615d42e896c6e878e7c74f1cc9282ac964934511ca3dfb'
-  AND SHA2(n.note, 256) = '185fb8828500803ab50c500edb0c8a896b82433a75952dc27f26b28a3ba0f48c';
+  AND SHA2(n.note, 256) = '34143ee26e66896cd44ab17c54fab9c041bfa5db51ff43893da3862bfdec386e';
 
 -- mv2-highlight 임윤찬
 UPDATE performance_listening_notes n
@@ -184,25 +184,25 @@ JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'Hurrying the early part',
-    n.note_en = 'It hurries the early part and runs 3 sec ahead of Andsnes. It reaches the same climax 12 sec sooner than Yuja Wang.'
+    n.note_en = 'It hurries the early part and runs 3 sec ahead of Andsnes. It reaches its loudest spot 12 sec before Yuja Wang does.'
 WHERE s.piece_id = 226 AND s.sector_key = 'mv2-highlight'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'DPJL488cfRw'
   AND p.retired_at IS NULL
   AND SHA2(n.headline, 256) = '9972bfb13b4f57f2d321cd4952adcd2fc73943572610d932cf2f576e372d831a'
-  AND SHA2(n.note, 256) = 'e9c5c997dde0fe7d85210fd6536576310a7003b7e1cd5d7ec02376ba171607b6';
+  AND SHA2(n.note, 256) = '47ecf427254a23926556fa452ebdab3ac029ae4cfd5c7f81cf7a20e9ae7bd36a';
 
 -- mv2-highlight 유자 왕
 UPDATE performance_listening_notes n
 JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
-SET n.headline_en = 'Slowing after the climax',
-    n.note_en = 'It slows markedly after the climax, spending 6 sec more than Buniatishvili on that passage alone. It takes the ending down to its softest and closes at 1 min 41 sec.'
+SET n.headline_en = 'Slowing after the loudest spot',
+    n.note_en = 'It slows markedly after its loudest spot, spending 6 sec more than Buniatishvili on that passage alone. It takes the ending down to its softest and closes at 1 min 41 sec.'
 WHERE s.piece_id = 226 AND s.sector_key = 'mv2-highlight'
   AND ps.provider = 'youtube' AND ps.provider_video_id = '5bX_yRzCuM4'
   AND p.retired_at IS NULL
-  AND SHA2(n.headline, 256) = '998aa2b7c47c3e927dcd752233e86e7d9871ee2cef8b64139e10bb7277191f52'
-  AND SHA2(n.note, 256) = '0c1d915eb71d5911a309bdbb282cfcadeae4e34b9576e24ad354c3609e544586';
+  AND SHA2(n.headline, 256) = 'f70c5013e7d9e19e842966790d8e4bec69de7b3018d753bbe4f1e74798578852'
+  AND SHA2(n.note, 256) = 'a1b34e057dc565ff6102711a0975e26bc16ff67c2bd8fa7b52da3249998796d4';
 
 -- mv2-highlight 추천 비교
 UPDATE sector_featured_pairs fp
