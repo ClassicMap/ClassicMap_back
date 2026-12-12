@@ -6,12 +6,12 @@
  },
  "performance": {
   "mv1-recap-closing|TqtdehDHz_4": ["An even pace to the close", "It takes the closing theme at the same pace as Cho. From the last diminished-seventh chord to the coda it takes about 7 sec, about 3 sec shorter than Cho."],
-  "mv1-recap-closing|-Vn0imk60CA": ["The longest closing theme", "Of the five, it draws out the closing theme the longest. It is about 4 sec longer than Lisitsa."],
+  "mv1-recap-closing|-Vn0imk60CA": ["A drawn-out closing theme", "It draws out the closing theme about 3 sec longer than Paik. The pause after the last diminished-seventh chord is similar for both."],
   "mv1-recap-closing|_deujLjHAk0": ["A spacious close and pause", "It takes the closing theme about 3 sec longer than Lisitsa, and after the last diminished-seventh chord it waits about 3 sec longer too."],
   "mv1-recap-closing|qO8yfBLNVjU": ["Straight on to the coda", "Of the five, it moves on to the coda the soonest. The closing theme is about 4 sec shorter than Barenboim's, and the pause after the last chord is about half of Cho's."],
-  "mv1-recap-closing|8bkh6jHNCsk": ["The longest fermata", "From the last diminished-seventh chord to the coda it takes about 10 sec, the longest wait of the five. Its pace through the closing theme is the same as Paik's."],
-  "mv2-adagio|TqtdehDHz_4": ["The shortest Adagio", "It finishes in 4 min 33 sec, the shortest of the five. It moves through the F minor passage about 10 sec faster than Barenboim."],
-  "mv2-adagio|-Vn0imk60CA": ["A long F minor passage", "It takes the F minor passage the longest of the five. It sings the opening theme about 6 sec shorter than Cho, and the whole movement takes 5 min 1 sec."],
+  "mv1-recap-closing|8bkh6jHNCsk": ["A long fermata", "From the last diminished-seventh chord to the coda it takes about 10 sec, about twice as long as Lisitsa. Its pace through the closing theme is the same as Paik's."],
+  "mv2-adagio|TqtdehDHz_4": ["A briskly finished Adagio", "At 4 min 33 sec it is, together with Lisitsa, the shortest. It moves through the F minor passage about 10 sec faster than Barenboim."],
+  "mv2-adagio|-Vn0imk60CA": ["A long F minor passage", "It takes the F minor passage about 10 sec longer than Paik. It sings the opening theme about 6 sec shorter than Cho, and the whole movement takes 5 min 1 sec."],
   "mv2-adagio|_deujLjHAk0": ["The slowest Adagio", "At 5 min 26 sec it is the longest of the five. After the theme returns for the last time, it takes about 16 sec more than Cho."],
   "mv2-adagio|qO8yfBLNVjU": ["A brisk minor-key passage", "It moves through the A♭ minor passage the fastest of the five. The whole movement takes 4 min 35 sec, close to Paik."],
   "mv2-adagio|8bkh6jHNCsk": ["A long-sung opening theme", "It sings the opening theme the longest of the five, about 11 sec longer than Paik. The whole movement takes 5 min 7 sec."],
@@ -24,6 +24,6 @@
  "pair": {
   "mv1-recap-closing": ["Cho who waits, Lisitsa who moves on", "From the last diminished-seventh chord to the coda, Cho takes about 5 sec longer than Lisitsa. Before that, the two take the closing theme at a similar pace."],
   "mv2-adagio": ["Short Paik, slow Ashkenazy", "Ashkenazy plays about 53 sec longer than Paik. About 25 sec of that gap comes after the theme returns for the last time."],
-  "mv3-rondo": ["Fast Lisitsa, relaxed Paik", "Paik plays about 36 sec longer than Lisitsa. About 16 sec of that gap comes before the A♭ major passage."]
+  "mv3-rondo": ["Fast Lisitsa, relaxed Paik", "Paik plays about 36 sec longer than Lisitsa. About 16 sec of that gap opens up before the A♭ major passage."]
  }
 }
