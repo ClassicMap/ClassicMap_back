@@ -1,0 +1,95 @@
+{
+ "sector": {
+  "mv1-opening": "Just after the orchestra's soft accompaniment begins, the solo violin sings the E minor first theme in a high register. The whole orchestra takes up the same theme loudly, then the soloist steps forward again and carries the music to the edge of the second theme. The performances differ in **tempo**: from the first sound to the same point takes from 2 min 27 sec to 2 min 39 sec.",
+  "mv2-andante-theme": "In the slow second movement (Andante, C major), the solo violin sings the first theme. A long melody resembling the composer's own piano collection Songs Without Words unfolds and ends just before the dark A minor middle section. **How slowly it is sung** varies across the six performances, from 2 min 33 sec to 3 min.",
+  "mv3-finale-opening": "The opening of the third movement. After a short Allegretto non troppo bridge, the orchestra sounds a loud signal and the Allegro molto vivace begins; the solo violin presents the first theme, and the full orchestra takes it up loudly. The **length of the bridge** ranges from 40 sec to 54 sec, but from the signal to the orchestral tutti all six take 75 to 78 sec."
+ },
+ "performance": {
+  "mv1-opening|R_3da0fPLQs": [
+   "The fastest opening",
+   "The shortest of the six at 2 min 27 sec. Hadelich also reaches the orchestral tutti about 2 sec ahead of Bell."
+  ],
+  "mv1-opening|6V7aA41hpEk": [
+   "Next fastest after Hadelich",
+   "At 2 min 31 sec it is about 3 sec longer than Hadelich, and about 3 sec shorter than Chang and Chen."
+  ],
+  "mv1-opening|yXW4-Zq2BpI": [
+   "In step with Ray Chen",
+   "At 2 min 34 sec it is almost the same as Ray Chen. Up to the orchestral tutti it is almost the same as Bomsori Kim."
+  ],
+  "mv1-opening|I03Hs6dwj7E": [
+   "The same length as Chang",
+   "At 2 min 34 sec it is almost the same as Chang. Up to the orchestral tutti it is almost the same as Bell."
+  ],
+  "mv1-opening|xBw_qq9UVCk": [
+   "Close to Chang and Chen",
+   "At 2 min 35 sec it is almost the same as Chang and Ray Chen, and about 3 sec shorter than Bomsori Kim."
+  ],
+  "mv1-opening|yQqbdQ0Xsv0": [
+   "An unhurried opening",
+   "At 2 min 39 sec it is about 11 sec longer than Hadelich. Up to the orchestral tutti the gap is only about 6 sec."
+  ],
+  "mv2-andante-theme|yXW4-Zq2BpI": [
+   "In step with Bell",
+   "At 2 min 33 sec it is almost the same as Bell, and about 27 sec shorter than Bomsori Kim."
+  ],
+  "mv2-andante-theme|6V7aA41hpEk": [
+   "A brisker Andante",
+   "At 2 min 34 sec it is almost the same as Chang, and about 4 sec shorter than Hadelich."
+  ],
+  "mv2-andante-theme|R_3da0fPLQs": [
+   "A middle pace",
+   "At 2 min 38 sec it is 4 to 5 sec longer than Chang and Bell, and about 10 sec shorter than Ray Chen."
+  ],
+  "mv2-andante-theme|I03Hs6dwj7E": [
+   "The same pace as Chung",
+   "At 2 min 48 sec it is almost the same as Kyung Wha Chung, and about 10 sec longer than Hadelich."
+  ],
+  "mv2-andante-theme|xBw_qq9UVCk": [
+   "Side by side with Ray Chen",
+   "Chung sings it in almost the same time as Ray Chen, about 16 sec longer than Chang."
+  ],
+  "mv2-andante-theme|yQqbdQ0Xsv0": [
+   "The slowest Andante",
+   "The longest of the six at 3 min, about 11 sec longer even than Ray Chen and Chung."
+  ],
+  "mv3-finale-opening|R_3da0fPLQs": [
+   "A short bridge",
+   "The Allegretto bridge lasts 40 sec, almost the same as Chang. Hadelich also reaches the orchestral tutti almost together with Chang."
+  ],
+  "mv3-finale-opening|yXW4-Zq2BpI": [
+   "A bridge like Hadelich's",
+   "The bridge lasts 40 sec, almost the same as Hadelich, and about 6 sec shorter than Ray Chen."
+  ],
+  "mv3-finale-opening|6V7aA41hpEk": [
+   "The same bridge as Chung",
+   "The bridge lasts 44 sec, almost the same as Chung. From the signal to the tutti it is almost the same as the others."
+  ],
+  "mv3-finale-opening|xBw_qq9UVCk": [
+   "A little longer after the signal",
+   "The bridge lasts 44 sec, almost the same as Bell. From the signal to the tutti Chung takes 78 sec, about 2 sec longer than Chang."
+  ],
+  "mv3-finale-opening|I03Hs6dwj7E": [
+   "In step with Bell",
+   "The bridge lasts 46 sec, almost the same as Bell. Ray Chen also reaches the orchestral tutti almost together with Bell."
+  ],
+  "mv3-finale-opening|yQqbdQ0Xsv0": [
+   "The longest bridge",
+   "The Allegretto bridge lasts 54 sec, the longest of the six. So Bomsori Kim also reaches the orchestral tutti about 9 sec later than Ray Chen."
+  ]
+ },
+ "pair": {
+  "mv1-opening": [
+   "Fast Hadelich, unhurried Bomsori Kim",
+   "Bomsori Kim is about 11 sec longer than Hadelich. Up to the orchestral tutti the gap is only about 6 sec."
+  ],
+  "mv2-andante-theme": [
+   "Fast Chang, slow Bomsori Kim",
+   "Bomsori Kim is about 27 sec longer than Chang and sings the same theme much more slowly."
+  ],
+  "mv3-finale-opening": [
+   "A short bridge, a long bridge",
+   "The Allegretto bridge lasts 54 sec with Bomsori Kim and 40 sec with Hadelich. So Bomsori Kim also reaches the orchestral tutti about 15 sec later."
+  ]
+ }
+}
