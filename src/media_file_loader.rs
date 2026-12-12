@@ -18,7 +18,7 @@ use sqlx::{FromRow, MySql, Transaction};
 use std::{collections::HashSet, fmt, fs, path::PathBuf};
 use url::Url;
 
-use crate::db::DbPool;
+use crate::{assembled_source_loader::is_media_source, db::DbPool};
 
 /// Cloudflare 캐시 한도(파일당 512MiB). 한도 원문과 운영 zone 설정을 확인하면 옵션으로 바꾼다
 pub const DEFAULT_MAX_FILE_SIZE_BYTES: u64 = 512 * 1024 * 1024;
@@ -514,7 +514,9 @@ impl MediaFileLoader {
                 line,
             )
         })?;
-        if source.provider != "youtube" || source.provider_video_id != record.video_id {
+        if !is_media_source(&source.provider, &source.provider_video_id)
+            || source.provider_video_id != record.video_id
+        {
             return Err(MediaFileLoadError::input(
                 "SOURCE_MISMATCH",
                 format!(

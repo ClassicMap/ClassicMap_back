@@ -168,10 +168,26 @@ const PUBLIC_PERFORMANCE_SELECT: &str = "SELECT ready.id,
             ready.end_ms,
             'ready' AS clip_status,
             ready.clip_url,
-            CAST(source.provider_video_id AS CHAR CHARACTER SET utf8mb4) AS video_id
+            -- YouTube 영상과 그 영상 안 시각. 이어 붙인 원본은 구간이 든 트랙과 트랙 안 시각이고,
+            -- 썸네일·YouTube 링크·YouTube 모드 재생이 쓴다. 1.4.2 앱은 시각 칸을 모르고
+            -- startMs 를 쓰므로 이어 붙인 원본에서는 YouTube 링크 시각이 어긋난다.
+            -- 조각은 틈·겹침 없이 이어지므로(적재기가 막음) 구간 시작이 든 조각은 많아야 하나다.
+            CAST(COALESCE(item.provider_video_id, source.provider_video_id)
+                 AS CHAR CHARACTER SET utf8mb4) AS video_id,
+            CAST(CASE WHEN item.assembled_source_id IS NULL THEN ready.start_ms
+                      ELSE ready.start_ms - item.assembled_start_ms + item.track_start_ms
+                 END AS UNSIGNED) AS video_start_ms,
+            CAST(CASE WHEN item.assembled_source_id IS NULL THEN ready.end_ms
+                      ELSE ready.end_ms - item.assembled_start_ms + item.track_start_ms
+                 END AS UNSIGNED) AS video_end_ms
      FROM ready_performance ready
      JOIN public_sector ON public_sector.sector_id = ready.sector_id
      JOIN performance_sources source ON source.id = ready.performance_source_id
+     LEFT JOIN assembled_source_items item
+       ON item.assembled_source_id = source.id
+      AND item.provider = 'youtube'
+      AND item.assembled_start_ms <= ready.start_ms
+      AND ready.start_ms < item.assembled_end_ms
      JOIN performance_sectors sector ON sector.id = ready.sector_id
      JOIN pieces piece ON piece.id = ready.piece_id
      JOIN composers composer ON composer.id = piece.composer_id";
@@ -722,6 +738,8 @@ impl ComparisonRepository {
                     end_ms: row.end_ms,
                     clip_status: row.clip_status,
                     clip_url: row.clip_url,
+                    video_start_ms: row.video_start_ms.and_then(|ms| u32::try_from(ms).ok()),
+                    video_end_ms: row.video_end_ms.and_then(|ms| u32::try_from(ms).ok()),
                     video_id: row.video_id,
                     credits,
                     note,
