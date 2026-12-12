@@ -6,10 +6,10 @@
 -- 새 연주는 발행 뒤에야 id 가 생겨서, id 대신 작품·구간 키·영상 id 로 찾는다.
 
 UPDATE performance_sectors
-SET description_en = 'The ''Emperor'' Concerto opens with a big orchestral chord that the piano answers with a passage that sounds improvised. This exchange happens three times, over E♭, A♭ and B♭ chords, and then the orchestra brings in the first theme. The performances differ most in **how long they draw out the passage after the third chord**: from 51 to 61 sec.'
+SET description_en = 'The ''Emperor'' Concerto opens with a big orchestral chord that the piano answers with a passage that sounds improvised. This exchange happens three times, over E♭, A♭ and B♭ chords, and then the orchestra brings in the first theme. The performances differ most in **how long they draw out the passage after the third chord**: from 50 to 61 sec.'
 WHERE piece_id = 80 AND sector_key = 'mv1-opening'
   AND origin = 'seed' AND editor_locked = FALSE
-  AND SHA2(description, 256) = '7289fc14ceec5b670b4f4f3f0eee9144f18e2a8dcf68e72e1bf75b9eaa05442e';
+  AND SHA2(description, 256) = '1c12fd2ce25cc4612f6c7b0e6d77a1b50da5c16223a13bf0ea374794cff5d608';
 
 -- mv1-opening 조성진
 UPDATE performance_listening_notes n
@@ -35,7 +35,7 @@ SET n.headline_en = 'Longest after the third chord',
 WHERE s.piece_id = 80 AND s.sector_key = 'mv1-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'VDnQcx9cb5w'
   AND p.retired_at IS NULL
-  AND SHA2(n.headline, 256) = '1a3f99e94229e3f69fab62440ddaae23a4bd3cc6f1ae1a1d7be09c9d942230f0'
+  AND SHA2(n.headline, 256) = '31d17c12760d24221a6361dfc4df2b13aa89d3e48263ef5fad13143b34e3c12b'
   AND SHA2(n.note, 256) = '8563f5bd5be58a30f2038c88c80fcdceab0b4f9ff1f09320fd767ef3f31933d6';
 
 -- mv1-opening 폴리니
@@ -44,13 +44,13 @@ JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'The shortest opening',
-    n.note_en = 'The whole passage takes 91 sec, the shortest of the six. It reaches the third chord in 40 sec, about 5 sec faster than Cho.',
+    n.note_en = 'From the first chord to the end of the passage it takes 91 sec, the shortest of the six. It reaches the third chord in 40 sec, about 5 sec faster than Cho.',
     n.facts_en = '["Conductor Daniele Pollini · Galicia Symphony Orchestra"]'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv1-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'yTLOQGF-c1E'
   AND p.retired_at IS NULL
   AND SHA2(n.headline, 256) = '4e4af73e737872c7961c0e73b5d44b4628322ce1267b78ed5ad01a8470bfee27'
-  AND SHA2(n.note, 256) = '036694e7e26bdcec8e4fa1da9d91e31f2be39e85ff69d54c3a20db6b9fc6f53c';
+  AND SHA2(n.note, 256) = '3699dd22853d21916fdbc8d24c930e46d0609f9d88e8d37d0250ed6e057a6617';
 
 -- mv1-opening 라나
 UPDATE performance_listening_notes n
@@ -85,13 +85,13 @@ JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'A short close to the opening',
-    n.note_en = 'From the third chord to the end of the passage it takes 51 sec, 10 sec shorter than Barenboim. Up to the third chord it takes 42 sec, similar to Rana.',
+    n.note_en = 'From the third chord to the end of the passage it takes 50 sec, 10 sec shorter than Barenboim. Up to the third chord it takes 42 sec, similar to Rana.',
     n.facts_en = '["Conductor Alain Altinoglu · hr-Sinfonieorchester"]'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv1-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'oYLyfaRxh9o'
   AND p.retired_at IS NULL
   AND SHA2(n.headline, 256) = '45cd10c5622d73854df5563bc99db07411a6c1645b51e24cfabfa50cb02c60d4'
-  AND SHA2(n.note, 256) = '7de9db7fed3fc17808709d5d09da21d8c13aaa952cf844debdc2d20b79e1355c';
+  AND SHA2(n.note, 256) = 'ff81bd4f8d7461c2da8f64301aa2310ed43316f8b7954c209a92cce752021492';
 
 -- mv1-opening 추천 비교
 UPDATE sector_featured_pairs fp
@@ -127,13 +127,13 @@ UPDATE performance_listening_notes n
 JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
-SET n.headline_en = 'The fastest hymn',
-    n.note_en = 'It finishes the hymn in 1 min 17 sec, the fastest of the six. That is 25 sec shorter than Kim.'
+SET n.headline_en = 'The shortest hymn',
+    n.note_en = 'It finishes the hymn in 1 min 17 sec, the shortest of the six. The gap to Kim is 25 sec.'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv2-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'VDnQcx9cb5w'
   AND p.retired_at IS NULL
-  AND SHA2(n.headline, 256) = 'f4a209d234a0288209e8261ceb5547bda00d581f71773b94904e12847e413366'
-  AND SHA2(n.note, 256) = 'd92f73999379f6ed106b88cac5f691b33ecc92dc81068af3171d8fd5632cfe25';
+  AND SHA2(n.headline, 256) = '710a92e6897528bc10e8e87a5492cf2772570dfb64aee1c6a1db3d8327431c54'
+  AND SHA2(n.note, 256) = '0503c29d8ead054438f418002c6ce402a16ca008090b72067a8ad12b0143f218';
 
 -- mv2-opening 폴리니
 UPDATE performance_listening_notes n
@@ -167,14 +167,14 @@ UPDATE performance_listening_notes n
 JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
-SET n.headline_en = 'The slowest hymn',
-    n.note_en = 'It sings the hymn in 1 min 42 sec, the slowest of the six. From the second rise to the piano entry it also takes the longest, 36 sec.',
+SET n.headline_en = 'The longest hymn',
+    n.note_en = 'It sings the hymn in 1 min 42 sec, the longest of the six. From the second rise to the piano entry it also takes the longest, 36 sec.',
     n.facts_en = '["Conductor Gabriel Feltz"]'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv2-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'Uo3DDA6k_X0'
   AND p.retired_at IS NULL
-  AND SHA2(n.headline, 256) = 'd2f2cc23003e143f02287a5a305604cf650bbc5a5a0c38da4daa0888c7ff20c4'
-  AND SHA2(n.note, 256) = 'a2dc186a84ffed6f01d2e126690457e1850aecbe547f302c03c52ec79a1ccf15';
+  AND SHA2(n.headline, 256) = '503b6b21b16d61f5d920e0574cd92fc369b99280a178c5426411443fdf46f7bb'
+  AND SHA2(n.note, 256) = 'f6ad6b020ed6b3854ffed2b543581dea3a6d22de3d43fb06f2360d11bac3506f';
 
 -- mv2-opening 피에몬테시
 UPDATE performance_listening_notes n
@@ -182,13 +182,13 @@ JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'A hymn that flows quickly',
-    n.note_en = 'It finishes the hymn in 1 min 20 sec, second fastest after Barenboim. From the second rise to the piano entry it takes 27 sec, similar to Barenboim.',
+    n.note_en = 'It finishes the hymn in 1 min 20 sec, second shortest after Barenboim. From the second rise to the piano entry it takes 27 sec, similar to Barenboim.',
     n.facts_en = '["Conductor Alain Altinoglu · hr-Sinfonieorchester"]'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv2-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'oYLyfaRxh9o'
   AND p.retired_at IS NULL
   AND SHA2(n.headline, 256) = '3f7aea8dc648ce33030f1851c804e2ce8eaeae92649c328079e012fd7df5ff00'
-  AND SHA2(n.note, 256) = '8daac6c91f7b426769aa7db4109b0b9687db498bf52bc4feaf67599d21b2e5b9';
+  AND SHA2(n.note, 256) = 'aa5e22458f6c44c456c108ec7b69a607b258e2f1d32462c43d3fbb3bafaa9073';
 
 -- mv2-opening 추천 비교
 UPDATE sector_featured_pairs fp
@@ -225,12 +225,12 @@ JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'An ordinary pace, unlike the hymn',
-    n.note_en = 'Its hymn was the fastest, but the piano passage takes 48 sec, similar to Cho. It is the second shortest of the six after Piemontesi.'
+    n.note_en = 'Its hymn was the shortest, but the piano passage takes 48 sec, similar to Cho. It is also within 2 sec of Kim.'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv2-piano-entry'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'VDnQcx9cb5w'
   AND p.retired_at IS NULL
   AND SHA2(n.headline, 256) = 'f12d2cca08aa019215b91386a23de7ebd2ed65aac2ba74aa15029653fb84e7a5'
-  AND SHA2(n.note, 256) = 'd8915afb740a5275c6599cfc13b3b72552b92d3a213c2aa8a80ff8f1ad78b252';
+  AND SHA2(n.note, 256) = 'f1d6a23c6a66edc10b05fd64ede0aa6e8f61dbb4a330d57bec40e7376b8fbf2f';
 
 -- mv2-piano-entry 폴리니
 UPDATE performance_listening_notes n
@@ -265,13 +265,13 @@ JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'Quicker than its hymn',
-    n.note_en = 'The piano passage takes 49 sec, similar to Cho. Its hymn was the slowest, but here it is 5 sec faster than Rana.',
+    n.note_en = 'The piano passage takes 49 sec, similar to Cho. Its hymn was the longest, but here it is 5 sec faster than Rana.',
     n.facts_en = '["Conductor Gabriel Feltz"]'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv2-piano-entry'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'Uo3DDA6k_X0'
   AND p.retired_at IS NULL
   AND SHA2(n.headline, 256) = '779ad565ec60dc405b8d75a3e6749f5fcd7c4ade4d9f3875d22a21f0c5aa81e0'
-  AND SHA2(n.note, 256) = '0ba0206b2b9380e29e487f7b2612c6406950f8e88970bb8bff911a859de0f068';
+  AND SHA2(n.note, 256) = 'ee1f63b3d652f9c42d8110705f90e3cfc50374bc3818d4919d800e90f89c49cb';
 
 -- mv2-piano-entry 피에몬테시
 UPDATE performance_listening_notes n
@@ -279,13 +279,13 @@ JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'A brief piano passage',
-    n.note_en = 'It gets through the same passage in 46 sec, 8 sec shorter than Rana. As in the hymn, it is on the fast side.',
+    n.note_en = 'It gets through the same passage in 46 sec, 8 sec shorter than Rana. As in the hymn, it is on the short side.',
     n.facts_en = '["Conductor Alain Altinoglu · hr-Sinfonieorchester"]'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv2-piano-entry'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'oYLyfaRxh9o'
   AND p.retired_at IS NULL
   AND SHA2(n.headline, 256) = 'dae0c64362ae039f4e3eb07cfef067e1f01136328ad5440075936bb5569362ac'
-  AND SHA2(n.note, 256) = 'f063082bced9ce87a81ffafddfa63047c992951c617ec359180996629aedd531';
+  AND SHA2(n.note, 256) = '7cd2fb8a5f38613b41401d32f55a424fbe03be9e3dd111b29f1ae9124fc4600b';
 
 -- mv2-piano-entry 추천 비교
 UPDATE sector_featured_pairs fp
@@ -307,26 +307,26 @@ UPDATE performance_listening_notes n
 JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
-SET n.headline_en = 'A quick orchestral tutti',
-    n.note_en = 'At 1 min 5 sec it is the second shortest after Piemontesi. It gets through the orchestral tutti in 44 sec, 7 sec faster than Barenboim.',
+SET n.headline_en = 'A brief orchestral tutti',
+    n.note_en = 'At 1 min 5 sec it is similar to Kim. It gets through the orchestral tutti in 44 sec, 7 sec faster than Barenboim.',
     n.facts_en = '["One Korea Orchestra"]'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv3-rondo-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'qP9gE8Enxfo'
   AND p.retired_at IS NULL
-  AND SHA2(n.headline, 256) = '70d37de5417e19c9a634d2a7e95d0f95f19003a89dbce08fefc43805be5547f3'
-  AND SHA2(n.note, 256) = 'be05981234b0451dc6bd8df1246d90afe7b691804c4315e6f6294ab2b7e82bbc';
+  AND SHA2(n.headline, 256) = '38b991a05b73656d04e9bc18c7aac6acc795852b11f2e8a2202fae772c068e71'
+  AND SHA2(n.note, 256) = '4533d4bb0acefa3573a9f11761c4622e613256bdffc0746516b731659c64bcee';
 
 -- mv3-rondo-opening 바렌보임
 UPDATE performance_listening_notes n
 JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
-SET n.headline_en = 'The slowest rondo opening',
+SET n.headline_en = 'The longest rondo opening',
     n.note_en = 'It spends 1 min 15 sec on the same passage, the longest of the six. The orchestral tutti alone takes 51 sec, 9 sec longer than Piemontesi.'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv3-rondo-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'VDnQcx9cb5w'
   AND p.retired_at IS NULL
-  AND SHA2(n.headline, 256) = '6c8a2eb01c806ff9e405d0a3d1382b5679c093b2e3350f73560d66d49f0b9076'
+  AND SHA2(n.headline, 256) = '3c8b51c9996a6d9e017ac77ff53a7f65722db13bd70e1f183752034cb8b333f9'
   AND SHA2(n.note, 256) = '1626a0572cf96fa973896587933c1f215dadd306bb93e36dbef62d350835899b';
 
 -- mv3-rondo-opening 폴리니
@@ -375,13 +375,13 @@ UPDATE performance_listening_notes n
 JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
-SET n.headline_en = 'The fastest rondo opening',
+SET n.headline_en = 'The shortest rondo opening',
     n.note_en = 'At 1 min 3 sec it is the shortest of the six. The first 20 sec, where the piano states the theme, match Cho and Kim.',
     n.facts_en = '["Conductor Alain Altinoglu · hr-Sinfonieorchester"]'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv3-rondo-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'oYLyfaRxh9o'
   AND p.retired_at IS NULL
-  AND SHA2(n.headline, 256) = '3b34ad1109982855b3cff399f8ba4393c7052c882615ebd914772d738ec6df0d'
+  AND SHA2(n.headline, 256) = '9cb18be5a6647d29aab512e256bad8a2f92c83292559ab0b2100c29bbe904912'
   AND SHA2(n.note, 256) = 'd186ce9c3b153857e3fb1c4f75ade18b585816a5288e4b47df7d518f13625cbe';
 
 -- mv3-rondo-opening 추천 비교
