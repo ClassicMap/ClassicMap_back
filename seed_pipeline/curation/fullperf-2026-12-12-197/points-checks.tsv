@@ -1,0 +1,41 @@
+sector	key	label	perf	clipMs	ok	why
+mv1-allegro-opening	theme-build	커지기 시작	카라얀	13491	ok	3초 안 +13.2dB
+mv1-allegro-opening	theme-build	커지기 시작	오로스코에스트라다	11896	ok	3초 안 +11.8dB
+mv1-allegro-opening	theme-build	커지기 시작	얀손스	12384	ok	3초 안 +11.2dB
+mv1-allegro-opening	theme-build	커지기 시작	예르비	12500	ok	3초 안 +11.4dB
+mv1-allegro-opening	theme-build	커지기 시작	아바도	11780	ok	3초 안 +13.1dB
+mv1-allegro-opening	build-again	다시 커지기 시작	카라얀	28270	ok	3초 안 +6.7dB
+mv1-allegro-opening	build-again	다시 커지기 시작	오로스코에스트라다	25280	ok	3초 안 +7.4dB
+mv1-allegro-opening	build-again	다시 커지기 시작	얀손스	27068	ok	3초 안 +10.2dB
+mv1-allegro-opening	build-again	다시 커지기 시작	예르비	26000	ok	3초 안 +6.3dB
+mv1-allegro-opening	build-again	다시 커지기 시작	아바도	24927	ok	3초 안 +6.3dB
+mv2-largo	chords-swell	커지기 시작	카라얀	14025	ok	3초 안 +7.2dB
+mv2-largo	chords-swell	커지기 시작	오로스코에스트라다	16672	ok	3초 안 +7.2dB
+mv2-largo	chords-swell	커지기 시작	얀손스	13096	ok	3초 안 +5.9dB
+mv2-largo	chords-swell	커지기 시작	예르비	18251	ok	3초 안 +4.7dB
+mv2-largo	chords-swell	커지기 시작	아바도	15000	ok	3초 안 +10.1dB
+mv2-largo	swell-again	다시 커지기 시작	카라얀	99597	ok	3초 안 +7.2dB
+mv2-largo	swell-again	다시 커지기 시작	오로스코에스트라다	113855	ok	3초 안 +6.4dB
+mv2-largo	swell-again	다시 커지기 시작	얀손스	106192	ok	3초 안 +7.6dB
+mv2-largo	swell-again	다시 커지기 시작	예르비	111950	ok	3초 안 +8.6dB
+mv2-largo	swell-again	다시 커지기 시작	아바도	110000	ok	3초 안 +8.7dB
+mv3-scherzo-opening	woodwinds	여려지기 시작	카라얀	9406	ok	앞 3초보다 -15.6dB
+mv3-scherzo-opening	woodwinds	여려지기 시작	오로스코에스트라다	7687	ok	앞 3초보다 -10.2dB
+mv3-scherzo-opening	woodwinds	여려지기 시작	얀손스	8593	ok	앞 3초보다 -7.0dB
+mv3-scherzo-opening	woodwinds	여려지기 시작	예르비	8500	ok	앞 3초보다 -8.6dB
+mv3-scherzo-opening	woodwinds	여려지기 시작	아바도	9963	ok	앞 3초보다 -13.1dB
+mv3-scherzo-opening	tutti-again	다시 커지기 시작	카라얀	22485	ok	3초 안 +15.1dB
+mv3-scherzo-opening	tutti-again	다시 커지기 시작	오로스코에스트라다	19605	ok	3초 안 +10.7dB
+mv3-scherzo-opening	tutti-again	다시 커지기 시작	얀손스	20372	ok	3초 안 +12.2dB
+mv3-scherzo-opening	tutti-again	다시 커지기 시작	예르비	20000	ok	3초 안 +10.0dB
+mv3-scherzo-opening	tutti-again	다시 커지기 시작	아바도	21834	ok	3초 안 +12.9dB
+mv4-opening	theme-build	커지기 시작	카라얀	12768	ok	3초 안 +5.3dB
+mv4-opening	theme-build	커지기 시작	오로스코에스트라다	12164	ok	3초 안 +6.5dB
+mv4-opening	theme-build	커지기 시작	얀손스	13660	ok	3초 안 +5.8dB
+mv4-opening	theme-build	커지기 시작	예르비	13186	ok	3초 안 +6.5dB
+mv4-opening	theme-build	커지기 시작	아바도	13000	ok	3초 안 +4.9dB
+mv4-opening	rise-again	다시 커지기 시작	카라얀	56257	ok	3초 안 +5.0dB
+mv4-opening	rise-again	다시 커지기 시작	오로스코에스트라다	55890	ok	3초 안 +5.8dB
+mv4-opening	rise-again	다시 커지기 시작	얀손스	62016	ok	3초 안 +4.7dB
+mv4-opening	rise-again	다시 커지기 시작	예르비	58022	ok	3초 안 +4.5dB
+mv4-opening	rise-again	다시 커지기 시작	아바도	57000	ok	3초 안 +5.8dB
