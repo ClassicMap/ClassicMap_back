@@ -1,0 +1,6 @@
+# 이 PR 의 클립 등록 뒤 옛 자산(retired)이 되는 클리퍼 캐시 파일. 운영 DB 가 가리키지 않는 것을 확인하고 지운다(.metadata.json 도 함께)
+qhYn9sirsJs-0-129000-v1-copy.mp4
+8QT7ITv9Ecs-5000-323000-v1-copy.mp4
+d3IKMiv8AHw-5000-408000-v1-copy.mp4
+p1-uOCXQ_0I-12000-400000-v1-copy.mp4
+lXjhwCKJw6s-0-315000-v1-copy.mp4
