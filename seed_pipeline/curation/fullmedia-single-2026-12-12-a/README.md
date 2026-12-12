@@ -3,7 +3,7 @@
 악장이 없는 단악장 곡(`piece_parts` 0개) 20곡, 연주 60개에 원본 파일과 WORK 줄을 붙여요. 이 둘만 넣으면 지금 계약 그대로 「전곡 듣기」가 켜져요.
 전곡 정렬 지도는 지금 형식(`media_alignments`, 악장 단위)에 들어가지 않아요. 그래서 이번 PR 에서는 별도 초안 파일로만 계산해 뒀어요.
 
-> 머지 보류: 계약 결정을 기다려요. A(지금 계약으로 원본 파일·WORK 만 공개)인지, B(단악장도 WORK 단위 지도와 1:1 전곡을 쓰도록 계약을 넓힌 뒤 공개)인지 정해야 해요.
+> 사용자 결정(2026-12-12): A 로 가요. 계약을 넓히기 전에 원본 파일과 WORK 줄만 먼저 공개해요. 전곡 지도는 `work-alignments.draft.jsonl` 로 계산만 해 두고 적재하지 않아요. 계약을 넓힌 뒤 새 표 `media_work_alignments` 로 넣어요.
 
 ## 왜 지도가 따로인가
 
@@ -20,7 +20,7 @@
 |---|---|---|
 | `media-files.jsonl` | 원본 파일 60개(`v2-fs720`, 644MB). 클립과의 시간축 어긋남은 모두 0ms 예요. `warmedAt` 은 없어요 | `media-files-load-job.yaml --publish`(데운 뒤) |
 | `segments.jsonl` | WORK 줄 60개(high 49 · medium 11) | `source-segments-load-job.yaml --publish` |
-| `work-alignments.draft.jsonl` | WORK 단위 정렬 지도 초안 40줄. `media_alignments` 줄 모양에 `piecePartId: null`·`scope: "work"` 를 넣었어요 | 적재하지 않음(계약 결정 뒤 B 일 때) |
+| `work-alignments.draft.jsonl` | WORK 단위 정렬 지도 초안 40줄. `media_alignments` 줄 모양에 `piecePartId: null`·`scope: "work"` 를 넣었어요 | 적재하지 않음(계약을 넓힌 뒤 `media_work_alignments` 로) |
 | `work-alignment-manifest.json` | 위 지도의 입력. 운명 manifest 에서 악장을 WORK 하나로 바꾸고 `partId` 는 null 로 뒀어요. 클립 지도와 2초 넘게 어긋난 곳은 `clip-map` overrides 예요 | - |
 | `work-alignment-report.json` | `scripts/build_media_alignments.py` 의 곡별 보고(기준 원본, cost, 이정표 점검) | - |
 | `work_bounds.py` | 원본 소리에서 음악 시작·끝 후보를 잼(세기 + 스펙트럼 평탄도) | - |
@@ -91,13 +91,13 @@
   - 모두 `part` null, `parts` 빈 목록이에요. 띠는 WORK 안에 있고, WORK 는 파일 안에 있어요.
 - `/api/pieces/{id}/media-alignments` 는 `parts: []` 예요. 지도를 넣지 않았기 때문이에요.
 
-## 머지 뒤 할 것 (A 로 정했을 때)
+## 머지 뒤 할 것
 
 1. 원본 파일 60개를 `warm-media.mjs` 로 데우고 `warmedAt` 을 넣어요.
 2. `media-files-load-job.yaml --publish` → `source-segments-load-job.yaml --publish` 를 dry → apply → dry(0) 로 돌려요.
 3. 원본 음량 곡선을 `media-loudness-measure-job.yaml` 로 재서 후속 PR 로 넣어요.
 
-B 로 정하면 먼저 WORK 단위 지도 계약(마이그레이션·적재기·API·프런트)을 넣어요. 그 뒤 `work-alignments.draft.jsonl` 을 새 형식으로 옮겨서 함께 적재해요.
+전곡 지도(`work-alignments.draft.jsonl`)는 적재하지 않아요. WORK 단위 지도 계약(새 표 `media_work_alignments`·적재기·API·프런트)이 들어간 뒤 새 형식으로 옮겨 넣어요.
 
 ## 분류(단악장 116곡 전체)
 
