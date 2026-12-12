@@ -1,0 +1,21 @@
+{
+ "pieceId": 121,
+ "title": "슈베르트 4개의 즉흥곡 Op. 90, D. 899",
+ "readAt": "2026-12-12",
+ "readFrom": "운영 DB(읽기만)",
+ "parts": [
+  {"id": 38285, "sequence": 1, "name": "No. 1 C단조"},
+  {"id": 38286, "sequence": 2, "name": "No. 2 E♭장조"},
+  {"id": 38287, "sequence": 3, "name": "No. 3 G♭장조"},
+  {"id": 38288, "sequence": 4, "name": "No. 4 A♭장조"}
+ ],
+ "sources": [
+  {"id": 239, "videoId": "LUp2u9wI1fY", "pianist": "카티아 부니아티슈빌리", "kind": "공식 채널 영상, 3번 한 곡", "plan": "그대로 둠(하이라이트만)"},
+  {"id": 242, "videoId": "dMi9AHqKWWs", "pianist": "크리스티안 짐머만", "kind": "앨범 트랙(Topic), 3번 한 곡", "plan": "같은 앨범 4트랙을 이은 __afef7fe26 으로 바꿈"},
+  {"id": 243, "videoId": "u-BoPjodVRM", "pianist": "에릭 루", "kind": "Warner Classics 채널 영상, 3번 한 곡", "plan": "같은 녹음 앨범 4트랙을 이은 __a598c4ffe 으로 바꿈"}
+ ],
+ "sectors": [
+  {"id": 113, "key": "no3-g-flat", "part": null, "partAfter": 38287, "performances": {"239": 327, "242": 330, "243": 331}}
+ ],
+ "lockedManualSectors": []
+}
