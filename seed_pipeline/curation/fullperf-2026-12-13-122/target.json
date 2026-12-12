@@ -1,0 +1,25 @@
+{
+ "pieceId": 122,
+ "title": "멘델스존 바이올린 협주곡 E단조, Op. 64",
+ "readAt": "2026-12-12",
+ "readFrom": "운영 DB(읽기만)",
+ "parts": [
+  {"id": 43468, "number": "I", "name": "Allegro molto appassionato", "mbid": "a15328c7-f30f-3c05-8fcc-27c9f46b1b22"},
+  {"id": 43469, "number": "II", "name": "Andante", "mbid": "9241f25f-c16d-38e2-b18c-18e2d7004ed5", "attaccaFromPrevious": true},
+  {"id": 43470, "number": "III", "name": "Allegretto non troppo – Allegro molto vivace", "mbid": "6e6efb69-17ea-3687-af9c-3ba6d06f8446"}
+ ],
+ "sources": [
+  {"id": 271, "videoId": "7_7fLTLHV2Q", "soloist": "힐러리 한", "problem": "1악장만 담은 앨범 트랙(721초)"},
+  {"id": 275, "videoId": "TUcbAsmgRk8", "soloist": "조슈아 벨", "problem": "1악장만 담은 앨범 트랙(841초)"},
+  {"id": 278, "videoId": "uIVrAuHQlqc", "soloist": "안네 소피 무터", "problem": "1악장만 담은 앨범 트랙(839초)"},
+  {"id": 940, "videoId": "2Rn-7biLMA0", "soloist": "힐러리 한", "problem": "2악장만 담은 앨범 트랙(491초)"},
+  {"id": 947, "videoId": "_e3ygyDwKaM", "soloist": "안네 소피 무터", "problem": "2악장만 담은 앨범 트랙(569초)"},
+  {"id": 949, "videoId": "f09l1Q-H4Ug", "soloist": "이츠하크 펄만", "problem": "2악장만 담은 앨범 트랙(492초)"}
+ ],
+ "sectors": [
+  {"id": 123, "key": "mv1-opening", "part": 43468, "target": [116000, 146000], "performances": {"271": 359, "275": 363, "278": 366}},
+  {"id": 346, "key": "mv2-andante-theme", "part": 43469, "target": [160000, 204000], "performances": {"940": 1028, "947": 1035, "949": 1037}},
+  {"id": null, "key": "mv3-finale-opening", "part": 43470, "performances": {}}
+ ],
+ "lockedManualSectors": []
+}

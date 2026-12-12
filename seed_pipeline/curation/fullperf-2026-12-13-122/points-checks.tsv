@@ -1,0 +1,31 @@
+sector	key	label	perf	clipMs	ok	why
+mv1-opening	tutti	커지기 시작	벨	57098	ok	3초 안 +18.7dB
+mv1-opening	tutti	커지기 시작	레이 첸	58550	ok	3초 안 +13.0dB
+mv1-opening	tutti	커지기 시작	하델리히	55159	ok	3초 안 +13.4dB
+mv1-opening	tutti	커지기 시작	정경화	59618	ok	3초 안 +11.9dB
+mv1-opening	tutti	커지기 시작	김봄소리	60221	ok	3초 안 +7.1dB
+mv1-opening	tutti	커지기 시작	장영주	60500	ok	3초 안 +11.2dB
+mv1-opening	solo	여려지기 시작	벨	90892	ok	앞 3초보다 -7.8dB
+mv1-opening	solo	여려지기 시작	레이 첸	93028	ok	앞 3초보다 -7.0dB
+mv1-opening	solo	여려지기 시작	하델리히	88337	ok	앞 3초보다 -7.4dB
+mv1-opening	solo	여려지기 시작	정경화	95443	ok	앞 3초보다 -9.1dB
+mv1-opening	solo	여려지기 시작	김봄소리	95071	ok	앞 3초보다 -4.3dB
+mv1-opening	solo	여려지기 시작	장영주	96000	ok	앞 3초보다 -8.2dB
+mv2-andante-theme	rise	커지기 시작	벨	63181	ok	3초 안 +9.2dB
+mv2-andante-theme	rise	커지기 시작	레이 첸	68581	ok	3초 안 +7.7dB
+mv2-andante-theme	rise	커지기 시작	하델리히	61500	ok	3초 안 +8.0dB
+mv2-andante-theme	rise	커지기 시작	정경화	69265	ok	3초 안 +7.1dB
+mv2-andante-theme	rise	커지기 시작	김봄소리	70277	ok	3초 안 +9.9dB
+mv2-andante-theme	rise	커지기 시작	장영주	64203	ok	3초 안 +7.0dB
+mv3-finale-opening	theme	여려지기 시작	벨	58000	ok	앞 3초보다 -8.9dB
+mv3-finale-opening	theme	여려지기 시작	레이 첸	59533	ok	앞 3초보다 -8.2dB
+mv3-finale-opening	theme	여려지기 시작	하델리히	53170	ok	앞 3초보다 -8.3dB
+mv3-finale-opening	theme	여려지기 시작	정경화	57350	ok	앞 3초보다 -6.0dB
+mv3-finale-opening	theme	여려지기 시작	김봄소리	66220	ok	앞 3초보다 -5.4dB
+mv3-finale-opening	theme	여려지기 시작	장영주	54099	ok	앞 3초보다 -10.3dB
+mv3-finale-opening	tutti	커지기 시작	벨	120500	ok	3초 안 +5.9dB
+mv3-finale-opening	tutti	커지기 시작	레이 첸	121940	ok	3초 안 +6.3dB
+mv3-finale-opening	tutti	커지기 시작	하델리히	114741	ok	3초 안 +8.0dB
+mv3-finale-opening	tutti	커지기 시작	정경화	121615	ok	3초 안 +5.2dB
+mv3-finale-opening	tutti	커지기 시작	김봄소리	129324	ok	3초 안 +3.1dB
+mv3-finale-opening	tutti	커지기 시작	장영주	115670	ok	3초 안 +5.3dB

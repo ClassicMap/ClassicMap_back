@@ -1,0 +1,133 @@
+{
+ "pieceId": 122,
+ "sources": [
+  {
+   "sourceId": 900001,
+   "videoId": "xBw_qq9UVCk",
+   "audio": "xBw_qq9UVCk.aac",
+   "mediaSha256": "9e92c6b009d3a9dd97a074b4149b7dc59acdc96e6f6d5243904ef3e2ccf4b534"
+  },
+  {
+   "sourceId": 900002,
+   "videoId": "yXW4-Zq2BpI",
+   "audio": "yXW4-Zq2BpI.aac",
+   "mediaSha256": "b46487da511b6edcc3da1c9ed0a6cfee6b53c2e1d19985f3a5882a2cf8bc5684"
+  },
+  {
+   "sourceId": 900003,
+   "videoId": "yQqbdQ0Xsv0",
+   "audio": "yQqbdQ0Xsv0.aac",
+   "mediaSha256": "a97c65791d0082d43223a1f57d09f0096e4d0f2c031e4f6262134d1cde9f8d1c"
+  },
+  {
+   "sourceId": 900004,
+   "videoId": "R_3da0fPLQs",
+   "audio": "R_3da0fPLQs.aac",
+   "mediaSha256": "9881b30502218b7526b0036e1b2e3940d0b72a7a0aaf17282739fb1d01365a33"
+  },
+  {
+   "sourceId": 900005,
+   "videoId": "I03Hs6dwj7E",
+   "audio": "I03Hs6dwj7E.aac",
+   "mediaSha256": "57414e3c0b0dec2aa2c0a26c46b57227d3d7d5f6ed65f80112762bc8e685a456"
+  },
+  {
+   "sourceId": 900006,
+   "videoId": "6V7aA41hpEk",
+   "audio": "6V7aA41hpEk.aac",
+   "mediaSha256": "4f9d6d6e8cf196aa5d1a14021d30c946f98265bb472e748e2b3eae9212b1d963"
+  }
+ ],
+ "parts": [
+  {
+   "partId": 43468,
+   "label": "I. Allegro molto appassionato",
+   "segments": {
+    "900001": [
+     1000,
+     778800
+    ],
+    "900002": [
+     55000,
+     807900
+    ],
+    "900003": [
+     28000,
+     888400
+    ],
+    "900004": [
+     7000,
+     765400
+    ],
+    "900005": [
+     20000,
+     830400
+    ],
+    "900006": [
+     22000,
+     797000
+    ]
+   }
+  },
+  {
+   "partId": 43469,
+   "label": "II. Andante",
+   "segments": {
+    "900001": [
+     778800,
+     1267000
+    ],
+    "900002": [
+     807900,
+     1265000
+    ],
+    "900003": [
+     888400,
+     1411000
+    ],
+    "900004": [
+     765400,
+     1244000
+    ],
+    "900005": [
+     830400,
+     1326000
+    ],
+    "900006": [
+     797000,
+     1259000
+    ]
+   }
+  },
+  {
+   "partId": 43470,
+   "label": "III. Allegretto non troppo – Allegro molto vivace",
+   "segments": {
+    "900001": [
+     1267000,
+     1657000
+    ],
+    "900002": [
+     1265000,
+     1633000
+    ],
+    "900003": [
+     1411000,
+     1820000
+    ],
+    "900004": [
+     1244000,
+     1618000
+    ],
+    "900005": [
+     1326000,
+     1713000
+    ],
+    "900006": [
+     1259000,
+     1643000
+    ]
+   }
+  }
+ ]
+}
