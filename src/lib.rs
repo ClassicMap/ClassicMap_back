@@ -5,6 +5,7 @@ extern crate rocket;
 extern crate self as ClassicMap_back;
 
 pub mod artist;
+pub mod assembled_source_loader;
 pub mod auth;
 pub mod boxoffice;
 pub mod clip_alignment_loader;
