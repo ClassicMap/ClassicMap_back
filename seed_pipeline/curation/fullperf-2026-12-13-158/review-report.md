@@ -198,7 +198,7 @@ mv4-adagio-lamentoso ref Chung | Karajan med 0.06 p90 0.26 max 0.57; Nelsons med
 6. 원본 파일 5개를 데워 `warmedAt` 을 넣은 직후, 원본 파일·원본 구간 Job(`--publish`)·곡선·클립 지도·전곡 지도 Job 을 돌려요.
 7. 원본 파일 음량 곡선(`media.loudness`)은 공개 뒤 `media-loudness-measure-job.yaml` 로 재서 후속 PR 로 넣어요.
 
-## 시험 MySQL 결과(운영 덤프 12/12 13:41 KST, 운영 차례 그대로)
+## 시험 MySQL 결과(운영 덤프 12/12 13:41 KST, 바이너리는 master 8504879 위 이 브랜치, 운영 차례 그대로)
 
 `cm-p158-mysql` 에 넣었어요. 모든 단계를 dry-run → 적재 → dry-run 으로 돌렸고, 두 번째 dry-run 은 전부 계획 0 이었어요.
 
@@ -230,5 +230,7 @@ mv4-adagio-lamentoso ref Chung | Karajan med 0.06 p90 0.26 max 0.57; Nelsons med
 
 ## 검사
 
-- 영어 짝 PR 의 SQL 을 노트 적재 뒤 돌리니 구간 4·연주 노트 20·추천 비교 4 의 영어가 모두 찼어요.
+- 영어 짝 PR 의 SQL 을 노트 적재 뒤 돌리니 구간 4·연주 노트 20·추천 비교 4 의 영어가 모두 찼어요. 두 번 돌려도 같아요.
+- 1악장 노트 숫자를 고친 뒤 노트 적재기를 다시 돌렸어요(고침 7, 두 번째 dry-run 0).
+- `cargo fmt --check`·`clippy -D warnings`·`cargo test --all-features`·`cargo build --release`, `ruff`·`mypy`·`pytest` 모두 통과했어요. `ruff format --check` 는 이 폴더 파일이 모두 맞고, 옛 폴더 11개 파일만 걸려요(이 PR 과 무관).
 - front 파서로 응답을 읽는 시험은 하지 않았어요. 응답 꼴은 #197 과 같아요.
