@@ -1,0 +1,20 @@
+{
+ "pieceId": 198,
+ "title": "드보르자크 첼로 협주곡 B단조, Op. 104",
+ "readAt": "2026-12-12",
+ "readFrom": "운영 DB(읽기만)",
+ "parts": [
+  {"id": 49395, "number": "I", "name": "Allegro", "mbid": "710830c6-79d6-30ee-956d-f7079681ddf5"},
+  {"id": 49396, "number": "II", "name": "Adagio ma non troppo", "mbid": "7ac7bb10-188c-3a75-af56-629263fda0c1"},
+  {"id": 49397, "number": "III", "name": "Finale. Allegro moderato – Andante – Allegro vivo", "mbid": "1a49f8cc-1b48-3b84-b2a8-f8a8fec80b06"}
+ ],
+ "sources": [
+  {"id": 508, "videoId": "537ryTeIBH4", "soloist": "스티븐 이설리스", "problem": "1악장만 담은 영상(Topic)"},
+  {"id": 509, "videoId": "75ZX41yf3J8", "soloist": "트룰스 뫼르크", "problem": "1악장만 담은 영상(Topic)"},
+  {"id": 514, "videoId": "o1UkK5jFALY", "soloist": "므스티슬라프 로스트로포비치", "problem": "1악장만 담은 영상(Topic)"}
+ ],
+ "sectors": [
+  {"id": 202, "key": "mv1-allegro", "part": null, "partAfterMigration": 49395, "performances": {"508": 596, "509": 597, "514": 602}}
+ ],
+ "lockedManualSectors": []
+}
