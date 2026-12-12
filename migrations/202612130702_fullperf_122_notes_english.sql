@@ -279,7 +279,7 @@ WHERE s.piece_id = 122 AND s.sector_key = 'mv3-finale-opening'
 UPDATE sector_featured_pairs fp
 JOIN performance_sectors s ON s.id = fp.sector_id
 SET fp.title_en = 'A short bridge, a long bridge',
-    fp.note_en = 'The Allegretto bridge lasts 54 sec with Bomsori Kim and 40 sec with Hadelich. So Bomsori Kim also reaches the orchestral tutti about 15 sec later.'
+    fp.note_en = 'The Allegretto bridge lasts 54 sec with Bomsori Kim and 40 sec with Hadelich. So Bomsori Kim also reaches the orchestral tutti about 16 sec later.'
 WHERE s.piece_id = 122 AND s.sector_key = 'mv3-finale-opening'
   AND SHA2(fp.title, 256) = '0c498c79d7b2eb9e026ad8738089e2e41af2384332b91c637a2cc7ab0db1fac6'
-  AND SHA2(fp.note, 256) = '96e560b5bc1afadc95cf93877c3f3a6dcb5db843e303c17c76edb996d2c10d9c';
+  AND SHA2(fp.note, 256) = 'bcc09024b199e315c6712d20216e048366a8865525f70f3904f2aaf13658a588';
