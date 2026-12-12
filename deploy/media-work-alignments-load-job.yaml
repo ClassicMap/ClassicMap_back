@@ -1,0 +1,67 @@
+# 단악장 곡의 작품 단위 정렬 지도(work-alignments.jsonl)를 media_work_alignments 에 넣는다.
+# 원본 파일·WORK 원본 구간이 먼저 공개돼 있어야 한다(아니면 MEDIA_NOT_FOUND·REFERENCE_SEGMENT_NOT_FOUND 로 건너뛴다).
+# 입력은 seed_pipeline/curation/<RUN>/work-alignments.jsonl 로 커밋돼 이미지의
+# /app/seed/<RUN>/ 에 들어 있다. 만드는 법은 그 디렉터리의 README.md 에 있다.
+#
+# 이미지는 태그가 아니라 디지스트로 고정한다. latest 는 적재 도중 새 이미지로 바뀔 수 있어
+# dry-run 과 적재가 다른 이미지(다른 입력·다른 적재기)로 돌 수 있다. 이 PR 이 배포된 이미지의 디지스트를 넣는다.
+#
+#   RUN=fullmedia-single-2026-12-12-a
+#   DIGEST=$(kubectl -n homeserver get pod -l app.kubernetes.io/name=classicmap-back \
+#     -o jsonpath='{.items[0].status.containerStatuses[0].imageID}' | sed 's|.*@||')   # sha256:…
+#   # 먼저 dry-run: 계획 변경 수와 건너뛴 작품·원본을 본다
+#   sed "s|__RUN__|$RUN|g; s|__DIGEST__|$DIGEST|g; s|__MODE__|dry|g; s|__FLAGS__|--dry-run|g" \
+#     deploy/media-work-alignments-load-job.yaml | kubectl apply -f -
+#   kubectl -n homeserver logs -f job/media-work-alignment-load-$RUN-dry
+#   # 그다음 같은 DIGEST 로 적재, 끝나면 dry-run 을 한 번 더 돌려 계획 변경 수가 0 인지 본다
+#   sed "s|__RUN__|$RUN|g; s|__DIGEST__|$DIGEST|g; s|__MODE__|apply|g; s|__FLAGS__||g" \
+#     deploy/media-work-alignments-load-job.yaml | kubectl apply -f -
+#
+# 끝나면 지운다(하루 뒤 스스로 지워지기도 한다).
+#   kubectl -n homeserver delete job media-work-alignment-load-$RUN-dry media-work-alignment-load-$RUN-apply
+#
+# DB 자격증명은 seed-publish-job.yaml 과 같은 방식으로 부품만 받는다.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: media-work-alignment-load-__RUN__-__MODE__
+  namespace: homeserver
+  labels:
+    app: classicmap-media-work-alignment
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels:
+        app: classicmap-media-work-alignment
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: load
+          image: ghcr.io/classicmap/classicmap-back@__DIGEST__
+          imagePullPolicy: IfNotPresent
+          command:
+            - /bin/sh
+            - -c
+            - /app/load_media_work_alignments --input /app/seed/__RUN__/work-alignments.jsonl --run-id __RUN__ __FLAGS__
+          env:
+            - name: MYSQL_HOST
+              value: classicmap-mysql
+            - name: MYSQL_PORT
+              value: "3306"
+            - name: MYSQL_DATABASE
+              value: classicmap
+            - name: MYSQL_USER
+              value: root
+            - name: MYSQL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: db-credentials
+                  key: CLASSICMAP_MYSQL_ROOT_PASSWORD
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              memory: 256Mi

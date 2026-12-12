@@ -16,6 +16,7 @@
 | `segments.jsonl` | WORK 줄 83개(high 65 / medium 18) | `source-segments-load-job.yaml --publish` |
 | `segment-overrides.json` | 박수·곡 전 소리를 손으로 뺀 원본 14개 | - |
 | `work-alignments.draft.jsonl` | WORK 단위 정렬 지도 초안 | 적재하지 않음 |
+| `work-alignments.jsonl` | 위 초안을 `load_media_work_alignments` 입력으로 바꾼 것(`seed_pipeline/tools/finalize_work_alignments.py`, `scope`·`piecePartId` 만 뺌). 지도 값은 같아요 | `deploy/media-work-alignments-load-job.yaml` 로 적재(원본 파일·WORK 줄 공개 뒤) |
 | `work-alignment-manifest.json` · `work-alignment-report.json` | 지도 입력과 보고 | - |
 | (`../fullmedia-single-2026-12-12-a/work_bounds.py` · `xcheck.py`) | 소리 감지와 지도 점검은 -a 것을 그대로 썼어요 | - |
 | `make_segments.py` | -a 규칙에 「연주끼리 길이 대조」를 더했어요(아래) | - |
@@ -113,3 +114,9 @@
 4. 지도(`work-alignments.draft.jsonl`)는 적재하지 않아요.
 
 다음 묶음 후보는 남은 35곡이에요. 아디오스 노니노와, 띠가 원본의 60% 미만인 긴 곡(발라드 1번, 볼레로, 랩소디 인 블루 등)이 많아요.
+
+## 작품 단위 지도 적재(12/12 계약 넓힘)
+
+`media_work_alignments` 표·적재기·API `work` 키가 들어간 뒤 `work-alignments.jsonl` 을 넣어요.
+초안에서 다시 만들려면 `python3 seed_pipeline/tools/finalize_work_alignments.py seed_pipeline/curation/<이 폴더>` 를 돌려요.
+원본 파일과 WORK 줄이 공개되지 않은 원본은 적재기가 건너뛰어요(`MEDIA_NOT_FOUND`·`SEGMENT_NOT_FOUND`).

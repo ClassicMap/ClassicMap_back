@@ -25,6 +25,7 @@ pub mod logger;
 pub mod loudness_profile_loader;
 pub mod media_alignment_loader;
 pub mod media_file_loader;
+pub mod media_work_alignment_loader;
 pub mod notation;
 pub mod performance;
 pub mod performance_retirement;

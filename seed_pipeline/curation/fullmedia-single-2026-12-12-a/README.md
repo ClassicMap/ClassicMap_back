@@ -21,6 +21,7 @@
 | `media-files.jsonl` | 원본 파일 60개(`v2-fs720`, 644MB). 클립과의 시간축 어긋남은 모두 0ms 예요. `warmedAt` 은 없어요 | `media-files-load-job.yaml --publish`(데운 뒤) |
 | `segments.jsonl` | WORK 줄 60개(high 49 · medium 11) | `source-segments-load-job.yaml --publish` |
 | `work-alignments.draft.jsonl` | WORK 단위 정렬 지도 초안 40줄. `media_alignments` 줄 모양에 `piecePartId: null`·`scope: "work"` 를 넣었어요 | 적재하지 않음(계약을 넓힌 뒤 `media_work_alignments` 로) |
+| `work-alignments.jsonl` | 위 초안을 `load_media_work_alignments` 입력으로 바꾼 것(`seed_pipeline/tools/finalize_work_alignments.py`, `scope`·`piecePartId` 만 뺌). 지도 값은 같아요 | `deploy/media-work-alignments-load-job.yaml` 로 적재(원본 파일·WORK 줄 공개 뒤) |
 | `work-alignment-manifest.json` | 위 지도의 입력. 운명 manifest 에서 악장을 WORK 하나로 바꾸고 `partId` 는 null 로 뒀어요. 클립 지도와 2초 넘게 어긋난 곳은 `clip-map` overrides 예요 | - |
 | `work-alignment-report.json` | `scripts/build_media_alignments.py` 의 곡별 보고(기준 원본, cost, 이정표 점검) | - |
 | `work_bounds.py` | 원본 소리에서 음악 시작·끝 후보를 잼(세기 + 스펙트럼 평탄도) | - |
@@ -165,3 +166,9 @@
 ### 뺀 곡(큰 작품의 한 대목)
 
 150 오페라 <아이다>, 149 오페라 <리골레토>, 311 발레 <페트루슈카>, 70 오페라 <마술피리>, 162 발레 <백조의 호수>, 87 오라토리오 <천지창조>, 212 오페라 <토스카>, 309 발레 <봄의 제전>, 21 오라토리오 <메시아>, 69 오페라 <피가로의 결혼>, 310 발레 <불새>, 26024 오페라 <로델린다>, 148 오페라 <라 트라비아타>, 26055 오페라 <탄호이저>, 123 <한여름 밤의 꿈> 부수음악, 26038 칸타타 <그만, 이제 그만>, 167 오페라 <세비야의 이발사>, 161 발레 <호두까기 인형>, 26043 오페라 <돈 조반니>, 26053 오페라 <방황하는 네덜란드인>, 145 오페라 <트리스탄과 이졸데>, 26054 오페라 <리엔치>, 329 발레 <이상한 만다린>
+
+## 작품 단위 지도 적재(12/12 계약 넓힘)
+
+`media_work_alignments` 표·적재기·API `work` 키가 들어간 뒤 `work-alignments.jsonl` 을 넣어요.
+초안에서 다시 만들려면 `python3 seed_pipeline/tools/finalize_work_alignments.py seed_pipeline/curation/<이 폴더>` 를 돌려요.
+원본 파일과 WORK 줄이 공개되지 않은 원본은 적재기가 건너뛰어요(`MEDIA_NOT_FOUND`·`SEGMENT_NOT_FOUND`).
