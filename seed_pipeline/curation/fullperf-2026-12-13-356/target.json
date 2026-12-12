@@ -1,0 +1,29 @@
+{
+ "pieceId": 356,
+ "title": "브리튼 「청소년을 위한 관현악 입문」(퍼셀 주제에 의한 변주곡과 푸가), Op. 34",
+ "readAt": "2026-12-12",
+ "readFrom": "운영 DB(읽기만)",
+ "parts": [
+  {"id": 38500, "seq": 1, "mbid": "41e6cd0c-443a-4ffe-81d2-588569363c79", "name": "Theme. Allegro maestoso e largamente"},
+  {"id": 38509, "seq": 2, "mbid": "f09b824e-c8f6-47d2-a961-32ea9590ebb3", "name": "Variation A. Presto (flute and piccolo)"},
+  {"id": 38506, "seq": 3, "mbid": "bd1009ce-6562-495b-866a-0bd3f94b980f", "name": "Variation B. Lento (oboe)"},
+  {"id": 38507, "seq": 4, "mbid": "c84ad3e0-9266-4c3e-a8fb-4247e0d4f4f5", "name": "Variation C. Moderato (clarinet)"},
+  {"id": 38503, "seq": 5, "mbid": "a3de6902-e932-41ce-8d17-5d58dc7b0b24", "name": "Variation D. Allegro alla marcia (bassoon)"},
+  {"id": 38502, "seq": 6, "mbid": "9af9833e-b632-4a9d-be56-795a28daa8bb", "name": "Variation E. Brillante - Alla polacca (violin)"},
+  {"id": 38499, "seq": 7, "mbid": "3758ed0d-0f25-4b29-bf37-8f7c2e457592", "name": "Variation F. Meno mosso (viola)"},
+  {"id": 38505, "seq": 8, "mbid": "a6a6912c-994e-4c02-9906-7e760fd1df16", "name": "Variation G. (cello)"},
+  {"id": 38501, "seq": 9, "mbid": "44199606-c6d3-4e1e-a901-a521094b35fe", "name": "Variation H. Cominciando lento ma poco a poco accelerando (double-bass)"},
+  {"id": 38495, "seq": 10, "mbid": "26f8c407-7a61-4321-805d-15cdf1189e9d", "name": "Variation I. Maestoso (harp)"},
+  {"id": 38508, "seq": 11, "mbid": "e9f0b48d-a8c3-4a71-a405-4e04de1cf11e", "name": "Variation J. L'istesso tempo (horn)"},
+  {"id": 38497, "seq": 12, "mbid": "2b3e6d71-de25-48c5-9ed6-51c59c49be24", "name": "Variation K. Vivace (trumpet)"},
+  {"id": 38496, "seq": 13, "mbid": "29b2a44d-01f5-449e-a852-1b4a727da3f9", "name": "Variation L. Allegro pomposo (trombone)"},
+  {"id": 38504, "seq": 14, "mbid": "a5356f9f-5b65-4299-84e5-fae9f7b75b8d", "name": "Variation M. Moderato (percussion)"},
+  {"id": 38498, "seq": 15, "mbid": "348bd01c-eb96-4d2b-8b64-689c2b7482a5", "name": "Fugue. Allegro molto"}
+ ],
+ "sectors": [{"id": 246, "key": "theme-tutti", "piecePartId": null, "target": [115000, 142000]}],
+ "sources": [
+  {"id": 638, "videoId": "CBdltQz5eQM", "durationMs": 1031000, "performance": 726, "clip": 958, "band": [0, 127600], "who": "프레빈"},
+  {"id": 641, "videoId": "QcfXhTN3mg4", "durationMs": 992000, "performance": 729, "clip": 959, "band": [500, 115750], "who": "슬래트킨"},
+  {"id": 643, "videoId": "eLvdpwvI0sU", "durationMs": 1072000, "performance": 731, "clip": 960, "band": [1000, 142500], "who": "오르만디"}
+ ]
+}

@@ -1,0 +1,719 @@
+{
+ "pieceId": 356,
+ "analyzerVersion": "chroma-dtw-chain-v1",
+ "tuning": {
+  "638": 0.04,
+  "641": 0.06,
+  "643": 0.05
+ },
+ "seconds": 245.7,
+ "parts": [
+  {
+   "partId": 38500,
+   "referenceSourceId": 638,
+   "extrasByCandidate": {
+    "638": 0,
+    "641": 0,
+    "643": 0
+   },
+   "sources": [
+    {
+     "sourceId": 641,
+     "flagsBefore": [],
+     "cost": 0.052,
+     "flagsAfter": [],
+     "onsetChecked": [],
+     "chromaChecked": [
+      [
+       30000.0,
+       -0.23
+      ],
+      [
+       60000.0,
+       -0.79
+      ],
+      [
+       90000.0,
+       -4.46
+      ]
+     ],
+     "invalid": [
+      [
+       85.0,
+       95.0,
+       "chroma"
+      ]
+     ]
+    },
+    {
+     "sourceId": 643,
+     "flagsBefore": [],
+     "cost": 0.083,
+     "flagsAfter": [],
+     "onsetChecked": [],
+     "chromaChecked": [
+      [
+       30000.0,
+       0.56
+      ],
+      [
+       60000.0,
+       -0.05
+      ],
+      [
+       90000.0,
+       -5.25
+      ]
+     ],
+     "invalid": [
+      [
+       79.0,
+       95.0,
+       "clip-map+chroma"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "partId": 38509,
+   "referenceSourceId": 638,
+   "extrasByCandidate": {
+    "638": 0,
+    "641": 0,
+    "643": 0
+   },
+   "sources": [
+    {
+     "sourceId": 641,
+     "flagsBefore": [],
+     "cost": 0.0585,
+     "flagsAfter": [],
+     "onsetChecked": [
+      [
+       28300.0,
+       2.05
+      ]
+     ],
+     "chromaChecked": [],
+     "invalid": [
+      [
+       151.1,
+       161.1,
+       "landmark"
+      ]
+     ]
+    },
+    {
+     "sourceId": 643,
+     "flagsBefore": [],
+     "cost": 0.0786,
+     "flagsAfter": [],
+     "onsetChecked": [],
+     "chromaChecked": [],
+     "invalid": []
+    }
+   ]
+  },
+  {
+   "partId": 38506,
+   "referenceSourceId": 641,
+   "extrasByCandidate": {
+    "638": 0,
+    "641": 0,
+    "643": 0
+   },
+   "sources": [
+    {
+     "sourceId": 638,
+     "flagsBefore": [],
+     "cost": 0.0404,
+     "flagsAfter": [],
+     "onsetChecked": [],
+     "chromaChecked": [
+      [
+       30000.0,
+       0.23
+      ]
+     ],
+     "invalid": []
+    },
+    {
+     "sourceId": 643,
+     "flagsBefore": [],
+     "cost": 0.0784,
+     "flagsAfter": [],
+     "onsetChecked": [],
+     "chromaChecked": [
+      [
+       30000.0,
+       -0.05
+      ]
+     ],
+     "invalid": []
+    }
+   ]
+  },
+  {
+   "partId": 38507,
+   "referenceSourceId": 641,
+   "extrasByCandidate": {
+    "638": 0,
+    "641": 0,
+    "643": 0
+   },
+   "sources": [
+    {
+     "sourceId": 638,
+     "flagsBefore": [],
+     "cost": 0.036,
+     "flagsAfter": [],
+     "onsetChecked": [],
+     "chromaChecked": [],
+     "invalid": []
+    },
+    {
+     "sourceId": 643,
+     "flagsBefore": [],
+     "cost": 0.0818,
+     "flagsAfter": [],
+     "onsetChecked": [],
+     "chromaChecked": [],
+     "invalid": []
+    }
+   ]
+  },
+  {
+   "partId": 38503,
+   "referenceSourceId": 641,
+   "extrasByCandidate": {
+    "638": 0,
+    "641": 0,
+    "643": 0
+   },
+   "sources": [
+    {
+     "sourceId": 638,
+     "flagsBefore": [],
+     "cost": 0.0414,
+     "flagsAfter": [],
+     "onsetChecked": [
+      [
+       8000.0,
+       -0.09
+      ],
+      [
+       43700.0,
+       0.03
+      ]
+     ],
+     "chromaChecked": [
+      [
+       30000.0,
+       0.14
+      ]
+     ],
+     "invalid": []
+    },
+    {
+     "sourceId": 643,
+     "flagsBefore": [],
+     "cost": 0.0641,
+     "flagsAfter": [],
+     "onsetChecked": [
+      [
+       8000.0,
+       -0.09
+      ],
+      [
+       43700.0,
+       0.09
+      ]
+     ],
+     "chromaChecked": [
+      [
+       30000.0,
+       -0.28
+      ]
+     ],
+     "invalid": []
+    }
+   ]
+  },
+  {
+   "partId": 38502,
+   "referenceSourceId": 638,
+   "extrasByCandidate": {
+    "638": 0,
+    "641": 0,
+    "643": 0
+   },
+   "sources": [
+    {
+     "sourceId": 641,
+     "flagsBefore": [],
+     "cost": 0.0894,
+     "flagsAfter": [],
+     "onsetChecked": [],
+     "chromaChecked": [],
+     "invalid": []
+    },
+    {
+     "sourceId": 643,
+     "flagsBefore": [],
+     "cost": 0.1496,
+     "flagsAfter": [],
+     "onsetChecked": [],
+     "chromaChecked": [],
+     "invalid": []
+    }
+   ]
+  },
+  {
+   "partId": 38499,
+   "referenceSourceId": 638,
+   "extrasByCandidate": {
+    "638": 0,
+    "641": 0,
+    "643": 0
+   },
+   "sources": [
+    {
+     "sourceId": 641,
+     "flagsBefore": [],
+     "cost": 0.0382,
+     "flagsAfter": [],
+     "onsetChecked": [],
+     "chromaChecked": [
+      [
+       30000.0,
+       -0.42
+      ]
+     ],
+     "invalid": []
+    },
+    {
+     "sourceId": 643,
+     "flagsBefore": [],
+     "cost": 0.0755,
+     "flagsAfter": [],
+     "onsetChecked": [],
+     "chromaChecked": [
+      [
+       30000.0,
+       0.74
+      ]
+     ],
+     "invalid": []
+    }
+   ]
+  },
+  {
+   "partId": 38505,
+   "referenceSourceId": 638,
+   "extrasByCandidate": {
+    "638": 0,
+    "641": 0,
+    "643": 0
+   },
+   "sources": [
+    {
+     "sourceId": 641,
+     "flagsBefore": [],
+     "cost": 0.0517,
+     "flagsAfter": [],
+     "onsetChecked": [],
+     "chromaChecked": [
+      [
+       30000.0,
+       0.23
+      ]
+     ],
+     "invalid": []
+    },
+    {
+     "sourceId": 643,
+     "flagsBefore": [],
+     "cost": 0.0542,
+     "flagsAfter": [],
+     "onsetChecked": [],
+     "chromaChecked": [
+      [
+       30000.0,
+       -0.09
+      ]
+     ],
+     "invalid": []
+    }
+   ]
+  },
+  {
+   "partId": 38501,
+   "referenceSourceId": 638,
+   "extrasByCandidate": {
+    "638": 0,
+    "641": 0,
+    "643": 0
+   },
+   "sources": [
+    {
+     "sourceId": 641,
+     "flagsBefore": [],
+     "cost": 0.0544,
+     "flagsAfter": [],
+     "onsetChecked": [
+      [
+       62600.0,
+       -2.2
+      ]
+     ],
+     "chromaChecked": [
+      [
+       30000.0,
+       0.23
+      ]
+     ],
+     "invalid": [
+      [
+       546.4,
+       553.1,
+       "landmark"
+      ]
+     ]
+    },
+    {
+     "sourceId": 643,
+     "flagsBefore": [],
+     "cost": 0.0708,
+     "flagsAfter": [],
+     "onsetChecked": [
+      [
+       62600.0,
+       -2.89
+      ]
+     ],
+     "chromaChecked": [
+      [
+       30000.0,
+       -0.56
+      ]
+     ],
+     "invalid": [
+      [
+       546.4,
+       553.1,
+       "landmark"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "partId": 38495,
+   "referenceSourceId": 638,
+   "extrasByCandidate": {
+    "638": 0,
+    "641": 0,
+    "643": 0
+   },
+   "sources": [
+    {
+     "sourceId": 641,
+     "flagsBefore": [],
+     "cost": 0.0509,
+     "flagsAfter": [],
+     "onsetChecked": [],
+     "chromaChecked": [
+      [
+       30000.0,
+       -0.09
+      ]
+     ],
+     "invalid": []
+    },
+    {
+     "sourceId": 643,
+     "flagsBefore": [],
+     "cost": 0.0653,
+     "flagsAfter": [],
+     "onsetChecked": [],
+     "chromaChecked": [
+      [
+       30000.0,
+       -0.37
+      ]
+     ],
+     "invalid": []
+    }
+   ]
+  },
+  {
+   "partId": 38508,
+   "referenceSourceId": 638,
+   "extrasByCandidate": {
+    "638": 0,
+    "641": 0,
+    "643": 0
+   },
+   "sources": [
+    {
+     "sourceId": 641,
+     "flagsBefore": [],
+     "cost": 0.0668,
+     "flagsAfter": [],
+     "onsetChecked": [],
+     "chromaChecked": [
+      [
+       30000.0,
+       0.09
+      ]
+     ],
+     "invalid": []
+    },
+    {
+     "sourceId": 643,
+     "flagsBefore": [],
+     "cost": 0.0504,
+     "flagsAfter": [],
+     "onsetChecked": [],
+     "chromaChecked": [
+      [
+       30000.0,
+       -0.33
+      ]
+     ],
+     "invalid": []
+    }
+   ]
+  },
+  {
+   "partId": 38497,
+   "referenceSourceId": 638,
+   "extrasByCandidate": {
+    "638": 0,
+    "641": 0,
+    "643": 0
+   },
+   "sources": [
+    {
+     "sourceId": 641,
+     "flagsBefore": [],
+     "cost": 0.0241,
+     "flagsAfter": [],
+     "onsetChecked": [],
+     "chromaChecked": [],
+     "invalid": []
+    },
+    {
+     "sourceId": 643,
+     "flagsBefore": [],
+     "cost": 0.0279,
+     "flagsAfter": [],
+     "onsetChecked": [
+      [
+       29000.0,
+       -0.09
+      ]
+     ],
+     "chromaChecked": [],
+     "invalid": []
+    }
+   ]
+  },
+  {
+   "partId": 38496,
+   "referenceSourceId": 638,
+   "extrasByCandidate": {
+    "638": 0,
+    "641": 0,
+    "643": 0
+   },
+   "sources": [
+    {
+     "sourceId": 641,
+     "flagsBefore": [],
+     "cost": 0.04,
+     "flagsAfter": [],
+     "onsetChecked": [],
+     "chromaChecked": [
+      [
+       30000.0,
+       -0.28
+      ]
+     ],
+     "invalid": []
+    },
+    {
+     "sourceId": 643,
+     "flagsBefore": [],
+     "cost": 0.0383,
+     "flagsAfter": [],
+     "onsetChecked": [],
+     "chromaChecked": [
+      [
+       30000.0,
+       0.74
+      ]
+     ],
+     "invalid": []
+    }
+   ]
+  },
+  {
+   "partId": 38504,
+   "referenceSourceId": 643,
+   "extrasByCandidate": {
+    "638": 0,
+    "641": 0,
+    "643": 0
+   },
+   "sources": [
+    {
+     "sourceId": 638,
+     "flagsBefore": [],
+     "cost": 0.0753,
+     "flagsAfter": [],
+     "onsetChecked": [
+      [
+       4600.0,
+       0.06
+      ],
+      [
+       73200.0,
+       0.16
+      ]
+     ],
+     "chromaChecked": [
+      [
+       30000.0,
+       0.46
+      ],
+      [
+       60000.0,
+       0.79
+      ],
+      [
+       90000.0,
+       0.51
+      ]
+     ],
+     "invalid": []
+    },
+    {
+     "sourceId": 641,
+     "flagsBefore": [],
+     "cost": 0.0657,
+     "flagsAfter": [],
+     "onsetChecked": [
+      [
+       4600.0,
+       1.1
+      ],
+      [
+       73200.0,
+       0.3
+      ]
+     ],
+     "chromaChecked": [
+      [
+       30000.0,
+       0.09
+      ],
+      [
+       60000.0,
+       -0.19
+      ],
+      [
+       90000.0,
+       0.46
+      ]
+     ],
+     "invalid": []
+    }
+   ]
+  },
+  {
+   "partId": 38498,
+   "referenceSourceId": 638,
+   "extrasByCandidate": {
+    "638": 0,
+    "641": 0,
+    "643": 0
+   },
+   "sources": [
+    {
+     "sourceId": 641,
+     "flagsBefore": [],
+     "cost": 0.0371,
+     "flagsAfter": [],
+     "onsetChecked": [],
+     "chromaChecked": [
+      [
+       30000.0,
+       -0.33
+      ],
+      [
+       60000.0,
+       -0.23
+      ],
+      [
+       90000.0,
+       -0.05
+      ],
+      [
+       120000.0,
+       -0.14
+      ],
+      [
+       150000.0,
+       2.55
+      ]
+     ],
+     "invalid": [
+      [
+       1004.5,
+       1014.5,
+       "chroma"
+      ]
+     ]
+    },
+    {
+     "sourceId": 643,
+     "flagsBefore": [],
+     "cost": 0.0501,
+     "flagsAfter": [],
+     "onsetChecked": [],
+     "chromaChecked": [
+      [
+       30000.0,
+       0.37
+      ],
+      [
+       60000.0,
+       0.51
+      ],
+      [
+       90000.0,
+       0.46
+      ],
+      [
+       120000.0,
+       0.33
+      ],
+      [
+       150000.0,
+       -2.18
+      ]
+     ],
+     "invalid": [
+      [
+       1004.5,
+       1014.5,
+       "chroma"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
