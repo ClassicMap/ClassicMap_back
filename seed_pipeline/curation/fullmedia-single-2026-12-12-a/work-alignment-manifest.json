@@ -1,0 +1,1040 @@
+{
+ "note": "piece_part 없이 WORK 단위로 bma.py(chroma-dtw-chain-v1)를 돌린 입력. partId 자리는 null",
+ "pieces": [
+  {
+   "pieceId": 103,
+   "sources": [
+    {
+     "sourceId": 453,
+     "videoId": "OoCXLtyd3wI",
+     "audio": "OoCXLtyd3wI.m4a",
+     "mediaSha256": "4d540424918eec7785eb9febc593dcb041261deab6f4140797a04bfc69a4245c"
+    },
+    {
+     "sourceId": 455,
+     "videoId": "z3qlW3whwrY",
+     "audio": "z3qlW3whwrY.m4a",
+     "mediaSha256": "5825fefbcf42679b83534bbdf18260631370f66d4e67a600596605fa2ad3dcb4"
+    },
+    {
+     "sourceId": 456,
+     "videoId": "z43_5wyqcc0",
+     "audio": "z43_5wyqcc0.m4a",
+     "mediaSha256": "32717ee5a06e1a47d1109cb8bc6db08e87dcb5d3d4e9337f2d6a78bc4d5a3cd2"
+    }
+   ],
+   "parts": [
+    {
+     "partId": null,
+     "label": "WORK",
+     "segments": {
+      "453": [
+       0,
+       50700
+      ],
+      "455": [
+       0,
+       58600
+      ],
+      "456": [
+       0,
+       56800
+      ]
+     }
+    }
+   ],
+   "overrides": []
+  },
+  {
+   "pieceId": 47,
+   "sources": [
+    {
+     "sourceId": 784,
+     "videoId": "DBKAzcR0FdU",
+     "audio": "DBKAzcR0FdU.m4a",
+     "mediaSha256": "57ab047e5287eb60fba28613ec7d6439506bc4d60a137a89d617fa0c7e2e2204"
+    },
+    {
+     "sourceId": 785,
+     "videoId": "DLcysHhZpTE",
+     "audio": "DLcysHhZpTE.m4a",
+     "mediaSha256": "dd93cd47060a7e4f1e9cc9c399e8475c02e0782b80b11bb6c0257406e23555d4"
+    },
+    {
+     "sourceId": 788,
+     "videoId": "WLRVUxhNUiQ",
+     "audio": "WLRVUxhNUiQ.m4a",
+     "mediaSha256": "d6b73916ed57c03d38a542e4a672539c9e9876f5a6e18854477a1f65784f290b"
+    }
+   ],
+   "parts": [
+    {
+     "partId": null,
+     "label": "WORK",
+     "segments": {
+      "784": [
+       0,
+       96548
+      ],
+      "785": [
+       0,
+       71039
+      ],
+      "788": [
+       0,
+       86900
+      ]
+     }
+    }
+   ],
+   "overrides": []
+  },
+  {
+   "pieceId": 26048,
+   "sources": [
+    {
+     "sourceId": 865,
+     "videoId": "mPZb1KZ5sbY",
+     "audio": "mPZb1KZ5sbY.m4a",
+     "mediaSha256": "5680330caa2bcb556beaa58eab4e5887a27fb40eaf751d0d6514c2d9b047327e"
+    },
+    {
+     "sourceId": 866,
+     "videoId": "oO13AGlyHiI",
+     "audio": "oO13AGlyHiI.m4a",
+     "mediaSha256": "2e8da08332612da30ed1e98d498ac638d3b28c692c4fd2973a33217bec95c6f2"
+    },
+    {
+     "sourceId": 870,
+     "videoId": "weXwhsrJC8o",
+     "audio": "weXwhsrJC8o.m4a",
+     "mediaSha256": "8f4d7d349772106e07157cc0866ff960a0257ccc5b2a2c7b6749c7040bdbd7a0"
+    }
+   ],
+   "parts": [
+    {
+     "partId": null,
+     "label": "WORK",
+     "segments": {
+      "865": [
+       1800,
+       117500
+      ],
+      "866": [
+       0,
+       117400
+      ],
+      "870": [
+       3000,
+       116700
+      ]
+     }
+    }
+   ],
+   "overrides": []
+  },
+  {
+   "pieceId": 444,
+   "sources": [
+    {
+     "sourceId": 103,
+     "videoId": "7QzFlPUgqL4",
+     "audio": "7QzFlPUgqL4.m4a",
+     "mediaSha256": "777d0226cf523714189e282bd2b4cba83b3df7552d099b59af3333965ed003f8"
+    },
+    {
+     "sourceId": 104,
+     "videoId": "LCbIfkqALg0",
+     "audio": "LCbIfkqALg0.m4a",
+     "mediaSha256": "7677c0561b7383dadc6381d4fa2cd231896a57fc47d731f070a167b335480f3f"
+    },
+    {
+     "sourceId": 106,
+     "videoId": "Wq5Ks3_r6f0",
+     "audio": "Wq5Ks3_r6f0.m4a",
+     "mediaSha256": "d89cfef83447dbf00f4b33b0638a22d82b24d48f5d93e4e207c901516f8b3a8d"
+    }
+   ],
+   "parts": [
+    {
+     "partId": null,
+     "label": "WORK",
+     "segments": {
+      "103": [
+       6200,
+       117200
+      ],
+      "104": [
+       5000,
+       111200
+      ],
+      "106": [
+       700,
+       127400
+      ]
+     }
+    }
+   ],
+   "overrides": [
+    {
+     "partId": null,
+     "sourceId": 104,
+     "partOffsetStartMs": 104800,
+     "partOffsetEndMs": 111000,
+     "reason": "clip-map"
+    }
+   ]
+  },
+  {
+   "pieceId": 133,
+   "sources": [
+    {
+     "sourceId": 76,
+     "videoId": "P8BT_qwenJs",
+     "audio": "P8BT_qwenJs.m4a",
+     "mediaSha256": "600c660b5f4833f000cfbfe399dfefdd7a3576e65c853b9e55abde439c0ffd37"
+    },
+    {
+     "sourceId": 78,
+     "videoId": "hKILwVH_MdM",
+     "audio": "hKILwVH_MdM.m4a",
+     "mediaSha256": "9f07b92f489080cc1d4737698def010870d3b125c253970ebb19be7ff5542bb2"
+    },
+    {
+     "sourceId": 79,
+     "videoId": "qCZ7yFJ5yxY",
+     "audio": "qCZ7yFJ5yxY.m4a",
+     "mediaSha256": "07c220dd7326dc0e856539114a14bc268f96043d973830c32afc5d4838bd9323"
+    }
+   ],
+   "parts": [
+    {
+     "partId": null,
+     "label": "WORK",
+     "segments": {
+      "76": [
+       900,
+       110333
+      ],
+      "78": [
+       9000,
+       118900
+      ],
+      "79": [
+       5000,
+       118096
+      ]
+     }
+    }
+   ],
+   "overrides": [
+    {
+     "partId": null,
+     "sourceId": 76,
+     "partOffsetStartMs": 96500,
+     "partOffsetEndMs": 106500,
+     "reason": "clip-map"
+    },
+    {
+     "partId": null,
+     "sourceId": 79,
+     "partOffsetStartMs": 96500,
+     "partOffsetEndMs": 106500,
+     "reason": "clip-map"
+    }
+   ]
+  },
+  {
+   "pieceId": 127,
+   "sources": [
+    {
+     "sourceId": 73,
+     "videoId": "7VWHBHeNrg4",
+     "audio": "7VWHBHeNrg4.m4a",
+     "mediaSha256": "79548cddc3dc9998bf81b5fe7e2b10f0f00fdd656b72f6a7db1232ec7505731d"
+    },
+    {
+     "sourceId": 80,
+     "videoId": "qhYn9sirsJs",
+     "audio": "qhYn9sirsJs.m4a",
+     "mediaSha256": "91a275af950988f890b98a06f9450dc4ba0ebd927d5454b83b592d02543a4b55"
+    },
+    {
+     "sourceId": 81,
+     "videoId": "w2vLEQno9Ks",
+     "audio": "w2vLEQno9Ks.m4a",
+     "mediaSha256": "9610db501aab7371322ceac56efd2f4ec3cec8ae12ba91120dc4f90844fb34eb"
+    }
+   ],
+   "parts": [
+    {
+     "partId": null,
+     "label": "WORK",
+     "segments": {
+      "73": [
+       0,
+       174149
+      ],
+      "80": [
+       0,
+       154500
+      ],
+      "81": [
+       1000,
+       157900
+      ]
+     }
+    }
+   ],
+   "overrides": [
+    {
+     "partId": null,
+     "sourceId": 73,
+     "partOffsetStartMs": 0,
+     "partOffsetEndMs": 11500,
+     "reason": "clip-map"
+    },
+    {
+     "partId": null,
+     "sourceId": 73,
+     "partOffsetStartMs": 127000,
+     "partOffsetEndMs": 155500,
+     "reason": "clip-map"
+    },
+    {
+     "partId": null,
+     "sourceId": 80,
+     "partOffsetStartMs": 0,
+     "partOffsetEndMs": 11500,
+     "reason": "clip-map"
+    },
+    {
+     "partId": null,
+     "sourceId": 80,
+     "partOffsetStartMs": 127000,
+     "partOffsetEndMs": 155500,
+     "reason": "clip-map"
+    }
+   ]
+  },
+  {
+   "pieceId": 381,
+   "sources": [
+    {
+     "sourceId": 670,
+     "videoId": "NLP66CWzv34",
+     "audio": "NLP66CWzv34.m4a",
+     "mediaSha256": "c6942fb56ff54b232367f18675cc2fcfbdae74665e6e8e68cdd7e84695912236"
+    },
+    {
+     "sourceId": 671,
+     "videoId": "gNCs7CGva4Q",
+     "audio": "gNCs7CGva4Q.m4a",
+     "mediaSha256": "8d5706972df8dcead168aaf8b5eaee64593e4383eedb46a4f60f7ed4c71b7336"
+    },
+    {
+     "sourceId": 672,
+     "videoId": "rrLK1pog3U8",
+     "audio": "rrLK1pog3U8.m4a",
+     "mediaSha256": "dbbad354dea794ff7ca0b4f3031bd617a0df55abb48220876f87952baddf322e"
+    }
+   ],
+   "parts": [
+    {
+     "partId": null,
+     "label": "WORK",
+     "segments": {
+      "670": [
+       1000,
+       157600
+      ],
+      "671": [
+       2000,
+       137100
+      ],
+      "672": [
+       0,
+       142200
+      ]
+     }
+    }
+   ],
+   "overrides": []
+  },
+  {
+   "pieceId": 350,
+   "sources": [
+    {
+     "sourceId": 612,
+     "videoId": "OqOB3jbVHI0",
+     "audio": "OqOB3jbVHI0.m4a",
+     "mediaSha256": "d83ec44840572e35bda0125f02f7f85e587c41ac2e336a67bd1639f11d89c937"
+    },
+    {
+     "sourceId": 615,
+     "videoId": "cHWOYu9ntis",
+     "audio": "cHWOYu9ntis.m4a",
+     "mediaSha256": "7a10e3e61112ce8f097f3ceeec5ebd2ded91c9d5076b7419ecaca8b5d33f91a0"
+    },
+    {
+     "sourceId": 617,
+     "videoId": "n_U5vG--7v4",
+     "audio": "n_U5vG--7v4.m4a",
+     "mediaSha256": "274e19cb77b18208bd01719aaa0a6cc58c464129fe5db0f580bc354eb611a325"
+    }
+   ],
+   "parts": [
+    {
+     "partId": null,
+     "label": "WORK",
+     "segments": {
+      "612": [
+       3000,
+       162200
+      ],
+      "615": [
+       1000,
+       142200
+      ],
+      "617": [
+       1000,
+       159400
+      ]
+     }
+    }
+   ],
+   "overrides": []
+  },
+  {
+   "pieceId": 432,
+   "sources": [
+    {
+     "sourceId": 797,
+     "videoId": "-vVDg4Bwm-E",
+     "audio": "-vVDg4Bwm-E.m4a",
+     "mediaSha256": "d95c80f7fcc13f0e13e4fb825eed807a21a869e77b3d8902d9789c9a344c56ea"
+    },
+    {
+     "sourceId": 799,
+     "videoId": "PElgiVsHdGI",
+     "audio": "PElgiVsHdGI.m4a",
+     "mediaSha256": "1cd7769bea79971ba466ffc634f1f9c4ff1191a8b5e844ce67ca66bcf275f6b6"
+    },
+    {
+     "sourceId": 802,
+     "videoId": "XUod6bQzG-U",
+     "audio": "XUod6bQzG-U.m4a",
+     "mediaSha256": "4d468a698a1acea59d827cdb645352d7a12fe787321feb52fbf5ad0c94982ea1"
+    }
+   ],
+   "parts": [
+    {
+     "partId": null,
+     "label": "WORK",
+     "segments": {
+      "797": [
+       0,
+       167999
+      ],
+      "799": [
+       0,
+       155900
+      ],
+      "802": [
+       0,
+       148500
+      ]
+     }
+    }
+   ],
+   "overrides": []
+  },
+  {
+   "pieceId": 201,
+   "sources": [
+    {
+     "sourceId": 517,
+     "videoId": "108gFzneFy4",
+     "audio": "108gFzneFy4.m4a",
+     "mediaSha256": "e44d908d4fa3cb55219549b503f2b6f4ab4bc3b97849a563e936cf28f2dcf2af"
+    },
+    {
+     "sourceId": 520,
+     "videoId": "IcZOqCN4szA",
+     "audio": "IcZOqCN4szA.m4a",
+     "mediaSha256": "ab42058449ffe8dedba0554a5f0ff49876801b3edea286642457382985852570"
+    },
+    {
+     "sourceId": 524,
+     "videoId": "i-Lj25WO7wI",
+     "audio": "i-Lj25WO7wI.m4a",
+     "mediaSha256": "0dd3a5cfbd669bee1141d841faf9c6e7563103e3eaa7975a73f7c0321a0b048d"
+    }
+   ],
+   "parts": [
+    {
+     "partId": null,
+     "label": "WORK",
+     "segments": {
+      "517": [
+       0,
+       181200
+      ],
+      "520": [
+       0,
+       159300
+      ],
+      "524": [
+       500,
+       169826
+      ]
+     }
+    }
+   ],
+   "overrides": []
+  },
+  {
+   "pieceId": 187,
+   "sources": [
+    {
+     "sourceId": 119,
+     "videoId": "RqsEs7iY7xQ",
+     "audio": "RqsEs7iY7xQ.m4a",
+     "mediaSha256": "9bf60a68fea0a415340c449ced274e483d0746a623ab2ba41af8f61c0c0f7213"
+    },
+    {
+     "sourceId": 124,
+     "videoId": "dsDiQm1YmBA",
+     "audio": "dsDiQm1YmBA.m4a",
+     "mediaSha256": "7f24df273b067462efa10aa8d8239667f4691588abd9f4a16cb9fd73ba5d49f3"
+    },
+    {
+     "sourceId": 126,
+     "videoId": "rXABrgiwthc",
+     "audio": "rXABrgiwthc.m4a",
+     "mediaSha256": "eaa725554e0ad2e9074007634053b0ead9333c03e32e6ce622b8b7294e03a5d3"
+    }
+   ],
+   "parts": [
+    {
+     "partId": null,
+     "label": "WORK",
+     "segments": {
+      "119": [
+       4000,
+       200826
+      ],
+      "124": [
+       5000,
+       195480
+      ],
+      "126": [
+       300,
+       184400
+      ]
+     }
+    }
+   ],
+   "overrides": [
+    {
+     "partId": null,
+     "sourceId": 119,
+     "partOffsetStartMs": 0,
+     "partOffsetEndMs": 7000,
+     "reason": "clip-map"
+    },
+    {
+     "partId": null,
+     "sourceId": 119,
+     "partOffsetStartMs": 80000,
+     "partOffsetEndMs": 90000,
+     "reason": "clip-map"
+    },
+    {
+     "partId": null,
+     "sourceId": 119,
+     "partOffsetStartMs": 162500,
+     "partOffsetEndMs": 172500,
+     "reason": "clip-map"
+    },
+    {
+     "partId": null,
+     "sourceId": 126,
+     "partOffsetStartMs": 0,
+     "partOffsetEndMs": 7000,
+     "reason": "clip-map"
+    },
+    {
+     "partId": null,
+     "sourceId": 126,
+     "partOffsetStartMs": 80000,
+     "partOffsetEndMs": 90000,
+     "reason": "clip-map"
+    },
+    {
+     "partId": null,
+     "sourceId": 126,
+     "partOffsetStartMs": 162500,
+     "partOffsetEndMs": 172500,
+     "reason": "clip-map"
+    }
+   ]
+  },
+  {
+   "pieceId": 82,
+   "sources": [
+    {
+     "sourceId": 105,
+     "videoId": "QS6DepMI2bU",
+     "audio": "QS6DepMI2bU.m4a",
+     "mediaSha256": "1e63f312bd6c6f2e5d861da448b34030b2b697272a7aafabb8381065f4538823"
+    },
+    {
+     "sourceId": 107,
+     "videoId": "n8K3Gr9_6jI",
+     "audio": "n8K3Gr9_6jI.m4a",
+     "mediaSha256": "a893120a356b7e88b88cd45c3ed5cd1893eae85541843b94ddc8006b4a5e2116"
+    },
+    {
+     "sourceId": 108,
+     "videoId": "sLEg_iEkzDs",
+     "audio": "sLEg_iEkzDs.m4a",
+     "mediaSha256": "25374b37cd3de79f4b9b6a7310f38706ce9f1a99a8b6a3c57ec0339e184af450"
+    }
+   ],
+   "parts": [
+    {
+     "partId": null,
+     "label": "WORK",
+     "segments": {
+      "105": [
+       0,
+       200852
+      ],
+      "107": [
+       0,
+       191800
+      ],
+      "108": [
+       100,
+       199000
+      ]
+     }
+    }
+   ],
+   "overrides": [
+    {
+     "partId": null,
+     "sourceId": 105,
+     "partOffsetStartMs": 84000,
+     "partOffsetEndMs": 94000,
+     "reason": "clip-map"
+    },
+    {
+     "partId": null,
+     "sourceId": 107,
+     "partOffsetStartMs": 84000,
+     "partOffsetEndMs": 94000,
+     "reason": "clip-map"
+    }
+   ]
+  },
+  {
+   "pieceId": 209,
+   "sources": [
+    {
+     "sourceId": 559,
+     "videoId": "If8AlQ4FgUA",
+     "audio": "If8AlQ4FgUA.m4a",
+     "mediaSha256": "1574f19c5bed8ea7c61a84415c1d1e8bfb345c5f5e37bae0d04730e91b161ea8"
+    },
+    {
+     "sourceId": 562,
+     "videoId": "bYr16LK-Gpg",
+     "audio": "bYr16LK-Gpg.m4a",
+     "mediaSha256": "0f5e5cb64851a6d158d94414e3487c4e01511db642e052163eb81bf81e8be0e0"
+    },
+    {
+     "sourceId": 567,
+     "videoId": "tLBmMFodJ0w",
+     "audio": "tLBmMFodJ0w.m4a",
+     "mediaSha256": "cf591b122e2c052af001804e5d86b93dac965aadbf1cab3195324c03bd98c8d1"
+    }
+   ],
+   "parts": [
+    {
+     "partId": null,
+     "label": "WORK",
+     "segments": {
+      "559": [
+       0,
+       160000
+      ],
+      "562": [
+       2000,
+       202700
+      ],
+      "567": [
+       0,
+       192000
+      ]
+     }
+    }
+   ],
+   "overrides": []
+  },
+  {
+   "pieceId": 184,
+   "sources": [
+    {
+     "sourceId": 526,
+     "videoId": "17RtsaZ6lws",
+     "audio": "17RtsaZ6lws.m4a",
+     "mediaSha256": "df35a4169733f0aaa9a77200c18863ece04ba0c06ede805fcc3c781c256485dc"
+    },
+    {
+     "sourceId": 528,
+     "videoId": "IBgNK5SCNF4",
+     "audio": "IBgNK5SCNF4.m4a",
+     "mediaSha256": "1494a0a48b19cad684064165661fcf27e436e78f739d4bc0f447c2ce199a36a3"
+    },
+    {
+     "sourceId": 533,
+     "videoId": "nqR67tbb-m4",
+     "audio": "nqR67tbb-m4.m4a",
+     "mediaSha256": "56661fedfdc67bc3e92149ec7201673cb9784f315df06068f554459fd8fd4c2c"
+    }
+   ],
+   "parts": [
+    {
+     "partId": null,
+     "label": "WORK",
+     "segments": {
+      "526": [
+       1000,
+       199000
+      ],
+      "528": [
+       2000,
+       187500
+      ],
+      "533": [
+       1000,
+       174000
+      ]
+     }
+    }
+   ],
+   "overrides": []
+  },
+  {
+   "pieceId": 175,
+   "sources": [
+    {
+     "sourceId": 488,
+     "videoId": "5Afka9zN5YE",
+     "audio": "5Afka9zN5YE.m4a",
+     "mediaSha256": "6fe7d73bfa1f4b0bb349d1f97f140d71d501f4835ec2d873d80fd01eb9052b03"
+    },
+    {
+     "sourceId": 489,
+     "videoId": "73XTYqwjYwo",
+     "audio": "73XTYqwjYwo.m4a",
+     "mediaSha256": "56da629dcf0361b2a29f10fdd336576b29aed85760dd763f3acf159eb58d8234"
+    },
+    {
+     "sourceId": 493,
+     "videoId": "phXHJwmx0ho",
+     "audio": "phXHJwmx0ho.m4a",
+     "mediaSha256": "4023c7b799e864c6b1f76a0c0d0496a8f7831c85db129fbfc11d8d95ac75c034"
+    }
+   ],
+   "parts": [
+    {
+     "partId": null,
+     "label": "WORK",
+     "segments": {
+      "488": [
+       0,
+       202000
+      ],
+      "489": [
+       1000,
+       208400
+      ],
+      "493": [
+       1800,
+       196800
+      ]
+     }
+    }
+   ],
+   "overrides": []
+  },
+  {
+   "pieceId": 155,
+   "sources": [
+    {
+     "sourceId": 220,
+     "videoId": "4ARjT4QatGY",
+     "audio": "4ARjT4QatGY.m4a",
+     "mediaSha256": "5fd0179ab6d623a9a505b00b862805ff354c169ec35b5c4701929eb0d896d087"
+    },
+    {
+     "sourceId": 225,
+     "videoId": "QAMxkietiik",
+     "audio": "QAMxkietiik.m4a",
+     "mediaSha256": "eac94cf4a2212e78b996f9cd2eb8999e137c0d71cbf137a132486d390f807c1c"
+    },
+    {
+     "sourceId": 226,
+     "videoId": "WbhlzOoc2s8",
+     "audio": "WbhlzOoc2s8.m4a",
+     "mediaSha256": "f0d710b047dcb9b211e96e5c68c592b54ee889358df84fdccf7e92945b827b3e"
+    }
+   ],
+   "parts": [
+    {
+     "partId": null,
+     "label": "WORK",
+     "segments": {
+      "220": [
+       9000,
+       227741
+      ],
+      "225": [
+       1000,
+       151600
+      ],
+      "226": [
+       2000,
+       166900
+      ]
+     }
+    }
+   ],
+   "overrides": [
+    {
+     "partId": null,
+     "sourceId": 220,
+     "partOffsetStartMs": 63000,
+     "partOffsetEndMs": 77000,
+     "reason": "clip-map"
+    },
+    {
+     "partId": null,
+     "sourceId": 220,
+     "partOffsetStartMs": 155000,
+     "partOffsetEndMs": 164900,
+     "reason": "clip-map"
+    }
+   ]
+  },
+  {
+   "pieceId": 208,
+   "sources": [
+    {
+     "sourceId": 561,
+     "videoId": "YuCYg9_Dg_w",
+     "audio": "YuCYg9_Dg_w.m4a",
+     "mediaSha256": "d923724850b318e990b88feb631dd5cb324800373393a4d92ace6c9488837e9f"
+    },
+    {
+     "sourceId": 563,
+     "videoId": "byDBJ8yDxO8",
+     "audio": "byDBJ8yDxO8.m4a",
+     "mediaSha256": "85d1b336c34cba119a1fd47a3b80ab1d8a80fe1c7e50332ffacc7da086633f0d"
+    },
+    {
+     "sourceId": 564,
+     "videoId": "ccGKNopFzUA",
+     "audio": "ccGKNopFzUA.m4a",
+     "mediaSha256": "2d016968c230b460475abf773669da196b0c736630841f10d75f324110d38410"
+    }
+   ],
+   "parts": [
+    {
+     "partId": null,
+     "label": "WORK",
+     "segments": {
+      "561": [
+       0,
+       229000
+      ],
+      "563": [
+       1000,
+       229000
+      ],
+      "564": [
+       0,
+       210400
+      ]
+     }
+    }
+   ],
+   "overrides": [
+    {
+     "partId": null,
+     "sourceId": 561,
+     "partOffsetStartMs": 215000,
+     "partOffsetEndMs": 225000,
+     "reason": "clip-map"
+    },
+    {
+     "partId": null,
+     "sourceId": 564,
+     "partOffsetStartMs": 215000,
+     "partOffsetEndMs": 225000,
+     "reason": "clip-map"
+    }
+   ]
+  },
+  {
+   "pieceId": 378,
+   "sources": [
+    {
+     "sourceId": 91,
+     "videoId": "5IYsHVGxRiE",
+     "audio": "5IYsHVGxRiE.m4a",
+     "mediaSha256": "5e37c29b70311137408d08df87e93d4024453d0b9a88b14a636e7d803e7a6644"
+    },
+    {
+     "sourceId": 93,
+     "videoId": "TL0xzp4zzBE",
+     "audio": "TL0xzp4zzBE.m4a",
+     "mediaSha256": "29edf27dbf1c620276823e37dd6e38cd56083c0fff16e07d645670f9e02ecf90"
+    },
+    {
+     "sourceId": 95,
+     "videoId": "cic1RNHXa-k",
+     "audio": "cic1RNHXa-k.m4a",
+     "mediaSha256": "6e76dd9887941eacea8886f8ca5bc9faa4fce2acacf00c27a7a1835813db7fdf"
+    }
+   ],
+   "parts": [
+    {
+     "partId": null,
+     "label": "WORK",
+     "segments": {
+      "91": [
+       20000,
+       224500
+      ],
+      "93": [
+       5000,
+       203400
+      ],
+      "95": [
+       1000,
+       187100
+      ]
+     }
+    }
+   ],
+   "overrides": [
+    {
+     "partId": null,
+     "sourceId": 91,
+     "partOffsetStartMs": 95000,
+     "partOffsetEndMs": 107000,
+     "reason": "clip-map"
+    },
+    {
+     "partId": null,
+     "sourceId": 95,
+     "partOffsetStartMs": 1000,
+     "partOffsetEndMs": 11000,
+     "reason": "clip-map"
+    }
+   ]
+  },
+  {
+   "pieceId": 319,
+   "sources": [
+    {
+     "sourceId": 229,
+     "videoId": "1o2gLSEX6K4",
+     "audio": "1o2gLSEX6K4.m4a",
+     "mediaSha256": "b8717067f7cf1b6c0cd0012a3935638d85e84912891e4141fad07e85d726781a"
+    },
+    {
+     "sourceId": 231,
+     "videoId": "AFie0R1XYSw",
+     "audio": "AFie0R1XYSw.m4a",
+     "mediaSha256": "8412d3a9edac574846546ade64227530f35cc5447b255fb6e69d83d7c842f72d"
+    },
+    {
+     "sourceId": 233,
+     "videoId": "qZQUeOrc0Iw",
+     "audio": "qZQUeOrc0Iw.m4a",
+     "mediaSha256": "cca9a4868a58b08299f9e3242d20225027990073a5472d02bdfb68b83f3bb10b"
+    }
+   ],
+   "parts": [
+    {
+     "partId": null,
+     "label": "WORK",
+     "segments": {
+      "229": [
+       0,
+       219040
+      ],
+      "231": [
+       2000,
+       222100
+      ],
+      "233": [
+       0,
+       227200
+      ]
+     }
+    }
+   ],
+   "overrides": []
+  },
+  {
+   "pieceId": 455,
+   "sources": [
+    {
+     "sourceId": 595,
+     "videoId": "H3k-03y-VXQ",
+     "audio": "H3k-03y-VXQ.m4a",
+     "mediaSha256": "c74ddb3da97ce2a2616ef4e026d547002abff8d079abe590cf04868e5edbe1b5"
+    },
+    {
+     "sourceId": 597,
+     "videoId": "PmS-yqEKMYE",
+     "audio": "PmS-yqEKMYE.m4a",
+     "mediaSha256": "3b8ad4719169e09da30df872f85e075b1d33813b564b382eeb679852eb045d03"
+    },
+    {
+     "sourceId": 598,
+     "videoId": "dcDlo9zhMSU",
+     "audio": "dcDlo9zhMSU.m4a",
+     "mediaSha256": "6f65d8f21ed43b70bc4856c94d3f79cfaa706ae30720c52174b64fd8f3f824a5"
+    }
+   ],
+   "parts": [
+    {
+     "partId": null,
+     "label": "WORK",
+     "segments": {
+      "595": [
+       0,
+       251000
+      ],
+      "597": [
+       0,
+       243500
+      ],
+      "598": [
+       0,
+       253000
+      ]
+     }
+    }
+   ],
+   "overrides": []
+  }
+ ]
+}
