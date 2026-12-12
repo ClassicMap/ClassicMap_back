@@ -1,0 +1,16 @@
+{
+ "performance": {
+  "mv1-allegro-ma-non-troppo|__a91737a8d": [
+   "Early maximum, a drop later",
+   "Reaches near maximum in 20 seconds. Later on it drops deep once, then builds again."
+  ],
+  "mv1-allegro-ma-non-troppo|__aa1b64b4e": [
+   "Loud to the end",
+   "The gap between quiet and loud is the smallest of the three. It holds loud playing the longest and ends the loudest."
+  ],
+  "mv1-allegro-ma-non-troppo|__a6807441f": [
+   "Loudest in the exact middle",
+   "It is very soft from the first sound. It gets loudest in the exact middle, more than 45 seconds later than the other two."
+  ]
+ }
+}
