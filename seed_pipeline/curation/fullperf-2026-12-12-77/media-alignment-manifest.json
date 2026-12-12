@@ -1,0 +1,179 @@
+{
+ "pieceId": 77,
+ "sources": [
+  {
+   "sourceId": 900001,
+   "videoId": "KdYCHwtn2Bc",
+   "audio": "KdYCHwtn2Bc.aac",
+   "mediaSha256": "9039dfdd3e00ebcb15892629ee672e34f5126bf46fac8bde1e55b485fe2cee41"
+  },
+  {
+   "sourceId": 900002,
+   "videoId": "RkP33esCi5g",
+   "audio": "RkP33esCi5g.aac",
+   "mediaSha256": "b2e63b9c9bc2db97219c063e67432ecf09b498abd8df08a5e5ae8e34b2dfad80"
+  },
+  {
+   "sourceId": 900003,
+   "videoId": "-LzmsGVvqJ8",
+   "audio": "-LzmsGVvqJ8.aac",
+   "mediaSha256": "702ec83dbaa609519b9cd7b0fdeb19396c30b5831c2962a605c9238cf90ab49c"
+  },
+  {
+   "sourceId": 900004,
+   "videoId": "-hO9iiy5zGQ",
+   "audio": "-hO9iiy5zGQ.aac",
+   "mediaSha256": "75b74436af09afe19b1a0f9beacd7a4355744f7b98cfa5d8580fa1cee584cfb4"
+  },
+  {
+   "sourceId": 900005,
+   "videoId": "udSKnFutySs",
+   "audio": "udSKnFutySs.aac",
+   "mediaSha256": "686cf77784fa00f5c508025ce8c5da3b8b5be5c7ba9038d5c593cdad5de7a061"
+  },
+  {
+   "sourceId": 900006,
+   "videoId": "kwRVR-TmKYw",
+   "audio": "kwRVR-TmKYw.aac",
+   "mediaSha256": "b57e3d2b4bfa7de70c7dd58eb9d7bc410ceab50eb5ed058cbd20c96d33036ddd"
+  }
+ ],
+ "parts": [
+  {
+   "partId": 40463,
+   "label": "I. Allegro con brio",
+   "segments": {
+    "900001": [
+     25000,
+     878400
+    ],
+    "900002": [
+     2000,
+     1064300
+    ],
+    "900003": [
+     3000,
+     1030300
+    ],
+    "900004": [
+     91000,
+     1230600
+    ],
+    "900005": [
+     28000,
+     1058300
+    ],
+    "900006": [
+     7000,
+     1016600
+    ]
+   }
+  },
+  {
+   "partId": 40464,
+   "label": "II. Marcia funebre. Adagio assai",
+   "segments": {
+    "900001": [
+     914000,
+     1902000
+    ],
+    "900002": [
+     1069000,
+     2131000
+    ],
+    "900003": [
+     1064000,
+     1860000
+    ],
+    "900004": [
+     1244000,
+     2132000
+    ],
+    "900005": [
+     1075000,
+     2032000
+    ],
+    "900006": [
+     1048000,
+     1880000
+    ]
+   }
+  },
+  {
+   "partId": 40465,
+   "label": "III. Scherzo. Allegro vivace",
+   "segments": {
+    "900001": [
+     1902000,
+     2272000
+    ],
+    "900002": [
+     2131000,
+     2505000
+    ],
+    "900003": [
+     1860000,
+     2234000
+    ],
+    "900004": [
+     2132000,
+     2511000
+    ],
+    "900005": [
+     2032000,
+     2386000
+    ],
+    "900006": [
+     1880000,
+     2246000
+    ]
+   }
+  },
+  {
+   "partId": 40466,
+   "label": "IV. Finale. Allegro molto",
+   "segments": {
+    "900001": [
+     2272000,
+     3013000
+    ],
+    "900002": [
+     2505000,
+     3208000
+    ],
+    "900003": [
+     2234000,
+     2910000
+    ],
+    "900004": [
+     2511000,
+     3219000
+    ],
+    "900005": [
+     2386000,
+     3075000
+    ],
+    "900006": [
+     2246000,
+     2913000
+    ]
+   }
+  }
+ ],
+ "overrides": [
+  {
+   "partId": 40465,
+   "sourceId": 900003,
+   "partOffsetStartMs": 45500,
+   "partOffsetEndMs": 55500,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 40465,
+   "sourceId": 900004,
+   "partOffsetStartMs": 45500,
+   "partOffsetEndMs": 55500,
+   "reason": "clip-map"
+  }
+ ]
+}
