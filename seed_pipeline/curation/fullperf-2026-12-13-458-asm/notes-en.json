@@ -1,0 +1,14 @@
+{
+ "performance": {
+  "mv1-allegro|__a6f7e4173": {
+   "headline": "Quiet passages not lowered as much",
+   "note": "It lowers the D minor passage and the closing passage less than the other two. It also rises to the big climax earlier than the other two and keeps it loud for over 40 seconds.",
+   "facts": ["Wolff · Saint Paul Chamber Orchestra"]
+  },
+  "mv2-andante|__a6f7e4173": {
+   "headline": "A level louder from the start",
+   "note": "Opens the loudest of the three. Even after the climax it stays big for a while.",
+   "facts": ["Wolff · Saint Paul Chamber"]
+  }
+ }
+}
