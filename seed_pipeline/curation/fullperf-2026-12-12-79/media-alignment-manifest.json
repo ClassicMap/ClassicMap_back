@@ -1,0 +1,124 @@
+{
+ "pieceId": 79,
+ "sources": [
+  {
+   "sourceId": 900001,
+   "videoId": "TqtdehDHz_4",
+   "audio": "TqtdehDHz_4.aac",
+   "mediaSha256": "3ad4b16ffc48924ec8fd35185e448d043a47fe697ad4476ab7246e1f4a4037ce"
+  },
+  {
+   "sourceId": 900002,
+   "videoId": "-Vn0imk60CA",
+   "audio": "-Vn0imk60CA.aac",
+   "mediaSha256": "cbe5af55012a497abbcc9efec51d3829467bf25761e529a282f787ab3c90be02"
+  },
+  {
+   "sourceId": 900003,
+   "videoId": "_deujLjHAk0",
+   "audio": "_deujLjHAk0.aac",
+   "mediaSha256": "31de95889b7b99122143c5f8efade8a1a67343d0136fde86c156910385812a35"
+  },
+  {
+   "sourceId": 900004,
+   "videoId": "qO8yfBLNVjU",
+   "audio": "qO8yfBLNVjU.aac",
+   "mediaSha256": "26521b77a70d322064e14981cca4786c46cb01772d07a4943c2e6394a00ad54e"
+  },
+  {
+   "sourceId": 900005,
+   "videoId": "8bkh6jHNCsk",
+   "audio": "8bkh6jHNCsk.aac",
+   "mediaSha256": "051a6b5cbbdbcf7d2286bea0bb122a1fba62f727ed55d6aee6024a0209d77a06"
+  }
+ ],
+ "parts": [
+  {
+   "partId": 40267,
+   "label": "I. Grave – Allegro di molto e con brio",
+   "segments": {
+    "900001": [
+     17000,
+     516700
+    ],
+    "900002": [
+     21000,
+     596400
+    ],
+    "900003": [
+     38000,
+     590800
+    ],
+    "900004": [
+     0,
+     482700
+    ],
+    "900005": [
+     16000,
+     571700
+    ]
+   }
+  },
+  {
+   "partId": 40268,
+   "label": "II. Adagio cantabile",
+   "segments": {
+    "900001": [
+     522000,
+     803000
+    ],
+    "900002": [
+     602000,
+     912000
+    ],
+    "900003": [
+     608000,
+     941000
+    ],
+    "900004": [
+     487000,
+     773000
+    ],
+    "900005": [
+     588000,
+     906000
+    ]
+   }
+  },
+  {
+   "partId": 40269,
+   "label": "III. Rondo. Allegro",
+   "segments": {
+    "900001": [
+     803000,
+     1089000
+    ],
+    "900002": [
+     912000,
+     1182000
+    ],
+    "900003": [
+     941000,
+     1220000
+    ],
+    "900004": [
+     773000,
+     1024000
+    ],
+    "900005": [
+     906000,
+     1173000
+    ]
+   }
+  }
+ ],
+ "overrides": [
+  {
+   "partId": 40268,
+   "sourceId": 900005,
+   "partOffsetStartMs": 299000,
+   "partOffsetEndMs": 311000,
+   "reason": "clip-map"
+  }
+ ]
+}

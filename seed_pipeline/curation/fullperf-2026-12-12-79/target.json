@@ -1,0 +1,28 @@
+{
+ "pieceId": 79,
+ "title": "베토벤 피아노 소나타 8번 C단조 \"비창\", Op. 13",
+ "readAt": "2026-12-12",
+ "readFrom": "운영 DB(읽기만)",
+ "parts": [
+  {"id": 40267, "number": "I", "name": "Grave – Allegro di molto e con brio", "mbid": "e1c58466-6c16-3e01-a52c-2483f041b84f"},
+  {"id": 40268, "number": "II", "name": "Adagio cantabile", "mbid": "57c4a1d2-4cd1-3629-93d1-2f36aca922e3"},
+  {"id": 40269, "number": "III", "name": "Rondo. Allegro", "mbid": "0ea9a6a3-48b1-32d4-9dc2-bcebf94cbf05"}
+ ],
+ "sources": [
+  {"id": 1093, "videoId": "2sLpkLa6c7U", "soloist": "블라디미르 호로비츠", "problem": "1악장만 담은 영상"},
+  {"id": 1094, "videoId": "CHrouTfnuBw", "soloist": "백건우", "problem": "1악장만 담은 영상"},
+  {"id": 1098, "videoId": "xG3nzMQsvJc", "soloist": "마리아 조앙 피레스", "problem": "1악장만 담은 영상"},
+  {"id": 128, "videoId": "1FP7NosLxkw", "soloist": "블라디미르 아슈케나지", "problem": "2악장만 담은 영상"},
+  {"id": 131, "videoId": "BuN3yCmHb_U", "soloist": "윤디 리", "problem": "2악장만 담은 영상"},
+  {"id": 132, "videoId": "_evNH3kzylg", "soloist": "이고르 레비트", "problem": "2악장만 담은 영상"},
+  {"id": 148, "videoId": "BHKa8yWk99E", "soloist": "블라디미르 아슈케나지", "problem": "3악장만 담은 영상"},
+  {"id": 149, "videoId": "JiHQwmb0DwY", "soloist": "이고르 레비트", "problem": "3악장만 담은 영상"},
+  {"id": 150, "videoId": "egodnHGwxVs", "soloist": "에밀 길렐스", "problem": "3악장만 담은 영상"}
+ ],
+ "sectors": [
+  {"id": 397, "key": "mv1-recap-closing", "part": 40267, "performances": {"1093": 1181, "1094": 1182, "1098": 1186}},
+  {"id": 64, "key": "mv2-adagio", "part": 40268, "performances": {"128": 174, "131": 177, "132": 178}},
+  {"id": 70, "key": "mv3-rondo", "part": 40269, "performances": {"148": 194, "149": 195, "150": 196}}
+ ],
+ "lockedManualSectors": []
+}
