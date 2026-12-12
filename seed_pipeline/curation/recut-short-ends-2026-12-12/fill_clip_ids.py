@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """발행 뒤 clip_assets id 를 채워 적재용 음량 곡선·정렬 지도를 만든다.
 
-곡선과 지도는 발행 전에 클리퍼가 만든 클립으로 재서 *.pending.jsonl 에 두었다.
-clipAssetId 는 새 클립이 96001~96005 자리 표시(등록 전이라 아직 없음)이고, 범위가 그대로인 자산(49·57·633·635)은
-진짜 id 다. 등록이 끝나면 해시로 id 를 찾아 바꾼다(DB 는 읽기만 한다).
+곡선과 지도는 등록 전에 새 클립으로 재서 *.pending.jsonl 에 두었다.
+clipAssetId 는 새 클립이 96001~96005 자리 표시(등록 전이라 아직 없음)이고,
+범위가 그대로인 자산(49·57·633·635)은 진짜 id 다.
+등록이 끝나면 해시로 id 를 찾아 바꾼다(DB 는 읽기만 한다).
 
     SELECT CAST(sha256 AS CHAR), id FROM clip_assets
     WHERE status = 'PUBLISHED' AND sha256 IN (…pending 의 해시…);
