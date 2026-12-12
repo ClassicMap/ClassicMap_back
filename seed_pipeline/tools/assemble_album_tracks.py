@@ -15,7 +15,7 @@ spec.json:
   HIGH = 같은 「- Topic」 채널 · 같은 album · 모음 앨범 아님 · 연주자 표기가 같음.
   MEDIUM = 같은 공식 채널(Topic 아님) 묶음이고 spec 의 humanReviewed 가 true.
   그 밖은 LOW 로 멈춘다(잇지 않는다). 이름만으로 묶지 않는다.
-- fetch: 클리퍼와 같은 형식(`YTDLP_FORMAT` 기본값)으로 트랙을 받는다.
+- fetch: 클리퍼 형식에서 영상만 H.264 로 좁혀(`YTDLP_FORMAT`) 트랙을 받는다.
 - check: 소리 점검. 표본화율·채널 수·코덱이 같아야 하고, 트랙마다 센 쪽 음량(EBU R128
   「LRA high」, 단기 음량 95 백분위)의 차이가 `MAX_LOUDNESS_SPREAD_LU` 를 넘으면 확신도를 한 단계
   내린다(HIGH→MEDIUM, MEDIUM→LOW). 통합 음량은 악장 성격(여린 안단테·센 알레그로)에 따라 같은
@@ -41,7 +41,14 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-YTDLP_FORMAT = "bestvideo[ext=mp4][height<=720]+bestaudio[ext=m4a]/best[ext=mp4]"
+# 클리퍼 형식(bestvideo[ext=mp4][height<=720]+bestaudio[ext=m4a])에서 영상을 H.264 로 좁힌다.
+# 같은 형식 문자열로도 yt-dlp 판에 따라 AV1 을 고른다(2026-12-12 맥미니). 클립은 원본을 그대로
+# 복사해 자르므로 AV1 이면 AV1 을 못 푸는 옛 기기에서 클립이 안 나온다. 운영 보관 원본은 H.264 다.
+YTDLP_FORMAT = (
+    "bestvideo[ext=mp4][vcodec^=avc1][height<=720]+bestaudio[ext=m4a]"
+    "/best[ext=mp4][vcodec^=avc1][height<=720]"
+)
+VIDEO_CODEC = "h264"
 FORMAT_HASH = "4efd52176fa3"
 AUDIO_BITRATE = "192k"
 # 같은 앨범 안에서도 여린 곡과 센 곡의 센 쪽 음량이 6.8 LU(짐머만 즉흥곡) 벌어졌다. 이 점검은
@@ -318,6 +325,9 @@ def cmd_check(work: Path) -> int:
     spread = max(numbers) - min(numbers) if len(numbers) == len(loudness) else None
     confidence = str(plan["confidence"])
     notes: list[str] = []
+    codecs = {str(p["videoCodec"]) for p in probes.values()}
+    if codecs != {VIDEO_CODEC}:
+        raise SystemExit(f"영상 코덱이 {VIDEO_CODEC} 가 아님: {sorted(codecs)}")
     if mismatched:
         confidence = lower_confidence(confidence)
         notes.append("트랙 형식이 다름: " + ", ".join(mismatched))
