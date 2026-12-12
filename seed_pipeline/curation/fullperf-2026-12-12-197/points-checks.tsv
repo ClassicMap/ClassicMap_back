@@ -1,14 +1,14 @@
 sector	key	label	perf	clipMs	ok	why
-mv1-allegro-opening	theme-build	커지기 시작	카라얀	12232	ok	3초 안 +14.0dB
-mv1-allegro-opening	theme-build	커지기 시작	오로스코에스트라다	10584	ok	3초 안 +13.1dB
-mv1-allegro-opening	theme-build	커지기 시작	얀손스	12070	ok	3초 안 +9.0dB
-mv1-allegro-opening	theme-build	커지기 시작	예르비	11071	ok	3초 안 +9.9dB
-mv1-allegro-opening	theme-build	커지기 시작	아바도	12000	ok	3초 안 +11.7dB
-mv1-allegro-opening	after-tutti	여려지기 시작	카라얀	38063	ok	앞 3초보다 -7.3dB
-mv1-allegro-opening	after-tutti	여려지기 시작	오로스코에스트라다	32357	ok	앞 3초보다 -10.0dB
-mv1-allegro-opening	after-tutti	여려지기 시작	얀손스	36601	ok	앞 3초보다 -19.4dB
-mv1-allegro-opening	after-tutti	여려지기 시작	예르비	33959	ok	앞 3초보다 -17.9dB
-mv1-allegro-opening	after-tutti	여려지기 시작	아바도	34000	ok	앞 3초보다 -10.2dB
+mv1-allegro-opening	theme-build	커지기 시작	카라얀	13491	ok	3초 안 +13.2dB
+mv1-allegro-opening	theme-build	커지기 시작	오로스코에스트라다	11896	ok	3초 안 +11.8dB
+mv1-allegro-opening	theme-build	커지기 시작	얀손스	12384	ok	3초 안 +11.2dB
+mv1-allegro-opening	theme-build	커지기 시작	예르비	12500	ok	3초 안 +11.4dB
+mv1-allegro-opening	theme-build	커지기 시작	아바도	11780	ok	3초 안 +13.1dB
+mv1-allegro-opening	build-again	다시 커지기 시작	카라얀	28270	ok	3초 안 +6.7dB
+mv1-allegro-opening	build-again	다시 커지기 시작	오로스코에스트라다	25280	ok	3초 안 +7.4dB
+mv1-allegro-opening	build-again	다시 커지기 시작	얀손스	27068	ok	3초 안 +10.2dB
+mv1-allegro-opening	build-again	다시 커지기 시작	예르비	26000	ok	3초 안 +6.3dB
+mv1-allegro-opening	build-again	다시 커지기 시작	아바도	24927	ok	3초 안 +6.3dB
 mv2-largo	chords-swell	커지기 시작	카라얀	14025	ok	3초 안 +7.2dB
 mv2-largo	chords-swell	커지기 시작	오로스코에스트라다	16672	ok	3초 안 +7.2dB
 mv2-largo	chords-swell	커지기 시작	얀손스	13096	ok	3초 안 +5.9dB

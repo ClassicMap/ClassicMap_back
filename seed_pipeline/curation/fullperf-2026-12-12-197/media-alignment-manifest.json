@@ -137,5 +137,21 @@
     ]
    }
   }
+ ],
+ "overrides": [
+  {
+   "partId": 49354,
+   "sourceId": 900003,
+   "partOffsetStartMs": 101500,
+   "partOffsetEndMs": 111500,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 49354,
+   "sourceId": 900004,
+   "partOffsetStartMs": 101500,
+   "partOffsetEndMs": 111500,
+   "reason": "clip-map"
+  }
  ]
 }
