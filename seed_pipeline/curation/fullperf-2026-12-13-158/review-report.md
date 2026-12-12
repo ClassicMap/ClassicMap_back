@@ -33,6 +33,7 @@
 | `media-alignment-manifest.json` 외 2 | 전곡 악장 정렬 지도 16줄과 보고서 | `fill_ids.py sources` 뒤 |
 | `points.jsonl`·`picks.jsonl`·`points-checks.tsv` | 구간 공통 들을 곳과 모양 점검 | 노트에 들어 있음 |
 | `lint-clips.tsv`·`lint-alignment-maps.jsonl` | lint 입력(임시 clipAssetId 990000~) | - |
+| `notes-en.json`·`make_english_migration.py` | 영어 원문과 영어 SQL 만드는 스크립트 | 짝 PR |
 | `fill_ids.py` | 발행 뒤 운영 id 로 pending 줄을 채움(#197 판 그대로) | - |
 | `listening-links.md` | 사람이 들어 볼 곳 8곳 | - |
 
@@ -98,7 +99,7 @@
 | 번스타인 | 23.7 · 28.9 · 57.4 · 110 | 34.0 · 49.5 · 17.5 · 101 | 13.5 · 67.4 · 26.0 · 107 | 34.3 · 59.3 · 63.3 · 27.1 · 184 |
 
 - 2초 안쪽 차이는 노트에서 「비슷해요」「거의 같아요」로만 썼어요. 띠 경계가 정수 초라 1초 차이로 「가장」을 쓰지 않았어요.
-- 처음에는 전곡 chain 지도로 옮긴 자리로 글을 썼어요. 클립 정렬 지도로 칩 자리를 다시 잡은 뒤 숫자 16곳을 새 자리에 맞춰 고쳤어요(영어도 같이).
+- 처음에는 전곡 chain 지도로 옮긴 자리로 글을 썼어요. 클립 정렬 지도로 칩 자리를 다시 잡은 뒤 노트의 숫자와 `measured` 값을 모두 새 자리에 맞춰 고쳤어요(영어도 같이).
 
 ## 노트
 
