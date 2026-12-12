@@ -1,0 +1,22 @@
+{
+ "pieceId": 81,
+ "title": "베토벤 바이올린 협주곡 D장조, Op. 61",
+ "readAt": "2026-12-12",
+ "readFrom": "운영 DB(읽기만)",
+ "parts": [
+  {"id": 40495, "number": "I", "name": "Allegro ma non troppo", "mbid": "42d81164-7e2f-3583-bba2-5e4e481ba4b1"},
+  {"id": 40496, "number": "II", "name": "Larghetto", "mbid": "da878d11-c80d-381a-9b0f-a430c796a42d"},
+  {"id": 40497, "number": "III", "name": "Rondo. Allegro", "mbid": "5c95b848-5c05-315f-8e60-6b822212b3f4", "attaccaFromPrevious": true}
+ ],
+ "sources": [
+  {"id": 301, "videoId": "EkOyqDMPpMo", "soloist": "이츠하크 펄만", "problem": "1악장만 담은 영상(1426초)"},
+  {"id": 305, "videoId": "ucr9Hu_AYz4", "soloist": "안네 소피 무터", "problem": "1악장만 담은 영상(1594초)"},
+  {"id": 306, "videoId": "x2ODfax6vTM", "soloist": "힐러리 한", "problem": "1악장만 담은 영상(1465초)"}
+ ],
+ "sectors": [
+  {"id": 134, "key": "mv1-opening", "part": null, "partAfterMigration": 40495, "target": [107000, 132000], "performances": {"301": 389, "305": 393, "306": 394}},
+  {"id": null, "key": "mv2-larghetto-opening", "part": 40496, "performances": {}},
+  {"id": null, "key": "mv3-rondo-opening", "part": 40497, "performances": {}}
+ ],
+ "lockedManualSectors": []
+}
