@@ -1,0 +1,21 @@
+{
+ "pieceId": 200,
+ "title": "드보르자크 현악 사중주 12번 「아메리카」",
+ "readAt": "2026-12-12",
+ "readFrom": "운영 DB(읽기만)",
+ "parts": [
+  {"id": 49358, "sequence": 1, "name": "Allegro ma non troppo", "before": "EDITOR_REVIEWED"},
+  {"id": 49359, "sequence": 2, "name": "Lento", "before": "EDITOR_REVIEWED"},
+  {"id": 49360, "sequence": 3, "name": "Molto vivace", "before": "EDITOR_REVIEWED"},
+  {"id": 49361, "sequence": 4, "name": "피날레. Vivace ma non troppo", "before": "EDITOR_REVIEWED"}
+ ],
+ "sources": [
+  {"id": 510, "videoId": "BYdZvzxs5o0", "performer": "에머슨 사중주단", "kind": "앨범 트랙(Topic), 1악장", "plan": "같은 앨범 4트랙을 이은 __a91737a8d 로 바꿈"},
+  {"id": 511, "videoId": "UYCWH6Ev5s8", "performer": "타카치 사중주단", "kind": "앨범 트랙(Topic), 1악장", "plan": "같은 앨범 4트랙을 이은 __aa1b64b4e 로 바꿈"},
+  {"id": 516, "videoId": "wBqoQ-uQYuE", "performer": "알반 베르크 사중주단", "kind": "앨범 트랙(Topic, 실황), 1악장", "plan": "같은 앨범 4트랙을 이은 __a6807441f 로 바꿈"}
+ ],
+ "sectors": [
+  {"id": 203, "key": "mv1-allegro-ma-non-troppo", "part": null, "partAfter": 49358, "performances": {"510": 598, "511": 599, "516": 604}}
+ ],
+ "lockedManualSectors": []
+}
