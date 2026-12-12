@@ -1,0 +1,26 @@
+sector	key	label	perf	clipMs	ok	why
+mv1-recap-closing	dim7	맺는 화음	백건우	32243	ok	따로 잰 시각과 0.2초
+mv1-recap-closing	dim7	맺는 화음	바렌보임	34495	ok	따로 잰 시각과 0.0초
+mv1-recap-closing	dim7	맺는 화음	아슈케나지	33358	ok	따로 잰 시각과 0.1초
+mv1-recap-closing	dim7	맺는 화음	리시차	31407	ok	따로 잰 시각과 0.1초
+mv1-recap-closing	dim7	맺는 화음	조성진	31500	ok	따로 잰 시각과 0.0초
+mv2-adagio	theme-return	주제가 들어오는 곳	백건우	104746	ok	따로 잰 시각과 0.1초
+mv2-adagio	theme-return	주제가 들어오는 곳	바렌보임	121000	ok	따로 잰 시각과 0.1초
+mv2-adagio	theme-return	주제가 들어오는 곳	아슈케나지	118377	ok	따로 잰 시각과 0.8초
+mv2-adagio	theme-return	주제가 들어오는 곳	리시차	111340	ok	따로 잰 시각과 0.3초
+mv2-adagio	theme-return	주제가 들어오는 곳	조성진	124251	ok	따로 잰 시각과 0.1초
+mv2-adagio	last-chord	맺는 화음	백건우	273357	ok	따로 잰 시각과 0.0초
+mv2-adagio	last-chord	맺는 화음	바렌보임	301500	ok	따로 잰 시각과 0.0초
+mv2-adagio	last-chord	맺는 화음	아슈케나지	324070	ok	따로 잰 시각과 0.0초
+mv2-adagio	last-chord	맺는 화음	리시차	274100	ok	따로 잰 시각과 0.0초
+mv2-adagio	last-chord	맺는 화음	조성진	306144	ok	따로 잰 시각과 0.0초
+mv3-rondo	a-flat-episode	다시 여리게	백건우	109056	ok	앞 3초보다 -10.3dB
+mv3-rondo	a-flat-episode	다시 여리게	바렌보임	99500	ok	앞 3초보다 -9.0dB
+mv3-rondo	a-flat-episode	다시 여리게	아슈케나지	101254	ok	앞 3초보다 -15.0dB
+mv3-rondo	a-flat-episode	다시 여리게	리시차	92627	ok	앞 3초보다 -7.5dB
+mv3-rondo	a-flat-episode	다시 여리게	조성진	98200	ok	앞 3초보다 -10.7dB
+mv3-rondo	last-chord	맺는 화음	백건우	282218	ok	따로 잰 시각과 0.3초
+mv3-rondo	last-chord	맺는 화음	바렌보임	265500	ok	따로 잰 시각과 0.3초
+mv3-rondo	last-chord	맺는 화음	아슈케나지	275531	ok	따로 잰 시각과 0.5초
+mv3-rondo	last-chord	맺는 화음	리시차	246553	ok	따로 잰 시각과 0.4초
+mv3-rondo	last-chord	맺는 화음	조성진	262721	ok	따로 잰 시각과 1.3초
