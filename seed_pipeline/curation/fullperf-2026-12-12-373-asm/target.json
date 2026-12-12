@@ -1,0 +1,20 @@
+{
+ "pieceId": 373,
+ "title": "아이브스 「뉴잉글랜드의 세 장소」(관현악 모음곡 1번)",
+ "readAt": "2026-12-12",
+ "readFrom": "운영 DB(읽기만)",
+ "parts": [
+  {"id": 38568, "sequence": 1, "name": "보스턴 공원의 세인트고든스 기념상", "before": "FACTS_VERIFIED, 한국어 이름 없음"},
+  {"id": 38567, "sequence": 2, "name": "코네티컷주 레딩의 퍼트넘 캠프", "before": "FACTS_VERIFIED, 한국어 이름 없음"},
+  {"id": 38566, "sequence": 3, "name": "스톡브리지의 하우서토닉강", "before": "FACTS_VERIFIED, 한국어 이름 없음"}
+ ],
+ "sources": [
+  {"id": 648, "videoId": "AhbutHpwEh8", "conductor": "마이클 틸슨 토머스 · 보스턴 심포니", "kind": "앨범 트랙(Topic), 1곡", "plan": "같은 앨범 3트랙을 이은 __a3f4d514b 로 바꿈"},
+  {"id": 651, "videoId": "MeeJoeN3y9c", "conductor": "레너드 슬래트킨 · 세인트루이스 교향악단", "kind": "앨범 트랙(Topic), 1곡", "plan": "같은 앨범 3트랙을 이은 __a06ecf99c 로 바꿈"},
+  {"id": 654, "videoId": "ri8weqSllms", "conductor": "쿠르트 마주어 · 뉴욕 필", "kind": "앨범 트랙(Topic), 1곡", "plan": "그대로 둠(하이라이트만). 이은 파일 __a4909cae9 는 소리 점검이 MEDIUM 이라 사람 확인 전엔 싣지 않음"}
+ ],
+ "sectors": [
+  {"id": 250, "key": "mv1-st-gaudens", "part": null, "partAfter": 38568, "performances": {"648": 736, "651": 739, "654": 742}}
+ ],
+ "lockedManualSectors": []
+}
