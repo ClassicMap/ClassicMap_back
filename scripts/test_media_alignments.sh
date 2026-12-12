@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 원본 파일 악장 정렬 지도(media_alignments) 적재기·읽기 통합 테스트.
-# 임시 MySQL 에 최소 표와 원본 파일·원본 구간 migration(202612049001·9002)과 새 migration(202612100801)만 올려 돌린다. 운영·홈서버 DB 에는 쓰지 않는다.
+# 임시 MySQL 에 최소 표와 원본 파일·원본 구간 migration(202612049001·9002)과 정렬 지도 migration(202612100801, 읽기가 같이 보는 작품 단위 지도 202612122301)만 올려 돌린다. 운영·홈서버 DB 에는 쓰지 않는다.
 set -euo pipefail
 
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
@@ -31,7 +31,8 @@ done
 for file in scripts/fixtures/source_media_minimal_schema.sql \
   migrations/202612049001_add_media_files.sql \
   migrations/202612049002_add_source_segments.sql \
-  migrations/202612100801_add_media_alignments.sql; do
+  migrations/202612100801_add_media_alignments.sql \
+  migrations/202612122301_add_media_work_alignments.sql; do
   docker exec --interactive --env MYSQL_PWD="$database_password" "$container_name" \
     mysql --default-character-set=utf8mb4 --user=root classicmap < "$repo_root/$file"
 done
