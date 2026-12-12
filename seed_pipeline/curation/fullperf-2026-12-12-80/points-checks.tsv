@@ -1,0 +1,19 @@
+sector	key	label	videoId	clipMs	ok	why
+mv1-opening	chord3	총주가 터지는 곳	qP9gE8Enxfo	45958	ok	정렬 지도로 옮김, 따로 잰 시각과 0.4초 안
+mv1-opening	chord3	총주가 터지는 곳	VDnQcx9cb5w	44054	ok	정렬 지도로 옮김, 따로 잰 시각과 0.4초 안
+mv1-opening	chord3	총주가 터지는 곳	yTLOQGF-c1E	40246	ok	정렬 지도로 옮김, 따로 잰 시각과 0.4초 안
+mv1-opening	chord3	총주가 터지는 곳	iSvZY3-geaE	42382	ok	정렬 지도로 옮김, 따로 잰 시각과 0.4초 안
+mv1-opening	chord3	총주가 터지는 곳	Uo3DDA6k_X0	41500	ok	정렬 지도로 옮김, 따로 잰 시각과 0.4초 안
+mv1-opening	chord3	총주가 터지는 곳	oYLyfaRxh9o	42986	ok	정렬 지도로 옮김, 따로 잰 시각과 0.4초 안
+mv2-opening	hymn-peak	첫 절정	qP9gE8Enxfo	54370	ok	정렬 지도로 옮김, 이 연주에서 가장 센 곳과 1초 안
+mv2-opening	hymn-peak	첫 절정	VDnQcx9cb5w	42714	ok	정렬 지도로 옮김, 이 연주에서 가장 센 곳과 1초 안
+mv2-opening	hymn-peak	첫 절정	yTLOQGF-c1E	45500	ok	정렬 지도로 옮김, 이 연주에서 가장 센 곳과 1초 안
+mv2-opening	hymn-peak	첫 절정	iSvZY3-geaE	51537	ok	정렬 지도로 옮김, 이 연주에서 가장 센 곳과 1초 안
+mv2-opening	hymn-peak	첫 절정	Uo3DDA6k_X0	54834	ok	정렬 지도로 옮김, 이 연주에서 가장 센 곳이 3초 뒤(기준 48.8초)에 옴
+mv2-opening	hymn-peak	첫 절정	oYLyfaRxh9o	43967	ok	정렬 지도로 옮김, 이 연주에서 가장 센 곳과 1초 안
+mv3-rondo-opening	tutti	총주가 터지는 곳	qP9gE8Enxfo	21580	ok	정렬 지도로 옮김, 따로 잰 시각과 0.4초 안
+mv3-rondo-opening	tutti	총주가 터지는 곳	VDnQcx9cb5w	24532	ok	정렬 지도로 옮김, 따로 잰 시각과 0.4초 안
+mv3-rondo-opening	tutti	총주가 터지는 곳	yTLOQGF-c1E	22115	ok	정렬 지도로 옮김, 따로 잰 시각과 0.4초 안
+mv3-rondo-opening	tutti	총주가 터지는 곳	iSvZY3-geaE	22950	ok	정렬 지도로 옮김, 따로 잰 시각과 0.4초 안
+mv3-rondo-opening	tutti	총주가 터지는 곳	Uo3DDA6k_X0	21000	ok	정렬 지도로 옮김, 따로 잰 시각과 0.4초 안
+mv3-rondo-opening	tutti	총주가 터지는 곳	oYLyfaRxh9o	21093	ok	정렬 지도로 옮김, 따로 잰 시각과 0.4초 안
