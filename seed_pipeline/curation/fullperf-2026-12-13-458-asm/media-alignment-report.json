@@ -1,0 +1,34 @@
+{
+ "pieceId": 458,
+ "analyzerVersion": "chroma-dtw-chain-v1",
+ "tuning": {
+  "900101": 0.06
+ },
+ "seconds": 1.8,
+ "parts": [
+  {
+   "partId": 38278,
+   "referenceSourceId": 900101,
+   "extrasByCandidate": {
+    "900101": 0
+   },
+   "sources": []
+  },
+  {
+   "partId": 38279,
+   "referenceSourceId": 900101,
+   "extrasByCandidate": {
+    "900101": 0
+   },
+   "sources": []
+  },
+  {
+   "partId": 38280,
+   "referenceSourceId": 900101,
+   "extrasByCandidate": {
+    "900101": 0
+   },
+   "sources": []
+  }
+ ]
+}

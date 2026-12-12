@@ -1,0 +1,37 @@
+sector	key	label	perf	clipMs	ok	why
+mv1-allegro	build	커지기 시작	로스트로포비치	30350	ok	3초 안 +8.0dB
+mv1-allegro	build	커지기 시작	문태국	30164	ok	3초 안 +6.3dB
+mv1-allegro	build	커지기 시작	요요 마	31000	ok	3초 안 +8.3dB
+mv1-allegro	build	커지기 시작	마이스키	29421	ok	3초 안 +4.3dB
+mv1-allegro	build	커지기 시작	페란데스	31697	ok	3초 안 +6.7dB
+mv1-allegro	build	커지기 시작	모저	30350	ok	3초 안 +6.4dB
+mv1-allegro	retreat	여려지기 시작	로스트로포비치	75192	ok	앞 3초보다 -4.4dB
+mv1-allegro	retreat	여려지기 시작	문태국	76653	ok	앞 3초보다 -6.0dB
+mv1-allegro	retreat	여려지기 시작	요요 마	78000	ok	앞 3초보다 -5.3dB
+mv1-allegro	retreat	여려지기 시작	마이스키	77164	ok	앞 3초보다 -5.6dB
+mv1-allegro	retreat	여려지기 시작	페란데스	79718	ok	앞 3초보다 -3.6dB
+mv1-allegro	retreat	여려지기 시작	모저	80183	ok	앞 3초보다 -4.2dB
+mv2-adagio-opening	quiet	여려지기 시작	로스트로포비치	83000	ok	앞 3초보다 -8.3dB
+mv2-adagio-opening	quiet	여려지기 시작	문태국	87365	ok	앞 3초보다 -16.0dB
+mv2-adagio-opening	quiet	여려지기 시작	요요 마	88898	ok	앞 3초보다 -11.2dB
+mv2-adagio-opening	quiet	여려지기 시작	마이스키	84718	ok	앞 3초보다 -7.7dB
+mv2-adagio-opening	quiet	여려지기 시작	페란데스	91359	ok	앞 3초보다 -10.0dB
+mv2-adagio-opening	quiet	여려지기 시작	모저	95179	ok	앞 3초보다 -7.5dB
+mv2-adagio-opening	swell	커지기 시작	로스트로포비치	101500	ok	3초 안 +11.7dB
+mv2-adagio-opening	swell	커지기 시작	문태국	102150	ok	3초 안 +9.6dB
+mv2-adagio-opening	swell	커지기 시작	요요 마	105262	ok	3초 안 +9.3dB
+mv2-adagio-opening	swell	커지기 시작	마이스키	100246	ok	3초 안 +9.9dB
+mv2-adagio-opening	swell	커지기 시작	페란데스	110324	ok	3초 안 +7.4dB
+mv2-adagio-opening	swell	커지기 시작	모저	111392	ok	3초 안 +8.7dB
+mv3-finale-opening	build	커지기 시작	로스트로포비치	17717	ok	3초 안 +5.8dB
+mv3-finale-opening	build	커지기 시작	문태국	19000	ok	3초 안 +13.3dB
+mv3-finale-opening	build	커지기 시작	요요 마	18228	ok	3초 안 +7.0dB
+mv3-finale-opening	build	커지기 시작	마이스키	18628	ok	3초 안 +7.9dB
+mv3-finale-opening	build	커지기 시작	페란데스	17839	ok	3초 안 +7.1dB
+mv3-finale-opening	build	커지기 시작	모저	20207	ok	3초 안 +3.7dB
+mv3-finale-opening	again	다시 커지기 시작	로스트로포비치	85907	ok	3초 안 +10.0dB
+mv3-finale-opening	again	다시 커지기 시작	문태국	86000	ok	3초 안 +9.1dB
+mv3-finale-opening	again	다시 커지기 시작	요요 마	82192	ok	3초 안 +8.9dB
+mv3-finale-opening	again	다시 커지기 시작	마이스키	85768	ok	3초 안 +8.9dB
+mv3-finale-opening	again	다시 커지기 시작	페란데스	82378	ok	3초 안 +7.7dB
+mv3-finale-opening	again	다시 커지기 시작	모저	91573	ok	3초 안 +4.2dB

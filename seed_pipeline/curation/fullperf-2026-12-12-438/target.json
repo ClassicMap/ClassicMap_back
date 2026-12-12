@@ -1,0 +1,24 @@
+{
+ "pieceId": 438,
+ "title": "베토벤 교향곡 7번 A장조, Op. 92",
+ "readAt": "2026-12-12",
+ "readFrom": "운영 DB(읽기만)",
+ "parts": [
+  {"id": 40571, "number": "I", "name": "Poco sostenuto – Vivace", "mbid": "63a41aed-3edb-38a7-a622-1eae0213f83e"},
+  {"id": 40572, "number": "II", "name": "Allegretto", "mbid": "04cc89e6-9194-3b2f-b568-132020ebccb8"},
+  {"id": 40573, "number": "III", "name": "Presto", "mbid": "1cbad2a8-1735-3d49-a1cc-050b04daa47b"},
+  {"id": 40574, "number": "IV", "name": "Allegro con brio", "mbid": "2c6c11d3-bb5f-3016-82f4-62b39487651c"}
+ ],
+ "sources": [
+  {"id": 292, "videoId": "Vi05EG6sTVQ", "conductor": "클라우디오 아바도", "problem": "2악장만 담은 영상"},
+  {"id": 293, "videoId": "VtsTSdPbP4U", "conductor": "레너드 번스타인", "problem": "2악장만 담은 영상"},
+  {"id": 294, "videoId": "_Hpkju-9Iv8", "conductor": "피셰르 이반", "problem": "2악장만 담은 영상"}
+ ],
+ "sectors": [
+  {"id": 131, "key": "mv2-allegretto", "part": null, "partToLink": 40572, "target": [105000, 126000], "performances": {"292": 380, "293": 381, "294": 382}},
+  {"id": null, "key": "mv1-vivace-opening", "part": 40571, "performances": {}},
+  {"id": null, "key": "mv3-presto-opening", "part": 40573, "performances": {}},
+  {"id": null, "key": "mv4-opening", "part": 40574, "performances": {}}
+ ],
+ "lockedManualSectors": []
+}

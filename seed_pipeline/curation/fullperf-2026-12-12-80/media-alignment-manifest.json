@@ -1,0 +1,149 @@
+{
+  "pieceId": 80,
+  "sources": [
+    {
+      "sourceId": 900001,
+      "videoId": "qP9gE8Enxfo",
+      "audio": "qP9gE8Enxfo.aac",
+      "mediaSha256": "a9cbfca2da7bff28164af22d9543c2fa0fffd19fd91029925e8c7dd0064e4a69"
+    },
+    {
+      "sourceId": 900002,
+      "videoId": "VDnQcx9cb5w",
+      "audio": "VDnQcx9cb5w.aac",
+      "mediaSha256": "a272069a114ca79cb4a52f473ae1a466dd9283a72b3b681fdf88540ca438eca5"
+    },
+    {
+      "sourceId": 900003,
+      "videoId": "yTLOQGF-c1E",
+      "audio": "yTLOQGF-c1E.aac",
+      "mediaSha256": "46d157187cd1a3af7399e752244d29a774c330ccd7cf29f5967383bec080bb89"
+    },
+    {
+      "sourceId": 900004,
+      "videoId": "iSvZY3-geaE",
+      "audio": "iSvZY3-geaE.aac",
+      "mediaSha256": "0fa80acfed37b5b0e2f1136262b348e8a678551aedb48615a62b58074e345f03"
+    },
+    {
+      "sourceId": 900005,
+      "videoId": "Uo3DDA6k_X0",
+      "audio": "Uo3DDA6k_X0.aac",
+      "mediaSha256": "0f036b3ae28d3cdc9104cfd2c2f9922143a93d977d251a76a552d8468c6cf198"
+    },
+    {
+      "sourceId": 900006,
+      "videoId": "oYLyfaRxh9o",
+      "audio": "oYLyfaRxh9o.aac",
+      "mediaSha256": "72a5dcec3e809a8bef29f84ecd364828ee78c70b8cf9ac7d80b48f8948ad070f"
+    }
+  ],
+  "parts": [
+    {
+      "partId": 40526,
+      "label": "I. Allegro",
+      "segments": {
+        "900001": [
+          3000,
+          1209200
+        ],
+        "900002": [
+          4000,
+          1335000
+        ],
+        "900003": [
+          41000,
+          1255500
+        ],
+        "900004": [
+          6000,
+          1228000
+        ],
+        "900005": [
+          29000,
+          1281100
+        ],
+        "900006": [
+          7000,
+          1178900
+        ]
+      }
+    },
+    {
+      "partId": 40527,
+      "label": "II. Adagio un poco mosso",
+      "segments": {
+        "900001": [
+          1243000,
+          1731000
+        ],
+        "900002": [
+          1355000,
+          1835000
+        ],
+        "900003": [
+          1276000,
+          1733000
+        ],
+        "900004": [
+          1258000,
+          1762000
+        ],
+        "900005": [
+          1296000,
+          1798000
+        ],
+        "900006": [
+          1190000,
+          1634000
+        ]
+      }
+    },
+    {
+      "partId": 40528,
+      "label": "III. Rondo. Allegro",
+      "segments": {
+        "900001": [
+          1731000,
+          2325000
+        ],
+        "900002": [
+          1835000,
+          2515000
+        ],
+        "900003": [
+          1733000,
+          2344000
+        ],
+        "900004": [
+          1762000,
+          2393000
+        ],
+        "900005": [
+          1798000,
+          2413000
+        ],
+        "900006": [
+          1634000,
+          2205000
+        ]
+      }
+    }
+  ],
+  "overrides": [
+    {
+      "partId": 40526,
+      "sourceId": 900002,
+      "partOffsetStartMs": 33000,
+      "partOffsetEndMs": 38000,
+      "reason": "clip-map"
+    },
+    {
+      "partId": 40526,
+      "sourceId": 900006,
+      "partOffsetStartMs": 62000,
+      "partOffsetEndMs": 72000,
+      "reason": "clip-map"
+    }
+  ]
+}

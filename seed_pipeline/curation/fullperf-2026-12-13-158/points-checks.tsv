@@ -1,0 +1,46 @@
+sector	key	label	perf	clipMs	ok	why
+mv1-development-burst	fade	여려지기 시작	카라얀	20810	ok	앞 3초보다 -3.6dB
+mv1-development-burst	fade	여려지기 시작	넬손스	25500	ok	앞 3초보다 -6.2dB
+mv1-development-burst	fade	여려지기 시작	게르기예프	30933	ok	앞 3초보다 -4.9dB
+mv1-development-burst	fade	여려지기 시작	정명훈	27376	ok	앞 3초보다 -6.7dB
+mv1-development-burst	fade	여려지기 시작	번스타인	23661	ok	앞 3초보다 -4.7dB
+mv1-development-burst	burst	총주가 터지는 곳	카라얀	40896	ok	3초 안 +19.1dB
+mv1-development-burst	burst	총주가 터지는 곳	넬손스	56500	ok	3초 안 +42.8dB
+mv1-development-burst	burst	총주가 터지는 곳	게르기예프	63420	ok	3초 안 +6.2dB
+mv1-development-burst	burst	총주가 터지는 곳	정명훈	60912	ok	3초 안 +3.5dB
+mv1-development-burst	burst	총주가 터지는 곳	번스타인	52553	ok	3초 안 +26.2dB
+mv2-waltz-opening	first-fall	여려지기 시작	카라얀	35765	ok	앞 3초보다 -6.0dB
+mv2-waltz-opening	first-fall	여려지기 시작	넬손스	35858	ok	앞 3초보다 -3.8dB
+mv2-waltz-opening	first-fall	여려지기 시작	게르기예프	31324	ok	앞 3초보다 -3.2dB
+mv2-waltz-opening	first-fall	여려지기 시작	정명훈	32189	ok	앞 3초보다 -6.0dB
+mv2-waltz-opening	first-fall	여려지기 시작	번스타인	34000	ok	앞 3초보다 -3.9dB
+mv2-waltz-opening	pull-back	물러서는 곳	카라얀	88283	ok	앞 3초보다 -5.1dB
+mv2-waltz-opening	pull-back	물러서는 곳	넬손스	86240	ok	앞 3초보다 -4.2dB
+mv2-waltz-opening	pull-back	물러서는 곳	게르기예프	75837	ok	앞 3초보다 -3.8dB
+mv2-waltz-opening	pull-back	물러서는 곳	정명훈	78392	ok	앞 3초보다 -5.9dB
+mv2-waltz-opening	pull-back	물러서는 곳	번스타인	83500	ok	앞 3초보다 -3.6dB
+mv3-opening	build	커지기 시작	카라얀	12896	ok	3초 안 +9.3dB
+mv3-opening	build	커지기 시작	넬손스	13221	ok	3초 안 +3.5dB
+mv3-opening	build	커지기 시작	게르기예프	12757	ok	3초 안 +6.2dB
+mv3-opening	build	커지기 시작	정명훈	13500	ok	3초 안 +7.3dB
+mv3-opening	build	커지기 시작	번스타인	13546	ok	3초 안 +8.9dB
+mv3-opening	build-again	다시 커지기 시작	카라얀	75628	ok	3초 안 +11.4dB
+mv3-opening	build-again	다시 커지기 시작	넬손스	80458	ok	3초 안 +9.8dB
+mv3-opening	build-again	다시 커지기 시작	게르기예프	72749	ok	3초 안 +6.7dB
+mv3-opening	build-again	다시 커지기 시작	정명훈	76000	ok	3초 안 +8.1dB
+mv3-opening	build-again	다시 커지기 시작	번스타인	80969	ok	3초 안 +8.0dB
+mv4-adagio-lamentoso	build	커지기 시작	카라얀	21559	ok	3초 안 +9.3dB
+mv4-adagio-lamentoso	build	커지기 시작	넬손스	26156	ok	3초 안 +8.9dB
+mv4-adagio-lamentoso	build	커지기 시작	게르기예프	38975	ok	3초 안 +5.7dB
+mv4-adagio-lamentoso	build	커지기 시작	정명훈	29500	ok	3초 안 +8.1dB
+mv4-adagio-lamentoso	build	커지기 시작	번스타인	34307	ok	3초 안 +6.1dB
+mv4-adagio-lamentoso	build-again	다시 커지기 시작	카라얀	62798	ok	3초 안 +5.4dB
+mv4-adagio-lamentoso	build-again	다시 커지기 시작	넬손스	74738	ok	3초 안 +21.8dB
+mv4-adagio-lamentoso	build-again	다시 커지기 시작	게르기예프	102602	ok	3초 안 +30.9dB
+mv4-adagio-lamentoso	build-again	다시 커지기 시작	정명훈	78500	ok	3초 안 +17.9dB
+mv4-adagio-lamentoso	build-again	다시 커지기 시작	번스타인	93616	ok	3초 안 +16.5dB
+mv4-adagio-lamentoso	fall	여려지기 시작	카라얀	111136	ok	앞 3초보다 -5.4dB
+mv4-adagio-lamentoso	fall	여려지기 시작	넬손스	132870	ok	앞 3초보다 -7.2dB
+mv4-adagio-lamentoso	fall	여려지기 시작	게르기예프	183437	ok	앞 3초보다 -5.7dB
+mv4-adagio-lamentoso	fall	여려지기 시작	정명훈	139000	ok	앞 3초보다 -5.5dB
+mv4-adagio-lamentoso	fall	여려지기 시작	번스타인	156896	ok	앞 3초보다 -8.4dB

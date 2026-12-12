@@ -1,0 +1,108 @@
+{
+ "sector": {
+  "mv1-vivace-opening": "The passage in the first movement where the slow introduction trades the note E back and forth, stops, and the fast Vivace begins. The woodwinds carry the E on in a dotted rhythm, the flute quietly presents the first theme, and the full orchestra takes the theme up loudly. The five performances move at a similar **pace**: from 61 sec to 65 sec to the end of the passage.",
+  "mv2-allegretto": "The second movement opens with a single A minor chord in the woodwinds. Then the low strings quietly repeat the theme in a long-short-short-long-long rhythm, and once the theme has gone round, the second violins take it over. The performances differ widely in **pace**: from 81 sec to 1 min 49 sec to the end of the passage.",
+  "mv3-presto-opening": "The opening of the third-movement Presto. A loud burst at the start and a quiet answer alternate quickly, and all five performances repeat this first section once before moving on. The performances differ slightly in **pace**: from 35 sec to 39 sec to the end of the passage.",
+  "mv4-opening": "The opening of the finale. The full orchestra strikes twice, then the violins drive the fast first theme forward, and the full orchestra takes it up loudly again and again before pulling back at the end. The performances differ in **how long they keep driving**: from 67 sec to 1 min 15 sec to the end of the passage."
+ },
+ "performance": {
+  "mv1-vivace-opening|2Sw97NzvvsE": [
+   "A Vivace that closes briefly",
+   "It takes 23 sec to start building, the same as Bernstein. After the second build it takes 12 sec to the end of the passage, 3 sec shorter than Haitink."
+  ],
+  "mv1-vivace-opening|Rd0HnxWm5CY": [
+   "An unhurried close",
+   "After the second build it takes 15 sec to the end of the passage, 3 sec longer than Kleiber. The time to start building is almost the same as Orozco-Estrada."
+  ],
+  "mv1-vivace-opening|fWGCB81TFPQ": [
+   "A pace like Haitink's",
+   "It takes 22 sec to start building and 27 sec to build again, almost the same as Haitink. It takes 63 sec to the end of the passage."
+  ],
+  "mv1-vivace-opening|UYSooMonRv8": [
+   "The same first steps as Kleiber",
+   "It takes 23 sec to start building, the same as Kleiber. It takes 65 sec to the end of the passage, 4 sec longer than Fischer."
+  ],
+  "mv1-vivace-opening|lx-AUaJaoZY": [
+   "A short Vivace among the five",
+   "It takes 21 sec to start building, almost the same as Orozco-Estrada. It takes 61 sec to the end of the passage, 4 sec shorter than Bernstein."
+  ],
+  "mv2-allegretto|2Sw97NzvvsE": [
+   "The same pace as Haitink",
+   "It takes 81 sec to the end of the passage, almost the same as Haitink. That is 28 sec shorter than Fischer."
+  ],
+  "mv2-allegretto|Rd0HnxWm5CY": [
+   "A pace on Kleiber's side",
+   "It takes 30 sec to start getting softer, almost the same as Kleiber. It takes 82 sec to the end of the passage."
+  ],
+  "mv2-allegretto|fWGCB81TFPQ": [
+   "The middle pace of the five",
+   "It takes 89 sec to the end of the passage, 7 sec longer than Haitink and 11 sec shorter than Bernstein."
+  ],
+  "mv2-allegretto|UYSooMonRv8": [
+   "A theme placed slowly",
+   "It takes 37 sec to start getting softer, about 7 sec longer than Haitink. It takes 1 min 40 sec to the end of the passage."
+  ],
+  "mv2-allegretto|lx-AUaJaoZY": [
+   "The slowest Allegretto",
+   "It takes 1 min 49 sec to the end of the passage, the longest of the five. After it builds again it takes 51 sec to the end of the passage, about 14 sec longer than Kleiber."
+  ],
+  "mv3-presto-opening|2Sw97NzvvsE": [
+   "A fast Presto",
+   "It takes 35 sec to the end of the passage, 4 sec shorter than Fischer. The time to start getting softer is similar to Bernstein."
+  ],
+  "mv3-presto-opening|Rd0HnxWm5CY": [
+   "A roomier pace than Kleiber",
+   "It takes 38 sec to the end of the passage, 3 sec longer than Kleiber. The time to start getting softer is almost the same as Bernstein."
+  ],
+  "mv3-presto-opening|fWGCB81TFPQ": [
+   "An unhurried ending",
+   "It takes 39 sec to the end of the passage, 3 sec longer than Bernstein. After it builds again it takes 8 sec to the end of the passage."
+  ],
+  "mv3-presto-opening|UYSooMonRv8": [
+   "A pace like Kleiber's",
+   "Both the time to start getting softer and the part after it are similar to Kleiber. It takes 36 sec to the end of the passage."
+  ],
+  "mv3-presto-opening|lx-AUaJaoZY": [
+   "The same length as Orozco-Estrada",
+   "It takes 39 sec to the end of the passage, almost the same as Orozco-Estrada. That is 4 sec longer than Kleiber."
+  ],
+  "mv4-opening|2Sw97NzvvsE": [
+   "The same pace as Haitink",
+   "It takes 62 sec to start getting softer, similar to Haitink. It takes 68 sec to the end of the passage."
+  ],
+  "mv4-opening|Rd0HnxWm5CY": [
+   "A finale that drives straight on",
+   "It takes 60 sec to start getting softer, over 6 sec shorter than Bernstein. It takes 67 sec to the end of the passage."
+  ],
+  "mv4-opening|fWGCB81TFPQ": [
+   "The same length as Kleiber",
+   "It takes 61 sec to start getting softer, similar to Haitink. It takes 68 sec to the end of the passage, the same as Kleiber."
+  ],
+  "mv4-opening|UYSooMonRv8": [
+   "The roomiest finale",
+   "It takes 67 sec to start getting softer, the longest of the five. It takes 1 min 15 sec to the end of the passage."
+  ],
+  "mv4-opening|lx-AUaJaoZY": [
+   "Between Haitink and Bernstein",
+   "It takes 63 sec to start getting softer, 3 sec longer than Haitink and over 3 sec shorter than Bernstein."
+  ]
+ },
+ "pair": {
+  "mv1-vivace-opening": [
+   "Kleiber closing briefly, Haitink closing at ease",
+   "After the second build Haitink takes 3 sec longer to the end of the passage. The places where they start building are similar."
+  ],
+  "mv2-allegretto": [
+   "Fast Kleiber, slow Fischer",
+   "Fischer takes 28 sec longer to the end of the passage. The time to start getting softer differs by about 9 sec."
+  ],
+  "mv3-presto-opening": [
+   "Fast Kleiber, unhurried Orozco-Estrada",
+   "Orozco-Estrada takes 4 sec longer to the end of the passage. The places where they start getting softer are similar."
+  ],
+  "mv4-opening": [
+   "Haitink driving straight on, Bernstein at ease",
+   "Bernstein takes over 6 sec longer to start getting softer. The end of the passage differs by 8 sec."
+  ]
+ }
+}

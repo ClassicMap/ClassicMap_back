@@ -1,0 +1,171 @@
+{
+ "pieceId": 438,
+ "sources": [
+  {
+   "sourceId": 900001,
+   "videoId": "2Sw97NzvvsE",
+   "audio": "2Sw97NzvvsE.aac",
+   "mediaSha256": "ee4d3acc963cdd735d6ffadf4c5b3b20be98579547a7403d2bc79784f3039c16"
+  },
+  {
+   "sourceId": 900002,
+   "videoId": "Rd0HnxWm5CY",
+   "audio": "Rd0HnxWm5CY.aac",
+   "mediaSha256": "fe2389a3482d9f4451364b919cd0c1072a3838bcd5eb57bd69aac829ae84acc8"
+  },
+  {
+   "sourceId": 900003,
+   "videoId": "fWGCB81TFPQ",
+   "audio": "fWGCB81TFPQ.aac",
+   "mediaSha256": "c412dd500ffc6f5514955bc32f2fca10c92a9d46c6ce31ab73414ac0ccde7deb"
+  },
+  {
+   "sourceId": 900004,
+   "videoId": "UYSooMonRv8",
+   "audio": "UYSooMonRv8.aac",
+   "mediaSha256": "152708a714ead5358e9ee5f76cb58310b493f1ef218257ef8af8c0ad7ceda020"
+  },
+  {
+   "sourceId": 900005,
+   "videoId": "lx-AUaJaoZY",
+   "audio": "lx-AUaJaoZY.aac",
+   "mediaSha256": "d818567e466a6829e0f9ef82072710c8b51e022fdc1b8280dcb0870a85152731"
+  }
+ ],
+ "parts": [
+  {
+   "partId": 40571,
+   "label": "I. Poco sostenuto – Vivace",
+   "segments": {
+    "900001": [
+     34000,
+     718700
+    ],
+    "900002": [
+     37000,
+     873700
+    ],
+    "900003": [
+     17000,
+     844000
+    ],
+    "900004": [
+     8000,
+     871700
+    ],
+    "900005": [
+     5000,
+     859000
+    ]
+   }
+  },
+  {
+   "partId": 40572,
+   "label": "II. Allegretto",
+   "segments": {
+    "900001": [
+     739000,
+     1221000
+    ],
+    "900002": [
+     888000,
+     1368000
+    ],
+    "900003": [
+     863000,
+     1392000
+    ],
+    "900004": [
+     898000,
+     1431000
+    ],
+    "900005": [
+     885000,
+     1471000
+    ]
+   }
+  },
+  {
+   "partId": 40573,
+   "label": "III. Presto",
+   "segments": {
+    "900001": [
+     1221000,
+     1690000
+    ],
+    "900002": [
+     1368000,
+     1930000
+    ],
+    "900003": [
+     1392000,
+     1969000
+    ],
+    "900004": [
+     1431000,
+     1980000
+    ],
+    "900005": [
+     1471000,
+     2048000
+    ]
+   }
+  },
+  {
+   "partId": 40574,
+   "label": "IV. Allegro con brio",
+   "segments": {
+    "900001": [
+     1690000,
+     2073000
+    ],
+    "900002": [
+     1930000,
+     2417000
+    ],
+    "900003": [
+     1969000,
+     2444000
+    ],
+    "900004": [
+     1980000,
+     2400000
+    ],
+    "900005": [
+     2048000,
+     2450000
+    ]
+   }
+  }
+ ],
+ "overrides": [
+  {
+   "partId": 40571,
+   "sourceId": 900001,
+   "partOffsetStartMs": 281500,
+   "partOffsetEndMs": 291500,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 40571,
+   "sourceId": 900005,
+   "partOffsetStartMs": 281500,
+   "partOffsetEndMs": 291500,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 40572,
+   "sourceId": 900002,
+   "partOffsetStartMs": 490000,
+   "partOffsetEndMs": 529000,
+   "reason": "listening-needed"
+  },
+  {
+   "partId": 40572,
+   "sourceId": 900004,
+   "partOffsetStartMs": 490000,
+   "partOffsetEndMs": 529000,
+   "reason": "listening-needed"
+  }
+ ]
+}

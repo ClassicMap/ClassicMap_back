@@ -1,0 +1,133 @@
+{
+ "pieceId": 198,
+ "sources": [
+  {
+   "sourceId": 900001,
+   "videoId": "gvYZ9Npy-DQ",
+   "audio": "gvYZ9Npy-DQ.aac",
+   "mediaSha256": "a12757276bde4ed07f6607e0b68741b78e842e3cc9cfcf7b79b43cb125a9c9c0"
+  },
+  {
+   "sourceId": 900002,
+   "videoId": "RPYCKewOv_s",
+   "audio": "RPYCKewOv_s.aac",
+   "mediaSha256": "c1d6d531208cb2c6af510592deeeb9b663590be5b79ac85e9b13f4bb93979048"
+  },
+  {
+   "sourceId": 900003,
+   "videoId": "190faUQ7xJg",
+   "audio": "190faUQ7xJg.aac",
+   "mediaSha256": "35a97a6f9fa0a3c36ac2e907ed64066146b74d8476309f9ae1108ea187d2a828"
+  },
+  {
+   "sourceId": 900004,
+   "videoId": "m1Ry8orGX78",
+   "audio": "m1Ry8orGX78.aac",
+   "mediaSha256": "ad53e4d38a23e2fec32ebdc154d053688adf83f7d32e4b5e9fd82cbaefe5e91c"
+  },
+  {
+   "sourceId": 900005,
+   "videoId": "1-YiERbdGsQ",
+   "audio": "1-YiERbdGsQ.aac",
+   "mediaSha256": "0cffc98cc836dc6a0efb707d19cdb809307f805c5f5b940e81533052c6d181df"
+  },
+  {
+   "sourceId": 900006,
+   "videoId": "-cZhbxnkxaU",
+   "audio": "-cZhbxnkxaU.aac",
+   "mediaSha256": "266361453187852350d8088a7cef6a63ee44f1ed8d2605d5b15f3edb69b43b76"
+  }
+ ],
+ "parts": [
+  {
+   "partId": 49395,
+   "label": "I. Allegro",
+   "segments": {
+    "900001": [
+     0,
+     896100
+    ],
+    "900002": [
+     3000,
+     926900
+    ],
+    "900003": [
+     56000,
+     996500
+    ],
+    "900004": [
+     46000,
+     970700
+    ],
+    "900005": [
+     62000,
+     1010900
+    ],
+    "900006": [
+     58000,
+     1019800
+    ]
+   }
+  },
+  {
+   "partId": 49396,
+   "label": "II. Adagio ma non troppo",
+   "segments": {
+    "900001": [
+     902000,
+     1605000
+    ],
+    "900002": [
+     955000,
+     1629000
+    ],
+    "900003": [
+     1031000,
+     1747000
+    ],
+    "900004": [
+     1008000,
+     1682000
+    ],
+    "900005": [
+     1032000,
+     1797000
+    ],
+    "900006": [
+     1062000,
+     1844000
+    ]
+   }
+  },
+  {
+   "partId": 49397,
+   "label": "III. Finale. Allegro moderato – Andante – Allegro vivo",
+   "segments": {
+    "900001": [
+     1605000,
+     2381000
+    ],
+    "900002": [
+     1629000,
+     2379000
+    ],
+    "900003": [
+     1747000,
+     2516000
+    ],
+    "900004": [
+     1682000,
+     2441000
+    ],
+    "900005": [
+     1797000,
+     2570000
+    ],
+    "900006": [
+     1844000,
+     2661000
+    ]
+   }
+  }
+ ]
+}

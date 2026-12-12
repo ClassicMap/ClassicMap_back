@@ -1,0 +1,36 @@
+sector	key	label	perf	clipMs	ok	why
+mv1-vivace-opening	tutti-build	커지기 시작	클라이버	23195	ok	3초 안 +8.1dB
+mv1-vivace-opening	tutti-build	커지기 시작	하이팅크	21616	ok	3초 안 +6.6dB
+mv1-vivace-opening	tutti-build	커지기 시작	번스타인	23241	ok	3초 안 +8.9dB
+mv1-vivace-opening	tutti-build	커지기 시작	오로스코에스트라다	21500	ok	3초 안 +6.6dB
+mv1-vivace-opening	tutti-build	커지기 시작	피셰르	21059	ok	3초 안 +6.7dB
+mv1-vivace-opening	build-again	다시 커지기 시작	클라이버	49940	ok	3초 안 +4.2dB
+mv1-vivace-opening	build-again	다시 커지기 시작	하이팅크	48825	ok	3초 안 +4.7dB
+mv1-vivace-opening	build-again	다시 커지기 시작	번스타인	51286	ok	3초 안 +3.3dB
+mv1-vivace-opening	build-again	다시 커지기 시작	오로스코에스트라다	48500	ok	3초 안 +5.3dB
+mv1-vivace-opening	build-again	다시 커지기 시작	피셰르	47989	ok	3초 안 +3.6dB
+mv2-allegretto	theme-softer	여려지기 시작	클라이버	30282	ok	앞 3초보다 -5.0dB
+mv2-allegretto	theme-softer	여려지기 시작	하이팅크	29791	ok	앞 3초보다 -8.0dB
+mv2-allegretto	theme-softer	여려지기 시작	번스타인	37248	ok	앞 3초보다 -4.3dB
+mv2-allegretto	theme-softer	여려지기 시작	오로스코에스트라다	32000	ok	앞 3초보다 -7.2dB
+mv2-allegretto	theme-softer	여려지기 시작	피셰르	38966	ok	앞 3초보다 -8.7dB
+mv2-allegretto	swell-again	다시 커지기 시작	클라이버	43656	ok	3초 안 +8.8dB
+mv2-allegretto	swell-again	다시 커지기 시작	하이팅크	42960	ok	3초 안 +12.2dB
+mv2-allegretto	swell-again	다시 커지기 시작	번스타인	54059	ok	3초 안 +10.6dB
+mv2-allegretto	swell-again	다시 커지기 시작	오로스코에스트라다	47000	ok	3초 안 +13.3dB
+mv2-allegretto	swell-again	다시 커지기 시작	피셰르	57681	ok	3초 안 +13.7dB
+mv3-presto-opening	answer-soft	여려지기 시작	클라이버	13780	ok	앞 3초보다 -11.6dB
+mv3-presto-opening	answer-soft	여려지기 시작	하이팅크	14500	ok	앞 3초보다 -7.9dB
+mv3-presto-opening	answer-soft	여려지기 시작	번스타인	14314	ok	앞 3초보다 -10.6dB
+mv3-presto-opening	answer-soft	여려지기 시작	오로스코에스트라다	15057	ok	앞 3초보다 -7.1dB
+mv3-presto-opening	answer-soft	여려지기 시작	피셰르	15498	ok	앞 3초보다 -10.7dB
+mv3-presto-opening	rise-again	다시 커지기 시작	클라이버	28899	ok	3초 안 +13.4dB
+mv3-presto-opening	rise-again	다시 커지기 시작	하이팅크	31500	ok	3초 안 +11.6dB
+mv3-presto-opening	rise-again	다시 커지기 시작	번스타인	29759	ok	3초 안 +14.7dB
+mv3-presto-opening	rise-again	다시 커지기 시작	오로스코에스트라다	31080	ok	3초 안 +11.2dB
+mv3-presto-opening	rise-again	다시 커지기 시작	피셰르	32057	ok	3초 안 +13.9dB
+mv4-opening	soften	여려지기 시작	클라이버	61464	ok	앞 3초보다 -5.4dB
+mv4-opening	soften	여려지기 시작	하이팅크	60094	ok	앞 3초보다 -4.1dB
+mv4-opening	soften	여려지기 시작	번스타인	66573	ok	앞 3초보다 -3.7dB
+mv4-opening	soften	여려지기 시작	오로스코에스트라다	61000	ok	앞 3초보다 -4.7dB
+mv4-opening	soften	여려지기 시작	피셰르	63067	ok	앞 3초보다 -4.1dB
