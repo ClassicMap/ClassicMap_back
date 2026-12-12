@@ -424,7 +424,9 @@ def cmd_concat(work: Path, originals_dir: Path) -> int:
         "assembledVideoId": asm_id,
         "pieceId": plan.get("pieceId"),
         "sourceUrl": assembled_source_url(video_ids),
-        "durationMs": spans[-1][1],
+        # 후보 적재기는 원본 길이를 정수 초로 대조한다(durationSeconds * 1000). 트랙 합을 초로
+        # 반올림하고, 적재기는 마지막 조각 끝이 이 값과 2초 안이면 받는다.
+        "durationMs": round(spans[-1][1] / 1000) * 1000,
         "confidence": confidence,
         "items": items,
     }
