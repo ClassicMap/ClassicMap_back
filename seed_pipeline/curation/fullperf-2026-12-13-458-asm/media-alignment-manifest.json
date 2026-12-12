@@ -1,0 +1,8 @@
+{"pieceId": 458,
+ "sources": [{"sourceId": 900101, "videoId": "__a6f7e4173", "audio": "__a6f7e4173.m4a", "mediaSha256": "e0737b12628e4fa2804a7366373beff95f893986a8740fbb3f0e49555328ec70"}],
+ "parts": [
+  {"partId": 38278, "label": "1악장 Allegro", "segments": {"900101": [14200, 452827]}},
+  {"partId": 38279, "label": "2악장 Andante", "segments": {"900101": [452827, 871934]}},
+  {"partId": 38280, "label": "3악장 Allegro", "segments": {"900101": [871934, 1211267]}}
+ ],
+ "overrides": []}

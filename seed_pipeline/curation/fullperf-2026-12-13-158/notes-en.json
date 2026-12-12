@@ -1,0 +1,36 @@
+{
+ "sector": {
+  "mv1-development-burst": "The passage where the first movement's exposition ends and the development begins. The second theme continues softly, a solo instrument descends to a very quiet sound, and then the whole orchestra suddenly bursts in. The performances differ in **how long they hold back before the burst**: from 41 sec to 63 sec from the start of the passage to the burst.",
+  "mv2-waltz-opening": "The second movement is a waltz with five beats to the bar. The cellos present the first theme in D major, and the woodwinds and strings pass it back and forth. The performances differ in **the pace of the waltz**: from 1 min 31 sec to 1 min 46 sec to the end of the passage.",
+  "mv3-opening": "The opening of the third movement. A march rhythm gradually emerges from quick, light figures, then grows into the full orchestra. The performances differ in **tempo**: from 1 min 36 sec to 1 min 47 sec to the end of the passage.",
+  "mv4-adagio-lamentoso": "The opening of the finale, which closes the symphony with a slow lament. The strings bring out a lament theme descending in B minor; the first and second violins share this melody note by note. The passage ends in the pause before the second theme. The performances differ widely in **tempo**: from 2 min 14 sec to 3 min 36 sec to the end of the passage."
+ },
+ "performance": {
+  "mv1-development-burst|JdzMAL8xvfw": ["The earliest burst", "It reaches the burst in 41 sec, the shortest of the five. From the start of the fade to the burst it also takes 20 sec, more than 8 sec shorter than the other four."],
+  "mv1-development-burst|OfbQLOCCpQE": ["16 sec more waiting than Karajan", "It reaches the burst in 57 sec, 16 sec longer than Karajan. From the burst to the end of the passage it takes 66 sec, almost the same as Karajan."],
+  "mv1-development-burst|EHgHgbZ8YB8": ["A late burst", "It reaches the burst in 63 sec, about 3 sec longer than Chung. After the burst it takes 59 sec, about 10 sec shorter than Chung."],
+  "mv1-development-burst|65nvqmVhZ3g": ["A long stretch after the burst", "From the burst to the end of the passage it takes 68 sec, 11 sec longer than Bernstein. It reaches the end of the passage in 2 min 9 sec, the longest of the five."],
+  "mv1-development-burst|o147jpVKFCI": ["The second-earliest burst", "It reaches the burst in 53 sec, 12 sec longer than Karajan and about 4 sec shorter than Nelsons. After the burst it takes 57 sec, close to Gergiev."],
+  "mv2-waltz-opening|JdzMAL8xvfw": ["An unhurried waltz, like Nelsons", "It reaches the end of the passage in 1 min 46 sec, close to Nelsons. That is 15 sec longer than Gergiev."],
+  "mv2-waltz-opening|OfbQLOCCpQE": ["A waltz at Karajan's pace", "It takes 36 sec to the first fall, the same as Karajan. It reaches the end of the passage in 1 min 44 sec."],
+  "mv2-waltz-opening|EHgHgbZ8YB8": ["A quick waltz, close to Chung", "It reaches the end of the passage in 1 min 31 sec, 15 sec shorter than Karajan. It takes 31 sec to the first fall, close to Chung."],
+  "mv2-waltz-opening|65nvqmVhZ3g": ["In step with Gergiev", "From the fall to the pull-back it takes 46 sec, close to Gergiev. It reaches the end of the passage in 1 min 34 sec, 12 sec shorter than Karajan."],
+  "mv2-waltz-opening|o147jpVKFCI": ["The middle pace of the five", "It reaches the end of the passage in 1 min 41 sec, 5 sec shorter than Karajan and 10 sec longer than Gergiev. It takes 84 sec to the pull-back."],
+  "mv3-opening|JdzMAL8xvfw": ["Exactly Chung's length", "It reaches the end of the passage in 1 min 40 sec, the same as Chung. It also takes 76 sec to the second build, almost the same."],
+  "mv3-opening|OfbQLOCCpQE": ["Spacious, like Bernstein", "It reaches the end of the passage in 1 min 46 sec, close to Bernstein. That is 10 sec longer than Gergiev."],
+  "mv3-opening|EHgHgbZ8YB8": ["4 sec shorter than Karajan", "It reaches the end of the passage in 1 min 36 sec, 11 sec shorter than Bernstein. From the first build to the second it takes 60 sec, about 7 sec shorter than Bernstein."],
+  "mv3-opening|65nvqmVhZ3g": ["Overlapping with Karajan", "It takes 76 sec to the second build, almost the same as Karajan. From there to the end of the passage all five are close, at 23 to 26 sec."],
+  "mv3-opening|o147jpVKFCI": ["Spacious, alongside Nelsons", "It reaches the end of the passage in 1 min 47 sec, close to Nelsons. It takes 81 sec to the second build, about 8 sec longer than Gergiev."],
+  "mv4-adagio-lamentoso|JdzMAL8xvfw": ["The fastest lament", "It reaches the end of the passage in 2 min 14 sec, the shortest of the five. It takes 63 sec to the second build, 12 sec shorter than Nelsons."],
+  "mv4-adagio-lamentoso|OfbQLOCCpQE": ["Second-fastest after Karajan", "It reaches the end of the passage in 2 min 38 sec, 24 sec longer than Karajan. The gap to Chung is 6 sec."],
+  "mv4-adagio-lamentoso|EHgHgbZ8YB8": ["The slowest lament", "It reaches the end of the passage in 3 min 36 sec, 82 sec longer than Karajan. The second build alone takes 1 min 43 sec to arrive."],
+  "mv4-adagio-lamentoso|65nvqmVhZ3g": ["Close to Nelsons", "It reaches the end of the passage in 2 min 44 sec, 6 sec longer than Nelsons. It takes 79 sec to the second build, about 4 sec longer than Nelsons."],
+  "mv4-adagio-lamentoso|o147jpVKFCI": ["Second-slowest after Gergiev", "It reaches the end of the passage in 3 min 4 sec, 50 sec longer than Karajan. It takes 2 min 37 sec until it starts to fall."]
+ },
+ "pair": {
+  "mv1-development-burst": ["Early Karajan, long-held Gergiev", "Gergiev takes about 23 sec longer to reach the burst. From the start of the fade to the burst the gap is about 12 sec."],
+  "mv2-waltz-opening": ["Unhurried Karajan, quick Gergiev", "Karajan takes 15 sec longer to the end of the passage. The gap to the pull-back is more than 12 sec."],
+  "mv3-opening": ["Quick Gergiev, spacious Bernstein", "Bernstein takes 11 sec longer to the end of the passage. From the first build to the second the gap is about 7 sec."],
+  "mv4-adagio-lamentoso": ["Fast Karajan, slow Gergiev", "Gergiev takes 82 sec longer to the end of the passage. The gap to the second build alone is 40 sec."]
+ }
+}

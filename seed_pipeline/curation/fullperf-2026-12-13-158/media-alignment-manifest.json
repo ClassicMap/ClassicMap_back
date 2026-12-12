@@ -1,0 +1,164 @@
+{
+ "pieceId": 158,
+ "sources": [
+  {
+   "sourceId": 900001,
+   "videoId": "JdzMAL8xvfw",
+   "audio": "JdzMAL8xvfw.aac",
+   "mediaSha256": "e0d2f6e59a4638af2ae86e07fb7990c0ac6aa818fa8c5eb4d99a5d964bac5c3d"
+  },
+  {
+   "sourceId": 900002,
+   "videoId": "OfbQLOCCpQE",
+   "audio": "OfbQLOCCpQE.aac",
+   "mediaSha256": "40a092dc8d3c99ae2731d00a5c7fbd31fa9f2705f55aec6c8e1f75a0c79b1f59"
+  },
+  {
+   "sourceId": 900003,
+   "videoId": "EHgHgbZ8YB8",
+   "audio": "EHgHgbZ8YB8.aac",
+   "mediaSha256": "63b223158a24a7d58ee2c4d4756c50b9bff0beb1c04ff2d31000149b3baf4bd4"
+  },
+  {
+   "sourceId": 900004,
+   "videoId": "65nvqmVhZ3g",
+   "audio": "65nvqmVhZ3g.aac",
+   "mediaSha256": "14961f553a40dd2b5763c7806194b7f3872fa420d44f753fc503f7746f1fcc7c"
+  },
+  {
+   "sourceId": 900005,
+   "videoId": "o147jpVKFCI",
+   "audio": "o147jpVKFCI.aac",
+   "mediaSha256": "253268b2e5291c034880f08ac93c1edc541d6be396658b93dd692c9a1aa6299d"
+  }
+ ],
+ "parts": [
+  {
+   "partId": 44312,
+   "label": "I. Adagio – Allegro non troppo",
+   "segments": {
+    "900001": [
+     1000,
+     1101000
+    ],
+    "900002": [
+     0,
+     1190000
+    ],
+    "900003": [
+     69000,
+     1327300
+    ],
+    "900004": [
+     10000,
+     1141500
+    ],
+    "900005": [
+     36000,
+     1183500
+    ]
+   }
+  },
+  {
+   "partId": 44313,
+   "label": "II. Allegro con grazia",
+   "segments": {
+    "900001": [
+     1107000,
+     1633500
+    ],
+    "900002": [
+     1218000,
+     1713000
+    ],
+    "900003": [
+     1338000,
+     1794200
+    ],
+    "900004": [
+     1176000,
+     1601500
+    ],
+    "900005": [
+     1235000,
+     1696200
+    ]
+   }
+  },
+  {
+   "partId": 44314,
+   "label": "III. Allegro molto vivace",
+   "segments": {
+    "900001": [
+     1641000,
+     2149200
+    ],
+    "900002": [
+     1737000,
+     2276700
+    ],
+    "900003": [
+     1795000,
+     2292000
+    ],
+    "900004": [
+     1622000,
+     2112000
+    ],
+    "900005": [
+     1707000,
+     2239500
+    ]
+   }
+  },
+  {
+   "partId": 44315,
+   "label": "IV. Finale. Adagio lamentoso",
+   "segments": {
+    "900001": [
+     2154000,
+     2740000
+    ],
+    "900002": [
+     2279000,
+     2953000
+    ],
+    "900003": [
+     2292000,
+     3050000
+    ],
+    "900004": [
+     2149000,
+     2809000
+    ],
+    "900005": [
+     2273000,
+     2998000
+    ]
+   }
+  }
+ ],
+ "overrides": [
+  {
+   "partId": 44312,
+   "sourceId": 900003,
+   "partOffsetStartMs": 555427,
+   "partOffsetEndMs": 569551,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 44312,
+   "sourceId": 900004,
+   "partOffsetStartMs": 554784,
+   "partOffsetEndMs": 569551,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 44314,
+   "sourceId": 900005,
+   "partOffsetStartMs": 36429,
+   "partOffsetEndMs": 49350,
+   "reason": "clip-map"
+  }
+ ]
+}

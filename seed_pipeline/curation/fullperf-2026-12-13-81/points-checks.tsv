@@ -1,0 +1,21 @@
+sector	key	label	perf	clipMs	ok	why
+mv1-opening	dsharp	여려지기 시작	한	21328	ok	앞 3초보다 -10.8dB
+mv1-opening	dsharp	여려지기 시작	강주미	22536	ok	앞 3초보다 -8.1dB
+mv1-opening	dsharp	여려지기 시작	정경화	23372	ok	앞 3초보다 -11.8dB
+mv1-opening	dsharp	여려지기 시작	무터	23604	ok	앞 3초보다 -9.6dB
+mv1-opening	dsharp	여려지기 시작	펄만	23000	ok	앞 3초보다 -5.9dB
+mv1-opening	tutti	커지기 시작	한	57823	ok	3초 안 +4.3dB
+mv1-opening	tutti	커지기 시작	강주미	62189	ok	3초 안 +12.3dB
+mv1-opening	tutti	커지기 시작	정경화	63907	ok	3초 안 +7.3dB
+mv1-opening	tutti	커지기 시작	무터	65254	ok	3초 안 +12.0dB
+mv1-opening	tutti	커지기 시작	펄만	64000	ok	3초 안 +8.1dB
+mv2-larghetto-opening	rise	커지기 시작	한	12011	ok	3초 안 +9.6dB
+mv2-larghetto-opening	rise	커지기 시작	강주미	11500	ok	3초 안 +8.7dB
+mv2-larghetto-opening	rise	커지기 시작	정경화	15262	ok	3초 안 +17.1dB
+mv2-larghetto-opening	rise	커지기 시작	무터	13915	ok	3초 안 +8.1dB
+mv2-larghetto-opening	rise	커지기 시작	펄만	11215	ok	3초 안 +4.1dB
+mv3-rondo-opening	tutti	커지기 시작	한	31242	ok	3초 안 +6.3dB
+mv3-rondo-opening	tutti	커지기 시작	강주미	31907	ok	3초 안 +5.5dB
+mv3-rondo-opening	tutti	커지기 시작	정경화	32000	ok	3초 안 +6.5dB
+mv3-rondo-opening	tutti	커지기 시작	무터	29269	ok	3초 안 +5.5dB
+mv3-rondo-opening	tutti	커지기 시작	펄만	32380	ok	3초 안 +4.1dB

@@ -1,0 +1,24 @@
+{
+ "pieceId": 158,
+ "title": "차이콥스키 교향곡 6번 B단조 「비창」, Op. 74",
+ "readAt": "2026-12-12",
+ "readFrom": "운영 DB 덤프(읽기만)",
+ "parts": [
+  {"id": 44312, "number": "I", "name": "Adagio – Allegro non troppo", "mbid": "c2cb4d52-1ea9-31b3-997b-68c0316b0f68"},
+  {"id": 44313, "number": "II", "name": "Allegro con grazia", "mbid": "73afaff9-529b-3a85-8707-158cc0af54bb"},
+  {"id": 44314, "number": "III", "name": "Allegro molto vivace", "mbid": "86e6b83a-726b-39e9-850e-d7f7c9a1c44c"},
+  {"id": 44315, "number": "IV", "name": "피날레. Adagio lamentoso", "mbid": "3caf3331-e9a3-3d3c-8522-0d3f6cc50886"}
+ ],
+ "sources": [
+  {"id": 343, "videoId": "2TfzG0q9V8o", "conductor": "발레리 게르기예프", "problem": "4악장만 담은 영상"},
+  {"id": 346, "videoId": "BZHhkv5umMA", "conductor": "헤르베르트 폰 카라얀", "problem": "4악장만 담은 영상"},
+  {"id": 347, "videoId": "PPJq1ANa1KY", "conductor": "베르나르트 하이팅크", "problem": "4악장만 담은 영상"}
+ ],
+ "sectors": [
+  {"id": 147, "key": "mv4-adagio-lamentoso", "part": null, "partAfterMigration": 44315, "target": [116000, 153000], "performances": {"343": 431, "346": 434, "347": 435}},
+  {"id": null, "key": "mv1-development-burst", "part": 44312, "performances": {}},
+  {"id": null, "key": "mv2-waltz-opening", "part": 44313, "performances": {}},
+  {"id": null, "key": "mv3-opening", "part": 44314, "performances": {}}
+ ],
+ "lockedManualSectors": []
+}

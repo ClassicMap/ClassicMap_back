@@ -1,0 +1,539 @@
+{
+ "Q323075": {
+  "en": "Han-na Chang",
+  "ko": "장한나",
+  "desc": "South Korean musician",
+  "ids": {
+   "musicbrainz_artist": [
+    "f0ea5600-2020-4145-9aad-ee559765f782"
+   ],
+   "viaf": [
+    "71588876"
+   ],
+   "gnd": [
+    "135014514"
+   ],
+   "isni": [
+    "0000000063111622"
+   ]
+  },
+  "birth": [
+   "1982"
+  ],
+  "inception": [],
+  "p31": [
+   "Q5"
+  ],
+  "p27": [
+   "Q884"
+  ],
+  "p17": []
+ },
+ "Q139009246": {
+  "en": null,
+  "ko": null,
+  "desc": null,
+  "ids": {
+   "musicbrainz_artist": [],
+   "viaf": [
+    "430149106004368490123"
+   ],
+   "gnd": [
+    "1187167185"
+   ],
+   "isni": []
+  },
+  "birth": [
+   "1976"
+  ],
+  "inception": [],
+  "p31": [
+   "Q5"
+  ],
+  "p27": [],
+  "p17": []
+ },
+ "Q2060404": {
+  "en": "Vasily Petrenko",
+  "ko": null,
+  "desc": "Russian conductor",
+  "ids": {
+   "musicbrainz_artist": [
+    "7de3202f-0e33-4485-a27c-ec1302df73aa"
+   ],
+   "viaf": [
+    "73653691"
+   ],
+   "gnd": [
+    "138379483"
+   ],
+   "isni": [
+    "0000000121392574"
+   ]
+  },
+  "birth": [
+   "1976"
+  ],
+  "inception": [],
+  "p31": [
+   "Q5"
+  ],
+  "p27": [
+   "Q159",
+   "Q145"
+  ],
+  "p17": []
+ },
+ "Q3508805": {
+  "en": "Jakub Hrůša",
+  "ko": null,
+  "desc": "Czech conductor",
+  "ids": {
+   "musicbrainz_artist": [
+    "262a8cc5-a5f3-4f32-a45e-cd86668696fc"
+   ],
+   "viaf": [
+    "46230445"
+   ],
+   "gnd": [
+    "133785750"
+   ],
+   "isni": [
+    "0000000107806646"
+   ]
+  },
+  "birth": [
+   "1981"
+  ],
+  "inception": [],
+  "p31": [
+   "Q5"
+  ],
+  "p27": [
+   "Q213"
+  ],
+  "p17": []
+ },
+ "Q11345058": {
+  "en": "Jacek Kaspszyk",
+  "ko": "야체크 카스프시크",
+  "desc": "Polish conductor",
+  "ids": {
+   "musicbrainz_artist": [
+    "1dfdd382-adc3-4b70-94c9-a2a1ad8d56fb"
+   ],
+   "viaf": [
+    "78151776797418011214"
+   ],
+   "gnd": [
+    "134422988"
+   ],
+   "isni": [
+    "0000000119532697"
+   ]
+  },
+  "birth": [
+   "1952"
+  ],
+  "inception": [],
+  "p31": [
+   "Q5"
+  ],
+  "p27": [
+   "Q36"
+  ],
+  "p17": []
+ },
+ "Q502664": {
+  "en": "Andrey Boreyko",
+  "ko": null,
+  "desc": "Russian conductor",
+  "ids": {
+   "musicbrainz_artist": [
+    "ee363c51-e13e-45c5-9146-3954e17300f1",
+    "3dd06aa7-e1fe-44c5-bd98-2fdd6db9d675"
+   ],
+   "viaf": [
+    "1159836"
+   ],
+   "gnd": [
+    "131966537"
+   ],
+   "isni": [
+    "0000000080808931"
+   ]
+  },
+  "birth": [
+   "1957"
+  ],
+  "inception": [],
+  "p31": [
+   "Q5"
+  ],
+  "p27": [
+   "Q159",
+   "Q15180"
+  ],
+  "p17": []
+ },
+ "Q2829513": {
+  "en": "Alain Altinoglu",
+  "ko": null,
+  "desc": "French conductor",
+  "ids": {
+   "musicbrainz_artist": [
+    "5ef167c1-fa2a-4260-9ed0-2988838b55ad"
+   ],
+   "viaf": [
+    "32206452"
+   ],
+   "gnd": [
+    "130643696"
+   ],
+   "isni": [
+    "000000007989430X"
+   ]
+  },
+  "birth": [
+   "1975"
+  ],
+  "inception": [],
+  "p31": [
+   "Q5"
+  ],
+  "p27": [
+   "Q142"
+  ],
+  "p17": []
+ },
+ "Q56192469": {
+  "en": "Daniele Pollini",
+  "ko": null,
+  "desc": "Italian pianist",
+  "ids": {
+   "musicbrainz_artist": [
+    "cc0daaac-4635-4087-b223-5a6deccdedbc"
+   ],
+   "viaf": [
+    "130598241"
+   ],
+   "gnd": [
+    "139961402"
+   ],
+   "isni": [
+    "0000000089602307"
+   ]
+  },
+  "birth": [
+   "1978"
+  ],
+  "inception": [],
+  "p31": [
+   "Q5"
+  ],
+  "p27": [
+   "Q38"
+  ],
+  "p17": []
+ },
+ "Q1489190": {
+  "en": "Gabriel Feltz",
+  "ko": null,
+  "desc": "German conductor",
+  "ids": {
+   "musicbrainz_artist": [
+    "27d4fb08-026f-40e9-b01b-0b6c502eb5d1"
+   ],
+   "viaf": [
+    "96722075"
+   ],
+   "gnd": [
+    "135202442"
+   ],
+   "isni": [
+    "0000000067936162"
+   ]
+  },
+  "birth": [
+   "1971",
+   "1971"
+  ],
+  "inception": [],
+  "p31": [
+   "Q5"
+  ],
+  "p27": [
+   "Q183"
+  ],
+  "p17": []
+ },
+ "Q1981398": {
+  "en": "Calgary Philharmonic Orchestra",
+  "ko": null,
+  "desc": "orchestra in Calgary, Alberta, Canada",
+  "ids": {
+   "musicbrainz_artist": [
+    "8e54fed7-5974-4b43-8d02-d9a309a006ed"
+   ],
+   "viaf": [
+    "154467841"
+   ],
+   "gnd": [],
+   "isni": [
+    "000000010340376X"
+   ]
+  },
+  "birth": [],
+  "inception": [
+   "1955"
+  ],
+  "p31": [
+   "Q42998",
+   "Q7168296",
+   "Q708676"
+  ],
+  "p27": [],
+  "p17": [
+   "Q16"
+  ]
+ },
+ "Q1042152": {
+  "en": "Prague Philharmonia",
+  "ko": "프라하 필하모닉",
+  "desc": "Czech orchestra based in Prague",
+  "ids": {
+   "musicbrainz_artist": [
+    "ee5f17c2-2067-4c2d-b2f5-14719d889014"
+   ],
+   "viaf": [
+    "132006026",
+    "127297597"
+   ],
+   "gnd": [
+    "1248220-1"
+   ],
+   "isni": [
+    "0000000087697226"
+   ]
+  },
+  "birth": [],
+  "inception": [
+   "1994"
+  ],
+  "p31": [
+   "Q42998"
+  ],
+  "p27": [],
+  "p17": [
+   "Q213"
+  ]
+ },
+ "Q1154089": {
+  "en": "Warsaw National Philharmonic Orchestra",
+  "ko": "바르샤바 국립 필하모니 관현악단",
+  "desc": "Polish orchestra",
+  "ids": {
+   "musicbrainz_artist": [
+    "093c5e3b-2c96-485c-a345-237a5ed53ac7"
+   ],
+   "viaf": [
+    "243962668"
+   ],
+   "gnd": [
+    "1097252-3"
+   ],
+   "isni": [
+    "0000000121095545"
+   ]
+  },
+  "birth": [],
+  "inception": [
+   "1901"
+  ],
+  "p31": [
+   "Q42998"
+  ],
+  "p27": [],
+  "p17": [
+   "Q36"
+  ]
+ },
+ "Q598715": {
+  "en": "Sinfonia Varsovia",
+  "ko": null,
+  "desc": "Polish musical institution",
+  "ids": {
+   "musicbrainz_artist": [
+    "802cd1ab-d87f-4418-915f-ff716defb87d"
+   ],
+   "viaf": [
+    "121946190"
+   ],
+   "gnd": [
+    "5317229-2"
+   ],
+   "isni": [
+    "0000000115809337"
+   ]
+  },
+  "birth": [],
+  "inception": [],
+  "p31": [
+   "Q239582"
+  ],
+  "p27": [],
+  "p17": []
+ },
+ "Q265481": {
+  "en": "Frankfurt Radio Symphony",
+  "ko": "프랑크푸르트 방송 교향악단",
+  "desc": "symphonic orchestra from Hesse, Germany",
+  "ids": {
+   "musicbrainz_artist": [
+    "3149fd11-9270-4e77-ab0a-8d71091605da"
+   ],
+   "viaf": [
+    "146989903",
+    "151424193"
+   ],
+   "gnd": [
+    "1136102752",
+    "6127247-4",
+    "130976-6",
+    "1085212904"
+   ],
+   "isni": [
+    "000000012185533X"
+   ]
+  },
+  "birth": [],
+  "inception": [
+   "1929"
+  ],
+  "p31": [
+   "Q239582"
+  ],
+  "p27": [],
+  "p17": [
+   "Q183"
+  ]
+ },
+ "Q673575": {
+  "en": "Tonhalle Orchester Zürich",
+  "ko": null,
+  "desc": "Swiss symphony orchestra based in Zürich",
+  "ids": {
+   "musicbrainz_artist": [
+    "f2db600f-dc65-427c-9e81-407fdca1d445"
+   ],
+   "viaf": [
+    "247592565"
+   ],
+   "gnd": [
+    "1217064-1"
+   ],
+   "isni": [
+    "0000000121785730"
+   ]
+  },
+  "birth": [],
+  "inception": [
+   "1868"
+  ],
+  "p31": [
+   "Q42998"
+  ],
+  "p27": [],
+  "p17": [
+   "Q39"
+  ]
+ },
+ "Q3175958": {
+  "en": "Orquesta Sinfónica de Galicia",
+  "ko": null,
+  "desc": "Spanish orchestra founded in 1992",
+  "ids": {
+   "musicbrainz_artist": [
+    "b2543284-4438-4c16-a64a-d8ec13402dbc"
+   ],
+   "viaf": [
+    "135063897"
+   ],
+   "gnd": [
+    "16042396-X"
+   ],
+   "isni": [
+    "0000000109421600"
+   ]
+  },
+  "birth": [],
+  "inception": [
+   "1992"
+  ],
+  "p31": [
+   "Q42998"
+  ],
+  "p27": [],
+  "p17": [
+   "Q29"
+  ]
+ },
+ "Q2369632": {
+  "en": "Netherlands Radio Chamber Philharmonic",
+  "ko": null,
+  "desc": "Dutch orchestra (2005–2013)",
+  "ids": {
+   "musicbrainz_artist": [
+    "1955d89c-aa4d-4b71-9449-e0d8a551ddec"
+   ],
+   "viaf": [
+    "123543328"
+   ],
+   "gnd": [
+    "10203466-7"
+   ],
+   "isni": []
+  },
+  "birth": [],
+  "inception": [
+   "2005"
+  ],
+  "p31": [
+   "Q42998"
+  ],
+  "p27": [],
+  "p17": [
+   "Q55"
+  ]
+ },
+ "Q489429": {
+  "en": "KBS Symphony Orchestra",
+  "ko": "KBS교향악단",
+  "desc": "South Korean symphony orchestra",
+  "ids": {
+   "musicbrainz_artist": [
+    "ad4f750c-3f01-4f31-a51d-aebe7b3f452e"
+   ],
+   "viaf": [
+    "137359060"
+   ],
+   "gnd": [
+    "10334606-5"
+   ],
+   "isni": [
+    "0000000106677977"
+   ]
+  },
+  "birth": [],
+  "inception": [
+   "1956"
+  ],
+  "p31": [
+   "Q42998"
+  ],
+  "p27": [],
+  "p17": [
+   "Q884"
+  ]
+ }
+}

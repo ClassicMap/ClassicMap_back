@@ -1,0 +1,83 @@
+{
+ "sector": {
+  "mv1-opening": "Although this is a concerto, the solo violin has not yet entered here: the orchestra opens the first movement. The timpani tap D softly, the woodwinds sing the first theme, then the violins touch an unexpected D♯ and the full orchestra bursts out. The performances differ in **tempo**: from the first timpani stroke to the same point takes from 2 min 1 sec to 2 min 17 sec.",
+  "mv2-larghetto-opening": "The opening of the second movement, Larghetto. The muted strings present the G major theme softly. The performances differ widely in **tempo**: from the first note to the same point takes from 1 min 29 sec to 1 min 54 sec.",
+  "mv3-rondo-opening": "The opening of the third movement, a Rondo. Continuing without a break from the cadenza at the end of the second movement, the solo violin presents the rondo theme softly, and the full orchestra answers with the same theme loudly. From the first note to the same point takes from 1 min 1 sec to 1 min 7 sec."
+ },
+ "performance": {
+  "mv1-opening|hb0BaqptoLo": [
+   "The fastest opening",
+   "The shortest of the five at 2 min 1 sec. It also reaches the orchestral outburst first, about 4 sec ahead of Kang."
+  ],
+  "mv1-opening|YrtNB5v4Vs0": [
+   "The second-shortest opening",
+   "At 2 min 9 sec it is about 9 sec longer than Hahn and about 7 sec shorter than Mutter."
+  ],
+  "mv1-opening|opQYmwJu6rw": [
+   "Side by side with Perlman",
+   "At 2 min 13 sec it is almost the same as Perlman. The two also take the same time to reach the orchestral outburst."
+  ],
+  "mv1-opening|Sk8LjKcI_Z0": [
+   "The most unhurried opening",
+   "The longest of the five at 2 min 17 sec, about 16 sec longer than Hahn."
+  ],
+  "mv1-opening|b2fL_3LSsxA": [
+   "In step with Kyung Wha Chung",
+   "At 2 min 13 sec it is almost the same as Kyung Wha Chung, and about 12 sec longer than Hahn."
+  ],
+  "mv2-larghetto-opening|hb0BaqptoLo": [
+   "In step with Kang and Perlman",
+   "At 1 min 30 sec it is almost the same as Kang and Perlman, and about 24 sec shorter than Kyung Wha Chung."
+  ],
+  "mv2-larghetto-opening|YrtNB5v4Vs0": [
+   "In step with Hahn",
+   "At 1 min 30 sec it is almost the same as Hahn and Perlman, and about 18 sec shorter than Mutter."
+  ],
+  "mv2-larghetto-opening|opQYmwJu6rw": [
+   "The slowest Larghetto",
+   "The longest of the five at 1 min 54 sec, about 6 sec longer even than Mutter."
+  ],
+  "mv2-larghetto-opening|Sk8LjKcI_Z0": [
+   "Slowest after Kyung Wha Chung",
+   "At 1 min 48 sec it is the longest after Kyung Wha Chung, about 18 sec longer than Hahn."
+  ],
+  "mv2-larghetto-opening|b2fL_3LSsxA": [
+   "A Larghetto on the faster side",
+   "At 1 min 29 sec it is almost the same as Hahn and Kang, and about 25 sec shorter than Kyung Wha Chung."
+  ],
+  "mv3-rondo-opening|hb0BaqptoLo": [
+   "A rondo on the faster side",
+   "At 1 min 2 sec it is almost the same as Mutter, and about 4 sec shorter than Perlman."
+  ],
+  "mv3-rondo-opening|YrtNB5v4Vs0": [
+   "A rondo on the unhurried side",
+   "At 1 min 6 sec it is almost the same as Kyung Wha Chung and Perlman, and about 5 sec longer than Mutter."
+  ],
+  "mv3-rondo-opening|opQYmwJu6rw": [
+   "In step with Kang",
+   "At 1 min 6 sec it is almost the same as Kang, and about 5 sec longer than Mutter."
+  ],
+  "mv3-rondo-opening|Sk8LjKcI_Z0": [
+   "A rondo alongside Hahn",
+   "At 1 min 1 sec it is almost the same as Hahn. It reaches the orchestral outburst about 2 sec before Perlman."
+  ],
+  "mv3-rondo-opening|b2fL_3LSsxA": [
+   "A spacious rondo opening",
+   "At 1 min 7 sec it is almost the same as Kang and Kyung Wha Chung, and about 6 sec longer than Mutter."
+  ]
+ },
+ "pair": {
+  "mv1-opening": [
+   "Fast Hahn, unhurried Mutter",
+   "Mutter is about 16 sec longer than Hahn. Up to the orchestral outburst alone the gap is about 8 sec."
+  ],
+  "mv2-larghetto-opening": [
+   "Slow Kyung Wha Chung, fast Perlman",
+   "Kyung Wha Chung is about 25 sec longer than Perlman, playing the same theme much more slowly."
+  ],
+  "mv3-rondo-opening": [
+   "Fast Mutter, spacious Perlman",
+   "Perlman is about 6 sec longer than Mutter. Mutter reaches the orchestral outburst about 2 sec earlier."
+  ]
+ }
+}
