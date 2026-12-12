@@ -122,11 +122,9 @@
     ]
   },
   "facts": {
-    "정명훈 · 원코리아 오케스트라": "Myung-Whun Chung · One Korea Orchestra",
-    "얀손스 · 바이에른 방송 교향악단": "Jansons · Bavarian Radio Symphony Orchestra",
-    "다니엘레 폴리니 · 갈리시아 교향악단": "Daniele Pollini · Galicia Symphony Orchestra",
-    "노세다 · 런던 심포니": "Noseda · London Symphony Orchestra",
-    "펠츠 · KBS 교향악단": "Feltz · KBS Symphony Orchestra",
-    "알티노글루 · hr 교향악단": "Altinoglu · hr-Sinfonieorchester"
+    "원코리아 오케스트라": "One Korea Orchestra",
+    "지휘 다니엘레 폴리니 · 갈리시아 교향악단": "Conductor Daniele Pollini · Galicia Symphony Orchestra",
+    "지휘 가브리엘 펠츠": "Conductor Gabriel Feltz",
+    "지휘 알랭 알티노글루 · hr 교향악단": "Conductor Alain Altinoglu · hr-Sinfonieorchester"
   }
 }
