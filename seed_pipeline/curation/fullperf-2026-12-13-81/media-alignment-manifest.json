@@ -1,0 +1,152 @@
+{
+ "pieceId": 81,
+ "sources": [
+  {
+   "sourceId": 900001,
+   "videoId": "hb0BaqptoLo",
+   "audio": "hb0BaqptoLo.aac",
+   "mediaSha256": "8f3e963ada76458430564c99c9284e91a3673f8aa2c275476a571fa63ed993e9"
+  },
+  {
+   "sourceId": 900002,
+   "videoId": "YrtNB5v4Vs0",
+   "audio": "YrtNB5v4Vs0.aac",
+   "mediaSha256": "05118ee5ca2f764e35b1a1eecbe26d7d2e3f3324208ee54e067dfb6d72c4e3c1"
+  },
+  {
+   "sourceId": 900003,
+   "videoId": "opQYmwJu6rw",
+   "audio": "opQYmwJu6rw.aac",
+   "mediaSha256": "c1728348fa343cca981d84a164d559c8ec77d3dd084b8b8fed5e9279c67c7da0"
+  },
+  {
+   "sourceId": 900004,
+   "videoId": "Sk8LjKcI_Z0",
+   "audio": "Sk8LjKcI_Z0.aac",
+   "mediaSha256": "a38903760ee806677eb628684916e030783b32e08748b367ce35de7a1d7e3c9b"
+  },
+  {
+   "sourceId": 900005,
+   "videoId": "b2fL_3LSsxA",
+   "audio": "b2fL_3LSsxA.aac",
+   "mediaSha256": "a902f6735852e08558f5bd61e7f06da50f9124b91c79b1c4f058f8bbd665b399"
+  }
+ ],
+ "parts": [
+  {
+   "partId": 40495,
+   "label": "I. Allegro ma non troppo",
+   "segments": {
+    "900001": [
+     9000,
+     1456500
+    ],
+    "900002": [
+     6000,
+     1437800
+    ],
+    "900003": [
+     17000,
+     1451200
+    ],
+    "900004": [
+     25000,
+     1566800
+    ],
+    "900005": [
+     40000,
+     1480000
+    ]
+   }
+  },
+  {
+   "partId": 40496,
+   "label": "II. Larghetto",
+   "segments": {
+    "900001": [
+     1472000,
+     2020000
+    ],
+    "900002": [
+     1463000,
+     1982000
+    ],
+    "900003": [
+     1463000,
+     2049000
+    ],
+    "900004": [
+     1600000,
+     2219000
+    ],
+    "900005": [
+     1497000,
+     2043000
+    ]
+   }
+  },
+  {
+   "partId": 40497,
+   "label": "III. Rondo. Allegro",
+   "segments": {
+    "900001": [
+     2020000,
+     2605000
+    ],
+    "900002": [
+     1982000,
+     2568000
+    ],
+    "900003": [
+     2049000,
+     2588000
+    ],
+    "900004": [
+     2219000,
+     2748000
+    ],
+    "900005": [
+     2043000,
+     2643000
+    ]
+   }
+  }
+ ],
+ "overrides": [
+  {
+   "partId": 40496,
+   "sourceId": 900002,
+   "partOffsetStartMs": 8500,
+   "partOffsetEndMs": 27000,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 40496,
+   "sourceId": 900002,
+   "partOffsetStartMs": 87000,
+   "partOffsetEndMs": 97000,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 40496,
+   "sourceId": 900003,
+   "partOffsetStartMs": 17000,
+   "partOffsetEndMs": 27000,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 40496,
+   "sourceId": 900004,
+   "partOffsetStartMs": 8500,
+   "partOffsetEndMs": 27000,
+   "reason": "clip-map"
+  },
+  {
+   "partId": 40496,
+   "sourceId": 900004,
+   "partOffsetStartMs": 87000,
+   "partOffsetEndMs": 97000,
+   "reason": "clip-map"
+  }
+ ]
+}
