@@ -1,0 +1,29 @@
+{
+ "pieceId": 80,
+ "title": "베토벤 피아노 협주곡 5번 E♭장조 \"황제\", Op. 73",
+ "readAt": "2026-12-12",
+ "readFrom": "운영 DB(읽기만)",
+ "parts": [
+  {"id": 40526, "number": "I", "name": "Allegro", "mbid": "913bc84d-158b-3ac3-821e-6cc5e46c9bb5"},
+  {"id": 40527, "number": "II", "name": "Adagio un poco mosso", "mbid": "ffdf5002-45cc-3533-898e-b43441b8aa3f"},
+  {"id": 40528, "number": "III", "name": "Rondo. Allegro", "mbid": "b6b0a615-adf9-3427-a3ba-cd34556d9997"}
+ ],
+ "sources": [
+  {"id": 206, "videoId": "WojbFvAV_Bg", "soloist": "마우리치오 폴리니(아바도·베를린 필)", "problem": "1악장만 담은 영상"},
+  {"id": 207, "videoId": "iwKxy1cjpJw", "soloist": "라두 루푸(메타·이스라엘 필)", "problem": "1악장만 담은 영상"},
+  {"id": 210, "videoId": "z4gJL5VdSV0", "soloist": "블라디미르 아슈케나지(메타·빈 필)", "problem": "1악장만 담은 영상"},
+  {"id": 721, "videoId": "175PLju79fM", "soloist": "머레이 페라이어(하이팅크·콘세르트허바우)", "problem": "2악장만 담은 영상"},
+  {"id": 723, "videoId": "QsrnBnnoQ00", "soloist": "크리스티안 짐머만(래틀·런던 심포니)", "problem": "2악장만 담은 영상"},
+  {"id": 726, "videoId": "vNFXbCrsMYw", "soloist": "예브게니 키신(러바인·필하모니아)", "problem": "2악장만 담은 영상"},
+  {"id": 943, "videoId": "KXuYsz4RThw", "soloist": "블라디미르 아슈케나지(솔티·시카고 심포니)", "problem": "2악장만 담은 영상"},
+  {"id": 946, "videoId": "X7bJpzHnscE", "soloist": "마우리치오 폴리니(뵘·빈 필)", "problem": "2악장만 담은 영상"},
+  {"id": 951, "videoId": "p-5QsRcMYVE", "soloist": "라두 루푸(메타·이스라엘 필)", "problem": "2악장만 담은 영상"}
+ ],
+ "sectors": [
+  {"id": 102, "key": "mv1-opening", "part": 40526, "performances": {"206": 294, "207": 295, "210": 298}},
+  {"id": 273, "key": "mv2-opening", "part": 40527, "performances": {"721": 809, "723": 811, "726": 814}, "screenMusicCue": 159},
+  {"id": 349, "key": "mv2-piano-entry", "part": 40527, "performances": {"943": 1031, "946": 1034, "951": 1039}, "screenMusicCue": 281},
+  {"id": null, "key": "mv3-rondo-opening", "part": 40528, "performances": {}}
+ ],
+ "lockedManualSectors": []
+}
