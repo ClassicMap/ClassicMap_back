@@ -8,7 +8,7 @@
   "900004": 0.37,
   "900005": 0.17
  },
- "seconds": 130.8,
+ "seconds": 130.5,
  "parts": [
   {
    "partId": 40571,
@@ -1146,9 +1146,9 @@
        "landmark"
       ],
       [
-       1368.0,
-       1378.0,
-       "chroma"
+       1353.0,
+       1392.0,
+       "listening-needed+chroma"
       ]
      ]
     },
@@ -1280,9 +1280,9 @@
        "landmark"
       ],
       [
-       1368.0,
-       1378.0,
-       "chroma"
+       1353.0,
+       1392.0,
+       "listening-needed+chroma"
       ]
      ]
     },

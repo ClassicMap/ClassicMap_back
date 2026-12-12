@@ -152,6 +152,20 @@
    "partOffsetStartMs": 281500,
    "partOffsetEndMs": 291500,
    "reason": "clip-map"
+  },
+  {
+   "partId": 40572,
+   "sourceId": 900002,
+   "partOffsetStartMs": 490000,
+   "partOffsetEndMs": 529000,
+   "reason": "listening-needed"
+  },
+  {
+   "partId": 40572,
+   "sourceId": 900004,
+   "partOffsetStartMs": 490000,
+   "partOffsetEndMs": 529000,
+   "reason": "listening-needed"
   }
  ]
 }
