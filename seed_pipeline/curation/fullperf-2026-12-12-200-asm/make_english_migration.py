@@ -2,7 +2,8 @@
 
 쓰는 법: python3 make_english_migration.py notes.jsonl notes-en.json <출력 .sql>
 연주 노트만 만든다. 추천 비교는 같은 줄을 고쳐 쓰므로 운영의 영어가 그대로 남는다.
-영어는 옮기기 전 운영 노트(연주 598·599·604)의 영어 그대로다. facts 는 셋 다 비어 있어 facts_en 도 넣지 않는다.
+영어는 옮기기 전 운영 노트(연주 598·599·604)의 영어 그대로다.
+facts 는 셋 다 비어 있어 facts_en 도 넣지 않는다.
 """
 
 import hashlib
