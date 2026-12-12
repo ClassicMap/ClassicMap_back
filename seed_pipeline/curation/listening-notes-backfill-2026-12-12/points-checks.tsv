@@ -1,0 +1,70 @@
+sectorId	pieceId	sectorKey	point	label	refMs	videoId	performer	shapeOk
+46	131	whole-work	build	커지기 시작	199500	EvNsPyp5O2I	랑랑	True
+46	131	whole-work	build	커지기 시작	199500	Nu48Z45ibxQ	아르투르 루빈스타인	True
+46	131	whole-work	build	커지기 시작	199500	QR10Od1cLaM	조성진	True
+46	131	whole-work	climax	절정	211000	EvNsPyp5O2I	랑랑	True
+46	131	whole-work	climax	절정	211000	Nu48Z45ibxQ	아르투르 루빈스타인	True
+46	131	whole-work	climax	절정	211000	QR10Od1cLaM	조성진	True
+50	446	whole-work	near-max	거의 최대	140000	R2d2spnXyLA	랑랑	True
+50	446	whole-work	near-max	거의 최대	140000	Sh03YXzvDF4	블라디미르 호로비츠	True
+50	446	whole-work	near-max	거의 최대	140000	pCx5g4FnAXU	조성진	True
+50	446	whole-work	return	다시 여리게	208000	R2d2spnXyLA	랑랑	True
+50	446	whole-work	return	다시 여리게	208000	Sh03YXzvDF4	블라디미르 호로비츠	True
+50	446	whole-work	return	다시 여리게	208000	pCx5g4FnAXU	조성진	True
+52	224	whole-work	hush	다시 여리게	163000	JCTQTp1PdnA	마리아 조앙 피레스	True
+52	224	whole-work	hush	다시 여리게	163000	Yh36PaE-Pf0	알도 치콜리니	True
+52	224	whole-work	hush	다시 여리게	163000	lykFWJirapo	메나헴 프레슬러	True
+52	224	whole-work	rebuild	커지기 시작	197000	JCTQTp1PdnA	마리아 조앙 피레스	True
+52	224	whole-work	rebuild	커지기 시작	197000	Yh36PaE-Pf0	알도 치콜리니	True
+52	224	whole-work	rebuild	커지기 시작	197000	lykFWJirapo	메나헴 프레슬러	True
+106	155	whole-work	tutti	총주가 터지는 곳	111000	4ARjT4QatGY	마리스 얀손스	True
+106	155	whole-work	tutti	총주가 터지는 곳	111000	QAMxkietiik	클라우디오 아바도	True
+106	155	whole-work	tutti	총주가 터지는 곳	111000	WbhlzOoc2s8	네빌 마리너	True
+106	155	whole-work	hush	다시 여리게	128500	4ARjT4QatGY	마리스 얀손스	True
+106	155	whole-work	hush	다시 여리게	128500	QAMxkietiik	클라우디오 아바도	True
+106	155	whole-work	hush	다시 여리게	128500	WbhlzOoc2s8	네빌 마리너	True
+139	86	mv2-poco-adagio-cantabile	var1	다시 여리게	68000	HpVah-JbvxM	알반 베르크 4중주단	True
+139	86	mv2-poco-adagio-cantabile	var1	다시 여리게	68000	msM3F2Q9334	아마데우스 4중주단	True
+139	86	mv2-poco-adagio-cantabile	var1	다시 여리게	68000	v8ssyi0SvBk	에머슨 현악 4중주단	True
+183	105	mv1-allegro	drop	다시 여리게	33500	1vHRdmIP6k4	제임스 골웨이	True
+183	105	mv1-allegro	drop	다시 여리게	33500	9NbgZKZylMU	파트리크 갈루아	True
+183	105	mv1-allegro	drop	다시 여리게	33500	kP8TlXoZZrU	엠마누엘 파위	True
+183	105	mv1-allegro	climax	절정	95000	1vHRdmIP6k4	제임스 골웨이	True
+183	105	mv1-allegro	climax	절정	95000	9NbgZKZylMU	파트리크 갈루아	True
+183	105	mv1-allegro	climax	절정	95000	kP8TlXoZZrU	엠마누엘 파위	True
+187	108	mv1-allegro	tutti	총주가 터지는 곳	79000	RnCG3GIP8Gw	프란츠요제프 마이어	True
+187	108	mv1-allegro	tutti	총주가 터지는 곳	79000	cLXuJitvqhI	앤서니 홀스테드	True
+187	108	mv1-allegro	tutti	총주가 터지는 곳	79000	vr2IdnKZYP8	사이먼 스탠디지	True
+188	115	mv1-largo-allegro	near-max	거의 최대	52000	645PN3ig7Bs	산드로 데 팔마	True
+188	115	mv1-largo-allegro	near-max	거의 최대	52000	H8RaGYZyiys	하워드 셸리	True
+188	115	mv1-largo-allegro	near-max	거의 최대	52000	zkDukLfjJsg	존 매케이브	True
+188	115	mv1-largo-allegro	allegro	주제가 들어오는 곳	107500	645PN3ig7Bs	산드로 데 팔마	True
+188	115	mv1-largo-allegro	allegro	주제가 들어오는 곳	107500	H8RaGYZyiys	하워드 셸리	True
+188	115	mv1-largo-allegro	allegro	주제가 들어오는 곳	107500	zkDukLfjJsg	존 매케이브	True
+207	183	mv1-opening	build1	커지기 시작	41000	Re-Bzo0OT3w	베르나르트 하이팅크	True
+207	183	mv1-opening	build1	커지기 시작	41000	bSYSXB93i-4	헤르베르트 폰 카라얀	True
+207	183	mv1-opening	build1	커지기 시작	41000	zEYE21Lgi8s	안드리스 넬손스	True
+207	183	mv1-opening	build2	다시 커지기 시작	79000	Re-Bzo0OT3w	베르나르트 하이팅크	True
+207	183	mv1-opening	build2	다시 커지기 시작	79000	bSYSXB93i-4	헤르베르트 폰 카라얀	True
+207	183	mv1-opening	build2	다시 커지기 시작	79000	zEYE21Lgi8s	안드리스 넬손스	True
+207	183	mv1-opening	tutti	총주가 터지는 곳	109000	Re-Bzo0OT3w	베르나르트 하이팅크	True
+207	183	mv1-opening	tutti	총주가 터지는 곳	109000	bSYSXB93i-4	헤르베르트 폰 카라얀	True
+207	183	mv1-opening	tutti	총주가 터지는 곳	109000	zEYE21Lgi8s	안드리스 넬손스	True
+217	180	mv1-opening	build	커지기 시작	62000	8lab3fiAFhc	오자와 세이지	True
+217	180	mv1-opening	build	커지기 시작	62000	EiIN3EMi1T4	샤를 뒤투아	True
+217	180	mv1-opening	build	커지기 시작	62000	J3lnwOzHIuA	레너드 번스타인	True
+217	180	mv1-opening	after	다시 여리게	74500	8lab3fiAFhc	오자와 세이지	True
+217	180	mv1-opening	after	다시 여리게	74500	EiIN3EMi1T4	샤를 뒤투아	True
+217	180	mv1-opening	after	다시 여리게	74500	J3lnwOzHIuA	레너드 번스타인	True
+239	234	lever-du-jour	climax	절정	59000	92TSV_kL_p4	리카르도 무티	True
+239	234	lever-du-jour	climax	절정	59000	Gfujg6ECsz8	클라우디오 아바도	True
+239	234	lever-du-jour	climax	절정	59000	OiVOvVao2v4	샤를 뒤투아	True
+239	234	lever-du-jour	again	다시 커지기 시작	86000	92TSV_kL_p4	리카르도 무티	True
+239	234	lever-du-jour	again	다시 커지기 시작	86000	Gfujg6ECsz8	클라우디오 아바도	True
+239	234	lever-du-jour	again	다시 커지기 시작	86000	OiVOvVao2v4	샤를 뒤투아	True
+244	370	whole-work	question	주제가 들어오는 곳	93500	8tNA_DbpJjU	레너드 번스타인	True
+244	370	whole-work	question	주제가 들어오는 곳	93500	aimFnsvv-3Q	마이클 틸슨 토머스	True
+244	370	whole-work	question	주제가 들어오는 곳	93500	lXjhwCKJw6s	미하엘 길렌	True
+244	370	whole-work	climax	절정	300000	8tNA_DbpJjU	레너드 번스타인	True
+244	370	whole-work	climax	절정	300000	aimFnsvv-3Q	마이클 틸슨 토머스	True
+244	370	whole-work	climax	절정	300000	lXjhwCKJw6s	미하엘 길렌	True
