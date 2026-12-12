@@ -179,6 +179,13 @@ pub struct ComparisonPerformance {
     pub clip_url: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub video_id: Option<String>,
+    /// `videoId` 영상 안에서 구간이 시작하는 시각. YouTube 원본은 `startMs` 와 같고, 이어 붙인
+    /// 원본은 구간이 든 트랙 안 시각이다. YouTube 링크·YouTube 모드 재생은 이 값을 쓴다
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub video_start_ms: Option<u32>,
+    /// `videoId` 영상 안에서 구간이 끝나는 시각
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub video_end_ms: Option<u32>,
     pub credits: Vec<ComparisonCredit>,
     /// 확정된 연주 노트. 없으면 null
     pub note: Option<PerformanceListeningNote>,
@@ -673,6 +680,10 @@ pub(crate) struct ComparisonPerformanceRow {
     pub clip_status: String,
     pub clip_url: Option<String>,
     pub video_id: Option<String>,
+    #[sqlx(default)]
+    pub video_start_ms: Option<u64>,
+    #[sqlx(default)]
+    pub video_end_ms: Option<u64>,
 }
 
 #[derive(Debug, FromRow)]
@@ -1427,6 +1438,8 @@ mod tests {
             clip_status: "ready".to_string(),
             clip_url: Some("https://example.test/clip.mp4".to_string()),
             video_id: Some("NWWbA5H5pEs".to_string()),
+            video_start_ms: Some(BAND.start_ms),
+            video_end_ms: Some(BAND.end_ms),
             credits: Vec::new(),
             note: None,
             loudness: None,

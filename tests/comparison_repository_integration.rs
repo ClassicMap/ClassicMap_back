@@ -334,6 +334,11 @@ async fn ready_clip_is_exposed_with_video_and_credit_contract() {
         .all(|item| item.composer_id == entry.composer_id));
     assert!(by_composer.iter().any(|item| item.piece_id == piece_id));
 
+    // YouTube 원본은 영상 안 시각이 띠와 같다
+    assert_eq!(item.video_start_ms, Some(item.start_ms));
+    assert_eq!(item.video_end_ms, Some(item.end_ms));
+    assert_assembled_source_exposes_track_time(&pool, sector_id, performance_id).await;
+
     let missing_piece = ComparisonRepository::find_public_sectors_by_piece(&pool, i32::MAX)
         .await
         .expect("없는 작품 조회");
@@ -398,4 +403,88 @@ async fn clip_without_public_url_cannot_be_published() {
 
     let result = ComparisonRepository::publish_ready_performance(&pool, performance_id).await;
     assert!(matches!(result, Err(ComparisonContractError::ClipNotReady)));
+}
+
+/// 공개 연주의 원본을 잠시 이어 붙인 원본으로 바꿔, 띠가 든 셋째 트랙과 트랙 안 시각이 나오는지 본다.
+/// 트랙 셋: 0~1ms, 1~2ms, 2ms~(띠 끝 + 1초). 셋째 트랙은 트랙 안 7초부터 이었다고 둔다.
+async fn assert_assembled_source_exposes_track_time(
+    pool: &db::DbPool,
+    sector_id: i32,
+    performance_id: i32,
+) {
+    let (source_id, provider, video_id, start_ms, end_ms) =
+        sqlx::query_as::<_, (u64, String, String, u32, u32)>(
+            "SELECT source.id,
+                    CAST(source.provider AS CHAR CHARACTER SET utf8mb4),
+                    CAST(source.provider_video_id AS CHAR CHARACTER SET utf8mb4),
+                    performance.start_ms, performance.end_ms
+             FROM performances performance
+             JOIN performance_sources source ON source.id = performance.performance_source_id
+             WHERE performance.id = ?",
+        )
+        .bind(performance_id)
+        .fetch_one(pool)
+        .await
+        .expect("연주 원본");
+    assert!(start_ms >= 2, "띠가 셋째 트랙 안에 들어야 함");
+
+    sqlx::query(
+        "UPDATE performance_sources
+         SET provider = 'classicmap_assembled', provider_video_id = '__a0123abcd'
+         WHERE id = ?",
+    )
+    .bind(source_id)
+    .execute(pool)
+    .await
+    .expect("이어 붙인 원본으로 바꿈");
+    let tracks: [(u16, &str, u32, u32, u32); 3] = [
+        (1, "trackOne001", 0, 0, 1),
+        (2, "trackTwo002", 0, 1, 2),
+        (3, "trackThree3", 7_000, 2, end_ms + 1_000),
+    ];
+    for (order, track, track_start, assembled_start, assembled_end) in tracks {
+        sqlx::query(
+            "INSERT INTO assembled_source_items (
+                assembled_source_id, item_order, provider, provider_video_id,
+                track_start_ms, track_end_ms, assembled_start_ms, assembled_end_ms,
+                confidence, evidence
+             ) VALUES (?, ?, 'youtube', ?, ?, ?, ?, ?, 'HIGH', JSON_OBJECT('lufs', -15.4))",
+        )
+        .bind(source_id)
+        .bind(order)
+        .bind(track)
+        .bind(track_start)
+        .bind(track_start + (assembled_end - assembled_start))
+        .bind(assembled_start)
+        .bind(assembled_end)
+        .execute(pool)
+        .await
+        .expect("이은 조각");
+    }
+
+    let performances = ComparisonRepository::find_public_performances_by_sector(pool, sector_id)
+        .await
+        .expect("섹터 performance 조회")
+        .expect("섹터 존재");
+    let item = performances
+        .iter()
+        .find(|item| item.id == performance_id)
+        .expect("이어 붙인 원본 연주 노출");
+    assert_eq!(item.video_id.as_deref(), Some("trackThree3"));
+    assert_eq!(item.start_ms, start_ms);
+    assert_eq!(item.video_start_ms, Some(start_ms - 2 + 7_000));
+    assert_eq!(item.video_end_ms, Some(end_ms - 2 + 7_000));
+
+    sqlx::query("DELETE FROM assembled_source_items WHERE assembled_source_id = ?")
+        .bind(source_id)
+        .execute(pool)
+        .await
+        .expect("이은 조각 정리");
+    sqlx::query("UPDATE performance_sources SET provider = ?, provider_video_id = ? WHERE id = ?")
+        .bind(provider)
+        .bind(video_id)
+        .bind(source_id)
+        .execute(pool)
+        .await
+        .expect("원본 되돌림");
 }
