@@ -1,0 +1,32 @@
+{
+ "sector": {
+  "mv1-allegro": "The orchestral introduction that opens the first movement. The clarinets quietly bring in the B minor first theme, the orchestra builds into a big tutti, and then it grows quiet again. The cello has not yet entered, so the six performances differ by conductor and orchestra. They split on **how long the big tutti lasts**, from 45 sec to 50 sec, and take 1 min 58 sec to 2 min 8 sec to the end of the passage.",
+  "mv2-adagio-opening": "The opening of the second movement. The woodwinds quietly open the G major first theme and the cello takes it up and sings it. It grows deeply quiet once, swells again, and ends just before the orchestra bursts out loudly in G minor. Each performance sings at its own **pace**: from 2 min 35 sec to 2 min 51 sec to the end of the passage.",
+  "mv3-finale-opening": "The opening of the third-movement finale. The quiet introduction builds, the cello presents the rondo theme forcefully, and the orchestra answers loudly. The performances differ in **pace**: from 1 min 55 sec to 2 min 9 sec to the end of the passage."
+ },
+ "performance": {
+  "mv1-allegro|gvYZ9Npy-DQ": ["A big tutti that ends early", "It holds the big tutti for 45 sec, 5 sec shorter than Moser. It reaches the end of the passage in 1 min 58 sec."],
+  "mv1-allegro|RPYCKewOv_s": ["An introduction like Yo-Yo Ma's", "The big tutti lasts 47 sec, about the same as Yo-Yo Ma. It reaches the end of the passage in 2 min 1 sec."],
+  "mv1-allegro|190faUQ7xJg": ["An introduction at an even pace", "It takes 31 sec to start building, and the big tutti lasts 47 sec. Both are within 1 sec of Taeguk Mun."],
+  "mv1-allegro|m1Ry8orGX78": ["An introduction that builds early", "It starts building at 29 sec, about 2 sec earlier than Ferrández. The big tutti lasts 48 sec, about the same as Ferrández."],
+  "mv1-allegro|1-YiERbdGsQ": ["An introduction that builds late", "It starts building at 32 sec, about 2 sec later than Maisky. It reaches the end of the passage in 2 min 6 sec."],
+  "mv1-allegro|-cZhbxnkxaU": ["A big tutti held long", "It holds the big tutti for 50 sec, 5 sec longer than Rostropovich. It reaches the end of the passage in 2 min 8 sec."],
+  "mv2-adagio-opening|gvYZ9Npy-DQ": ["A quiet stretch that lingers", "From growing quiet to swelling again takes 19 sec, about the same as Ferrández. It reaches the end of the passage in 2 min 41 sec."],
+  "mv2-adagio-opening|RPYCKewOv_s": ["A short quiet stretch", "The quiet stretch lasts 15 sec, about 4 sec shorter than Rostropovich. It reaches the end of the passage in 2 min 36 sec, about the same as Maisky."],
+  "mv2-adagio-opening|190faUQ7xJg": ["An Adagio at an even pace", "It takes 89 sec to grow quiet and 16 sec more to swell again. It reaches the end of the passage in 2 min 43 sec, 2 sec off Rostropovich."],
+  "mv2-adagio-opening|m1Ry8orGX78": ["A song that moves forward", "From the start to growing quiet takes 85 sec, about 10 sec shorter than Moser. It reaches the end of the passage in 2 min 35 sec."],
+  "mv2-adagio-opening|1-YiERbdGsQ": ["An Adagio that closes unhurried", "After swelling again it takes 61 sec to the end, 7 sec longer than Taeguk Mun. The whole passage lasts 2 min 51 sec."],
+  "mv2-adagio-opening|-cZhbxnkxaU": ["The most unhurried first theme", "From the start to growing quiet takes 95 sec, the longest of the six. It reaches the end of the passage in 2 min 51 sec, the same as Ferrández."],
+  "mv3-finale-opening|gvYZ9Npy-DQ": ["The same pace as Maisky", "From the start of the build to the next build takes 68 sec, about the same as Maisky. It reaches the end of the passage in 2 min 1 sec."],
+  "mv3-finale-opening|RPYCKewOv_s": ["In step with Rostropovich", "It takes 19 sec to start building, then 67 sec to the next build. Both are about the same as Rostropovich."],
+  "mv3-finale-opening|190faUQ7xJg": ["A finale that drives straight on", "From the start of the build to the next build takes 64 sec, about 7 sec shorter than Moser. It reaches the end of the passage in 1 min 55 sec."],
+  "mv3-finale-opening|m1Ry8orGX78": ["A finale at an even pace", "After the second build it takes 35 sec to the end, the same as Rostropovich. The whole passage lasts 2 min 1 sec."],
+  "mv3-finale-opening|1-YiERbdGsQ": ["A finale like Yo-Yo Ma's", "It takes 64 sec to the next build, about the same as Yo-Yo Ma. It reaches the end of the passage in 1 min 55 sec, 14 sec shorter than Moser."],
+  "mv3-finale-opening|-cZhbxnkxaU": ["The most spacious finale", "From the start of the build to the next build takes 71 sec, the longest of the six. It reaches the end of the passage in 2 min 9 sec."]
+ },
+ "pair": {
+  "mv1-allegro": ["Rostropovich's short tutti, Moser's long tutti", "Moser holds the big tutti 5 sec longer. To the end of the passage Moser is also 10 sec longer."],
+  "mv2-adagio-opening": ["Maisky pressing on, Moser unhurried", "Moser takes about 10 sec longer to grow quiet. To the end of the passage the gap is 16 sec."],
+  "mv3-finale-opening": ["Yo-Yo Ma driving on, Moser spacious", "From the start of the build to the next build, Moser takes about 7 sec longer. To the end of the passage the gap is 14 sec."]
+ }
+}
