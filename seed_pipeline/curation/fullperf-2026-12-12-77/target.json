@@ -40,7 +40,8 @@
    "id": 1074,
    "videoId": "jrlAyokyKGU",
    "conductor": "헤르베르트 폰 카라얀",
-   "problem": "1악장만 담은 영상"
+   "problem": "1악장만 담은 영상",
+   "kept": "퇴역하지 않음(12/12 사용자 결정: 카라얀 전곡 영상은 팬 업로드라 빼고 옛 하이라이트를 남김)"
   },
   {
    "id": 1075,
@@ -58,7 +59,8 @@
    "id": 329,
    "videoId": "MwmupVj_qxg",
    "conductor": "헤르베르트 폰 카라얀",
-   "problem": "2악장만 담은 영상"
+   "problem": "2악장만 담은 영상",
+   "kept": "퇴역하지 않음(12/12 사용자 결정: 카라얀 전곡 영상은 팬 업로드라 빼고 옛 하이라이트를 남김)"
   },
   {
    "id": 331,
@@ -125,5 +127,19 @@
    "note": "이 묶음에서 새로 만드는 구간(시험 DB id 410·411)"
   }
  ],
- "lockedManualSectors": []
+ "lockedManualSectors": [],
+ "keptPerformances": [
+  {
+   "performanceId": 1162,
+   "sectorId": 392,
+   "clipAssetId": 876,
+   "videoId": "jrlAyokyKGU"
+  },
+  {
+   "performanceId": 417,
+   "sectorId": 142,
+   "clipAssetId": 331,
+   "videoId": "MwmupVj_qxg"
+  }
+ ]
 }

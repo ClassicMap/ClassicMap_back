@@ -3,7 +3,7 @@
   "mv1-opening": "The first 44 bars of the first movement of the \"Eroica.\" The full orchestra strikes two loud (f) E♭ chords, then the cellos quietly (p) bring in the theme, which slips aside to C♯ in the seventh bar. Accents (sf) pile up until the full orchestra sounds the theme very loudly (ff) at bar 37. The six performances cover **the same 44 bars in 51 to 58 sec**.",
   "mv2-marcia-funebre": "The opening of the \"Eroica\" second movement, the funeral march. The first violins present the C minor march theme under their breath, while short grace notes in the double basses support it like a drum. The oboe soon takes up the same theme. The passage rises once to a loud peak, settles quietly, and ends just before the music grows loud again. The performances differ widely in **pace**: from 1 min 34 sec to 2 min 16 sec to the end of the passage.",
   "mv3-scherzo-opening": "The opening of the third-movement Scherzo. The strings tick off a fast triple time very quietly, and the oboe adds a short theme. After a long quiet stretch the full orchestra bursts out loudly for the first time, and the passage ends where the sound drops back. The performances differ in **how long they take from the first slight growth to that first loud burst**: from 43 sec to 48 sec.",
-  "mv4-finale-opening": "The opening of the \"Eroica\" finale. After a fast rushing descent in the strings, the strings quietly present the bass theme pizzicato, then add voices on top of it one by one. The performances differ slightly in **how they carry the theme forward**: from 1 min 5 sec to 1 min 11 sec to the end of the passage."
+  "mv4-finale-opening": "The opening of the \"Eroica\" finale. After a fast rushing descent in the strings, the strings quietly present the bass theme pizzicato, then add voices on top of it one by one. The performances differ slightly in **how they carry the theme forward**: from 1 min 6 sec to 1 min 11 sec to the end of the passage."
  },
  "performance": {
   "mv1-opening|-hO9iiy5zGQ": [
@@ -14,13 +14,13 @@
    "Close to Haitink's pace",
    "56 sec to the end of the passage, 3 sec longer than Jansons. From where it starts growing to the end takes 31 sec, almost the same as Haitink."
   ],
-  "mv1-opening|KdYCHwtn2Bc": [
-   "Same length as Jansons",
-   "53 sec to the end of the passage, the same as Jansons. It is 5 sec shorter than Haitink."
+  "mv1-opening|jrlAyokyKGU": [
+   "An opening 5 sec shorter than Bernstein",
+   "51 sec to the end of the passage, almost the same as Herreweghe. From the quiet turn to growing again takes 18 sec, 3 sec shorter than Haitink."
   ],
   "mv1-opening|-LzmsGVvqJ8": [
    "A middle pace among the six",
-   "53 sec to the end of the passage. From the quiet turn to growing again takes 20 sec, about the same in all six."
+   "53 sec to the end of the passage, 5 sec shorter than Haitink. From the quiet turn to growing again takes 20 sec, within 1 sec of Bernstein."
   ],
   "mv1-opening|udSKnFutySs": [
    "Side by side with Herreweghe",
@@ -28,23 +28,23 @@
   ],
   "mv1-opening|kwRVR-TmKYw": [
    "7 sec quicker than Haitink",
-   "51 sec to the end of the passage, 7 sec shorter than Haitink. From the quiet turn to growing again takes 19 sec, about the same as the other five."
+   "51 sec to the end of the passage, 7 sec shorter than Haitink. From the quiet turn to growing again takes 19 sec, almost the same as Abbado."
   ],
   "mv2-marcia-funebre|RkP33esCi5g": [
    "A march with a heavy tread",
    "2 min 16 sec to the end of the passage, the longest of the six. It is 42 sec longer than Jansons."
   ],
-  "mv2-marcia-funebre|KdYCHwtn2Bc": [
-   "A march as long as Abbado's",
-   "1 min 59 sec to the end of the passage, the same as Abbado. It is 17 sec shorter than Bernstein."
+  "mv2-marcia-funebre|MwmupVj_qxg": [
+   "A march in step with Abbado",
+   "2 min 1 sec to the end of the passage, 15 sec shorter than Bernstein. From the first growth to growing again takes 46 sec, within 1 sec of Abbado."
   ],
   "mv2-marcia-funebre|udSKnFutySs": [
    "A march alongside Karajan",
-   "20 sec until it starts growing and 45 sec until it grows again, each within 1 sec of Karajan. The whole passage also matches at 1 min 59 sec."
+   "20 sec until it starts growing and 45 sec until it grows again, each within 1 sec of Karajan. The whole passage is 2 sec shorter than Karajan's."
   ],
   "mv2-marcia-funebre|-hO9iiy5zGQ": [
-   "A march 15 sec shorter than Karajan",
-   "1 min 44 sec to the end of the passage, 15 sec shorter than Karajan. From the first growth to growing again takes 40 sec, 4 sec shorter than Karajan."
+   "A march 15 sec shorter than Abbado",
+   "1 min 44 sec to the end of the passage, 15 sec shorter than Abbado. From the first growth to growing again takes 40 sec, 5 sec shorter than Abbado."
   ],
   "mv2-marcia-funebre|kwRVR-TmKYw": [
    "Close to Jansons' pace",
@@ -56,11 +56,7 @@
   ],
   "mv3-scherzo-opening|RkP33esCi5g": [
    "An unhurried quiet stretch",
-   "From where it starts growing to the first loud burst takes 48 sec, almost the same as Karajan. That is about 5 sec longer than Abbado."
-  ],
-  "mv3-scherzo-opening|KdYCHwtn2Bc": [
-   "Long after the burst too",
-   "48 sec from the first growth to the first loud burst, almost the same as Bernstein. After the burst it takes 26 sec to the end of the passage, about 3 sec longer than Herreweghe."
+   "From where it starts growing to the first loud burst takes 48 sec, about 5 sec longer than Abbado. After the burst it takes 23 sec to the end of the passage, almost the same as Haitink."
   ],
   "mv3-scherzo-opening|-hO9iiy5zGQ": [
    "A scherzo at a middle pace",
@@ -72,23 +68,19 @@
   ],
   "mv3-scherzo-opening|udSKnFutySs": [
    "Same pace as Herreweghe",
-   "43 sec from the first growth to the first loud burst, almost the same as Herreweghe. That is about 4 sec shorter than Karajan."
+   "43 sec from the first growth to the first loud burst, almost the same as Herreweghe. That is about 5 sec shorter than Bernstein."
   ],
   "mv3-scherzo-opening|kwRVR-TmKYw": [
    "A quiet stretch 4 sec quicker",
-   "44 sec from the first growth to the first loud burst, about 4 sec shorter than Bernstein. After the burst it takes 22 sec to the end of the passage, about 3 sec shorter than Karajan."
+   "44 sec from the first growth to the first loud burst, about 4 sec shorter than Bernstein. After the burst it takes 22 sec to the end of the passage, about 1 sec shorter than Haitink."
   ],
   "mv4-finale-opening|kwRVR-TmKYw": [
    "The longest-drawn bass theme",
-   "From the quiet turn to growing again takes 25 sec, about 5 sec longer than Karajan. The whole passage takes 1 min 11 sec."
-  ],
-  "mv4-finale-opening|KdYCHwtn2Bc": [
-   "A theme that moves straight on",
-   "From the quiet turn to growing again takes 21 sec, about 5 sec shorter than Herreweghe. 1 min 5 sec to the end of the passage, about 3 sec shorter than Haitink."
+   "From the quiet turn to growing again takes 25 sec, about 3 sec longer than Abbado. The whole passage takes 1 min 11 sec."
   ],
   "mv4-finale-opening|-LzmsGVvqJ8": [
-   "Close to Karajan's pace",
-   "1 min 6 sec to the end of the passage, 5 sec shorter than Herreweghe. From the quiet turn to growing again it is within 1 sec of Karajan."
+   "A finale 5 sec shorter than Herreweghe",
+   "1 min 6 sec to the end of the passage, 5 sec shorter than Herreweghe. From the quiet turn to growing again takes 21 sec, within 1 sec of Bernstein."
   ],
   "mv4-finale-opening|RkP33esCi5g": [
    "A finale at a middle pace",
@@ -96,7 +88,7 @@
   ],
   "mv4-finale-opening|-hO9iiy5zGQ": [
    "A long stretch after the growth",
-   "From where it starts growing to the end takes 32 sec, about 3 sec longer than Karajan. From the quiet turn to growing again it is almost the same as Abbado."
+   "From where it starts growing to the end takes 32 sec, about 2 sec longer than Bernstein. From the quiet turn to growing again it is almost the same as Abbado."
   ],
   "mv4-finale-opening|udSKnFutySs": [
    "A finale as long as Haitink's",
@@ -117,8 +109,8 @@
    "From the first growth to the first loud burst Bernstein takes 48 sec, Abbado 43 sec. After the burst both take about 23 sec to the end of the passage."
   ],
   "mv4-finale-opening": [
-   "Long-drawn Herreweghe, straight-ahead Karajan",
-   "From the quiet turn to growing again Herreweghe takes 25 sec, Karajan 21 sec. Herreweghe takes 6 sec longer to the end of the passage."
+   "Long-drawn Herreweghe, straight-ahead Jansons",
+   "From the quiet turn to growing again Herreweghe takes 25 sec, Jansons 21 sec. Herreweghe takes 5 sec longer to the end of the passage."
   ]
  }
 }

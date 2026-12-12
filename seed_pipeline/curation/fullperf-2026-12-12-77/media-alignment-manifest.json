@@ -2,12 +2,6 @@
  "pieceId": 77,
  "sources": [
   {
-   "sourceId": 900001,
-   "videoId": "KdYCHwtn2Bc",
-   "audio": "KdYCHwtn2Bc.aac",
-   "mediaSha256": "9039dfdd3e00ebcb15892629ee672e34f5126bf46fac8bde1e55b485fe2cee41"
-  },
-  {
    "sourceId": 900002,
    "videoId": "RkP33esCi5g",
    "audio": "RkP33esCi5g.aac",
@@ -43,10 +37,6 @@
    "partId": 40463,
    "label": "I. Allegro con brio",
    "segments": {
-    "900001": [
-     25000,
-     878400
-    ],
     "900002": [
      2000,
      1064300
@@ -73,10 +63,6 @@
    "partId": 40464,
    "label": "II. Marcia funebre. Adagio assai",
    "segments": {
-    "900001": [
-     914000,
-     1902000
-    ],
     "900002": [
      1069000,
      2131000
@@ -103,10 +89,6 @@
    "partId": 40465,
    "label": "III. Scherzo. Allegro vivace",
    "segments": {
-    "900001": [
-     1902000,
-     2272000
-    ],
     "900002": [
      2131000,
      2505000
@@ -133,10 +115,6 @@
    "partId": 40466,
    "label": "IV. Finale. Allegro molto",
    "segments": {
-    "900001": [
-     2272000,
-     3013000
-    ],
     "900002": [
      2505000,
      3208000
@@ -174,13 +152,6 @@
    "partOffsetStartMs": 45500,
    "partOffsetEndMs": 55500,
    "reason": "clip-map"
-  },
-  {
-   "partId": 40463,
-   "sourceId": 900001,
-   "partOffsetStartMs": 175000,
-   "partOffsetEndMs": 205000,
-   "reason": "listening-needed"
   }
  ]
 }
