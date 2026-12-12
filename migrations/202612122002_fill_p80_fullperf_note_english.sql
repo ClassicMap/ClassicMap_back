@@ -18,7 +18,7 @@ JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'Two long opening flourishes',
     n.note_en = 'It takes 45 sec to reach the third chord, about 5 sec longer than Pollini. Both of the first two flourishes last more than 20 sec.',
-    n.facts_en = '["Myung-Whun Chung · One Korea Orchestra"]'
+    n.facts_en = '["One Korea Orchestra"]'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv1-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'qP9gE8Enxfo'
   AND p.retired_at IS NULL
@@ -31,8 +31,7 @@ JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'Longest after the third chord',
-    n.note_en = 'From the third chord to the end of the passage it takes 61 sec, the longest of the six. Up to the third chord it is similar to Cho.',
-    n.facts_en = '["Jansons · Bavarian Radio Symphony Orchestra"]'
+    n.note_en = 'From the third chord to the end of the passage it takes 61 sec, the longest of the six. Up to the third chord it is similar to Cho.'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv1-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'VDnQcx9cb5w'
   AND p.retired_at IS NULL
@@ -46,7 +45,7 @@ JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'The shortest opening',
     n.note_en = 'The whole passage takes 91 sec, the shortest of the six. It reaches the third chord in 40 sec, about 5 sec faster than Cho.',
-    n.facts_en = '["Daniele Pollini · Galicia Symphony Orchestra"]'
+    n.facts_en = '["Conductor Daniele Pollini · Galicia Symphony Orchestra"]'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv1-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'yTLOQGF-c1E'
   AND p.retired_at IS NULL
@@ -59,8 +58,7 @@ JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'An opening that lingers at the end',
-    n.note_en = 'Up to the third chord it is almost the same as Kim. After the third chord it takes 58 sec, 5 sec longer than Kim.',
-    n.facts_en = '["Noseda · London Symphony Orchestra"]'
+    n.note_en = 'Up to the third chord it is almost the same as Kim. After the third chord it takes 58 sec, 5 sec longer than Kim.'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv1-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'iSvZY3-geaE'
   AND p.retired_at IS NULL
@@ -74,7 +72,7 @@ JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'A short first flourish',
     n.note_en = 'The flourish after the first chord lasts 18 sec, 3 sec shorter than Cho. The second flourish takes 23 sec, similar to Cho.',
-    n.facts_en = '["Feltz · KBS Symphony Orchestra"]'
+    n.facts_en = '["Conductor Gabriel Feltz"]'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv1-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'Uo3DDA6k_X0'
   AND p.retired_at IS NULL
@@ -88,7 +86,7 @@ JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'A short close to the opening',
     n.note_en = 'From the third chord to the end of the passage it takes 51 sec, 10 sec shorter than Barenboim. Up to the third chord it takes 42 sec, similar to Rana.',
-    n.facts_en = '["Altinoglu · hr-Sinfonieorchester"]'
+    n.facts_en = '["Conductor Alain Altinoglu · hr-Sinfonieorchester"]'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv1-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'oYLyfaRxh9o'
   AND p.retired_at IS NULL
@@ -117,7 +115,7 @@ JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'A hymn that opens slowly',
     n.note_en = 'It takes 50 sec to the first rise, similar to Kim. The whole hymn takes 1 min 37 sec, second longest after Kim.',
-    n.facts_en = '["Myung-Whun Chung · One Korea Orchestra"]'
+    n.facts_en = '["One Korea Orchestra"]'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv2-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'qP9gE8Enxfo'
   AND p.retired_at IS NULL
@@ -130,8 +128,7 @@ JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'The fastest hymn',
-    n.note_en = 'It finishes the hymn in 1 min 17 sec, the fastest of the six. That is 25 sec shorter than Kim.',
-    n.facts_en = '["Jansons · Bavarian Radio Symphony Orchestra"]'
+    n.note_en = 'It finishes the hymn in 1 min 17 sec, the fastest of the six. That is 25 sec shorter than Kim.'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv2-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'VDnQcx9cb5w'
   AND p.retired_at IS NULL
@@ -145,7 +142,7 @@ JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'A hymn that presses on early',
     n.note_en = 'It reaches the first rise in 42 sec, 8 sec faster than Cho. From the second rise to the piano entry it is similar to Cho.',
-    n.facts_en = '["Daniele Pollini · Galicia Symphony Orchestra"]'
+    n.facts_en = '["Conductor Daniele Pollini · Galicia Symphony Orchestra"]'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv2-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'yTLOQGF-c1E'
   AND p.retired_at IS NULL
@@ -158,8 +155,7 @@ JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'A pace close to Cho',
-    n.note_en = 'The whole hymn takes 1 min 34 sec, 3 sec apart from Cho. From the second rise to the piano entry it takes 33 sec, the same as Cho.',
-    n.facts_en = '["Noseda · London Symphony Orchestra"]'
+    n.note_en = 'The whole hymn takes 1 min 34 sec, 3 sec apart from Cho. From the second rise to the piano entry it takes 33 sec, the same as Cho.'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv2-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'iSvZY3-geaE'
   AND p.retired_at IS NULL
@@ -173,7 +169,7 @@ JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'The slowest hymn',
     n.note_en = 'It sings the hymn in 1 min 42 sec, the slowest of the six. From the second rise to the piano entry it also takes the longest, 36 sec.',
-    n.facts_en = '["Feltz · KBS Symphony Orchestra"]'
+    n.facts_en = '["Conductor Gabriel Feltz"]'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv2-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'Uo3DDA6k_X0'
   AND p.retired_at IS NULL
@@ -187,7 +183,7 @@ JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'A hymn that flows quickly',
     n.note_en = 'It finishes the hymn in 1 min 20 sec, second fastest after Barenboim. From the second rise to the piano entry it takes 27 sec, similar to Barenboim.',
-    n.facts_en = '["Altinoglu · hr-Sinfonieorchester"]'
+    n.facts_en = '["Conductor Alain Altinoglu · hr-Sinfonieorchester"]'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv2-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'oYLyfaRxh9o'
   AND p.retired_at IS NULL
@@ -216,7 +212,7 @@ JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'Piano in the middle of the pack',
     n.note_en = 'It gets through the piano passage in 48 sec, within 1 sec of Barenboim. In the hymn it was 20 sec slower than Barenboim.',
-    n.facts_en = '["Myung-Whun Chung · One Korea Orchestra"]'
+    n.facts_en = '["One Korea Orchestra"]'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv2-piano-entry'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'qP9gE8Enxfo'
   AND p.retired_at IS NULL
@@ -229,8 +225,7 @@ JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'An ordinary pace, unlike the hymn',
-    n.note_en = 'Its hymn was the fastest, but the piano passage takes 48 sec, similar to Cho. It is the second shortest of the six after Piemontesi.',
-    n.facts_en = '["Jansons · Bavarian Radio Symphony Orchestra"]'
+    n.note_en = 'Its hymn was the fastest, but the piano passage takes 48 sec, similar to Cho. It is the second shortest of the six after Piemontesi.'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv2-piano-entry'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'VDnQcx9cb5w'
   AND p.retired_at IS NULL
@@ -244,7 +239,7 @@ JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'The same pace as Cho',
     n.note_en = 'It gets through the piano passage in 49 sec, almost the same as Cho. It is also within 1 sec of Kim.',
-    n.facts_en = '["Daniele Pollini · Galicia Symphony Orchestra"]'
+    n.facts_en = '["Conductor Daniele Pollini · Galicia Symphony Orchestra"]'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv2-piano-entry'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'yTLOQGF-c1E'
   AND p.retired_at IS NULL
@@ -257,8 +252,7 @@ JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'The slowest piano passage',
-    n.note_en = 'It spends 54 sec on the same passage, the longest of the six. It is 5 sec slower than Kim and 8 sec slower than Piemontesi.',
-    n.facts_en = '["Noseda · London Symphony Orchestra"]'
+    n.note_en = 'It spends 54 sec on the same passage, the longest of the six. It is 5 sec slower than Kim and 8 sec slower than Piemontesi.'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv2-piano-entry'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'iSvZY3-geaE'
   AND p.retired_at IS NULL
@@ -272,7 +266,7 @@ JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'Quicker than its hymn',
     n.note_en = 'The piano passage takes 49 sec, similar to Cho. Its hymn was the slowest, but here it is 5 sec faster than Rana.',
-    n.facts_en = '["Feltz · KBS Symphony Orchestra"]'
+    n.facts_en = '["Conductor Gabriel Feltz"]'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv2-piano-entry'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'Uo3DDA6k_X0'
   AND p.retired_at IS NULL
@@ -286,7 +280,7 @@ JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'A brief piano passage',
     n.note_en = 'It gets through the same passage in 46 sec, 8 sec shorter than Rana. As in the hymn, it is on the fast side.',
-    n.facts_en = '["Altinoglu · hr-Sinfonieorchester"]'
+    n.facts_en = '["Conductor Alain Altinoglu · hr-Sinfonieorchester"]'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv2-piano-entry'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'oYLyfaRxh9o'
   AND p.retired_at IS NULL
@@ -315,7 +309,7 @@ JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'A quick orchestral tutti',
     n.note_en = 'At 1 min 5 sec it is the second shortest after Piemontesi. It gets through the orchestral tutti in 44 sec, 7 sec faster than Barenboim.',
-    n.facts_en = '["Myung-Whun Chung · One Korea Orchestra"]'
+    n.facts_en = '["One Korea Orchestra"]'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv3-rondo-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'qP9gE8Enxfo'
   AND p.retired_at IS NULL
@@ -328,8 +322,7 @@ JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'The slowest rondo opening',
-    n.note_en = 'It spends 1 min 15 sec on the same passage, the longest of the six. The orchestral tutti alone takes 51 sec, 9 sec longer than Piemontesi.',
-    n.facts_en = '["Jansons · Bavarian Radio Symphony Orchestra"]'
+    n.note_en = 'It spends 1 min 15 sec on the same passage, the longest of the six. The orchestral tutti alone takes 51 sec, 9 sec longer than Piemontesi.'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv3-rondo-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'VDnQcx9cb5w'
   AND p.retired_at IS NULL
@@ -343,7 +336,7 @@ JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'A rondo at a middle pace',
     n.note_en = 'At 1 min 7 sec it is similar to Kim. The orchestral tutti takes 46 sec, 5 sec shorter than Barenboim.',
-    n.facts_en = '["Daniele Pollini · Galicia Symphony Orchestra"]'
+    n.facts_en = '["Conductor Daniele Pollini · Galicia Symphony Orchestra"]'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv3-rondo-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'yTLOQGF-c1E'
   AND p.retired_at IS NULL
@@ -356,8 +349,7 @@ JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'A spacious tutti',
-    n.note_en = 'At 1 min 11 sec it is the second longest after Barenboim. The orchestral tutti takes 49 sec, more than 4 sec longer than Cho.',
-    n.facts_en = '["Noseda · London Symphony Orchestra"]'
+    n.note_en = 'At 1 min 11 sec it is the second longest after Barenboim. The orchestral tutti takes 49 sec, more than 4 sec longer than Cho.'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv3-rondo-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'iSvZY3-geaE'
   AND p.retired_at IS NULL
@@ -371,7 +363,7 @@ JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'The same first theme as Cho',
     n.note_en = 'The first 21 sec, where the piano states the theme, match Cho. The orchestral tutti takes 46 sec, 3 sec shorter than Rana.',
-    n.facts_en = '["Feltz · KBS Symphony Orchestra"]'
+    n.facts_en = '["Conductor Gabriel Feltz"]'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv3-rondo-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'Uo3DDA6k_X0'
   AND p.retired_at IS NULL
@@ -385,7 +377,7 @@ JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'The fastest rondo opening',
     n.note_en = 'At 1 min 3 sec it is the shortest of the six. The first 20 sec, where the piano states the theme, match Cho and Kim.',
-    n.facts_en = '["Altinoglu · hr-Sinfonieorchester"]'
+    n.facts_en = '["Conductor Alain Altinoglu · hr-Sinfonieorchester"]'
 WHERE s.piece_id = 80 AND s.sector_key = 'mv3-rondo-opening'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'oYLyfaRxh9o'
   AND p.retired_at IS NULL
