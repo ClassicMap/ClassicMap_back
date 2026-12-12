@@ -1,0 +1,141 @@
+{
+ "pieceId": 197,
+ "sources": [
+  {
+   "sourceId": 900001,
+   "videoId": "Mktup3NgjPk",
+   "audio": "Mktup3NgjPk.aac",
+   "mediaSha256": "56e12da965da92702bbc0ef750da47fbec9a7c7096ff0d04e0b71e3563123ad9"
+  },
+  {
+   "sourceId": 900002,
+   "videoId": "jOofzffyDSA",
+   "audio": "jOofzffyDSA.aac",
+   "mediaSha256": "c17e1aeed951cc8f5ee5504a51449fca928e1ff1e62336b7967780ebbf47763a"
+  },
+  {
+   "sourceId": 900003,
+   "videoId": "L3qnOrOfcAw",
+   "audio": "L3qnOrOfcAw.aac",
+   "mediaSha256": "d57b0788de82d381d8413c90e7a7ef6387ea6a7abdfb8c0d1531bc27b8374ca8"
+  },
+  {
+   "sourceId": 900004,
+   "videoId": "uOmaQSqnPfw",
+   "audio": "uOmaQSqnPfw.aac",
+   "mediaSha256": "b311ca3551fd4c1fabad729fca28c8f0209a4e2d750da36ff57c99d43aae9343"
+  },
+  {
+   "sourceId": 900005,
+   "videoId": "nJ4i-bPIzNY",
+   "audio": "nJ4i-bPIzNY.aac",
+   "mediaSha256": "66745134a7421138b93bd842c2bfb1f5ab316d61d7a103da34edf2f790cdfdef"
+  }
+ ],
+ "parts": [
+  {
+   "partId": 49354,
+   "label": "I. Adagio – Allegro molto",
+   "segments": {
+    "900001": [
+     0,
+     595900
+    ],
+    "900002": [
+     22000,
+     767200
+    ],
+    "900003": [
+     36000,
+     620400
+    ],
+    "900004": [
+     20000,
+     773600
+    ],
+    "900005": [
+     0,
+     730900
+    ]
+   }
+  },
+  {
+   "partId": 49355,
+   "label": "II. Largo",
+   "segments": {
+    "900001": [
+     602000,
+     1347000
+    ],
+    "900002": [
+     781000,
+     1584000
+    ],
+    "900003": [
+     645000,
+     1434000
+    ],
+    "900004": [
+     776000,
+     1519000
+    ],
+    "900005": [
+     745000,
+     1532000
+    ]
+   }
+  },
+  {
+   "partId": 49356,
+   "label": "III. Scherzo. Molto vivace",
+   "segments": {
+    "900001": [
+     1347000,
+     1862000
+    ],
+    "900002": [
+     1584000,
+     2046000
+    ],
+    "900003": [
+     1434000,
+     1947000
+    ],
+    "900004": [
+     1519000,
+     1963000
+    ],
+    "900005": [
+     1532000,
+     1991000
+    ]
+   }
+  },
+  {
+   "partId": 49357,
+   "label": "IV. Allegro con fuoco",
+   "segments": {
+    "900001": [
+     1862000,
+     2545000
+    ],
+    "900002": [
+     2046000,
+     2774000
+    ],
+    "900003": [
+     1947000,
+     2687000
+    ],
+    "900004": [
+     1963000,
+     2606000
+    ],
+    "900005": [
+     1991000,
+     2679000
+    ]
+   }
+  }
+ ]
+}

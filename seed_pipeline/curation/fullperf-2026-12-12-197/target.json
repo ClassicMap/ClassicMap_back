@@ -1,0 +1,27 @@
+{
+ "pieceId": 197,
+ "title": "드보르자크 교향곡 9번 E단조 「신세계로부터」, Op. 95",
+ "readAt": "2026-12-12",
+ "readFrom": "운영 DB 덤프(읽기만)",
+ "parts": [
+  {"id": 49354, "number": "I", "name": "Adagio – Allegro molto", "mbid": "aec2489b-051c-4892-8df5-6c601877e5f6"},
+  {"id": 49355, "number": "II", "name": "Largo", "mbid": "8596e5aa-85e1-4f76-907f-ea02aee39ea3"},
+  {"id": 49356, "number": "III", "name": "Scherzo. Molto vivace – Poco sostenuto", "mbid": "3acb9f1c-9a4a-4421-bcce-2ebdfbf23b00"},
+  {"id": 49357, "number": "IV", "name": "Allegro con fuoco", "mbid": "3ac97fc0-6b66-413f-8cba-7ea5803697b3"}
+ ],
+ "sources": [
+  {"id": 512, "videoId": "acurczH-Yt8", "conductor": "클라우디오 아바도", "problem": "2악장만 담은 영상"},
+  {"id": 513, "videoId": "ny2gBgjrl58", "conductor": "게오르그 솔티", "problem": "2악장만 담은 영상"},
+  {"id": 515, "videoId": "uB18t0Y24Yo", "conductor": "헤르베르트 폰 카라얀", "problem": "2악장만 담은 영상"},
+  {"id": 826, "videoId": "EqxDwm7clCM", "conductor": "클라우디오 아바도", "problem": "4악장만 담은 영상"},
+  {"id": 833, "videoId": "UmFOsUIpWPI", "conductor": "구스타보 두다멜", "problem": "4악장만 담은 영상"},
+  {"id": 840, "videoId": "yghxNLey1v8", "conductor": "게오르그 솔티", "problem": "4악장만 담은 영상"}
+ ],
+ "sectors": [
+  {"id": 204, "key": "mv2-largo", "part": 49355, "target": [97000, 126000], "performances": {"512": 600, "513": 601, "515": 603}},
+  {"id": 308, "key": "mv4-opening", "part": 49357, "target": [84000, 101000], "performances": {"826": 914, "833": 921, "840": 928}},
+  {"id": null, "key": "mv1-allegro-opening", "part": 49354, "performances": {}},
+  {"id": null, "key": "mv3-scherzo-opening", "part": 49356, "performances": {}}
+ ],
+ "lockedManualSectors": []
+}

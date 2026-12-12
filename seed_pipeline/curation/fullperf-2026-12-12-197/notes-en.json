@@ -1,0 +1,108 @@
+{
+ "sector": {
+  "mv1-allegro-opening": "The passage in the first movement where the slow introduction ends and the fast Allegro molto begins. The horns present the E minor first theme, the woodwinds answer, and the full orchestra carries the theme on loudly. The performances differ in **pace**: from 55 sec to 1 min 5 sec to the end of the passage.",
+  "mv2-largo": "The opening of the slow movement of the \"New World\" Symphony. Slow chords in the brass and woodwinds swell once and settle, then the English horn sings the first theme over muted strings. The performances differ in **how long they take to sing the theme**: from 1 min 54 sec to 2 min 8 sec to the end of the passage.",
+  "mv3-scherzo-opening": "The opening of the third-movement Scherzo. After a loud start in fast triple time, the woodwinds trade a short theme, then the full orchestra builds again. The performances differ in **tempo**: from 45 sec to 51 sec to the end of the passage.",
+  "mv4-opening": "The opening of the finale of the \"New World\" Symphony. The strings repeat a rising two-note half-step figure and grow louder, then the horns and trumpets present the E minor theme loudly. The performances differ in **the pace at which they carry the theme on**: from 1 min 46 sec to 1 min 56 sec to the end of the passage."
+ },
+ "performance": {
+  "mv1-allegro-opening|Mktup3NgjPk": [
+   "The most unhurried Allegro",
+   "From the build to the softening takes 26 sec, the longest of the five. It reaches the end of the passage in 1 min 5 sec, 10 sec longer than Orozco-Estrada."
+  ],
+  "mv1-allegro-opening|jOofzffyDSA": [
+   "The fastest Allegro",
+   "From the build to the softening takes 22 sec, about 4 sec shorter than Karajan. It reaches the end of the passage in 55 sec, the shortest of the five."
+  ],
+  "mv1-allegro-opening|L3qnOrOfcAw": [
+   "A pace close to Karajan's",
+   "Both the build and what follows are within 2 sec of Karajan. It takes 1 min 3 sec to the end of the passage."
+  ],
+  "mv1-allegro-opening|uOmaQSqnPfw": [
+   "Evenly fast",
+   "The build is 1 sec off Orozco-Estrada. It reaches the end of the passage in 57 sec, 8 sec shorter than Karajan."
+  ],
+  "mv1-allegro-opening|nJ4i-bPIzNY": [
+   "Room after the softening",
+   "The build takes 22 sec, the same as Orozco-Estrada. After the softening it carries on about 2 sec longer than Järvi."
+  ],
+  "mv2-largo|Mktup3NgjPk": [
+   "The shortest Largo",
+   "From the chords swelling and settling to the next build takes 86 sec, the shortest of the five. It takes 1 min 54 sec to the end of the passage."
+  ],
+  "mv2-largo|jOofzffyDSA": [
+   "The longest singing",
+   "From the first chords swelling to the next build takes 97 sec, about 12 sec longer than Karajan. It takes 2 min 8 sec to the end of the passage."
+  ],
+  "mv2-largo|L3qnOrOfcAw": [
+   "Brief opening chords",
+   "The first chords take 13 sec to swell, about 5 sec shorter than Järvi. The theme that follows takes 93 sec, close to Järvi."
+  ],
+  "mv2-largo|uOmaQSqnPfw": [
+   "Long opening chords",
+   "The first chords take 18 sec to swell, the longest of the five. The theme that follows is within 1 sec of Jansons."
+  ],
+  "mv2-largo|nJ4i-bPIzNY": [
+   "A generous theme",
+   "From the first chords swelling to the next build takes 95 sec, about 2 sec shorter than Orozco-Estrada. It is about 9 sec longer than Karajan."
+  ],
+  "mv3-scherzo-opening|Mktup3NgjPk": [
+   "A spacious Scherzo",
+   "It reaches the end of the passage in 51 sec, 6 sec longer than Orozco-Estrada. The part after the second build is also the longest, at 29 sec."
+  ],
+  "mv3-scherzo-opening|jOofzffyDSA": [
+   "The fastest Scherzo",
+   "It reaches the end of the passage in 45 sec, the shortest of the five. From the softening to the next build takes 12 sec, almost the same as Jansons."
+  ],
+  "mv3-scherzo-opening|L3qnOrOfcAw": [
+   "Like Orozco-Estrada",
+   "The part after the second build takes 26 sec, almost the same as Orozco-Estrada. It takes 46 sec to the end of the passage."
+  ],
+  "mv3-scherzo-opening|uOmaQSqnPfw": [
+   "An even-paced Scherzo",
+   "It reaches the end of the passage in 47 sec, 4 sec shorter than Karajan. From the softening to the next build is almost the same as Orozco-Estrada."
+  ],
+  "mv3-scherzo-opening|nJ4i-bPIzNY": [
+   "A late softening",
+   "The loud opening lasts 10 sec, about 2 sec longer than Orozco-Estrada. It takes 48 sec to the end of the passage."
+  ],
+  "mv4-opening|Mktup3NgjPk": [
+   "Same pace as Orozco-Estrada",
+   "Up to the next build takes 44 sec, almost the same as Orozco-Estrada. It takes 1 min 47 sec to the end of the passage."
+  ],
+  "mv4-opening|jOofzffyDSA": [
+   "The fastest finale",
+   "It reaches the end of the passage in 1 min 46 sec, the shortest of the five. That is 10 sec shorter than Jansons."
+  ],
+  "mv4-opening|L3qnOrOfcAw": [
+   "The most spacious finale",
+   "From the theme to the next build takes 48 sec, about 5 sec longer than Karajan. It reaches the end of the passage in 1 min 56 sec, the longest of the five."
+  ],
+  "mv4-opening|uOmaQSqnPfw": [
+   "A middle-paced finale",
+   "Up to the next build takes 45 sec, close to Karajan. It takes 1 min 50 sec to the end of the passage."
+  ],
+  "mv4-opening|nJ4i-bPIzNY": [
+   "In step with Järvi",
+   "Both the build and what follows are within 1 sec of Järvi. It takes 1 min 49 sec to the end of the passage."
+  ]
+ },
+ "pair": {
+  "mv1-allegro-opening": [
+   "Unhurried Karajan, fast Orozco-Estrada",
+   "Karajan takes 10 sec longer to the end of the passage. The build to the full orchestra and the part after the softening each differ by about 4 sec."
+  ],
+  "mv2-largo": [
+   "Short Karajan, long-singing Orozco-Estrada",
+   "From the first chords swelling to the next build, Orozco-Estrada takes about 12 sec longer. To the end of the passage the gap is 14 sec."
+  ],
+  "mv3-scherzo-opening": [
+   "Fast Orozco-Estrada, spacious Karajan",
+   "Karajan takes 6 sec longer to the end of the passage. The part after the second build differs by about 3 sec."
+  ],
+  "mv4-opening": [
+   "Fast Orozco-Estrada, spacious Jansons",
+   "Jansons takes 10 sec longer to the end of the passage. The gap is 5 sec up to the next build and about 4 sec after it."
+  ]
+ }
+}
