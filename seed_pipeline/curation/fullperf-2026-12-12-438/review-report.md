@@ -122,7 +122,7 @@
 python3 .claude/skills/comparison-seed/scripts/lint_listening_notes.py seed_pipeline/curation/fullperf-2026-12-12-438/notes.jsonl \
   --points seed_pipeline/curation/fullperf-2026-12-12-438/points.jsonl --clips seed_pipeline/curation/fullperf-2026-12-12-438/lint-clips.tsv \
   --alignment seed_pipeline/curation/fullperf-2026-12-12-438/lint-alignment-maps.jsonl
-# 28줄(연주 노트 20), 문제 0개
+# 28줄(연주 노트 20), 문제 0개. pairs-extra 를 한 줄씩 추천 비교 자리에 넣어 돌려도 모두 0개
 ```
 
 - 화면 글 금지어(띠·클립·곡선·dB 등)는 `rg` 로 0건이에요. lint 가 「남짓」을 잡아 「넘게」로 고쳤어요.
