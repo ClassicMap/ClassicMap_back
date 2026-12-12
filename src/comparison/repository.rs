@@ -168,7 +168,17 @@ const PUBLIC_PERFORMANCE_SELECT: &str = "SELECT ready.id,
             ready.end_ms,
             'ready' AS clip_status,
             ready.clip_url,
-            CAST(source.provider_video_id AS CHAR CHARACTER SET utf8mb4) AS video_id
+            -- 이어 붙인 원본은 띠가 든 트랙의 YouTube 영상을 준다(썸네일·옛 앱 YouTube 경로)
+            CAST(COALESCE(
+                (SELECT item.provider_video_id
+                 FROM assembled_source_items item
+                 WHERE item.assembled_source_id = source.id
+                   AND item.provider = 'youtube'
+                   AND item.assembled_start_ms <= ready.start_ms
+                   AND ready.start_ms < item.assembled_end_ms
+                 LIMIT 1),
+                source.provider_video_id
+            ) AS CHAR CHARACTER SET utf8mb4) AS video_id
      FROM ready_performance ready
      JOIN public_sector ON public_sector.sector_id = ready.sector_id
      JOIN performance_sources source ON source.id = ready.performance_source_id

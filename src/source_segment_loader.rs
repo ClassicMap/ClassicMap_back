@@ -26,7 +26,9 @@ use std::{
     path::PathBuf,
 };
 
-use crate::{db::DbPool, media_file_loader::DURATION_TOLERANCE_MS};
+use crate::{
+    assembled_source_loader::is_media_source, db::DbPool, media_file_loader::DURATION_TOLERANCE_MS,
+};
 
 /// 다악장 작품 한 곡의 연주자(원본) 수 범위(사용자 결정 2026-12-04)
 pub const MIN_SOURCE_SET: usize = 3;
@@ -449,7 +451,7 @@ impl SourceSegmentLoader {
             )
         })?;
         let (provider, video_id, duration) = source;
-        if provider != "youtube" || video_id != record.video_id {
+        if !is_media_source(&provider, &video_id) || video_id != record.video_id {
             return Err(SegmentLoadError::input(
                 "SOURCE_MISMATCH",
                 format!(

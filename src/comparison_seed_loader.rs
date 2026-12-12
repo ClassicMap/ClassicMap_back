@@ -1,4 +1,7 @@
-use crate::db::DbPool;
+use crate::{
+    assembled_source_loader::{is_assembled_video_id, ASSEMBLED_PROVIDER},
+    db::DbPool,
+};
 use chrono::{DateTime, NaiveDateTime, Utc};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -490,10 +493,23 @@ fn validate_candidate(row: &CandidateRow, line: usize) -> Result<(), ComparisonS
             Some(line),
         ));
     }
-    if row.source.provider != "youtube"
-        || !is_youtube_video_id(&row.source.video_id)
-        || row.source.original_url
-            != format!("https://www.youtube.com/watch?v={}", row.source.video_id)
+    // 이어 붙인 원본은 적재기(load_assembled_sources)가 먼저 넣은 행만 쓴다(ensure_source)
+    let source_identity = match row.source.provider.as_str() {
+        "youtube" => {
+            is_youtube_video_id(&row.source.video_id)
+                && row.source.original_url
+                    == format!("https://www.youtube.com/watch?v={}", row.source.video_id)
+        }
+        ASSEMBLED_PROVIDER => {
+            is_assembled_video_id(&row.source.video_id)
+                && row
+                    .source
+                    .original_url
+                    .starts_with("https://www.youtube.com/watch_videos?video_ids=")
+        }
+        _ => false,
+    };
+    if !source_identity
         || row.source.availability_status != "AVAILABLE"
         || row.source.rights_mode != "unknown"
         || row.source.availability_evidence.extractor_availability != "public"
@@ -812,6 +828,13 @@ async fn ensure_source(
         return Err(ComparisonSeedLoadError::input(
             "SOURCE_STATE_CONFLICT",
             "기존 영상 source 상태가 후보 bundle과 다르므로 자동 변경하지 않음",
+            Some(candidate.line),
+        ));
+    }
+    if candidate.row.source.provider == ASSEMBLED_PROVIDER {
+        return Err(ComparisonSeedLoadError::input(
+            "ASSEMBLED_SOURCE_NOT_LOADED",
+            "이어 붙인 원본은 load_assembled_sources 로 먼저 넣어야 함",
             Some(candidate.line),
         ));
     }
@@ -1144,6 +1167,53 @@ async fn ensure_credits(
     Ok(())
 }
 
+/// 옛 호환 칸(`performances.video_id`·`start_time`·`end_time`)에 둘 YouTube 영상과 초.
+/// 옛 앱의 YouTube 임베드 경로가 쓰므로, 이어 붙인 원본이면 띠가 든 트랙 영상과 트랙 안 시각으로 둔다
+struct LegacyVideo {
+    video_id: String,
+    start_seconds: u32,
+    end_seconds: u32,
+}
+
+async fn legacy_video(
+    transaction: &mut Transaction<'_, MySql>,
+    candidate: &ValidatedCandidate,
+    source_id: u64,
+) -> Result<LegacyVideo, ComparisonSeedLoadError> {
+    if candidate.row.source.provider != ASSEMBLED_PROVIDER {
+        return Ok(LegacyVideo {
+            video_id: candidate.row.source.video_id.clone(),
+            start_seconds: candidate.row.clip.start_seconds,
+            end_seconds: candidate.row.clip.end_seconds,
+        });
+    }
+    let item = sqlx::query_as::<_, (String, u32, u32)>(
+        "SELECT CAST(provider_video_id AS CHAR CHARACTER SET utf8mb4),
+                assembled_start_ms, track_start_ms
+         FROM assembled_source_items
+         WHERE assembled_source_id = ? AND provider = 'youtube'
+           AND assembled_start_ms <= ? AND ? <= assembled_end_ms",
+    )
+    .bind(source_id)
+    .bind(candidate.start_ms)
+    .bind(candidate.end_ms)
+    .fetch_optional(&mut **transaction)
+    .await?;
+    let (video_id, assembled_start_ms, track_start_ms) = item.ok_or_else(|| {
+        ComparisonSeedLoadError::input(
+            "BAND_CROSSES_TRACKS",
+            "이어 붙인 원본의 띠는 트랙 하나 안에 있어야 함",
+            Some(candidate.line),
+        )
+    })?;
+    let to_track = |ms: u32| (ms - assembled_start_ms + track_start_ms) / 1000;
+    Ok(LegacyVideo {
+        video_id,
+        start_seconds: to_track(candidate.start_ms),
+        end_seconds: to_track(candidate.end_ms),
+    })
+}
+
 #[allow(clippy::too_many_arguments)]
 async fn ensure_performance(
     transaction: &mut Transaction<'_, MySql>,
@@ -1155,6 +1225,7 @@ async fn ensure_performance(
     run_id: &str,
     counts: &mut ComparisonSeedMutationCounts,
 ) -> Result<i32, ComparisonSeedLoadError> {
+    let legacy = legacy_video(transaction, candidate, source_id).await?;
     let existing = sqlx::query_as::<_, (i32, String, bool, i32, i32, String)>(
         "SELECT id,
                 CAST(publish_status AS CHAR CHARACTER SET utf8mb4),
@@ -1178,7 +1249,7 @@ async fn ensure_performance(
             || editor_locked
             || existing_piece != piece_id
             || existing_artist != primary_artist_id
-            || video_id != candidate.row.source.video_id
+            || video_id != legacy.video_id
         {
             return Err(ComparisonSeedLoadError::input(
                 "PERFORMANCE_STATE_CONFLICT",
@@ -1199,9 +1270,9 @@ async fn ensure_performance(
     .bind(sector_id)
     .bind(piece_id)
     .bind(primary_artist_id)
-    .bind(&candidate.row.source.video_id)
-    .bind(candidate.row.clip.start_seconds)
-    .bind(candidate.row.clip.end_seconds)
+    .bind(&legacy.video_id)
+    .bind(legacy.start_seconds)
+    .bind(legacy.end_seconds)
     .bind(source_id)
     .bind(candidate.start_ms)
     .bind(candidate.end_ms)
