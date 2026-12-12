@@ -1,0 +1,45 @@
+sector	key	label	perf	clipMs	ok	why
+mv1-opening	chords-quiet	여려지기 시작	얀손스	4500	ok	앞 3초보다 -14.5dB
+mv1-opening	chords-quiet	여려지기 시작	하이팅크	5034	ok	앞 3초보다 -12.1dB
+mv1-opening	chords-quiet	여려지기 시작	번스타인	4964	ok	앞 3초보다 -11.9dB
+mv1-opening	chords-quiet	여려지기 시작	헤레베허	4593	ok	앞 3초보다 -12.3dB
+mv1-opening	chords-quiet	여려지기 시작	아바도	5243	ok	앞 3초보다 -13.4dB
+mv1-opening	chords-quiet	여려지기 시작	카라얀	4454	ok	앞 3초보다 -14.8dB
+mv1-opening	build	커지기 시작	얀손스	24000	ok	3초 안 +9.6dB
+mv1-opening	build	커지기 시작	하이팅크	26438	ok	3초 안 +9.2dB
+mv1-opening	build	커지기 시작	번스타인	25207	ok	3초 안 +5.0dB
+mv1-opening	build	커지기 시작	헤레베허	23536	ok	3초 안 +10.4dB
+mv1-opening	build	커지기 시작	아바도	24209	ok	3초 안 +8.6dB
+mv1-opening	build	커지기 시작	카라얀	22793	ok	3초 안 +8.5dB
+mv2-marcia-funebre	first-swell	커지기 시작	얀손스	17464	ok	3초 안 +6.8dB
+mv2-marcia-funebre	first-swell	커지기 시작	하이팅크	17000	ok	3초 안 +5.1dB
+mv2-marcia-funebre	first-swell	커지기 시작	번스타인	23920	ok	3초 안 +4.6dB
+mv2-marcia-funebre	first-swell	커지기 시작	헤레베허	15096	ok	3초 안 +5.8dB
+mv2-marcia-funebre	first-swell	커지기 시작	아바도	20529	ok	3초 안 +7.2dB
+mv2-marcia-funebre	first-swell	커지기 시작	카라얀	21412	ok	3초 안 +7.6dB
+mv2-marcia-funebre	swell-again	다시 커지기 시작	얀손스	52635	ok	3초 안 +7.8dB
+mv2-marcia-funebre	swell-again	다시 커지기 시작	하이팅크	57000	ok	3초 안 +5.6dB
+mv2-marcia-funebre	swell-again	다시 커지기 시작	번스타인	72325	ok	3초 안 +6.0dB
+mv2-marcia-funebre	swell-again	다시 커지기 시작	헤레베허	51567	ok	3초 안 +7.4dB
+mv2-marcia-funebre	swell-again	다시 커지기 시작	아바도	65684	ok	3초 안 +8.9dB
+mv2-marcia-funebre	swell-again	다시 커지기 시작	카라얀	67356	ok	3초 안 +6.6dB
+mv3-scherzo-opening	first-rise	커지기 시작	얀손스	6000	ok	3초 안 +9.7dB
+mv3-scherzo-opening	first-rise	커지기 시작	하이팅크	5745	ok	3초 안 +11.1dB
+mv3-scherzo-opening	first-rise	커지기 시작	번스타인	6139	ok	3초 안 +10.1dB
+mv3-scherzo-opening	first-rise	커지기 시작	헤레베허	4026	ok	3초 안 +10.0dB
+mv3-scherzo-opening	first-rise	커지기 시작	아바도	6258	ok	3초 안 +10.4dB
+mv3-scherzo-opening	first-tutti	다시 커지기 시작	얀손스	50500	ok	3초 안 +18.8dB
+mv3-scherzo-opening	first-tutti	다시 커지기 시작	하이팅크	51661	ok	3초 안 +16.4dB
+mv3-scherzo-opening	first-tutti	다시 커지기 시작	번스타인	53913	ok	3초 안 +9.5dB
+mv3-scherzo-opening	first-tutti	다시 커지기 시작	헤레베허	47667	ok	3초 안 +14.4dB
+mv3-scherzo-opening	first-tutti	다시 커지기 시작	아바도	49455	ok	3초 안 +16.3dB
+mv4-finale-opening	theme-quiet	여려지기 시작	얀손스	13525	ok	앞 3초보다 -10.2dB
+mv4-finale-opening	theme-quiet	여려지기 시작	하이팅크	13293	ok	앞 3초보다 -8.0dB
+mv4-finale-opening	theme-quiet	여려지기 시작	번스타인	14500	ok	앞 3초보다 -10.7dB
+mv4-finale-opening	theme-quiet	여려지기 시작	헤레베허	14221	ok	앞 3초보다 -8.6dB
+mv4-finale-opening	theme-quiet	여려지기 시작	아바도	13293	ok	앞 3초보다 -12.3dB
+mv4-finale-opening	build	커지기 시작	얀손스	34805	ok	3초 안 +22.3dB
+mv4-finale-opening	build	커지기 시작	하이팅크	35664	ok	3초 안 +16.6dB
+mv4-finale-opening	build	커지기 시작	번스타인	36500	ok	3초 안 +14.2dB
+mv4-finale-opening	build	커지기 시작	헤레베허	39519	ok	3초 안 +18.9dB
+mv4-finale-opening	build	커지기 시작	아바도	35850	ok	3초 안 +21.5dB

@@ -1,0 +1,145 @@
+{
+ "pieceId": 77,
+ "title": "베토벤 교향곡 3번 E♭장조 「영웅」, Op. 55",
+ "readAt": "2026-12-12",
+ "readFrom": "운영 DB(읽기만)",
+ "parts": [
+  {
+   "id": 40463,
+   "number": "I",
+   "name": "Allegro con brio",
+   "mbid": "96719aa1-cc41-38b4-82b6-a647d2a902be"
+  },
+  {
+   "id": 40464,
+   "number": "II",
+   "name": "Marcia funebre. Adagio assai",
+   "mbid": "ddd8c7a4-22e2-3fc1-87c5-0b79141711e2"
+  },
+  {
+   "id": 40465,
+   "number": "III",
+   "name": "Scherzo. Allegro vivace",
+   "mbid": "8f8c063f-4d8d-3625-9c32-9b99579e5930"
+  },
+  {
+   "id": 40466,
+   "number": "IV",
+   "name": "Finale. Allegro molto",
+   "mbid": "933adf97-a018-3cc8-b91a-6877cf8dc802"
+  }
+ ],
+ "sources": [
+  {
+   "id": 1072,
+   "videoId": "dTC7QhNmR1E",
+   "conductor": "니콜라우스 아르농쿠르",
+   "problem": "1악장만 담은 영상"
+  },
+  {
+   "id": 1074,
+   "videoId": "jrlAyokyKGU",
+   "conductor": "헤르베르트 폰 카라얀",
+   "problem": "1악장만 담은 영상",
+   "kept": "퇴역하지 않음(12/12 사용자 결정: 카라얀 전곡 영상은 팬 업로드라 빼고 옛 하이라이트를 남김)"
+  },
+  {
+   "id": 1075,
+   "videoId": "mBZzjy8vzMM",
+   "conductor": "레너드 번스타인",
+   "problem": "1악장만 담은 영상"
+  },
+  {
+   "id": 327,
+   "videoId": "HzT8ZL0Gvz8",
+   "conductor": "베르나르트 하이팅크",
+   "problem": "2악장만 담은 영상"
+  },
+  {
+   "id": 329,
+   "videoId": "MwmupVj_qxg",
+   "conductor": "헤르베르트 폰 카라얀",
+   "problem": "2악장만 담은 영상",
+   "kept": "퇴역하지 않음(12/12 사용자 결정: 카라얀 전곡 영상은 팬 업로드라 빼고 옛 하이라이트를 남김)"
+  },
+  {
+   "id": 331,
+   "videoId": "fnnmEEeq5fc",
+   "conductor": "클라우디오 아바도",
+   "problem": "2악장만 담은 영상"
+  }
+ ],
+ "sectors": [
+  {
+   "id": 392,
+   "key": "mv1-opening",
+   "part": 40463,
+   "measures": [
+    "1",
+    "44"
+   ],
+   "target": [
+    42000,
+    57000
+   ],
+   "performances": {
+    "1072": 1160,
+    "1074": 1162,
+    "1075": 1163
+   }
+  },
+  {
+   "id": 142,
+   "key": "mv2-marcia-funebre",
+   "part": 40464,
+   "target": [
+    113000,
+    127000
+   ],
+   "performances": {
+    "327": 415,
+    "329": 417,
+    "331": 419
+   }
+  },
+  {
+   "id": null,
+   "key": "mv3-scherzo-opening",
+   "part": 40465,
+   "new": true,
+   "nameKo": "3악장 스케르초 첫머리",
+   "target": [
+    70000,
+    86000
+   ],
+   "note": "이 묶음에서 새로 만드는 구간(시험 DB id 410·411)"
+  },
+  {
+   "id": null,
+   "key": "mv4-finale-opening",
+   "part": 40466,
+   "new": true,
+   "nameKo": "4악장 피날레 첫머리 (저음 주제와 첫 변주)",
+   "target": [
+    64000,
+    73000
+   ],
+   "note": "이 묶음에서 새로 만드는 구간(시험 DB id 410·411)"
+  }
+ ],
+ "lockedManualSectors": [],
+ "keptPerformances": [
+  {
+   "performanceId": 1162,
+   "sectorId": 392,
+   "clipAssetId": 876,
+   "videoId": "jrlAyokyKGU"
+  },
+  {
+   "performanceId": 417,
+   "sectorId": 142,
+   "clipAssetId": 331,
+   "videoId": "MwmupVj_qxg"
+  }
+ ]
+}
