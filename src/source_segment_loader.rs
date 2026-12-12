@@ -33,7 +33,8 @@ use crate::{
 /// 다악장 작품 한 곡의 연주자(원본) 수 범위(사용자 결정 2026-12-04)
 pub const MIN_SOURCE_SET: usize = 3;
 pub const MAX_SOURCE_SET: usize = 6;
-const METHODS: [&str; 5] = ["chapters", "onset", "manual", "detect", "whole"];
+/// track: 이어 붙인 원본의 트랙 이음매(202612122302)
+const METHODS: [&str; 6] = ["chapters", "onset", "manual", "detect", "whole", "track"];
 const CONFIDENCES: [&str; 3] = ["high", "medium", "low"];
 
 #[derive(Debug, Clone)]
