@@ -2,6 +2,7 @@
 
 사용: python3 make_sql.py <출력 폴더>
 출력 폴더에 migrations/ 로 갈 파일과 pending/ 폴더(아직 운영에 없는 묶음)를 쓴다.
+artist-faces.jsonl 이 있으면 새 인물·악단의 얼굴 그림 SQL 도 쓴다.
 """
 
 import json
@@ -187,9 +188,6 @@ LOADED: list[tuple[int, list[Credit]]] = [
 ]
 
 LOADED_NOTE = "원본이 있어야 줄이 들어간다. 202612139801 이 먼저다."
-PENDING_NOTE = [
-    "그 전에 머지하면 원본이 없어 0줄로 끝나고 다시 돌지 않는다. 202612139801 이 먼저다.",
-]
 BUNDLES = [
     Bundle(
         "202612139803_fill_emperor_fullperf_credits.sql",
@@ -259,9 +257,7 @@ BUNDLES = [
         77,
         [
             "베토벤 교향곡 3번 「영웅」(77) 전곡 시범 묶음의 빠진 악단 크레딧.",
-            "묶음(fullperf-2026-12-12-77, PR #177)이 운영에 적재된 뒤에 migrations/ 로 옮겨",
-            "머지한다.",
-            *PENDING_NOTE,
+            "묶음(PR #177)은 운영에 적재됐다. " + LOADED_NOTE,
             "",
             "근거(영상 설명 원문):",
             "  kwRVR-TmKYw 헤레베허 (AVROTROS Klassiek 공식) \"door de Radio Kamer Filharmonie",
@@ -275,7 +271,7 @@ BUNDLES = [
 ]
 # 아직 운영에 적재되지 않은 묶음의 작품.
 # 이 작품 SQL 은 pending/ 에 두고 적재 뒤 migrations/ 로 옮긴다.
-NOT_LOADED = {77}
+NOT_LOADED: set[int] = set()
 
 
 def q(value: str | None) -> str:
@@ -422,6 +418,49 @@ WHERE source.provider_video_id = {q(video)}
   );"""
 
 
+FACES_HEADER = [
+    "202612139801 에서 넣은 지휘자·악단 가운데 Wikidata P18 사진이 있는 다섯 곳의 얼굴 그림.",
+    "원본: seed_pipeline/curation/credits-fullperf-2026-12-12/artist-faces.jsonl (make_sql.py).",
+    "202611110102 와 같은 방식이다. image_url 이 비었을 때만 채우고, 출처는 entity_images",
+    "'profile' 에 지은이·라이선스(Wikimedia Commons 자유 라이선스)로 남긴다.",
+    "연주자 id 는 운영에서 새로 매겨지므로 authority_entity_id 로 찾는다.",
+    "한 장씩 눈으로 확인했다. 장한나(주인공이 협연 피아니스트인 사진)·알티노글루(얼굴이 안 보임)·",
+    "바르샤바 필·톤할레(1900년대 흑백 사진)는 뺐다. 나머지는 P18 이 없다.",
+]
+
+
+def faces_sql(rows: list[dict[str, object]]) -> str:
+    entity_by_qid = {row.key: entity_id(wd_identifiers(row.key)) for row in ENTITIES}
+    entity_by_qid["Q598715"] = VARSOVIA_ENTITY
+    english_by_qid = {row.key: row.en for row in ENTITIES}
+    english_by_qid["Q598715"] = "Sinfonia Varsovia"
+    parts = [comment(FACES_HEADER)]
+    for face in rows:
+        qid = str(face["qid"])
+        url = str(face["url"])
+        assert url.startswith("https://upload.wikimedia.org/") and "?" not in url, face
+        assert str(face["license"]).startswith("CC BY") or face["license"] == "Public domain"
+        entity = entity_by_qid[qid]
+        parts.append(f"""-- {english_by_qid[qid]} ({qid})
+UPDATE artists SET image_url = {q(url)}
+WHERE authority_entity_id = {q(entity)} AND english_name = {q(english_by_qid[qid])}
+  AND (image_url IS NULL OR image_url = '');
+INSERT INTO entity_images
+    (authority_entity_id, image_kind, source_url, file_url, author, license, license_url,
+     credit_line, is_primary, editorial_status)
+SELECT entity.authority_entity_id, 'profile', {q(str(face["sourceUrl"]))}, {q(url)},
+    {q(str(face["author"]))}, {q(str(face["license"]))}, {q(str(face["licenseUrl"]))}, NULL,
+    TRUE, 'PUBLISHED'
+FROM artists entity
+WHERE entity.authority_entity_id = {q(entity)} AND entity.image_url = {q(url)}
+  AND NOT EXISTS (
+      SELECT 1 FROM entity_images existing
+      WHERE existing.authority_entity_id = entity.authority_entity_id
+        AND existing.file_url = {q(url)}
+  );""")
+    return "\n\n".join(parts) + "\n"
+
+
 def main(out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
     pending = out / "pending"
@@ -459,6 +498,13 @@ def main(out: Path) -> None:
         parts.append(credit_sql(bundle.piece, bundle.credits))
         target = pending if bundle.piece in NOT_LOADED else out
         (target / bundle.filename).write_text("\n\n".join(parts) + "\n", encoding="utf-8")
+
+    faces_path = HERE / "artist-faces.jsonl"
+    if faces_path.exists():
+        with faces_path.open(encoding="utf-8") as handle:
+            faces = [json.loads(line) for line in handle if line.strip()]
+        faces_file = out / "202612139812_fill_fullperf_artist_faces.sql"
+        faces_file.write_text(faces_sql(faces), encoding="utf-8")
 
 
 if __name__ == "__main__":
