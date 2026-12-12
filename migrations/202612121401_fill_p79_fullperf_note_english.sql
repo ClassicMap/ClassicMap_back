@@ -29,13 +29,13 @@ UPDATE performance_listening_notes n
 JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
-SET n.headline_en = 'The longest closing theme',
-    n.note_en = 'Of the five, it draws out the closing theme the longest. It is about 4 sec longer than Lisitsa.'
+SET n.headline_en = 'A drawn-out closing theme',
+    n.note_en = 'It draws out the closing theme about 3 sec longer than Paik. The pause after the last diminished-seventh chord is similar for both.'
 WHERE s.piece_id = 79 AND s.sector_key = 'mv1-recap-closing'
   AND ps.provider = 'youtube' AND ps.provider_video_id = '-Vn0imk60CA'
   AND p.retired_at IS NULL
-  AND SHA2(n.headline, 256) = 'fe0a0105abd5078d580489667d30ef28e12a21b62437b71604654262db75a7cd'
-  AND SHA2(n.note, 256) = '746f1716f62835f44c875bdd200220fa8ab46868701664a3c10e97a783987dee';
+  AND SHA2(n.headline, 256) = '82a74bc1e0762fef9ad560a461d2d8740fbe4e1fc14e3b542cd0aee77cbb60b6'
+  AND SHA2(n.note, 256) = 'e43939364c3c6eebf14515df98948778da8449abde1df7603146df8c1875875e';
 
 -- mv1-recap-closing 아슈케나지
 UPDATE performance_listening_notes n
@@ -68,13 +68,13 @@ UPDATE performance_listening_notes n
 JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
-SET n.headline_en = 'The longest fermata',
-    n.note_en = 'From the last diminished-seventh chord to the coda it takes about 10 sec, the longest wait of the five. Its pace through the closing theme is the same as Paik''s.'
+SET n.headline_en = 'A long fermata',
+    n.note_en = 'From the last diminished-seventh chord to the coda it takes about 10 sec, about twice as long as Lisitsa. Its pace through the closing theme is the same as Paik''s.'
 WHERE s.piece_id = 79 AND s.sector_key = 'mv1-recap-closing'
   AND ps.provider = 'youtube' AND ps.provider_video_id = '8bkh6jHNCsk'
   AND p.retired_at IS NULL
-  AND SHA2(n.headline, 256) = '6d358c7be6572ea98d20584bb3f51663b7c21d4fd7d643a75a934731f91fa2a3'
-  AND SHA2(n.note, 256) = 'eaaa8f5c4d595f79cd0b8d30838756f7e15e09887ad483ab26b46f4b1f8dd7bc';
+  AND SHA2(n.headline, 256) = '1f5de7df79c816dd902c55ce1515aa3d6dfff7ac967909f11fd0228437245030'
+  AND SHA2(n.note, 256) = 'dafe0d0acd508aeca73b3cc39f2eabff667dfa09e0c00325a8da4ec8f2e0224a';
 
 -- mv1-recap-closing 추천 비교
 UPDATE sector_featured_pairs fp
@@ -96,13 +96,13 @@ UPDATE performance_listening_notes n
 JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
-SET n.headline_en = 'The shortest Adagio',
-    n.note_en = 'It finishes in 4 min 33 sec, the shortest of the five. It moves through the F minor passage about 10 sec faster than Barenboim.'
+SET n.headline_en = 'A briskly finished Adagio',
+    n.note_en = 'At 4 min 33 sec it is, together with Lisitsa, the shortest. It moves through the F minor passage about 10 sec faster than Barenboim.'
 WHERE s.piece_id = 79 AND s.sector_key = 'mv2-adagio'
   AND ps.provider = 'youtube' AND ps.provider_video_id = 'TqtdehDHz_4'
   AND p.retired_at IS NULL
-  AND SHA2(n.headline, 256) = 'ec0e82c97706c8ba9bc40c2271d37dae7fc8cef6a53f7da1a93ad90f74e3476e'
-  AND SHA2(n.note, 256) = '4cddd92b321f37f6a54bfe88f5d2e2d4761cf7bf3e3bee72bc4df28415d31c48';
+  AND SHA2(n.headline, 256) = '573328716ee6181e938ed6def9a6a531e8bb79c960da3e9c74971694c01d1737'
+  AND SHA2(n.note, 256) = '68ce7e41b8be432561524feabc8811c9e164ce357db39af3b4db63d73ceca6e9';
 
 -- mv2-adagio 바렌보임
 UPDATE performance_listening_notes n
@@ -110,12 +110,12 @@ JOIN performances p ON p.id = n.performance_id
 JOIN performance_sectors s ON s.id = p.sector_id
 JOIN performance_sources ps ON ps.id = p.performance_source_id
 SET n.headline_en = 'A long F minor passage',
-    n.note_en = 'It takes the F minor passage the longest of the five. It sings the opening theme about 6 sec shorter than Cho, and the whole movement takes 5 min 1 sec.'
+    n.note_en = 'It takes the F minor passage about 10 sec longer than Paik. It sings the opening theme about 6 sec shorter than Cho, and the whole movement takes 5 min 1 sec.'
 WHERE s.piece_id = 79 AND s.sector_key = 'mv2-adagio'
   AND ps.provider = 'youtube' AND ps.provider_video_id = '-Vn0imk60CA'
   AND p.retired_at IS NULL
   AND SHA2(n.headline, 256) = '3c7b1db0388582ca396b7e755a091f8138d77c744a6c7f68a41bd2403eed64e6'
-  AND SHA2(n.note, 256) = '785ccb5578f0152e04ddf12513b09d345263f0814e13b7d6f1d9b8e097c76d0f';
+  AND SHA2(n.note, 256) = '0135a044fa51aaa62fcdbdf78a71f48c88aa239cb143e35328595e88f8c4c89a';
 
 -- mv2-adagio 아슈케나지
 UPDATE performance_listening_notes n
@@ -240,7 +240,7 @@ WHERE s.piece_id = 79 AND s.sector_key = 'mv3-rondo'
 UPDATE sector_featured_pairs fp
 JOIN performance_sectors s ON s.id = fp.sector_id
 SET fp.title_en = 'Fast Lisitsa, relaxed Paik',
-    fp.note_en = 'Paik plays about 36 sec longer than Lisitsa. About 16 sec of that gap comes before the A♭ major passage.'
+    fp.note_en = 'Paik plays about 36 sec longer than Lisitsa. About 16 sec of that gap opens up before the A♭ major passage.'
 WHERE s.piece_id = 79 AND s.sector_key = 'mv3-rondo'
   AND SHA2(fp.title, 256) = '3570fd778eb9d5efe4d0ce4d2f6f9aaf3a05150df8648b2aad332a5cfd93847c'
   AND SHA2(fp.note, 256) = '5e82380870e5f30a9b2a00ded7d3d3f9102b8072fc5fe199979cc097fffe0f2a';
