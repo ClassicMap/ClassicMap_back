@@ -106,3 +106,7 @@ def test_boundaries_are_contiguous() -> None:
         (546000, 836000),
         (836000, 1215507),
     ]
+
+
+def test_format_hash_matches_clipper_archive_name() -> None:
+    assert tool.FORMAT_HASH == "4efd52176fa3"
