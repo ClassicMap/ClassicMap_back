@@ -1,0 +1,135 @@
+[
+ {
+  "videoId": "Nm4rvvX1krk",
+  "performanceSourceId": 212,
+  "piece": "Symphony No. 9 in D minor \"Choral\"",
+  "artist": "Claudio Abbado",
+  "reason": "아바도 후보 판이 ℗ 1993 으로 영상(℗ 1996)보다 앞서 다른 녹음일 수 있음"
+ },
+ {
+  "videoId": "_eLuTRcZ4vQ",
+  "performanceSourceId": 724,
+  "piece": "Symphony No. 9 in D minor \"Choral\"",
+  "artist": "Georg Solti",
+  "reason": "우리 연주자가 든 판을 못 찾음"
+ },
+ {
+  "videoId": "lWoMy9F2j_U",
+  "performanceSourceId": 725,
+  "piece": "Symphony No. 9 in D minor \"Choral\"",
+  "artist": "Herbert von Karajan",
+  "reason": "카라얀은 DG 에 베토벤 9번을 여러 번 녹음. 후보가 모두 모음집이고 2.0초 차이라 어느 녹음인지 못 가림"
+ },
+ {
+  "videoId": "bdCnSEsoM8o",
+  "performanceSourceId": 531,
+  "piece": "Symphony No. 5 in C# minor",
+  "artist": "Seiji Ozawa",
+  "reason": "같은 이름·같은 해 DB 판(7363)은 솔티·시카고 녹음. 오자와 판은 애플에서 못 찾음"
+ },
+ {
+  "videoId": "bj7MPRG7Zn0",
+  "performanceSourceId": 1108,
+  "piece": "Piano Concerto No. 2 in C minor",
+  "artist": "Daniil Trifonov",
+  "reason": "설명란은 DG 녹음(필라델피아·네제세갱)이라 하지만 악장 길이가 앨범과 −7·+3·−6초로 흔들려 같은 음원인지 못 정함(썸네일은 공연 화면)"
+ },
+ {
+  "videoId": "qmhg5v9nk-k",
+  "performanceSourceId": 1115,
+  "piece": "Piano Concerto No. 1 in E minor",
+  "artist": "Martha Argerich",
+  "reason": "연주진·악단·지휘자가 NIFC 실황 음반과 같고 길이 합 5초 차이지만 썸네일은 공연 화면이라 같은 공연인지 못 정함"
+ },
+ {
+  "videoId": "sGJfHwSe7Sg",
+  "performanceSourceId": 1106,
+  "piece": "Piano Concerto No. 1 in B♭ minor",
+  "artist": "Evgeny Kissin",
+  "reason": "카라얀·키신 DG 음반과 연주진은 같지만 길이가 44초 다름"
+ },
+ {
+  "videoId": "IxG3yTedhgk",
+  "performanceSourceId": 37,
+  "piece": "Kinderszenen, op. 15",
+  "artist": "Vladimir Samoylovych Horowitz",
+  "reason": "우리 연주 기록의 연주자(사모일로비치)와 영상 크레딧(호로비츠)이 다름 → 연주 기록부터 확인"
+ },
+ {
+  "videoId": "ujeD7ZT_NQ4",
+  "performanceSourceId": 146,
+  "piece": "Kinderszenen, op. 15",
+  "artist": "Kun-Woo Paik",
+  "reason": "설명란이 앨범 표지를 말하지만 애플 us 검색에서 백건우 슈만 앨범을 못 찾음"
+ },
+ {
+  "videoId": "_puFOiwgT0I",
+  "performanceSourceId": 789,
+  "piece": "Cello Suites",
+  "artist": "Mischa Maisky",
+  "reason": "같은 녹음이라는 근거가 모자람(℗ 해·레이블·길이 중 하나가 어긋남)"
+ },
+ {
+  "videoId": "PZRgIna3Xa4",
+  "performanceSourceId": 800,
+  "piece": "Oratorio <Messiah>",
+  "artist": "Colin Davis",
+  "reason": "같은 녹음으로 보이는 트랙이 여러 연주자 모음집에만 있음"
+ },
+ {
+  "videoId": "kGslb2jArxA",
+  "performanceSourceId": 472,
+  "piece": "\"Dance of the Blessed Spirits\" (from Orfeo ed Euridice)",
+  "artist": "Georg Solti",
+  "reason": "우리 연주자가 든 판을 못 찾음"
+ },
+ {
+  "videoId": "Fv5q7nps9FU",
+  "performanceSourceId": 468,
+  "piece": "\"Che farò senza Euridice?\" (from Orfeo ed Euridice)",
+  "artist": "Frederica von Stade",
+  "reason": "우리 연주자가 든 판을 못 찾음"
+ },
+ {
+  "videoId": "dC_sCEYmvAM",
+  "performanceSourceId": 165,
+  "piece": "Eine kleine Nachtmusik",
+  "artist": "Simon Rattle",
+  "reason": "같은 녹음이라는 근거가 모자람(℗ 해·레이블·길이 중 하나가 어긋남)"
+ },
+ {
+  "videoId": "n2Tru4Qa3pc",
+  "performanceSourceId": 313,
+  "piece": "Piano Sonata No. 11 in A major",
+  "artist": "Yundi Li",
+  "reason": "설명란에 앨범(The Sonata Project) 이 있지만 애플 us 검색에서 못 찾음"
+ },
+ {
+  "videoId": "9Sz74TNeWsk",
+  "performanceSourceId": 272,
+  "piece": "Clarinet Concerto in A major",
+  "artist": "Ernst Ottensamer",
+  "reason": "우리 연주자가 든 판을 못 찾음"
+ },
+ {
+  "videoId": "3ru2oDBvlvE",
+  "performanceSourceId": 433,
+  "piece": "Oratorio <The Creation>",
+  "artist": "Georg Solti",
+  "reason": "우리 연주자가 든 판을 못 찾음"
+ },
+ {
+  "videoId": "hjd6tz4IiWs",
+  "performanceSourceId": 174,
+  "piece": "Trumpet Concerto in E♭ major",
+  "artist": "Wynton Marsalis",
+  "reason": "우리 연주자가 든 판을 못 찾음"
+ },
+ {
+  "videoId": "z3qlW3whwrY",
+  "performanceSourceId": 455,
+  "piece": "Solfeggietto in C minor",
+  "artist": "Daniel Barenboim",
+  "reason": "62초 짧은 곡이라 레이블·길이만으로는 같은 녹음 근거가 약함"
+ }
+]
