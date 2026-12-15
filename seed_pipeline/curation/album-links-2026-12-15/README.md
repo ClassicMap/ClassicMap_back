@@ -24,25 +24,28 @@
 - `PUBLISH` 중 41줄(앨범 39장)은 DB 에 없는 앨범이라 스냅숏으로 새로 넣어요. `REVIEW` 중 20줄은 앨범이 DB 에 없어 승인 뒤 넣어요.
 - 137줄 모두 영상에 주 연주자 크레딧이 있어요.
 
+## 운영 DB 사본에 넣어 본 결과 (2026-12-15, 이 맥의 시험 DB)
+
+운영 덤프(읽기 전용)로 만든 시험 DB 에 스냅숏 없이 넣어 봤어요.
+
+- 137줄 모두 들어갔고 영상·앨범 줄 어긋남은 0이에요. 두 번째 dry-run 의 계획 변경은 0이에요.
+- 바로 공개된 것은 4줄뿐이에요. 운영 `recording_tracks` 가 비어 있어 트랙을 고른 줄은 스냅숏(트랙 목록)이 와야 공개돼요.
+  나머지 PUBLISH 110줄은 APPROVED 로 기다리고, 스냅숏을 받아 다시 넣으면 공개돼요.
+
 ## 돌리는 순서
 
 운영 반영은 사용자가 정해요. 머지·배포하면 서버가 뜰 때 migration `202612151001` 이 표를 만들어요.
+그다음 `deploy/album-links-load-job.yaml` 을 써요. 한 Job 안에서 애플뮤직 스냅숏을 받고(백엔드와 같은 시크릿의 키)
+manifest 를 로그에 남긴 뒤 dry-run → (apply 모드) 적재 → 두 번째 dry-run 을 돌려요.
 
-1. 스냅숏 받기(애플뮤직 키가 있는 백엔드 환경, DB 에는 쓰지 않음)
+```bash
+RUN=album-links-2026-12-15
+sed "s|__RUN__|$RUN|g; s|__MODE__|dry|g" deploy/album-links-load-job.yaml | kubectl apply -f -
+sed "s|__RUN__|$RUN|g; s|__MODE__|apply|g" deploy/album-links-load-job.yaml | kubectl apply -f -
+```
 
-   ```bash
-   fetch_album_link_catalog --input links.jsonl --out catalog.jsonl --run-id album-links-2026-12-15 \
-     --json-report fetch-report.json
-   ```
+검수에서 DB 에 없는 판을 승인한 줄은 APPROVED 로 기다려요. 같은 Job 을 다시 돌리면(`--include-approved`) 그 앨범까지 받아 공개해요.
 
-   `catalog.jsonl` 과 `catalog.jsonl.manifest.json`(SHA-256)이 생겨요. 끊기면 `--resume` 로 이어 받아요.
-2. 적재 dry-run → 적재 → 두 번째 dry-run
-
-   ```bash
-   load_album_links --input links.jsonl --catalog catalog.jsonl --run-id album-links-2026-12-15 --dry-run --json-report dry1.json
-   load_album_links --input links.jsonl --catalog catalog.jsonl --run-id album-links-2026-12-15 --json-report load.json
-   load_album_links --input links.jsonl --catalog catalog.jsonl --run-id album-links-2026-12-15 --dry-run --json-report dry2.json
-   ```
-
-   두 번째 dry-run 의 `plannedMutations.total` 은 0 이어야 해요.
-3. 검수에서 DB 에 없는 판을 승인하면 그 줄은 APPROVED 로 기다려요. `fetch_album_link_catalog --include-approved` 로 그 앨범까지 받아 다시 적재하면 공개돼요.
+손으로 돌릴 때는 `fetch_album_link_catalog --input links.jsonl --out catalog.jsonl` 로 스냅숏과
+`catalog.jsonl.manifest.json` 을 만든 뒤 `load_album_links --input links.jsonl --catalog catalog.jsonl` 를
+`--dry-run` → 적재 → `--dry-run` 순서로 돌려요.

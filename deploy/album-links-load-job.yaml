@@ -1,0 +1,102 @@
+# 비교 영상 → 애플뮤직 앨범·트랙 연결(links.jsonl)을 performance_source_album_links 에 넣는다.
+# 입력은 seed_pipeline/curation/<RUN>/links.jsonl 로 커밋돼 이미지의 /app/seed/<RUN>/ 에 들어 있다.
+# 판정 기준과 줄 수는 그 디렉터리의 README.md 에 있다.
+#
+# 한 Job 안에서 애플뮤직 스냅숏을 받고(fetch_album_link_catalog, SHA-256 manifest 를 로그에 남김)
+# 그 스냅숏으로 dry-run 을 돈다. apply 모드는 이어서 적재하고 dry-run 을 한 번 더 돌려
+# 계획 변경 수가 0 이 아니면 실패로 끝난다. 스냅숏은 Job 안에서만 쓰고 지운다.
+# 검수에서 승인했지만 앨범이 DB 에 없던 줄(APPROVED)도 --include-approved 로 같이 받아 공개한다.
+#
+#   RUN=album-links-2026-12-15
+#   sed "s|__RUN__|$RUN|g; s|__MODE__|dry|g" deploy/album-links-load-job.yaml | kubectl apply -f -
+#   kubectl -n homeserver logs -f job/album-links-load-$RUN-dry
+#   sed "s|__RUN__|$RUN|g; s|__MODE__|apply|g" deploy/album-links-load-job.yaml | kubectl apply -f -
+#   kubectl -n homeserver logs -f job/album-links-load-$RUN-apply
+#
+# 끝나면 지운다(하루 뒤 스스로 지워지기도 한다).
+#   kubectl -n homeserver delete job album-links-load-$RUN-dry album-links-load-$RUN-apply
+#
+# DB 자격증명은 seed-publish-job.yaml 과 같은 방식으로 부품만 받고, 애플뮤직 키는 백엔드와 같은 시크릿에서 받는다.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: album-links-load-__RUN__-__MODE__
+  namespace: homeserver
+  labels:
+    app: classicmap-album-links
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels:
+        app: classicmap-album-links
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: load
+          image: ghcr.io/classicmap/classicmap-back:latest
+          imagePullPolicy: Always
+          command:
+            - /bin/sh
+            - -c
+            - |
+              set -eu
+              input=/app/seed/__RUN__/links.jsonl
+              catalog=/work/catalog.jsonl
+              /app/fetch_album_link_catalog --input "$input" --out "$catalog" --include-approved --run-id __RUN__
+              echo "== 스냅숏 manifest"
+              cat "$catalog.manifest.json"
+              echo "== dry-run"
+              /app/load_album_links --input "$input" --catalog "$catalog" --run-id __RUN__ --dry-run
+              if [ "__MODE__" = "apply" ]; then
+                echo "== 적재"
+                /app/load_album_links --input "$input" --catalog "$catalog" --run-id __RUN__
+                echo "== 두 번째 dry-run"
+                /app/load_album_links --input "$input" --catalog "$catalog" --run-id __RUN__ --dry-run --json-report /work/dry2.json
+                if ! sed -n '/"plannedMutations"/,/}/p' /work/dry2.json | grep -q '"total": 0'; then
+                  echo "두 번째 dry-run 에 변경이 남음" >&2
+                  exit 1
+                fi
+              fi
+          env:
+            - name: MYSQL_HOST
+              value: classicmap-mysql
+            - name: MYSQL_PORT
+              value: "3306"
+            - name: MYSQL_DATABASE
+              value: classicmap
+            - name: MYSQL_USER
+              value: root
+            - name: MYSQL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: db-credentials
+                  key: CLASSICMAP_MYSQL_ROOT_PASSWORD
+            - name: APPLE_MUSIC_PRIVATE_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: classicmap-back
+                  key: APPLE_MUSIC_PRIVATE_KEY
+            - name: APPLE_MUSIC_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: classicmap-back
+                  key: APPLE_MUSIC_KEY_ID
+            - name: APPLE_MUSIC_TEAM_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: classicmap-back
+                  key: APPLE_MUSIC_TEAM_KEY
+          volumeMounts:
+            - name: work
+              mountPath: /work
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              memory: 256Mi
+      volumes:
+        - name: work
+          emptyDir: {}
