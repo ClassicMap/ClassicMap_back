@@ -6,6 +6,7 @@
 # 그 스냅숏으로 dry-run 을 돈다. apply 모드는 이어서 적재하고 dry-run 을 한 번 더 돌려
 # 계획 변경 수가 0 이 아니면 실패로 끝난다. 스냅숏은 Job 안에서만 쓰고 지운다.
 # 검수에서 승인했지만 앨범이 DB 에 없던 줄(APPROVED)도 --include-approved 로 같이 받아 공개한다.
+# 승인 뒤 다시 돌릴 때는 같은 이름의 지난 Job 을 먼저 지운다(아래 delete).
 #
 #   RUN=album-links-2026-12-15
 #   sed "s|__RUN__|$RUN|g; s|__MODE__|dry|g" deploy/album-links-load-job.yaml | kubectl apply -f -

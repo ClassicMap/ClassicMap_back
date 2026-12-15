@@ -45,6 +45,12 @@ sed "s|__RUN__|$RUN|g; s|__MODE__|apply|g" deploy/album-links-load-job.yaml | ku
 ```
 
 검수에서 DB 에 없는 판을 승인한 줄은 APPROVED 로 기다려요. 같은 Job 을 다시 돌리면(`--include-approved`) 그 앨범까지 받아 공개해요.
+Job 이름이 같아서 다시 돌리기 전에 지난 Job 을 지워야 해요(하루 뒤 스스로 지워지기도 해요).
+
+```bash
+kubectl -n homeserver delete job album-links-load-$RUN-apply --ignore-not-found
+sed "s|__RUN__|$RUN|g; s|__MODE__|apply|g" deploy/album-links-load-job.yaml | kubectl apply -f -
+```
 
 손으로 돌릴 때는 `fetch_album_link_catalog --input links.jsonl --out catalog.jsonl` 로 스냅숏과
 `catalog.jsonl.manifest.json` 을 만든 뒤 `load_album_links --input links.jsonl --catalog catalog.jsonl` 를
