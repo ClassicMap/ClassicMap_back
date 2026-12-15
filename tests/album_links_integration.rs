@@ -225,8 +225,14 @@ async fn album_links_load_publish_review_and_promote() {
     assert_eq!(dry.mutations.total, 0);
     assert_eq!(dry.planned_mutations.links_inserted, 4);
     assert_eq!(dry.planned_mutations.recordings_inserted, 1);
-    let count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM performance_source_album_links")
-        .fetch_one(&pool)
+    let count: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM performance_source_album_links WHERE performance_source_id IN (?, ?, ?, ?)",
+    )
+    .bind(a)
+    .bind(b)
+    .bind(c)
+    .bind(d)
+    .fetch_one(&pool)
         .await
         .expect("개수");
     assert_eq!(count, 0);
@@ -457,6 +463,50 @@ async fn album_links_load_publish_review_and_promote() {
     .await
     .expect("참여자");
     assert_eq!(contributor, 1);
+}
+
+#[tokio::test]
+#[ignore]
+async fn album_links_approved_line_is_published_when_snapshot_arrives() {
+    let pool = db::connect_pool().await.expect("테스트 DB");
+    let artist = exec(&pool, "INSERT INTO artists (name) VALUES ('기다림')").await;
+    let source = exec(
+        &pool,
+        "INSERT INTO performance_sources (provider, provider_video_id) VALUES ('youtube', 'vid-wait')",
+    )
+    .await;
+    exec(&pool, &format!("INSERT INTO performance_credits (performance_source_id, artist_id, role_code, is_primary) VALUES ({source}, {artist}, 'soloist', TRUE)")).await;
+    let input = write_lines(
+        "album-links-wait",
+        &[link("vid-wait", source, "950", Some("951"), "PUBLISH")],
+    );
+
+    // 스냅숏 없이 넣으면 앨범을 기다린다
+    let report = load(&pool, &input, None, false)
+        .await
+        .expect("스냅숏 없이 적재");
+    assert_eq!(report.statuses.approved, 1);
+    let (status, recording, _, primary) = link_state(&pool, source, "950").await;
+    assert_eq!(status, "APPROVED");
+    assert!(recording.is_none() && !primary);
+
+    // 스냅숏이 오면 같은 입력으로 다시 넣어 공개한다
+    let catalog = write_catalog(&[album_json("950", "Waiting", &[("951", 1, 300_000)])]);
+    let report = load(&pool, &input, Some(&catalog), false)
+        .await
+        .expect("스냅숏으로 적재");
+    assert_eq!(report.statuses.published, 1);
+    let (status, recording, track, primary) = link_state(&pool, source, "950").await;
+    assert_eq!(status, "PUBLISHED");
+    assert!(recording.is_some() && track.is_some() && primary);
+    let again = load(&pool, &input, Some(&catalog), true)
+        .await
+        .expect("다시 dry-run");
+    assert_eq!(
+        again.planned_mutations.total, 0,
+        "{:?}",
+        again.planned_mutations
+    );
 }
 
 #[tokio::test]
