@@ -36,7 +36,7 @@ use dotenv::dotenv;
 use logger::Logger;
 use rocket::http::Method;
 use rocket_cors::{AllowedHeaders, AllowedOrigins, CorsOptions};
-use ClassicMap_back::{comparison, screen, taste};
+use ClassicMap_back::{album_link, comparison, screen, taste};
 
 #[launch]
 async fn rocket() -> _ {
@@ -190,6 +190,12 @@ async fn rocket() -> _ {
                 recording::create_recording,
                 recording::update_recording,
                 recording::delete_recording,
+                // 비교 영상 → 앨범·트랙 연결
+                album_link::get_piece_album_links,
+                album_link::get_recording_videos,
+                album_link::get_admin_album_links,
+                album_link::approve_album_link,
+                album_link::reject_album_link,
                 // User routes
                 user::get_users,
                 user::get_user,
