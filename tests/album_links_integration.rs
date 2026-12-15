@@ -1,7 +1,11 @@
 //! `scripts/test_album_links.sh` 가 최소 표와 새 migration(202612151001)을 올린 격리 MySQL 에서 돈다.
 
 use serde_json::{json, Value};
-use std::{fs, path::PathBuf, time::SystemTime};
+use std::{
+    fs,
+    path::{Path, PathBuf},
+    time::SystemTime,
+};
 use ClassicMap_back::{
     album_link::{
         catalog::{sha256_hex, CatalogManifest},
@@ -78,14 +82,14 @@ fn write_catalog(albums: &[Value]) -> PathBuf {
 
 async fn load(
     pool: &DbPool,
-    input: &PathBuf,
+    input: &Path,
     catalog: Option<&PathBuf>,
     dry_run: bool,
 ) -> Result<AlbumLinkLoadReport, AlbumLinkLoadError> {
     AlbumLinkLoader::load(
         pool,
         &AlbumLinkLoadOptions {
-            input_path: input.clone(),
+            input_path: input.to_path_buf(),
             catalog_path: catalog.cloned(),
             dry_run,
             limit: None,
