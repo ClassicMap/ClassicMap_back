@@ -328,6 +328,45 @@ async fn album_links_load_publish_review_and_promote() {
     )
     .await;
 
+    // 이어 붙인 원본 안의 구간도 그 구간이 든 YouTube 영상의 연결을 따른다. 시각은 영상 안 시각이다
+    let sector: i32 = sqlx::query_scalar("SELECT id FROM performance_sectors LIMIT 1")
+        .fetch_one(&pool)
+        .await
+        .expect("섹터");
+    let assembled = exec(
+        &pool,
+        "INSERT INTO performance_sources (provider, provider_video_id, availability_status) VALUES ('classicmap_assembled', 'asm-1', 'AVAILABLE')",
+    )
+    .await;
+    exec(&pool, &format!("INSERT INTO assembled_source_items (assembled_source_id, item_order, provider, provider_video_id, track_start_ms, track_end_ms, assembled_start_ms, assembled_end_ms) VALUES ({assembled}, 1, 'youtube', 'vid-c', 0, 90000, 0, 90000), ({assembled}, 2, 'youtube', 'vid-a', 100000, 300000, 90000, 290000)")).await;
+    exec(&pool, &format!("INSERT INTO performance_credits (performance_source_id, artist_id, role_code, is_primary) VALUES ({assembled}, 1, 'soloist', TRUE)")).await;
+    let assembled_performance = exec(
+        &pool,
+        &format!("INSERT INTO performances (piece_id, sector_id, artist_id, performance_source_id, start_ms, end_ms) VALUES ({}, {sector}, 1, {assembled}, 130000, 160500)", fixture.piece_id),
+    )
+    .await;
+    exec(&pool, &format!("INSERT INTO clip_assets (performance_id, status, public_url, is_current) VALUES ({assembled_performance}, 'READY', 'https://clip.test/asm.mp4', TRUE)")).await;
+    let piece_links = AlbumLinkRepository::find_piece_links(&pool, fixture.piece_id)
+        .await
+        .expect("곡 연결");
+    let from_assembled = piece_links
+        .iter()
+        .find(|item| item.performance_id == assembled_performance as i32)
+        .expect("이어 붙인 원본 구간");
+    assert_eq!(from_assembled.video_id, "vid-a");
+    assert_eq!(from_assembled.album.recording_id, fixture.dup_second);
+    let videos = AlbumLinkRepository::find_recording_videos(&pool, fixture.dup_second)
+        .await
+        .expect("앨범 영상");
+    let assembled_video = videos[0]
+        .performances
+        .iter()
+        .find(|item| item.performance_id == assembled_performance as i32)
+        .expect("앨범 화면의 이어 붙인 원본 구간");
+    assert_eq!(assembled_video.video_id, "vid-a");
+    assert_eq!(assembled_video.start_time, 140);
+    assert_eq!(assembled_video.end_time, 171);
+
     // 5) 검수: 대기 목록
     let page = AlbumLinkRepository::find_admin_page(&pool, "REVIEW_REQUIRED", None, 50)
         .await
