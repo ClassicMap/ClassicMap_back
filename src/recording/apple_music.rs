@@ -132,6 +132,38 @@ pub struct AlbumRelationships {
     pub artists: Option<Page<ResourceRef>>,
 }
 
+/// 앨범의 트랙(곡). `include=tracks` 나 `albums/{id}/tracks` 로 온다
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct TrackAttributes {
+    pub name: String,
+    pub track_number: Option<u16>,
+    pub disc_number: Option<u16>,
+    pub duration_in_millis: Option<u32>,
+    pub isrc: Option<String>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct Track {
+    pub id: String,
+    pub attributes: Option<TrackAttributes>,
+}
+
+/// 앨범 하나를 받은 그대로 담은 것. 적재기가 나중에 같은 모양으로 다시 읽도록
+/// 응답 JSON 을 바꾸지 않고 둔다(트랙은 다음 쪽까지 모두 모은다)
+#[derive(Debug)]
+pub struct RawAlbumWithTracks {
+    pub album: serde_json::Value,
+    pub tracks: Vec<serde_json::Value>,
+}
+
+#[derive(Debug, Deserialize)]
+struct RawPage {
+    #[serde(default = "Vec::new")]
+    data: Vec<serde_json::Value>,
+    next: Option<String>,
+}
+
 #[derive(Debug, Deserialize)]
 pub struct ResourceRef {
     pub id: String,
@@ -342,6 +374,50 @@ impl AppleMusicClient {
         Ok(page.and_then(|page| page.data.into_iter().next()))
     }
 
+    /// 앨범과 그 앨범의 모든 트랙을 받은 그대로. 트랙이 한 쪽(300곡)을 넘으면 다음 쪽을 따라간다
+    pub async fn album_with_tracks_raw(
+        &self,
+        album_id: &str,
+    ) -> Result<Option<RawAlbumWithTracks>, String> {
+        let page: Option<RawPage> = self
+            .get(&format!(
+                "/catalog/{}/albums/{}?include=tracks,artists",
+                self.storefront(),
+                url_escape(album_id)
+            ))
+            .await?;
+        let Some(album) = page.and_then(|page| page.data.into_iter().next()) else {
+            return Ok(None);
+        };
+        let relationship = album
+            .pointer("/relationships/tracks")
+            .cloned()
+            .map(serde_json::from_value::<RawPage>)
+            .transpose()
+            .map_err(|e| format!("Apple Music tracks parse failed: {e}"))?;
+        let mut tracks = Vec::new();
+        let mut next = None;
+        if let Some(first) = relationship {
+            tracks.extend(first.data);
+            next = first.next;
+        }
+        // 다음 쪽 주소는 "/v1/catalog/..." 꼴로 온다. 끝없이 돌지 않게 쪽 수를 묶는다
+        for _ in 0..20 {
+            let Some(path) = next.take() else { break };
+            let path = path.strip_prefix("/v1").unwrap_or(&path).to_string();
+            let page: Option<RawPage> = self.get(&path).await?;
+            let Some(page) = page else { break };
+            tracks.extend(page.data);
+            next = page.next;
+        }
+        if next.is_some() {
+            return Err(format!(
+                "Apple Music album {album_id} has too many track pages"
+            ));
+        }
+        Ok(Some(RawAlbumWithTracks { album, tracks }))
+    }
+
     pub async fn search_artists(&self, term: &str) -> Result<Vec<ResourceRef>, String> {
         let response: Option<SearchResponse> = self
             .get(&format!(
@@ -520,6 +596,21 @@ mod tests {
             .unwrap()
             .data;
         assert_eq!(artists[0].id, "1");
+    }
+
+    #[test]
+    fn track_parses_optional_fields() {
+        let json = r#"{"id":"1452366107","type":"songs","attributes":{"name":"Ballade No. 1",
+            "trackNumber":1,"discNumber":1,"durationInMillis":589000,"isrc":"USRC19900001",
+            "url":"https://music.apple.com/us/album/x/1452366102?i=1452366107"}}"#;
+        let track: Track = serde_json::from_str(json).unwrap();
+        let attributes = track.attributes.unwrap();
+        assert_eq!(track.id, "1452366107");
+        assert_eq!(attributes.track_number, Some(1));
+        assert_eq!(attributes.duration_in_millis, Some(589000));
+        assert_eq!(attributes.isrc.as_deref(), Some("USRC19900001"));
+        let bare: Track = serde_json::from_str(r#"{"id":"1","attributes":{"name":"x"}}"#).unwrap();
+        assert!(bare.attributes.unwrap().disc_number.is_none());
     }
 
     /// 실API 확인용. 키가 있을 때만 `cargo test --lib apple_music_live -- --ignored --nocapture`.
