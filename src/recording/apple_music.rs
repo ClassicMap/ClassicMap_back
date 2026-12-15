@@ -133,6 +133,9 @@ pub struct AlbumRelationships {
 }
 
 /// 앨범의 트랙(곡). `include=tracks` 나 `albums/{id}/tracks` 로 온다
+// 아래 트랙·원본 앨범 항목은 라이브러리의 album_link 만 쓴다. 서버 바이너리(main.rs)는
+// recording 을 따로 컴파일해 쓰지 않으므로 dead_code 를 그 항목에만 허용한다.
+#[allow(dead_code)]
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TrackAttributes {
@@ -143,6 +146,7 @@ pub struct TrackAttributes {
     pub isrc: Option<String>,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Deserialize)]
 pub struct Track {
     pub id: String,
@@ -151,12 +155,14 @@ pub struct Track {
 
 /// 앨범 하나를 받은 그대로 담은 것. 적재기가 나중에 같은 모양으로 다시 읽도록
 /// 응답 JSON 을 바꾸지 않고 둔다(트랙은 다음 쪽까지 모두 모은다)
+#[allow(dead_code)]
 #[derive(Debug)]
 pub struct RawAlbumWithTracks {
     pub album: serde_json::Value,
     pub tracks: Vec<serde_json::Value>,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Deserialize)]
 struct RawPage {
     #[serde(default = "Vec::new")]
@@ -375,6 +381,7 @@ impl AppleMusicClient {
     }
 
     /// 앨범과 그 앨범의 모든 트랙을 받은 그대로. 트랙이 한 쪽(300곡)을 넘으면 다음 쪽을 따라간다
+    #[allow(dead_code)]
     pub async fn album_with_tracks_raw(
         &self,
         album_id: &str,

@@ -26,7 +26,6 @@ mod performance;
 mod performance_sector;
 #[allow(dead_code)]
 mod piece;
-#[allow(dead_code)]
 mod recording;
 mod search;
 mod search_terms;
