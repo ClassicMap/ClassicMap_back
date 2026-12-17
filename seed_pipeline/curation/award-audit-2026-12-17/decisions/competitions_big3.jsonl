@@ -35,4 +35,4 @@
 {"id":92,"status":"match","ev":["en","Van Cliburn International Piano Competition",2013,"Beatrice Rana"]}
 {"id":194,"status":"match","fix":"delete","flags":["duplicate_of:92"],"ev":["en","Van Cliburn International Piano Competition",2013,"Beatrice Rana"],"note":"같은 연주자(311)의 줄 92 와 같은 내용."}
 {"id":108,"status":"match","ev":["en","Van Cliburn International Piano Competition",1966,"Radu Lupu"]}
-{"id":251,"status":"not_found","fix":"delete","ev":["en","Sixteenth Van Cliburn International Piano Competition",null,"Tianxu An"],"note":"2021 에는 클라이번 본 대회가 없었음(16회는 2022 로 미뤄 열림). 2022 참가자 명단에도 하오 라오 없음. 줄에 위키데이터 id 도 없어 연주자 문서 확인 못 함."}
+{"id": 251, "status": "mismatch", "fix": {"award_name": "쇼팽 국제 피아노 콩쿠르", "award_name_en": "International Chopin Piano Competition", "organization": "Fryderyk Chopin Institute", "ranking": "Finalist"}, "ev": ["en", "XVIII International Chopin Piano Competition", null, "€4,000 |Hao Rao"], "note": "2021 에는 클라이번 대회가 없었음(16회는 2022, 참가자 명단에도 없음). 같은 2021 에 열린 18회 쇼팽 콩쿠르에서 결선 진출(순위 없는 결선 진출자, 상금 4,000유로). 상 이름을 쇼팽 콩쿠르로 고치는 안."}

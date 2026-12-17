@@ -101,17 +101,12 @@ DELETE FROM artist_awards WHERE id = 195 AND artist_id <=> 311 AND year <=> '201
 --   남길 줄: id 94 (2009 반 클라이번 국제 피아노 콩쿠르)
 DELETE FROM artist_awards WHERE id = 196 AND artist_id <=> 312 AND year <=> '2009' AND award_name <=> '반 클라이번 국제 피아노 콩쿠르';
 
--- 2. 공식 목록·연주자 문서가 반대 근거인 줄 지우기 (25줄)
+-- 2. 공식 목록·연주자 문서가 반대 근거인 줄 지우기 (20줄)
 
 -- id 56 Anne-Sophie Mutter | 2002 그래미상 | 최우수 실내악 퍼포먼스 | Winner
 --   2002 실내악 수상은 앤젤레스 현악 사중주단(·크레머라타 발티카). 무터의 실내악 수상은 2000 하나뿐(줄 55 를 그것으로 고침). 슈만 실내악 수상 기록 없음.
 --   근거: https://en.wikipedia.org/w/index.php?oldid=1391067180 「[Recipients] |- ! scope="row" align="center"|2002 | The Angeles String Quartet | Haydn: The Complete String Quartets |」
 DELETE FROM artist_awards WHERE id = 56 AND artist_id <=> 211 AND year <=> '2002' AND award_name <=> '그래미상';
-
--- id 62 Yo-Yo Ma | 1978 레번트릿 국제 콩쿠르 | Cello | 1st Prize / Winner
---   1978 레번트릿 수상자는 미첼 스턴(바이올린). 요요 마 수상 기록 없고 연주자 문서에도 없음.
---   근거: https://en.wikipedia.org/w/index.php?oldid=1291787290 「[Award winners] * 1978: Mitchell Stern, violin」
-DELETE FROM artist_awards WHERE id = 62 AND artist_id <=> 215 AND year <=> '1978' AND award_name <=> '레번트릿 국제 콩쿠르';
 
 -- id 105 Piotr Anderszewski | 1990 리즈 국제 피아노 콩쿠르 | Piano | 4th Prize (기권)
 --   1990 리즈 입상자 6명(피사로, 포그트, 르 사주, 소콜라이, 백혜선, 젤토노크)에 없음. 연주자 문서상 준결선에서 스스로 내려와 상을 받지 않음. 화제가 된 일화지 수상이 아님.
@@ -173,24 +168,10 @@ DELETE FROM artist_awards WHERE id = 221 AND artist_id <=> 342 AND year <=> '201
 --   근거: https://en.wikipedia.org/w/index.php?oldid=1391583959 「* Gerard Schwarz conducting the Seattle Symphony Orchestra – Hanson: Symphonies Nos. 3 & 6」
 DELETE FROM artist_awards WHERE id = 228 AND artist_id <=> 364 AND year <=> '1991' AND award_name <=> '그래미상';
 
--- id 243 Yannick Nézet-Séguin | 2010 로열 필하모닉 협회 상 | Conductor | Winner
---   2010 RPS 지휘자 상은 크누센. 역대 목록에 네제세갱 없음.
---   근거: https://en.wikipedia.org/w/index.php?oldid=1386197045 「[Conductor] * 2010 Oliver Knussen」
-DELETE FROM artist_awards WHERE id = 243 AND artist_id <=> 219 AND year <=> '2010' AND award_name <=> '로열 필하모닉 협회 상';
-
--- id 251 Hao Rao | 2021 반 클라이번 국제 피아노 콩쿠르 | Piano | Quarter-finalist
---   2021 에는 클라이번 본 대회가 없었음(16회는 2022 로 미뤄 열림). 2022 참가자 명단에도 하오 라오 없음. 줄에 위키데이터 id 도 없어 연주자 문서 확인 못 함.
---   근거: https://en.wikipedia.org/w/index.php?oldid=1381758278 「[Screening auditions] * {{flagicon|China}} Tianxu An, age 23」
-DELETE FROM artist_awards WHERE id = 251 AND artist_id <=> 231 AND year <=> '2021' AND award_name <=> '반 클라이번 국제 피아노 콩쿠르';
-
 -- id 271 Michael Fabiano | 2009 도밍고 오페랄리아 국제 성악 콩쿠르 | Voice | 1st Prize / Winner
 --   오페랄리아 역대 수상자 목록 어디에도 파비아노 없음(2009 1위는 노비코바·쿠드랴).
 --   근거: https://en.wikipedia.org/w/index.php?oldid=1389715674 「[List of winners] |- | rowspan="17" |2009, Pécs/Budapest | rowspan="2" |1st Prize |Julia Novikova |soprano |Russia」
 DELETE FROM artist_awards WHERE id = 271 AND artist_id <=> 303 AND year <=> '2009' AND award_name <=> '도밍고 오페랄리아 국제 성악 콩쿠르';
-
--- id 272 Michael Fabiano | 2014 비크투아르 드 라 뮤지크 클래식 | 올해의 해외 아티스트 | Winner
---   빅투아르 수상자 목록(프랑스어 위키백과) 전체에 파비아노 없음. 「올해의 해외 아티스트」 부문도 확인 안 됨.
-DELETE FROM artist_awards WHERE id = 272 AND artist_id <=> 303 AND year <=> '2014' AND award_name <=> '비크투아르 드 라 뮤지크 클래식';
 
 -- id 279 Philharmonia Orchestra | 1991 그래미상 | 최우수 오케스트라 퍼포먼스 | Winner
 --   1991 수상은 번스타인/시카고. 필하모니아는 오케스트라 부문 후보만 있고 수상 없음. 줄리니 브루크너 8번 수상 기록 없음.
@@ -201,10 +182,6 @@ DELETE FROM artist_awards WHERE id = 279 AND artist_id <=> 338 AND year <=> '199
 --   2017 올해의 앙상블/오케스트라는 보스턴 심포니·RIAS 실내합창단·빈 피아노 트리오. WDR 교향악단 수상 없음.
 --   근거: https://de.wikipedia.org/w/index.php?oldid=272664264 「[Ensemble/Orchester des Jahres] ** {{USA|#}} Boston Symphony Orchestra」
 DELETE FROM artist_awards WHERE id = 281 AND artist_id <=> 341 AND year <=> '2017' AND award_name <=> '에코 클래식 어워드';
-
--- id 283 Orchestra National de France | 2016 비크투아르 드 라 뮤지크 클래식 | 올해의 오케스트라 | Winner
---   빅투아르 「올해의 기악 앙상블」 목록은 2008 에서 끝나고 2016 수상자로 프랑스 국립 관현악단이 없음. 연주자 문서에도 없음.
-DELETE FROM artist_awards WHERE id = 283 AND artist_id <=> 344 AND year <=> '2016' AND award_name <=> '비크투아르 드 라 뮤지크 클래식';
 
 -- id 284 Mariinsky Theatre Orchestra | 2017 그래미상 | 최우수 오페라 레코딩 | Winner
 --   2017 오페라 수상은 콘론. 마린스키(키로프)는 오페라 부문 후보(1994~2001)만 있고 수상 없음.
@@ -226,7 +203,7 @@ DELETE FROM artist_awards WHERE id = 286 AND artist_id <=> 349 AND year <=> '199
 --   근거: https://en.wikipedia.org/w/index.php?oldid=1329732747 「[Top prize winners] * 1997 – Alessio Bax」
 DELETE FROM artist_awards WHERE id = 300 AND artist_id <=> 365 AND year <=> '1996' AND award_name <=> '하마마쓰 국제 피아노 콩쿠르 1위';
 
--- 3. 연도·부문·순위·상 이름 고치기 (92줄)
+-- 3. 연도·부문·순위·상 이름 고치기 (95줄)
 
 -- id 15 Sunwook Kim | 2004 클라라 하스킬 국제 피아노 콩쿠르 | Piano | 3rd Prize
 --   2005 우승. 2004 회차·3위 기록 없음(2005 결선 진출자는 피에몬테시·발리시).
@@ -297,6 +274,11 @@ UPDATE artist_awards SET category = '최우수 실내악 퍼포먼스', notes = 
 --   수상은 맞음. notes 「브리튼, 윌튼, 월튼」 표기만 정리.
 --   근거: https://en.wikipedia.org/w/index.php?oldid=1383041487 「|-style="background:#FAEB86;" | Britten: Violin Concerto, Op. 15; Walton: Viola Concerto | Maxim Vengerov, soloist; London Symphony Orchestra; Mstislav Rostropo」
 UPDATE artist_awards SET notes = '브리튼 바이올린 협주곡·월튼 비올라 협주곡 (로스트로포비치, 런던 심포니)' WHERE id = 61 AND artist_id <=> 214 AND year <=> '2004' AND award_name <=> '그래미상' AND notes <=> '브리튼, 윌튼, 월튼 협주곡';
+
+-- id 62 Yo-Yo Ma | 1978 레번트릿 국제 콩쿠르 | Cello | 1st Prize / Winner
+--   1978 레번트릿 수상자는 미첼 스턴(바이올린)이고 요요 마는 없음. 같은 1978 에 요요 마가 받은 상은 에이버리 피셔 상(연주자 문서도 「1978: Avery Fisher Prize」). 상 이름이 바뀌어 들어간 것으로 보고 고치는 안.
+--   근거: https://en.wikipedia.org/w/index.php?oldid=1386193052 「[List of winners] * 1978: Yo-Yo Ma」
+UPDATE artist_awards SET award_name = '에이버리 피셔 상', award_name_en = 'Avery Fisher Prize', award_type = 'Industry Award', organization = 'Lincoln Center for the Performing Arts', category = '최고 예술가상', ranking = 'Winner' WHERE id = 62 AND artist_id <=> 215 AND year <=> '1978' AND award_name <=> '레번트릿 국제 콩쿠르' AND award_name_en <=> 'Leventritt International Competition' AND award_type <=> 'Competition' AND organization <=> 'Leventritt Competition' AND category <=> 'Cello' AND ranking <=> '1st Prize / Winner';
 
 -- id 63 Yo-Yo Ma | 1985 그래미상 | 최우수 실내악 퍼포먼스 | Winner
 --   액스와의 실내악 수상은 1986·1987·2022. 1985 수상은 바흐 무반주 모음곡(독주 부문).
@@ -620,6 +602,16 @@ UPDATE artist_awards SET year = '2019' WHERE id = 241 AND artist_id <=> 218 AND 
 --   근거: https://en.wikipedia.org/w/index.php?oldid=1391645397 「[Recipients] |- ! scope="row" style="text-align:center;"| 2023 |Yannick Nézet-Séguin (conductor); Angel Blue, Will Liverman, Latonia Moore and Walter Russell II」
 UPDATE artist_awards SET year = '2023', notes = '블랜차드: 「Fire Shut Up in My Bones」 (메트로폴리탄 오페라)' WHERE id = 242 AND artist_id <=> 219 AND year <=> '2021' AND award_name <=> '그래미상' AND notes <=> '파파노: 드레드 스콧';
 
+-- id 243 Yannick Nézet-Séguin | 2010 로열 필하모닉 협회 상 | Conductor | Winner
+--   RPS 지휘자 상 역대 목록에 없음(2010 수상자는 크누센). 연주자 문서상 받은 것은 2009 RPS 젊은 아티스트 상.
+--   근거: https://en.wikipedia.org/w/index.php?oldid=1389420039 「ets to listen to as part of his social media activities. ==Honours== * Virginia Parker Prize (2000) * Prix Opus (2005) * Royal Philharmonic Society Young artist」
+UPDATE artist_awards SET year = '2009', category = 'Young Artist' WHERE id = 243 AND artist_id <=> 219 AND year <=> '2010' AND award_name <=> '로열 필하모닉 협회 상' AND category <=> 'Conductor';
+
+-- id 251 Hao Rao | 2021 반 클라이번 국제 피아노 콩쿠르 | Piano | Quarter-finalist
+--   2021 에는 클라이번 대회가 없었음(16회는 2022, 참가자 명단에도 없음). 같은 2021 에 열린 18회 쇼팽 콩쿠르에서 결선 진출(순위 없는 결선 진출자, 상금 4,000유로). 상 이름을 쇼팽 콩쿠르로 고치는 안.
+--   근거: https://en.wikipedia.org/w/index.php?oldid=1385670389 「[Awards] |- |€4,000 |Hao Rao |{{flag|China}}」
+UPDATE artist_awards SET award_name = '쇼팽 국제 피아노 콩쿠르', award_name_en = 'International Chopin Piano Competition', organization = 'Fryderyk Chopin Institute', ranking = 'Finalist' WHERE id = 251 AND artist_id <=> 231 AND year <=> '2021' AND award_name <=> '반 클라이번 국제 피아노 콩쿠르' AND award_name_en <=> 'Van Cliburn International Piano Competition' AND organization <=> 'Van Cliburn Foundation' AND ranking <=> 'Quarter-finalist';
+
 -- id 263 Alina Ibragimova | 2008 클래식 브리트 어워드 | 올해의 젊은 클래식 퍼포머 | Winner
 --   클래식 브리트 젊은 영국 클래식 연주자 상은 2009.
 --   근거: https://en.wikipedia.org/w/index.php?oldid=1386188600 「[2009] *Young British Classical Performer – Alina Ibragimova」
@@ -685,7 +677,7 @@ UPDATE artist_awards SET year = '2001' WHERE id = 296 AND artist_id <=> 363 AND 
 --   근거: https://en.wikipedia.org/w/index.php?oldid=1386193278 「|- | rowspan="12" style="text-align:center;"| VI | rowspan="12" style="text-align:center;"| 1996 | {{flagicon|Russia}} Sergey Tarasov | rowspan="12" | Warren Th」
 UPDATE artist_awards SET year = '1996' WHERE id = 299 AND artist_id <=> 365 AND year <=> '1995' AND award_name <=> '시드니 국제 피아노 콩쿠르 1위';
 
--- 4. SQL 없음: 근거를 못 찾아 운영자 확인이 필요한 줄 (51줄)
+-- 4. SQL 없음: 근거를 못 찾아 운영자 확인이 필요한 줄 (54줄)
 -- id 30 Sumi Jo | 1993 황금 기사상 (Golden Knight Award): 한국어 문서는 「황금기러기상」(1993)으로 적음. 상 이름(황금 기사상/Golden Knight)이 다르고 공식 목록을 못 구해 확정 못 함. 이름을 「황금 기러기상」으로 고칠지 운영자 판단.
 -- id 52 Hilary Hahn | 1995 에이버리 피셔 커리어 그랜트: 커리어 그랜트 수상자 명단에 이름은 있으나 해 표시가 없어 1995 는 확인 못 함.
 -- id 57 Anne-Sophie Mutter | 2008 엘베 필하모니 음악상: 해당 상의 수상자 목록을 못 구했고 연주자 문서에도 언급 없음.
@@ -723,11 +715,13 @@ UPDATE artist_awards SET year = '1996' WHERE id = 299 AND artist_id <=> 365 AND 
 -- id 261 Taek Gi Lee | 2005 동아 음악 콩쿠르: 국내(한국·일본) 상·콩쿠르로 위키백과 목록·연주자 문서가 없어 대조 못 함. 주최 측 공식 발표로 확인 필요.
 -- id 262 Mun-Sung Kim | 2000 중앙 음악 콩쿠르: 국내(한국·일본) 상·콩쿠르로 위키백과 목록·연주자 문서가 없어 대조 못 함. 주최 측 공식 발표로 확인 필요.
 -- id 268 Truls Mørk | 2002 에디슨 어워드: 에디슨 상 문서에 클래식 부문 목록이 없음. 연주자 문서에도 언급 없음.
+-- id 272 Michael Fabiano | 2014 비크투아르 드 라 뮤지크 클래식: 빅투아르 수상자 목록(프랑스어 위키백과)에 파비아노가 없고 「올해의 해외 아티스트」 부문도 목록에서 못 찾음. 부문 목록 자체가 없을 수 있어 반대 근거로 쓰지 않음. 연주자 문서에도 언급 없음 — 운영자 확인.
 -- id 273 Javier Camarena | 2004 카를로스 모렐리 국제 성악 콩쿠르: 해당 상의 수상자 목록을 못 구했고 연주자 문서에도 언급 없음.
 -- id 275 KBS Symphony Orchestra | 2006 한국음악상: 국내(한국·일본) 상·콩쿠르로 위키백과 목록·연주자 문서가 없어 대조 못 함. 주최 측 공식 발표로 확인 필요.
 -- id 276 Korean Symphony Orchestra | 2012 한국평론가협회 올해의 음악가상: 국내(한국·일본) 상·콩쿠르로 위키백과 목록·연주자 문서가 없어 대조 못 함. 주최 측 공식 발표로 확인 필요.
 -- id 277 Bucheon Philharmonic Orchestra | 2006 한국의 10대 연주단체 선정: 국내(한국·일본) 상·콩쿠르로 위키백과 목록·연주자 문서가 없어 대조 못 함. 주최 측 공식 발표로 확인 필요.
 -- id 278 Philharmonia Orchestra | 2023 그라모폰 어워드: 그라모폰 2023 후보 명단을 못 구함. 「다수 수상 경력 보유」는 근거 없는 문구.
+-- id 283 Orchestra National de France | 2016 비크투아르 드 라 뮤지크 클래식: 빅투아르 「올해의 기악 앙상블」 목록이 2008 에서 끝나 2016 은 대조할 목록이 없음. 연주자 문서에도 언급 없음 — 운영자 확인.
 -- id 287 NHK Symphony Orchestra | 2016 일본 레코드 아카데미상: 국내(한국·일본) 상·콩쿠르로 위키백과 목록·연주자 문서가 없어 대조 못 함. 주최 측 공식 발표로 확인 필요.
 -- id 288 Tokyo Metropolitan Symphony Orchestra | 2012 교향악단 연주 평가 1위: 국내(한국·일본) 상·콩쿠르로 위키백과 목록·연주자 문서가 없어 대조 못 함. 주최 측 공식 발표로 확인 필요. 「평가 1위」는 상이 아님.
 -- id 292 China Philharmonic Orchestra | 2009 BBC 뮤직 매거진 상: 후보(Nominee) 기록이라 후보 목록이 필요하나 못 구함.
@@ -737,6 +731,7 @@ UPDATE artist_awards SET year = '1996' WHERE id = 299 AND artist_id <=> 365 AND 
 -- id 304 Krystian Zimerman | 1973 루트비히 판 베토벤 국제 피아노 콩쿠르 우승: 1973 베토벤 콩쿠르(흐라데츠 크랄로베)는 목록을 못 구했고 영어·한국어 연주자 문서에 언급 없음.
 -- id 312 Artur Rubinstein | 1910 안톤 루빈스타인 국제 콩쿠르: 1910 안톤 루빈시테인 콩쿠르 참가는 알려져 있으나 문서에 수상 기록이 없음.
 -- id 315 Artur Rubinstein | 1971 프랑스 레지옹 도뇌르 훈장: 레지옹 도뇌르 그랑 오피시에는 확인되나 연도(1971)는 문서에 없음.
+-- id 323 Vladimir Samoylovych Horowitz | 1972 영국 왕립 필하모닉 협회 금메달: RPS 금메달은 연주자 문서 분류로 확인되나 수여 연도(1972)는 확인 못 함.
 
 -- 5. 선택 제안(주석 처리): 근거 URL 을 담을 칸이 없다.
 --    source 는 VARCHAR(100) 이고 뜻도 출처 종류(Manual Entry)라

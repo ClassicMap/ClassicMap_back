@@ -43,7 +43,7 @@
 {"id":75,"status":"match","ev":["en","Leventritt Competition",1967,"Kyung-wha Chung"],"note":"1967 공동 수상(주커만)."}
 {"id":80,"status":"match","ev":["en","Leventritt Competition",1964,"Itzhak Perlman"]}
 {"id":135,"status":"match","fix":"delete","flags":["duplicate_of:80"],"ev":["en","Leventritt Competition",1964,"Itzhak Perlman"],"note":"같은 연주자(267)의 줄 80 과 같은 내용."}
-{"id":62,"status":"not_found","fix":"delete","ev":["en","Leventritt Competition",1978,"1978: Mitchell Stern"],"note":"1978 레번트릿 수상자는 미첼 스턴(바이올린). 요요 마 수상 기록 없고 연주자 문서에도 없음."}
+{"id": 62, "status": "mismatch", "fix": {"award_name": "에이버리 피셔 상", "award_name_en": "Avery Fisher Prize", "award_type": "Industry Award", "organization": "Lincoln Center for the Performing Arts", "category": "최고 예술가상", "ranking": "Winner"}, "ev": ["en", "Avery Fisher Prize", 1978, "1978: Yo-Yo Ma"], "note": "1978 레번트릿 수상자는 미첼 스턴(바이올린)이고 요요 마는 없음. 같은 1978 에 요요 마가 받은 상은 에이버리 피셔 상(연주자 문서도 「1978: Avery Fisher Prize」). 상 이름이 바뀌어 들어간 것으로 보고 고치는 안."}
 {"id":89,"status":"match","ev":["en","Geneva International Music Competition",1992,"Emmanuel Pahud"]}
 {"id":187,"status":"match","fix":"delete","flags":["duplicate_of:89"],"ev":["en","Geneva International Music Competition",1992,"Emmanuel Pahud"],"note":"같은 연주자(305)의 줄 89 와 같은 내용."}
 {"id":123,"status":"match","ev":["en","Walter W. Naumburg Foundation",null,"Stephen Hough, first prize"],"note":"「1983 Piano」 제목 아래 항목."}

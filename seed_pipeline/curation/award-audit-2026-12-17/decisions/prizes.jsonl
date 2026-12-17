@@ -5,8 +5,8 @@
 {"id":235,"status":"mismatch","fix":{"year":"2009"},"ev":["en","Royal Philharmonic Society Music Awards",2009,"2009 Janine Jansen"],"note":"RPS 기악 연주자 상은 2009. 2015 수상자는 콜린 커리."}
 {"id":264,"status":"mismatch","fix":{"year":"2019"},"ev":["en","Royal Philharmonic Society Music Awards",2019,"2019 Alina Ibragimova"],"note":"RPS 기악 연주자 상은 2019(2010 수상자는 스티븐 허프). 2010 은 RPS 「젊은 아티스트」 상일 수 있으나 그 부문 목록이 문서에 없어 확인 못 함 — 운영자 판단."}
 {"id":168,"status":"not_found","fix":"delete","ev":["en","Royal Philharmonic Society Music Awards",2013,"2013 Kirill Karabits"],"note":"2013 RPS 지휘자 상은 카라비츠. 역대 지휘자 상 목록에 샤이 없음."}
-{"id":243,"status":"not_found","fix":"delete","ev":["en","Royal Philharmonic Society Music Awards",2010,"2010 Oliver Knussen"],"note":"2010 RPS 지휘자 상은 크누센. 역대 목록에 네제세갱 없음."}
-{"id":323,"status":"match","ev":["bio-en",null,null,"Category:Royal Philharmonic Society Gold Medallists"],"note":"연주자 문서 분류로만 확인. 수여 연도(1972)는 확인 못 함."}
+{"id": 243, "status": "mismatch", "fix": {"year": "2009", "category": "Young Artist"}, "ev": ["bio-en", null, null, "Royal Philharmonic Society Young artists (2009)"], "note": "RPS 지휘자 상 역대 목록에 없음(2010 수상자는 크누센). 연주자 문서상 받은 것은 2009 RPS 젊은 아티스트 상."}
+{"id": 323, "status": "unverifiable", "ev": ["bio-en", null, null, "Category:Royal Philharmonic Society Gold Medallists"], "note": "RPS 금메달은 연주자 문서 분류로 확인되나 수여 연도(1972)는 확인 못 함."}
 {"id":36,"status":"match","ev":["en","Gilmore Artist Award",2006,"Yuja Wang"],"note":"길모어 영 아티스트 상 2006."}
 {"id":106,"status":"match","ev":["en","Gilmore Artist Award",2002,"Piotr Anderszewski"]}
 {"id":101,"status":"mismatch","fix":{"year":"2018"},"ev":["en","Gilmore Artist Award",2018,"Igor Levit"],"note":"길모어 아티스트 상은 2018. 2020 수상 기록 없음."}
@@ -26,8 +26,8 @@
 {"id":128,"status":"match","ev":["fr","Victoires de la musique classique",2011,"Bertrand Chamayou"],"note":"올해의 기악 독주자 2011·2016·2023."}
 {"id":179,"status":"match","ev":["fr","Victoires de la musique classique",2015,"Sabine Devieilhe"],"note":"2015 올해의 성악가(Artiste lyrique)."}
 {"id":156,"status":"match","ev":["bio-en",null,null,"In 2014, Thomas was awarded the title of Revelation, Instrumental soloist"]}
-{"id":272,"status":"not_found","fix":"delete","ev":null,"note":"빅투아르 수상자 목록(프랑스어 위키백과) 전체에 파비아노 없음. 「올해의 해외 아티스트」 부문도 확인 안 됨."}
-{"id":283,"status":"not_found","fix":"delete","ev":null,"note":"빅투아르 「올해의 기악 앙상블」 목록은 2008 에서 끝나고 2016 수상자로 프랑스 국립 관현악단이 없음. 연주자 문서에도 없음."}
+{"id": 272, "status": "unverifiable", "fix": "review", "ev": null, "note": "빅투아르 수상자 목록(프랑스어 위키백과)에 파비아노가 없고 「올해의 해외 아티스트」 부문도 목록에서 못 찾음. 부문 목록 자체가 없을 수 있어 반대 근거로 쓰지 않음. 연주자 문서에도 언급 없음 — 운영자 확인."}
+{"id": 283, "status": "unverifiable", "fix": "review", "ev": null, "note": "빅투아르 「올해의 기악 앙상블」 목록이 2008 에서 끝나 2016 은 대조할 목록이 없음. 연주자 문서에도 언급 없음 — 운영자 확인."}
 {"id":113,"status":"match","ev":["en","BBC Young Musician",2004,"Grosvenor"]}
 {"id":152,"status":"match","ev":["en","BBC Young Musician",2016,"Kanneh-Mason"]}
 {"id":191,"status":"match","flags":["column_shift"],"fix":{"category":null,"ranking":"Winner","source":"Manual Entry","notes":"북유럽 최고 음악상"},"ev":["en","Léonie Sonning Music Prize",2014,"Fröst"],"note":"수상은 맞음. 다만 category 칸에 「Winner」, ranking 칸에 「Manual Entry」, source 칸에 설명 글이 들어가 칸이 한 칸씩 밀림."}
