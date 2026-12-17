@@ -2,12 +2,13 @@
 
 사용: python3.12 -I tools/rank.py <묶음 키,...>   → 줄마다 (해, 칸 순서, 문서, 칸 글) 출력
 """
+
 from __future__ import annotations
 
 import re
 import sys
 
-from common import load_awards, name_variants, page_units, sitelinks, hits
+from common import hits, load_awards, name_variants, page_units, sitelinks
 from groups import group_of, pages_of
 from units import plain
 
@@ -24,6 +25,7 @@ def cell_rank(lines: list[str], names: list[str]) -> list[tuple[int, str]]:
             cells += [c for c in re.split(r"\|\|", t[1:])]
     out = []
     from units import fold
+
     for i, c in enumerate(cells, 1):
         pc = fold(plain(c))
         if any(fold(n) in pc for n in names):
@@ -38,7 +40,10 @@ def main() -> None:
         if group_of(r["award_name"]) not in keys:
             continue
         names = name_variants(r, links)
-        print(f"## {r['id']} {r['artist_name_en']} | {r['year']} | {r['award_name']} | {r['category']} | {r['ranking']} | {r['notes']}")
+        print(
+            f"## {r['id']} {r['artist_name_en']} | {r['year']} | {r['award_name']}"
+            f" | {r['category']} | {r['ranking']} | {r['notes']}"
+        )
         for lang, t in pages_of(r["award_name"]):
             for u in hits(page_units(lang, t), names):
                 print(f"   {u.year} cells={cell_rank(u.lines, names)} [{t[:40]}] {u.text[:110]}")

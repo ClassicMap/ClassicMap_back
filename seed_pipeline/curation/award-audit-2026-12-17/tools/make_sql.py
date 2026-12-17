@@ -41,7 +41,8 @@ def guard(old: Row, cols: list[str]) -> str:
 def head(old: Row, a: Row) -> str:
     name = old["artist_name_en"] or old["artist_name"]
     lines = [
-        f"-- id {old['id']} {name} | {old['year']} {old['award_name']} | {old['category']} | {old['ranking']}",
+        f"-- id {old['id']} {name} | {old['year']} {old['award_name']}"
+        f" | {old['category']} | {old['ranking']}",
     ]
     if a.get("note"):
         lines.append(f"--   {a['note']}")
@@ -82,15 +83,22 @@ def main() -> None:
             sets = ", ".join(f"{c} = {lit(v)}" for c, v in fix.items())
             updates.append(f"{head(o, a)}\nUPDATE artist_awards SET {sets} WHERE {guard(o, cols)};")
         elif fix == "review" or a["status"] == "unverifiable":
-            review.append(f"-- id {o['id']} {o['artist_name_en'] or o['artist_name']} | {o['year']} {o['award_name']}: {a.get('note') or ''}")
+            review.append(
+                f"-- id {o['id']} {o['artist_name_en'] or o['artist_name']}"
+                f" | {o['year']} {o['award_name']}: {a.get('note') or ''}"
+            )
 
     out: list[str] = [
         "-- 제안 초안: 운영 DB 에 적용하지 말 것. migrations/ 에 넣지 않음.",
         "-- 수상 기록 감사(2026-12-17) 결과로 고칠 값. 근거는 같은 폴더 audit.jsonl·REPORT.md.",
-        "-- 운영자가 검토해 채택한 문장만 새 번호 migration(예: migrations/202612170001_fix_artist_awards_audit.sql)으로 옮긴다.",
-        "-- 모든 문장은 내보낸 때(awards.jsonl, 2026-12-17)의 값과 지금 값이 같을 때만 걸린다(<=> 는 NULL 도 비교).",
-        "-- 적용 뒤 각 문장의 영향 행 수가 1 인지 확인할 것. 0 이면 그새 값이 바뀐 것이라 다시 감사한다.",
-        "-- award_name 을 고치는 줄은 award_name_en 도 같이 고친다(202611090004 는 한국어 원문 해시가 같을 때만 넣으므로 다시 돌려도 덮지 않음).",
+        "-- 운영자가 검토해 채택한 문장만 새 번호 migration",
+        "--   (예: migrations/202612170001_fix_artist_awards_audit.sql)으로 옮긴다.",
+        "-- 모든 문장은 내보낸 때(awards.jsonl, 2026-12-17)의 값과 지금 값이 같을 때만 걸린다",
+        "--   (<=> 는 NULL 도 비교).",
+        "-- 적용 뒤 각 문장의 영향 행 수가 1 인지 확인할 것.",
+        "--   0 이면 그새 값이 바뀐 것이라 다시 감사한다.",
+        "-- award_name 을 고치는 줄은 award_name_en 도 같이 고친다",
+        "--   (202611090004 는 한국어 원문 해시가 같을 때만 넣으므로 다시 돌려도 덮지 않음).",
         "",
         f"-- 1. 같은 연주자의 같은 수상이 두 번 들어간 줄 지우기 ({len(dup_del)}줄)",
         "",
@@ -107,7 +115,9 @@ def main() -> None:
         f"-- 4. SQL 없음: 근거를 못 찾아 운영자 확인이 필요한 줄 ({len(review)}줄)",
         "\n".join(review),
         "",
-        "-- 5. 선택 제안(주석 처리): 근거 URL 을 담을 칸이 없다. source 는 VARCHAR(100) 이라 위키백과 oldid URL 이 넘칠 수 있다.",
+        "-- 5. 선택 제안(주석 처리): 근거 URL 을 담을 칸이 없다.",
+        "--    source 는 VARCHAR(100) 이고 뜻도 출처 종류(Manual Entry)라",
+        "--    공식 사이트 URL 은 넘칠 수 있다.",
         "--    채택하면 별도 additive migration 으로 추가한다.",
         "-- ALTER TABLE artist_awards",
         "--     ADD COLUMN evidence_url VARCHAR(500) NULL,",
@@ -115,7 +125,10 @@ def main() -> None:
         "",
     ]
     (base / "proposed_fix.sql").write_text("\n".join(out))
-    print(f"dup_delete={len(dup_del)} delete={len(bad_del)} update={len(updates)} review={len(review)}")
+    print(
+        f"dup_delete={len(dup_del)} delete={len(bad_del)}"
+        f" update={len(updates)} review={len(review)}"
+    )
 
 
 if __name__ == "__main__":

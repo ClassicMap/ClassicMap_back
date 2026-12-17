@@ -8,14 +8,16 @@
 
 사용: python3.12 -I tools/evidence.py <출력 폴더>
 """
+
 from __future__ import annotations
 
 import json
 import os
 import re
 import sys
+from typing import Any
 
-from common import load_awards, load_page, page_units, sitelinks, name_variants, hits
+from common import hits, load_awards, load_page, name_variants, page_units, sitelinks
 from groups import GRAMMY_CATEGORY, GRAMMY_PAGES, group_of, keywords_of, pages_of
 from units import fold, plain
 
@@ -30,7 +32,7 @@ def bio_snippets(lang: str, title: str | None, kws: list[str]) -> tuple[str | No
     out: list[str] = []
     for kw in kws:
         for m in re.finditer(re.escape(fold(kw)), fold(text)):
-            s = text[max(0, m.start() - 160): m.end() + 200]
+            s = text[max(0, m.start() - 160) : m.end() + 200]
             if not any(s[100:200] in o for o in out):
                 out.append(s.replace("\n", " "))
             if len(out) >= 6:
@@ -38,7 +40,7 @@ def bio_snippets(lang: str, title: str | None, kws: list[str]) -> tuple[str | No
     return p["url"], out
 
 
-def row_year(r: dict) -> int | None:
+def row_year(r: dict[str, Any]) -> int | None:
     m = re.match(r"(\d{4})", r["year"] or "")
     return int(m.group(1)) if m else None
 
@@ -47,7 +49,7 @@ def main() -> None:
     out_dir = sys.argv[1]
     os.makedirs(out_dir, exist_ok=True)
     links = sitelinks()
-    cache: dict[tuple[str, str], list] = {}
+    cache: dict[tuple[str, str], list[Any]] = {}
     results = []
     for r in load_awards():
         names = name_variants(r, links)
@@ -56,7 +58,9 @@ def main() -> None:
         if group == "grammy":
             cat = GRAMMY_CATEGORY.get(r["category"] or "")
             if cat:
-                pages = [("en", p) for p in GRAMMY_PAGES[cat]] + [("en", p) for c, ps in GRAMMY_PAGES.items() if c != cat for p in ps]
+                pages = [("en", p) for p in GRAMMY_PAGES[cat]] + [
+                    ("en", p) for c, ps in GRAMMY_PAGES.items() if c != cat for p in ps
+                ]
         units = []
         for lang, t in pages:
             if (lang, t) not in cache:
@@ -71,7 +75,7 @@ def main() -> None:
         same = [h for h in list_hits if h["year"] == y]
         if group == "grammy":
             cat = GRAMMY_CATEGORY.get(r["category"] or "")
-            cat_pages = set(GRAMMY_PAGES.get(cat, []))
+            cat_pages = set(GRAMMY_PAGES.get(cat, [])) if cat else set()
             same = [h for h in same if h["page"] in cat_pages and h["role"] == "winner"]
         if not pages:
             auto = "no_list"
@@ -86,16 +90,24 @@ def main() -> None:
         kws = keywords_of(r["award_name"])
         en_url, en_snips = bio_snippets("en", sl.get("enwiki"), kws)
         ko_url, ko_snips = bio_snippets("ko", sl.get("kowiki"), kws)
-        results.append({
-            "id": r["id"], "group": group, "auto": auto, "names": names,
-            "list_pages": [f"{lang}:{t}" for lang, t in pages],
-            "list_hits": list_hits[:25], "same_year_hits": same[:5],
-            "bio_en": {"url": en_url, "snippets": en_snips}, "bio_ko": {"url": ko_url, "snippets": ko_snips},
-        })
+        results.append(
+            {
+                "id": r["id"],
+                "group": group,
+                "auto": auto,
+                "names": names,
+                "list_pages": [f"{lang}:{t}" for lang, t in pages],
+                "list_hits": list_hits[:25],
+                "same_year_hits": same[:5],
+                "bio_en": {"url": en_url, "snippets": en_snips},
+                "bio_ko": {"url": ko_url, "snippets": ko_snips},
+            }
+        )
     with open(os.path.join(out_dir, "evidence.jsonl"), "w", encoding="utf-8") as f:
         for x in results:
             f.write(json.dumps(x, ensure_ascii=False) + "\n")
     from collections import Counter
+
     print(Counter(x["auto"] for x in results))
 
 

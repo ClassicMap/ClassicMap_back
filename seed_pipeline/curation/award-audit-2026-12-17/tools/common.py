@@ -1,7 +1,9 @@
 """감사 도구 공용: 수상 줄·연주자 문서·목록 문서 읽기, 이름 변형 만들기."""
+
 import json
 import os
 import re
+from typing import Any
 
 from units import Unit, fold, split_units
 
@@ -10,7 +12,7 @@ BASE = os.path.dirname(HERE)
 RAW = os.path.join(BASE, "raw")
 
 
-def load_awards() -> list[dict]:
+def load_awards() -> list[dict[str, Any]]:
     with open(os.path.join(BASE, "awards.jsonl"), encoding="utf-8") as f:
         return [json.loads(x) for x in f if x.strip()]
 
@@ -19,12 +21,13 @@ def safe_name(title: str) -> str:
     return re.sub(r"[^\w\-.]+", "_", title, flags=re.UNICODE)[:150]
 
 
-def load_page(lang: str, title: str) -> dict | None:
+def load_page(lang: str, title: str) -> dict[str, Any] | None:
     path = os.path.join(RAW, "wiki", lang, safe_name(title) + ".json")
     if not os.path.exists(path):
         return None
     with open(path, encoding="utf-8") as f:
-        return json.load(f)
+        page: dict[str, Any] = json.load(f)
+        return page
 
 
 def page_units(lang: str, title: str) -> list[Unit]:
@@ -34,9 +37,10 @@ def page_units(lang: str, title: str) -> list[Unit]:
     return split_units(p["title"], p["url"], p["content"])
 
 
-def sitelinks() -> dict:
+def sitelinks() -> dict[str, Any]:
     with open(os.path.join(RAW, "sitelinks.json"), encoding="utf-8") as f:
-        return json.load(f)
+        links: dict[str, Any] = json.load(f)
+        return links
 
 
 # 이름이 짧거나 흔해서 성만으로는 못 찾는 경우의 추가 변형
@@ -47,7 +51,10 @@ EXTRA_NAMES: dict[str, list[str]] = {
     "Berlin Philharmonic Orchestra": ["Berlin Philharmonic", "Berliner Philharmoniker"],
     "Vienna Philharmonic Orchestra": ["Vienna Philharmonic", "Wiener Philharmoniker"],
     "Royal Concertgebouw Orchestra": ["Concertgebouw"],
-    "Bavarian Radio Symphony Orchestra": ["Bavarian Radio Symphony", "Symphonieorchester des Bayerischen Rundfunks"],
+    "Bavarian Radio Symphony Orchestra": [
+        "Bavarian Radio Symphony",
+        "Symphonieorchester des Bayerischen Rundfunks",
+    ],
     "Dresden Staatskapelle": ["Staatskapelle Dresden", "Dresden Staatskapelle"],
     "Metropolitan Opera Orchestra": ["Metropolitan Opera"],
     "Montreal Symphony Orchestra": ["Montreal Symphony", "Orchestre symphonique de Montréal"],
@@ -60,10 +67,24 @@ EXTRA_NAMES: dict[str, list[str]] = {
     "J J Jun Li Bui": ["Bui"],
 }
 
-SURNAME_STOP = {"Orchestra", "Philharmonic", "Symphony", "Kim", "Lee", "Li", "Lim", "Ma", "Chen", "Lu", "Yang", "Son", "Cho"}
+SURNAME_STOP = {
+    "Orchestra",
+    "Philharmonic",
+    "Symphony",
+    "Kim",
+    "Lee",
+    "Li",
+    "Lim",
+    "Ma",
+    "Chen",
+    "Lu",
+    "Yang",
+    "Son",
+    "Cho",
+}
 
 
-def name_variants(row: dict, links: dict) -> list[str]:
+def name_variants(row: dict[str, Any], links: dict[str, Any]) -> list[str]:
     en = (row.get("artist_name_en") or "").strip()
     out: list[str] = []
     if en:
@@ -75,7 +96,12 @@ def name_variants(row: dict, links: dict) -> list[str]:
         if t:
             out.append(re.sub(r"\s*\(.*?\)$", "", t))
     parts = en.split()
-    if len(parts) >= 2 and "Orchestra" not in en and "Philharmonic" not in en and "Symphony" not in en:
+    if (
+        len(parts) >= 2
+        and "Orchestra" not in en
+        and "Philharmonic" not in en
+        and "Symphony" not in en
+    ):
         last = parts[-1]
         if last not in SURNAME_STOP and len(last) >= 4:
             out.append(last)

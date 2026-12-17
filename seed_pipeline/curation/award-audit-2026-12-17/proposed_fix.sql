@@ -1,9 +1,13 @@
 -- 제안 초안: 운영 DB 에 적용하지 말 것. migrations/ 에 넣지 않음.
 -- 수상 기록 감사(2026-12-17) 결과로 고칠 값. 근거는 같은 폴더 audit.jsonl·REPORT.md.
--- 운영자가 검토해 채택한 문장만 새 번호 migration(예: migrations/202612170001_fix_artist_awards_audit.sql)으로 옮긴다.
--- 모든 문장은 내보낸 때(awards.jsonl, 2026-12-17)의 값과 지금 값이 같을 때만 걸린다(<=> 는 NULL 도 비교).
--- 적용 뒤 각 문장의 영향 행 수가 1 인지 확인할 것. 0 이면 그새 값이 바뀐 것이라 다시 감사한다.
--- award_name 을 고치는 줄은 award_name_en 도 같이 고친다(202611090004 는 한국어 원문 해시가 같을 때만 넣으므로 다시 돌려도 덮지 않음).
+-- 운영자가 검토해 채택한 문장만 새 번호 migration
+--   (예: migrations/202612170001_fix_artist_awards_audit.sql)으로 옮긴다.
+-- 모든 문장은 내보낸 때(awards.jsonl, 2026-12-17)의 값과 지금 값이 같을 때만 걸린다
+--   (<=> 는 NULL 도 비교).
+-- 적용 뒤 각 문장의 영향 행 수가 1 인지 확인할 것.
+--   0 이면 그새 값이 바뀐 것이라 다시 감사한다.
+-- award_name 을 고치는 줄은 award_name_en 도 같이 고친다
+--   (202611090004 는 한국어 원문 해시가 같을 때만 넣으므로 다시 돌려도 덮지 않음).
 
 -- 1. 같은 연주자의 같은 수상이 두 번 들어간 줄 지우기 (15줄)
 
@@ -734,7 +738,9 @@ UPDATE artist_awards SET year = '1996' WHERE id = 299 AND artist_id <=> 365 AND 
 -- id 312 Artur Rubinstein | 1910 안톤 루빈스타인 국제 콩쿠르: 1910 안톤 루빈시테인 콩쿠르 참가는 알려져 있으나 문서에 수상 기록이 없음.
 -- id 315 Artur Rubinstein | 1971 프랑스 레지옹 도뇌르 훈장: 레지옹 도뇌르 그랑 오피시에는 확인되나 연도(1971)는 문서에 없음.
 
--- 5. 선택 제안(주석 처리): 근거 URL 을 담을 칸이 없다. source 는 VARCHAR(100) 이라 위키백과 oldid URL 이 넘칠 수 있다.
+-- 5. 선택 제안(주석 처리): 근거 URL 을 담을 칸이 없다.
+--    source 는 VARCHAR(100) 이고 뜻도 출처 종류(Manual Entry)라
+--    공식 사이트 URL 은 넘칠 수 있다.
 --    채택하면 별도 additive migration 으로 추가한다.
 -- ALTER TABLE artist_awards
 --     ADD COLUMN evidence_url VARCHAR(500) NULL,

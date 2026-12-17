@@ -1,7 +1,8 @@
 """위키백과·위키데이터 문서를 묶어 받아 raw/ 에 저장한다(받은 파일은 신뢰하지 않는 데이터).
 
 - 위키 API 는 한 요청에 제목 여러 개를 묶어 받고, 요청 사이에 쉰다(429 피하기).
-- User-Agent 는 저장소 6차 수집 도구(catalog-wave4-2026-10-12/tools/fetch.py)와 같은 "ClassicMapResearch/1.0".
+- User-Agent 는 저장소 6차 수집 도구(catalog-wave4-2026-10-12/tools/fetch.py)와 같은
+  "ClassicMapResearch/1.0".
   연락처를 붙이려면 환경 변수 CLASSICMAP_UA_CONTACT 에 넣는다(파일·로그에는 남기지 않는다).
 - 받은 문서는 raw/wiki/<lang>/<안전한 이름>.json 에 {title, pageid, revid, url, content} 로 저장하고
   raw/manifest.tsv 에 sha256 을 남긴다.
@@ -10,6 +11,7 @@
   python3 -I tools/wiki.py pages <lang> <titles.txt> <raw dir>
   python3 -I tools/wiki.py sitelinks <qids.txt> <out.json>
 """
+
 import hashlib
 import json
 import os
@@ -19,18 +21,20 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from typing import Any
 
 _CONTACT = os.environ.get("CLASSICMAP_UA_CONTACT", "").strip()
 UA = "ClassicMapResearch/1.0" + (f" ({_CONTACT})" if _CONTACT else "")
 PAUSE = 1.5
 
 
-def get_json(url: str) -> dict:
+def get_json(url: str) -> dict[str, Any]:
     for attempt in range(6):
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
         try:
             with urllib.request.urlopen(req, timeout=60) as resp:
-                return json.loads(resp.read().decode("utf-8"))
+                data: dict[str, Any] = json.loads(resp.read().decode("utf-8"))
+                return data
         except urllib.error.HTTPError as err:
             if err.code in (429, 503):
                 wait = int(err.headers.get("Retry-After") or 0) or 10 * (attempt + 1)
@@ -57,16 +61,23 @@ def fetch_pages(lang: str, titles: list[str], raw_dir: str) -> dict[str, str]:
     os.makedirs(out_dir, exist_ok=True)
     resolved: dict[str, str] = {}
     for start in range(0, len(titles), 20):
-        chunk = titles[start:start + 20]
+        chunk = titles[start : start + 20]
         params = {
-            "action": "query", "format": "json", "formatversion": "2", "redirects": "1",
-            "prop": "revisions", "rvprop": "ids|content", "rvslots": "main",
+            "action": "query",
+            "format": "json",
+            "formatversion": "2",
+            "redirects": "1",
+            "prop": "revisions",
+            "rvprop": "ids|content",
+            "rvslots": "main",
             "titles": "|".join(chunk),
         }
-        cont: dict = {}
+        cont: dict[str, Any] = {}
         mapping = {t: t for t in chunk}
         while True:
-            url = f"https://{lang}.wikipedia.org/w/api.php?" + urllib.parse.urlencode({**params, **cont})
+            url = f"https://{lang}.wikipedia.org/w/api.php?" + urllib.parse.urlencode(
+                {**params, **cont}
+            )
             data = get_json(url)
             q = data.get("query", {})
             for n in q.get("normalized", []):
@@ -85,7 +96,9 @@ def fetch_pages(lang: str, titles: list[str], raw_dir: str) -> dict[str, str]:
                 if content is None:
                     continue
                 rec = {
-                    "title": page["title"], "pageid": page["pageid"], "revid": rev["revid"],
+                    "title": page["title"],
+                    "pageid": page["pageid"],
+                    "revid": rev["revid"],
                     "url": f"https://{lang}.wikipedia.org/w/index.php?oldid={rev['revid']}",
                     "content": content,
                 }
@@ -104,14 +117,19 @@ def fetch_pages(lang: str, titles: list[str], raw_dir: str) -> dict[str, str]:
     return resolved
 
 
-def fetch_sitelinks(qids: list[str]) -> dict:
-    out: dict = {}
+def fetch_sitelinks(qids: list[str]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
     for start in range(0, len(qids), 50):
-        chunk = qids[start:start + 50]
-        url = "https://www.wikidata.org/w/api.php?" + urllib.parse.urlencode({
-            "action": "wbgetentities", "format": "json", "props": "sitelinks",
-            "sitefilter": "enwiki|kowiki|dewiki|frwiki", "ids": "|".join(chunk),
-        })
+        chunk = qids[start : start + 50]
+        url = "https://www.wikidata.org/w/api.php?" + urllib.parse.urlencode(
+            {
+                "action": "wbgetentities",
+                "format": "json",
+                "props": "sitelinks",
+                "sitefilter": "enwiki|kowiki|dewiki|frwiki",
+                "ids": "|".join(chunk),
+            }
+        )
         data = get_json(url)
         for qid, ent in data.get("entities", {}).items():
             out[qid] = {k: v["title"] for k, v in ent.get("sitelinks", {}).items()}
@@ -123,11 +141,13 @@ def main() -> None:
     mode = sys.argv[1]
     if mode == "pages":
         lang, titles_file, raw_dir = sys.argv[2], sys.argv[3], sys.argv[4]
-        titles = [t.strip() for t in open(titles_file, encoding="utf-8") if t.strip()]
+        with open(titles_file, encoding="utf-8") as f:
+            titles = [t.strip() for t in f if t.strip()]
         resolved = fetch_pages(lang, titles, raw_dir)
         print(json.dumps(resolved, ensure_ascii=False, indent=1))
     elif mode == "sitelinks":
-        qids = [t.strip() for t in open(sys.argv[2], encoding="utf-8") if t.strip()]
+        with open(sys.argv[2], encoding="utf-8") as f:
+            qids = [t.strip() for t in f if t.strip()]
         with open(sys.argv[3], "w", encoding="utf-8") as f:
             json.dump(fetch_sitelinks(qids), f, ensure_ascii=False, indent=1)
     else:

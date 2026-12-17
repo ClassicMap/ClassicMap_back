@@ -9,13 +9,14 @@ decision 의 ev 는 근거 위치다. 이 도구가 받은 원문에서 그 글�
 
 사용: python3.12 -I tools/build_audit.py
 """
+
 from __future__ import annotations
 
 import glob
 import json
 import os
 import re
-import sys
+from typing import Any
 
 from common import BASE, load_awards, load_page, page_units, sitelinks
 from units import fold, plain
@@ -34,7 +35,9 @@ def find_in_units(lang: str, title: str, year: int | None, needle: str) -> tuple
     raise SystemExit(f"evidence not found: {lang}:{title} {year} {needle!r}")
 
 
-def find_in_bio(lang: str, row: dict, links: dict, needle: str) -> tuple[str, str]:
+def find_in_bio(
+    lang: str, row: dict[str, Any], links: dict[str, Any], needle: str
+) -> tuple[str, str]:
     qid = row.get("wikidata")
     title = links.get(qid, {}).get(f"{lang}wiki") if qid else None
     if not title:
@@ -44,8 +47,13 @@ def find_in_bio(lang: str, row: dict, links: dict, needle: str) -> tuple[str, st
         raise SystemExit(f"bio not fetched: {lang}:{title}")
     text = plain(p["content"])
     if fold(needle) not in fold(text):
-        # 각주(<ref>) 안의 글은 plain() 에서 빠지므로 링크·굵게 표시만 걷어 낸 원문에서 한 번 더 찾는다
-        raw = re.sub(r"\[\[(?:[^|\]]*\|)?|\]\]", "", p["content"]).replace("'''", "").replace("''", "")
+        # 각주(<ref>) 안의 글은 plain() 에서 빠지므로
+        # 링크·굵게 표시만 걷어 낸 원문에서 한 번 더 찾는다
+        raw = (
+            re.sub(r"\[\[(?:[^|\]]*\|)?|\]\]", "", p["content"])
+            .replace("'''", "")
+            .replace("''", "")
+        )
         text = re.sub(r"\s+", " ", raw)
     if fold(needle) not in fold(text):
         raise SystemExit(f"bio evidence not found: row {row['id']} {needle!r}")
@@ -55,13 +63,16 @@ def find_in_bio(lang: str, row: dict, links: dict, needle: str) -> tuple[str, st
 def quote(text: str, needle: str) -> str:
     i = fold(text).find(fold(needle))
     start = max(0, i - 120)
-    s = text[start:i + len(needle) + 160]
+    s = text[start : i + len(needle) + 160]
     s = re.sub(r"\{\{smalldiv\|.*", "", s)
     return re.sub(r"\s+", " ", s).strip()
 
 
 def write_pages_index() -> None:
-    """받은 위키 문서의 고정판(revid) 목록. 원문은 저장소에 넣지 않고 이 목록으로 다시 받을 수 있게 한다."""
+    """받은 위키 문서의 고정판(revid) 목록.
+
+    원문은 저장소에 넣지 않고 이 목록으로 다시 받을 수 있게 한다.
+    """
     lines = []
     for path in sorted(glob.glob(os.path.join(BASE, "raw", "wiki", "*", "*.json"))):
         with open(path, encoding="utf-8") as f:
@@ -80,7 +91,7 @@ def main() -> None:
         for line in f:
             e = json.loads(line)
             auto[e["id"]] = e
-    decisions: dict[int, dict] = {}
+    decisions: dict[int, dict[str, Any]] = {}
     for path in sorted(glob.glob(os.path.join(BASE, "decisions", "*.jsonl"))):
         with open(path, encoding="utf-8") as f:
             for n, line in enumerate(f, 1):
@@ -99,9 +110,17 @@ def main() -> None:
         d = decisions.get(rid)
         e = auto[rid]
         rec = {
-            "id": rid, "artist_id": r["artist_id"], "artist": r["artist_name"], "artist_en": r["artist_name_en"],
-            "year": r["year"], "award_name": r["award_name"], "category": r["category"], "ranking": r["ranking"],
-            "notes": r["notes"], "group": e["group"], "auto": e["auto"],
+            "id": rid,
+            "artist_id": r["artist_id"],
+            "artist": r["artist_name"],
+            "artist_en": r["artist_name_en"],
+            "year": r["year"],
+            "award_name": r["award_name"],
+            "category": r["category"],
+            "ranking": r["ranking"],
+            "notes": r["notes"],
+            "group": e["group"],
+            "auto": e["auto"],
         }
         if not d:
             rec.update({"status": "pending", "checked_by": "script"})
@@ -121,12 +140,20 @@ def main() -> None:
                 url, q, tier = ev[1], ev[3], d.get("tier", "official")
             else:
                 raise SystemExit(f"bad ev kind {ev}")
-        rec.update({
-            "status": d["status"], "fix": d.get("fix"), "flags": d.get("flags", []),
-            "evidence_url": url, "evidence_quote": q, "source_tier": tier,
-            "checked_by": "script+manual" if e["auto"] == "auto_match" and d["status"] == "match" else "manual",
-            "note": d.get("note"),
-        })
+        rec.update(
+            {
+                "status": d["status"],
+                "fix": d.get("fix"),
+                "flags": d.get("flags", []),
+                "evidence_url": url,
+                "evidence_quote": q,
+                "source_tier": tier,
+                "checked_by": "script+manual"
+                if e["auto"] == "auto_match" and d["status"] == "match"
+                else "manual",
+                "note": d.get("note"),
+            }
+        )
         out.append(rec)
     with open(os.path.join(BASE, "audit.jsonl"), "w", encoding="utf-8") as f:
         for rec in out:
@@ -134,6 +161,7 @@ def main() -> None:
     assert {x["id"] for x in out} == set(rows), "audit ids differ from awards ids"
     write_pages_index()
     from collections import Counter
+
     print(len(out), Counter(x["status"] for x in out))
 
 

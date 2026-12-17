@@ -1,8 +1,10 @@
 """운영 DB 에서 수상 기록 전부를 읽기 전용으로 뽑아 awards.jsonl 로 쓴다.
 
-qp.sh(READ ONLY 트랜잭션) 를 부르고, mysql -B 출력의 이스케이프(\\, \n, \t, \0)를 풀어 JSON 으로 읽는다.
+qp.sh(READ ONLY 트랜잭션) 를 부르고,
+mysql -B 출력의 이스케이프(\\, \n, \t, \0)를 풀어 JSON 으로 읽는다.
 사용: python3 -I tools/export_awards.py <qp.sh 경로> <출력 awards.jsonl>
 """
+
 import json
 import re
 import subprocess
@@ -23,6 +25,10 @@ FROM artist_awards a JOIN artists r ON r.id = a.artist_id ORDER BY a.id
 ESC = {"\\\\": "\\", "\\n": "\n", "\\t": "\t", "\\0": "\0"}
 
 
+def unescape(m: re.Match[str]) -> str:
+    return ESC[m.group(0)]
+
+
 def main() -> None:
     qp, out_path = sys.argv[1], sys.argv[2]
     raw = subprocess.run([qp, SQL], check=True, capture_output=True, text=True).stdout
@@ -30,7 +36,7 @@ def main() -> None:
     for line in raw.splitlines():
         if not line.strip():
             continue
-        rows.append(json.loads(re.sub(r"\\[\\nt0]", lambda m: ESC[m.group(0)], line)))
+        rows.append(json.loads(re.sub(r"\\[\\nt0]", unescape, line)))
     with open(out_path, "w", encoding="utf-8") as f:
         for row in rows:
             f.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
