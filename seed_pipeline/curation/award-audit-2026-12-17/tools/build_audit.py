@@ -111,7 +111,7 @@ def main() -> None:
         url, q, tier = None, None, None
         if ev:
             kind = ev[0]
-            if kind in ("en", "de", "fr", "ko"):
+            if kind in ("en", "de", "fr", "ko", "ru"):
                 url, q = find_in_units(kind, ev[1], ev[2], ev[3])
                 tier = "wikipedia_list"
             elif kind.startswith("bio-"):

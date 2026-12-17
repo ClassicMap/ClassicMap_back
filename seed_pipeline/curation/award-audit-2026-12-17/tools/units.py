@@ -57,6 +57,7 @@ def split_units(page: str, url: str, content: str) -> list[Unit]:
     units: list[Unit] = []
     lines = content.split("\n")
     heading_year: int | None = None
+    heading_level = 0
     in_table = 0
     row: list[str] = []
     table_rows: list[list[str]] = []
@@ -136,7 +137,12 @@ def split_units(page: str, url: str, content: str) -> list[Unit]:
         m = re.match(r"^(=+)\s*(.*?)\s*=+\s*$", s)
         if m:
             ym = YEAR.search(m.group(2))
-            heading_year = int(ym.group(1)) if ym else None
+            level = len(m.group(1))
+            if ym:
+                heading_year, heading_level = int(ym.group(1)), level
+            elif heading_year is None or level <= heading_level:
+                # 연도 없는 하위 제목(=== 피아노 ===)은 위 제목의 해를 이어 쓴다
+                heading_year, heading_level = None, level
             continue
         if not s:
             continue
