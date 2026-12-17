@@ -1,0 +1,15 @@
+{"id":35,"status":"match","ev":["de","Liste der Echo-Klassik-Preisträger",2011,"Yuja Wang (Klavier)"]}
+{"id":90,"status":"mismatch","fix":{"year":"1994"},"ev":["de","Liste der Echo-Klassik-Preisträger",1994,"Sabine Meyer (Klarinette)"],"note":"에코 클래식은 1994 에 처음 열려 1990 수상은 있을 수 없음. 올해의 기악 연주자 수상은 1994·1996·2000·2003. 가장 이른 1994 로 제안."}
+{"id":192,"status":"mismatch","fix":"delete","flags":["duplicate_of:90"],"ev":["de","Liste der Echo-Klassik-Preisträger",1994,"Sabine Meyer (Klarinette)"],"note":"같은 연주자(309)의 줄 90 과 같은 내용(영어 부문명만 다름). 줄 90 을 고치고 이 줄은 지움."}
+{"id":117,"status":"mismatch","fix":{"award_name":"오푸스 클래식 어워드","award_name_en":"Opus Klassik","organization":"Opus Klassik","category":"올해의 독주 음반 (피아노)"},"ev":["de","Liste der Opus-Klassik-Preisträger",2019,"Víkingur Ólafsson | Johann Sebastian Bach"],"note":"에코 클래식은 2018 에 없어져 2019 수상은 있을 수 없음. 2019 바흐 앨범은 후속 상인 오푸스 클래식 수상(2020 「Debussy Rameau」도)."}
+{"id":142,"status":"match","ev":["de","Liste der Echo-Klassik-Preisträger",2004,"Daniel Hope (Violine)"]}
+{"id":150,"status":"match","ev":["de","Liste der Echo-Klassik-Preisträger",2013,"Sol Gabetta"],"note":"올해의 기악 연주자 2007·2013·2016."}
+{"id":172,"status":"mismatch","fix":{"year":"2011"},"ev":["de","Liste der Echo-Klassik-Preisträger",2011,"Andris Nelsons"],"note":"2016 올해의 지휘자는 파파노. 넬손스는 2011 수상."}
+{"id":188,"status":"match","ev":["de","Liste der Echo-Klassik-Preisträger",2009,"Emmanuel Pahud (Flöte)"]}
+{"id":190,"status":"match","ev":["de","Liste der Echo-Klassik-Preisträger",2004,"Albrecht Mayer (Oboe)"]}
+{"id":201,"status":"match","ev":["de","Liste der Echo-Klassik-Preisträger",2014,"Tianwa Yang (Violine)"]}
+{"id":234,"status":"mismatch","fix":{"year":"2006","category":"올해의 협주곡 음반","notes":"비발디 「사계」"},"ev":["de","Liste der Echo-Klassik-Preisträger",2006,"Janine Jansen (A. Vivaldi"],"note":"2003 신인상 명단(탈리, 볼도츠키, 레말루, 시르머, 폰 에카르트슈타인)에 얀선 없음. 에코 수상은 협주곡 음반 2006·2007·2010·2016, 실내악 2013. 가장 이른 2006 으로 제안."}
+{"id":266,"status":"mismatch","fix":{"category":"올해의 실내악 음반","notes":"마르쿠스 베커와 함께"},"ev":["de","Liste der Echo-Klassik-Preisträger",2009,"Alban Gerhardt, {{DEU|#}} Markus Becker"],"note":"2009 수상은 기악 연주자 부문이 아니라 실내악 음반 부문. 신인상(1998)도 받음."}
+{"id":281,"status":"not_found","fix":"delete","ev":["de","Liste der Echo-Klassik-Preisträger",2017,"Boston Symphony Orchestra"],"note":"2017 올해의 앙상블/오케스트라는 보스턴 심포니·RIAS 실내합창단·빈 피아노 트리오. WDR 교향악단 수상 없음."}
+{"id":70,"status":"mismatch","fix":{"year":"2018","notes":"라흐마니노프 피아노 협주곡 2번·회화적 연습곡 op.33 (프리에토, 로열 스코티시 내셔널 오케스트라)"},"ev":["de","Liste der Opus-Klassik-Preisträger",2018,"Boris Giltburg, {{GBR|#}} Royal Scottish"],"note":"오푸스 클래식 독주 음반 부문 수상은 2018(첫 해). 2020 수상 기록 없음."}
+{"id":220,"status":"not_found","fix":"delete","ev":["de","Liste der Opus-Klassik-Preisträger",2023,"Wiener Philharmoniker |Bruckner"],"note":"2023 올해의 앙상블/오케스트라는 빈 필·작센 관악 필하모니. 뮌헨 필 수상 기록 없음."}

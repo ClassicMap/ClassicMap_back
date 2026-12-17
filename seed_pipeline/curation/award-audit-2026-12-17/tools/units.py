@@ -58,6 +58,8 @@ def split_units(page: str, url: str, content: str) -> list[Unit]:
     lines = content.split("\n")
     heading_year: int | None = None
     heading_level = 0
+    list_year: int | None = None
+    section = ""
     in_table = 0
     row: list[str] = []
     table_rows: list[list[str]] = []
@@ -81,7 +83,7 @@ def split_units(page: str, url: str, content: str) -> list[Unit]:
             else:
                 win = [x for x in r if not x.strip().startswith("*")]
                 nom = [x for x in r if x.strip().startswith("*")]
-                units.append(Unit(page, url, carried, plain("\n".join(win)), "winner", win))
+                units.append(Unit(page, url, carried, (f"[{plain(section)}] " if section else "") + plain("\n".join(win)), "winner", win))
                 for x in nom:
                     units.append(Unit(page, url, carried, plain(x), "nominee", [x]))
         table_rows = []
@@ -143,10 +145,20 @@ def split_units(page: str, url: str, content: str) -> list[Unit]:
             elif heading_year is None or level <= heading_level:
                 # 연도 없는 하위 제목(=== 피아노 ===)은 위 제목의 해를 이어 쓴다
                 heading_year, heading_level = None, level
+            list_year = None
+            section = m.group(2)
             continue
         if not s:
             continue
         ym = re.match(r"^[*#:;]*\s*'*\[*(1[89]\d\d|20[0-3]\d)", s)
-        y = int(ym.group(1)) if ym else heading_year
-        units.append(Unit(page, url, y, plain(s), "text", [ln]))
+        if ym:
+            y = int(ym.group(1))
+            list_year = y
+        elif s.startswith("**") or s.startswith("*:"):
+            # 「* 2004:」 아래 「** 이름」 처럼 한 단계 위 목록의 해를 잇는다
+            y = list_year if list_year is not None else heading_year
+        else:
+            y = heading_year
+        text = f"[{plain(section)}] {plain(s)}" if section else plain(s)
+        units.append(Unit(page, url, y, text, "text", [ln]))
     return units
