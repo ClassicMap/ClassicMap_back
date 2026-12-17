@@ -44,6 +44,10 @@ def find_in_bio(lang: str, row: dict, links: dict, needle: str) -> tuple[str, st
         raise SystemExit(f"bio not fetched: {lang}:{title}")
     text = plain(p["content"])
     if fold(needle) not in fold(text):
+        # 각주(<ref>) 안의 글은 plain() 에서 빠지므로 링크·굵게 표시만 걷어 낸 원문에서 한 번 더 찾는다
+        raw = re.sub(r"\[\[(?:[^|\]]*\|)?|\]\]", "", p["content"]).replace("'''", "").replace("''", "")
+        text = re.sub(r"\s+", " ", raw)
+    if fold(needle) not in fold(text):
         raise SystemExit(f"bio evidence not found: row {row['id']} {needle!r}")
     return p["url"], quote(text, needle)
 

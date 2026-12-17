@@ -64,6 +64,9 @@ def split_units(page: str, url: str, content: str) -> list[Unit]:
 
     def flush_table() -> None:
         nonlocal table_rows
+        if column_year_table(table_rows):
+            table_rows = []
+            return
         carried: int | None = heading_year
         has_gold = any("FAEB86" in "".join(r[:1]) or any("FAEB86" in x for x in r[:1]) for r in table_rows)
         for r in table_rows:
@@ -81,6 +84,32 @@ def split_units(page: str, url: str, content: str) -> list[Unit]:
                 for x in nom:
                     units.append(Unit(page, url, carried, plain(x), "nominee", [x]))
         table_rows = []
+
+    def column_year_table(rows: list[list[str]]) -> bool:
+        """머리 줄이 「! 부문 !! 2016 !! 2017 …」 인 표: 칸마다 그 열의 해를 붙인 단위를 만든다."""
+        header = next((r for r in rows if any(x.strip().startswith("!") for x in r)), None)
+        if not header:
+            return False
+        head = " ".join(x.strip() for x in header if x.strip().startswith("!"))
+        head = re.sub(r"<ref.*?(</ref>|/>)", "", head)
+        cells = [c.strip() for c in re.split(r"!!|^!", head) if c.strip()]
+        years = [int(m.group(1)) if (m := re.match(r"(1[89]\d\d|20[0-3]\d)", c)) else None for c in cells]
+        if sum(1 for y in years if y) < 2:
+            return False
+        for r in rows:
+            if r is header:
+                continue
+            body = " ".join(x.strip() for x in r if x.strip().startswith("|") and not x.strip().startswith("|-"))
+            if not body:
+                continue
+            parts = [c.strip() for c in re.split(r"\|\|", body.lstrip("|"))]
+            label = plain(parts[0]) if parts else ""
+            for i, cell in enumerate(parts[1:], start=1):
+                y = years[i] if i < len(years) else None
+                t = plain(cell)
+                if t and t != "-" and "center|-" not in cell:
+                    units.append(Unit(page, url, y, f"{label}: {t}", "winner", [cell]))
+        return True
 
     for ln in lines:
         s = ln.strip()
