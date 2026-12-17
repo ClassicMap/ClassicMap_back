@@ -1,0 +1,52 @@
+{"id":116,"status":"match","ev":["en","Gramophone Classical Music Awards",2019,"Artist of the Year: Víkingur Ólafsson"]}
+{"id":32,"status":"match","ev":["bio-en",null,null,"In August 1986, she was unanimously awarded first prize in the Carlo Alberto Cappelli International Competition"]}
+{"id":30,"status":"unverifiable","ev":["bio-ko",null,null,"1993년 이탈리아 최고 소프라노에게만 준다는 황금기러기상을 수상했고"],"note":"한국어 문서는 「황금기러기상」(1993)으로 적음. 상 이름(황금 기사상/Golden Knight)이 다르고 공식 목록을 못 구해 확정 못 함. 이름을 「황금 기러기상」으로 고칠지 운영자 판단."}
+{"id":45,"status":"match","ev":["bio-en",null,null,"In 1997 he received the Triumph Award for his outstanding contribution to Russia's culture"]}
+{"id":65,"status":"mismatch","fix":{"year":"1993"},"ev":["bio-en",null,null,"1993: Member of the American Academy of Arts and Sciences"],"note":"미국 예술 과학 아카데미 회원 선출은 1993."}
+{"id":68,"status":"mismatch","fix":{"year":"1994","award_name":"기사 작위 (Knight Bachelor)","category":"Knight Bachelor"},"ev":["bio-en",null,null,"1994 Birthday Honours, Knight Bachelor"],"note":"래틀은 KBE 가 아니라 1994 기사 작위(Knight Bachelor). 1987 CBE. 2005 서훈 기록 없음."}
+{"id":83,"status":"mismatch","fix":{"award_name":"기사 작위 (Knight Bachelor)","category":"Knight Bachelor"},"ev":["bio-en",null,null,"Pappano was knighted in the 2012 New Year Honours for services to music"],"note":"2012 기사 작위는 맞으나 KBE(대영 제국 훈장 2등급)가 아니라 Knight Bachelor(연주자 문서 분류 「Knights Bachelor」)."}
+{"id":159,"status":"mismatch","fix":"delete","flags":["duplicate_of:83"],"ev":["bio-en",null,null,"Pappano was knighted in the 2012 New Year Honours for services to music"],"note":"같은 연주자(286)의 줄 83 과 같은 내용."}
+{"id":125,"status":"mismatch","fix":{"year":"2014"},"ev":["bio-en",null,null,"Commander of the Order of the British Empire (CBE) in the 2014 New Year Honours"],"note":"CBE 는 2014. 2022 에는 기사 작위(Knight Bachelor)를 받음."}
+{"id":239,"status":"mismatch","fix":{"year":"1998"},"ev":["bio-en",null,null,"1998: Appointed Commander of the Order of the British Empire (CBE)"]}
+{"id":76,"status":"mismatch","fix":{"year":"1992"},"ev":["bio-en",null,null,"Legion of Honour, 1992"],"note":"레지옹 도뇌르는 1992(파리 오페라 공로). 1995 는 빅투아르 3관왕."}
+{"id":84,"status":"unverifiable","ev":["bio-en",null,null,"Category:People's Artists of Russia"],"note":"러시아 인민 예술가 칭호는 연주자 문서 분류로 확인되나 수여 연도(2005)는 문서에 없음. 「최고 예술가 명예」 범주 이름도 모호."}
+{"id":166,"status":"unverifiable","fix":"delete","flags":["duplicate_of:84"],"ev":["bio-en",null,null,"Category:People's Artists of Russia"],"note":"같은 연주자(289)의 줄 84 와 같은 내용."}
+{"id":85,"status":"mismatch","fix":{"year":"2007"},"ev":["bio-en",null,null,"2007: Bavarian Kammersängerin"],"note":"바이에른 궁정가수 임명은 2007."}
+{"id":174,"status":"mismatch","fix":"delete","flags":["duplicate_of:85"],"ev":["bio-en",null,null,"2007: Bavarian Kammersängerin"],"note":"같은 연주자(294)의 줄 85 와 같은 내용."}
+{"id":87,"status":"match","ev":["bio-en",null,null,"2013 Bayerischer Kammersänger – awarded at the end of the performance of Il trovatore, 8 July 2013"]}
+{"id":182,"status":"match","fix":"delete","flags":["duplicate_of:87"],"ev":["bio-en",null,null,"2013 Bayerischer Kammersänger"],"note":"같은 연주자(300)의 줄 87 과 같은 내용. 상 이름 「오페르베트만」은 뜻 없는 표기."}
+{"id":186,"status":"unverifiable","ev":["bio-en",null,null,"Category:Österreichischer Kammersänger"],"note":"오스트리아 궁정가수 칭호는 문서 분류로 확인되나 연도(2014)는 확인 못 함. 상 이름 「오페르베트만」은 뜻 없는 표기라 「오스트리아 궁정가수」로 고치기 권장."}
+{"id":88,"status":"match","ev":["bio-en",null,null,"On June 4, 2007, he received his country's highest decoration, the Knight Grand Cross in the Order of the Sun of Peru"]}
+{"id":185,"status":"match","fix":"delete","flags":["duplicate_of:88"],"ev":["bio-en",null,null,"On June 4, 2007, he received his country's highest decoration"],"note":"같은 연주자(301)의 줄 88 과 같은 내용."}
+{"id":122,"status":"mismatch","fix":{"ranking":"2nd Prize"},"ev":["bio-en",null,null,"His first international achievement was the second prize at the 1994 World Piano Competition in London"],"note":"1994 런던 (월드) 피아노 콩쿠르 2위. 4위는 틀림."}
+{"id":124,"status":"mismatch","fix":{"year":"2001"},"ev":["en","MacArthur Fellows Program",2001,"Stephen Hough, pianist and composer"]}
+{"id":126,"status":"match","ev":["bio-en",null,null,"Bavouzet won first prize in the Beethoven International Piano Competition in Cologne in 1986"]}
+{"id":127,"status":"unverifiable","ev":["bio-en",null,null,"BBC Music Magazine Award"],"note":"BBC 뮤직 매거진 상을 받았다는 언급만 있고 연도·음반은 없음. 수상 목록 문서 없음."}
+{"id":133,"status":"match","ev":["bio-en",null,null,"In 2012, she received the prestigious Crystal Award by the World Economic Forum in Davos"]}
+{"id":148,"status":"match","ev":["bio-en",null,null,"Winner of the 2012 Credit Suisse Young Artist Award"]}
+{"id":149,"status":"match","ev":["bio-en",null,null,"Gabetta's win, at age 23, of the Crédit Suisse Young Artist Award was announced in January 2004"]}
+{"id":155,"status":"match","ev":["bio-en",null,null,"Soltani was awarded the Lucerne Festival's 2017 Credit Suisse Young Artist Award"]}
+{"id":157,"status":"unverifiable","ev":["bio-en",null,null,"In 2015, Thielemann won the Richard Wagner Award (Richard-Wagner-Preis) of Leipzig"],"note":"「바그너 명예 훈장」(2011)은 확인 못 함. 연주자 문서에 있는 바그너 관련 상은 2015 라이프치히 리하르트 바그너 상."}
+{"id":165,"status":"mismatch","fix":{"year":"2010"},"ev":["bio-en",null,null,"in 2010, the Bavarian Maximilian Order for Science and Art"],"note":"막시밀리안 훈장은 2010. 2007 은 바이에른 공로 훈장."}
+{"id":173,"status":"not_found","fix":"delete","ev":["en","Laurence Olivier Award for Outstanding Achievement in Opera",2007,"Amanda Roocroft"],"note":"2007 올리비에 오페라 부문 수상자는 어맨다 루크로프트. 역대 수상·후보 목록에 담라우 없음."}
+{"id":184,"status":"mismatch","fix":{"year":"2014","notes":"「호수의 여인」(조이스 디도나토와 공동)"},"ev":["en","Laurence Olivier Award for Outstanding Achievement in Opera",2014,"Joyce DiDonato and Juan Diego Flórez"],"note":"올리비에 오페라 부문 수상은 2014(디도나토와 공동). 2004 기록 없음."}
+{"id":177,"status":"match","ev":["en","National Medal of Arts",2012,"Renée Fleming"]}
+{"id":178,"status":"mismatch","fix":{"year":"2009"},"ev":["bio-en",null,null,"She won first prize in operetta and opera at the International Hans Gabor Belvedere Singing Competition 2009 in Vienna"],"note":"벨베데레 1위는 2009. 2010 에는 다른 콩쿠르 셋에서 입상."}
+{"id":204,"status":"mismatch","fix":{"year":"2004"},"ev":["de","Herbert-von-Karajan-Musikpreis",2004,"Berliner Philharmoniker"],"note":"카라얀 음악상(바덴바덴) 베를린 필 수상은 2004."}
+{"id":241,"status":"mismatch","fix":{"year":"2019"},"ev":["bio-en",null,null,"Dudamel received a star on the Hollywood Walk of Fame on 22 January 2019"]}
+{"id":247,"status":"not_found","fix":"review","ev":["bio-en",null,null,"including the Honens International Piano Competition in 2012"],"note":"2012 에 받은 큰 상은 호넨스 콩쿠르. 호르헤 볼렛 콩쿠르 2012 우승은 확인 못 함 — 상 이름 착오일 가능성. 지우기 전 운영자 확인."}
+{"id":265,"status":"match","ev":["bio-en",null,null,"In 1993, he won the International Leonard Rose Cello Competition"]}
+{"id":274,"status":"mismatch","fix":{"year":"2020"},"ev":["en","Opera News",null,"2020: Thomas Allen"],"note":"오페라 뉴스 상 15회(2020년도) 수상. 발표는 2019년 11월이라 연도 표기 차이."}
+{"id":289,"status":"mismatch","fix":{"year":"2017"},"ev":["en","Suntory Music Award",2017,"Yomiuri Nippon Symphony Orchestra"],"note":"산토리 음악상 49회(2017). 2002 수상 기록 없음."}
+{"id":307,"status":"match","ev":["bio-en",null,null,"National Order of the Legion of Honour (2005; France)"]}
+{"id":308,"status":"match","ev":["bio-en",null,null,"Gold Medal for Merit to Culture – Gloria Artis (2010; Poland)"]}
+{"id":309,"status":"match","ev":["bio-en",null,null,"Commander's Cross with Star of the Order of Polonia Restituta (2013; Poland)"]}
+{"id":310,"status":"match","ev":["en","Praemium Imperiale",2022,"Krystian Zimerman"]}
+{"id":313,"status":"match","ev":["bio-en",null,null,"Presidential Medal of Freedom of the US presented by President Gerald Ford (1 April 1976)"]}
+{"id":314,"status":"match","ev":["bio-en",null,null,"Honorary Knight Commander of the Most Excellent Order of the British Empire (KBE) of Great Britain and Northern Ireland (1977)"],"note":"명예 KBE. 상 이름의 「명에」는 「명예」 오타."}
+{"id":315,"status":"unverifiable","ev":["bio-en",null,null,"Grand-Officier of the National Order of the Legion of Honour of France"],"note":"레지옹 도뇌르 그랑 오피시에는 확인되나 연도(1971)는 문서에 없음."}
+{"id":320,"status":"match","ev":["bio-en",null,null,"1986 – United States Presidential Medal of Freedom"]}
+{"id":321,"status":"match","ev":["en","National Medal of Arts",1989,"Vladimir Horowitz"],"note":"사후 수여."}
+{"id":322,"status":"match","ev":["bio-en",null,null,"1985 – Commandeur de la Légion d'honneur from the French Government"]}
+{"id":324,"status":"match","ev":["bio-en",null,null,"1998: 1st prize at the International Stanisław Moniuszko Vocal Competition"]}
+{"id":325,"status":"match","ev":["en","International Opera Awards",2015,"Aleksandra Kurzak"]}

@@ -30,5 +30,5 @@
 {"id":283,"status":"not_found","fix":"delete","ev":null,"note":"빅투아르 「올해의 기악 앙상블」 목록은 2008 에서 끝나고 2016 수상자로 프랑스 국립 관현악단이 없음. 연주자 문서에도 없음."}
 {"id":113,"status":"match","ev":["en","BBC Young Musician",2004,"Grosvenor"]}
 {"id":152,"status":"match","ev":["en","BBC Young Musician",2016,"Kanneh-Mason"]}
-{"id":191,"status":"match","flags":["column_shift"],"fix":{"category":null,"ranking":"Winner","source":null},"ev":["en","Léonie Sonning Music Prize",2014,"Fröst"],"note":"수상은 맞음. 다만 category 칸에 「Winner」, ranking 칸에 「Manual Entry」가 들어가 칸이 한 칸씩 밀림."}
+{"id":191,"status":"match","flags":["column_shift"],"fix":{"category":null,"ranking":"Winner","source":"Manual Entry","notes":"북유럽 최고 음악상"},"ev":["en","Léonie Sonning Music Prize",2014,"Fröst"],"note":"수상은 맞음. 다만 category 칸에 「Winner」, ranking 칸에 「Manual Entry」, source 칸에 설명 글이 들어가 칸이 한 칸씩 밀림."}
 {"id":306,"status":"match","ev":["en","Léonie Sonning Music Prize",1994,"Zimerman"]}

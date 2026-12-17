@@ -1,7 +1,7 @@
 {"id":35,"status":"match","ev":["de","Liste der Echo-Klassik-Preisträger",2011,"Yuja Wang (Klavier)"]}
 {"id":90,"status":"mismatch","fix":{"year":"1994"},"ev":["de","Liste der Echo-Klassik-Preisträger",1994,"Sabine Meyer (Klarinette)"],"note":"에코 클래식은 1994 에 처음 열려 1990 수상은 있을 수 없음. 올해의 기악 연주자 수상은 1994·1996·2000·2003. 가장 이른 1994 로 제안."}
 {"id":192,"status":"mismatch","fix":"delete","flags":["duplicate_of:90"],"ev":["de","Liste der Echo-Klassik-Preisträger",1994,"Sabine Meyer (Klarinette)"],"note":"같은 연주자(309)의 줄 90 과 같은 내용(영어 부문명만 다름). 줄 90 을 고치고 이 줄은 지움."}
-{"id":117,"status":"mismatch","fix":{"award_name":"오푸스 클래식 어워드","award_name_en":"Opus Klassik","organization":"Opus Klassik","category":"올해의 독주 음반 (피아노)"},"ev":["de","Liste der Opus-Klassik-Preisträger",2019,"Víkingur Ólafsson | Johann Sebastian Bach"],"note":"에코 클래식은 2018 에 없어져 2019 수상은 있을 수 없음. 2019 바흐 앨범은 후속 상인 오푸스 클래식 수상(2020 「Debussy Rameau」도)."}
+{"id":117,"status":"mismatch","fix":{"award_name":"오푸스 클래식 어워드","award_name_en":"Opus Klassik","organization":"Opus Klassik","category":"올해의 독주 음반 (피아노)","notes":"「Johann Sebastian Bach」 앨범"},"ev":["de","Liste der Opus-Klassik-Preisträger",2019,"Víkingur Ólafsson | Johann Sebastian Bach"],"note":"에코 클래식은 2018 에 없어져 2019 수상은 있을 수 없음. 2019 바흐 앨범은 후속 상인 오푸스 클래식 수상(2020 「Debussy Rameau」도)."}
 {"id":142,"status":"match","ev":["de","Liste der Echo-Klassik-Preisträger",2004,"Daniel Hope (Violine)"]}
 {"id":150,"status":"match","ev":["de","Liste der Echo-Klassik-Preisträger",2013,"Sol Gabetta"],"note":"올해의 기악 연주자 2007·2013·2016."}
 {"id":172,"status":"mismatch","fix":{"year":"2011"},"ev":["de","Liste der Echo-Klassik-Preisträger",2011,"Andris Nelsons"],"note":"2016 올해의 지휘자는 파파노. 넬손스는 2011 수상."}
