@@ -7,6 +7,9 @@ use crate::piece::repository::{listed_condition, top_level_piece_condition};
 use crate::search::SearchText;
 use sqlx::Error;
 use ClassicMap_back::comparison::repository::PUBLIC_COMPARISON_CTE;
+use ClassicMap_back::nationality::{
+    nationalities_by_id, set_primary_nationality, NationalityOwner,
+};
 
 pub struct ComposerRepository;
 
@@ -59,8 +62,21 @@ fn counted_pieces_join() -> String {
 }
 
 impl ComposerRepository {
+    /// 국적 코드(`composer_nationalities`)를 한 번의 질의로 채운다. 줄이 없는 작곡가는 빈 배열이다.
+    pub async fn attach_nationalities(
+        pool: &DbPool,
+        composers: &mut [Composer],
+    ) -> Result<(), Error> {
+        let ids: Vec<i32> = composers.iter().map(|composer| composer.id).collect();
+        let mut codes = nationalities_by_id(pool, NationalityOwner::Composer, &ids).await?;
+        for composer in composers.iter_mut() {
+            composer.nationalities = codes.remove(&composer.id).unwrap_or_default();
+        }
+        Ok(())
+    }
+
     pub async fn find_all(pool: &DbPool, offset: i64, limit: i64) -> Result<Vec<Composer>, Error> {
-        sqlx::query_as::<_, Composer>(&format!(
+        let mut composers = sqlx::query_as::<_, Composer>(&format!(
             "SELECT c.*, COUNT(p.id) as piece_count
              FROM composers c
              {}
@@ -75,7 +91,9 @@ impl ComposerRepository {
         .bind(limit)
         .bind(offset)
         .fetch_all(pool)
-        .await
+        .await?;
+        Self::attach_nationalities(pool, &mut composers).await?;
+        Ok(composers)
     }
 
     /// 화면 머리 배너: 공개된 'banner' 종류 그림 중 대표 (아티스트와 같은 entity_images)
@@ -135,7 +153,7 @@ impl ComposerRepository {
         pool: &DbPool,
         id: i32,
     ) -> Result<Option<ComposerWithMajorPieces>, Error> {
-        sqlx::query_as::<_, ComposerWithMajorPieces>(&format!(
+        let composer = sqlx::query_as::<_, ComposerWithMajorPieces>(&format!(
             "SELECT v.*,
                     (SELECT COUNT(*) FROM pieces p
                      WHERE p.composer_id = v.id AND {} AND {}) AS piece_count
@@ -146,10 +164,19 @@ impl ComposerRepository {
         ))
         .bind(id)
         .fetch_optional(pool)
-        .await
+        .await?;
+        let Some(mut composer) = composer else {
+            return Ok(None);
+        };
+        composer.nationalities = nationalities_by_id(pool, NationalityOwner::Composer, &[id])
+            .await?
+            .remove(&id)
+            .unwrap_or_default();
+        Ok(Some(composer))
     }
 
     pub async fn create(pool: &DbPool, composer: CreateComposer) -> Result<i32, Error> {
+        let mut tx = pool.begin().await?;
         let result = sqlx::query(
             "INSERT INTO composers (name, full_name, english_name, period, tier, birth_year, death_year, nationality, avatar_url, cover_image_url, bio, style, influence)
              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
@@ -167,10 +194,19 @@ impl ComposerRepository {
         .bind(&composer.bio)
         .bind(&composer.style)
         .bind(&composer.influence)
-        .execute(pool)
+        .execute(&mut *tx)
         .await?;
+        let id = result.last_insert_id() as i32;
+        set_primary_nationality(
+            &mut tx,
+            NationalityOwner::Composer,
+            id,
+            &composer.nationality,
+        )
+        .await?;
+        tx.commit().await?;
 
-        Ok(result.last_insert_id() as i32)
+        Ok(id)
     }
 
     pub async fn update(pool: &DbPool, id: i32, composer: UpdateComposer) -> Result<u64, Error> {
@@ -179,7 +215,12 @@ impl ComposerRepository {
             return Ok(0);
         }
         let current = current.unwrap();
+        let changed_nationality = composer
+            .nationality
+            .clone()
+            .filter(|value| *value != current.nationality);
 
+        let mut tx = pool.begin().await?;
         let result = sqlx::query(
             "UPDATE composers SET name = ?, full_name = ?, english_name = ?, period = ?, tier = ?,
              birth_year = ?, death_year = ?, nationality = ?, avatar_url = ?,
@@ -200,8 +241,12 @@ impl ComposerRepository {
         .bind(composer.style.or(current.style))
         .bind(composer.influence.or(current.influence))
         .bind(id)
-        .execute(pool)
+        .execute(&mut *tx)
         .await?;
+        if let Some(value) = changed_nationality {
+            set_primary_nationality(&mut tx, NationalityOwner::Composer, id, &value).await?;
+        }
+        tx.commit().await?;
 
         Ok(result.rows_affected())
     }
@@ -292,7 +337,9 @@ impl ComposerRepository {
             query = query.bind(limit).bind(offset);
         }
 
-        query.fetch_all(pool).await
+        let mut composers = query.fetch_all(pool).await?;
+        Self::attach_nationalities(pool, &mut composers).await?;
+        Ok(composers)
     }
 
     pub async fn find_with_performances(

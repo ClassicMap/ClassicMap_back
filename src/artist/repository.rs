@@ -3,12 +3,12 @@ use super::model::{
     Artist, ArtistAward, ArtistBanner, ArtistWithAwards, CreateArtist, CreateArtistAward,
     ImageCredit, UpdateArtist,
 };
-use super::nationality::nationality_code;
 use crate::db::DbPool;
-use crate::logger::Logger;
 use crate::search::SearchText;
-use sqlx::{Error, MySql, Transaction};
-use std::collections::HashMap;
+use sqlx::Error;
+use ClassicMap_back::nationality::{
+    nationalities_by_id, set_primary_nationality, NationalityOwner,
+};
 
 pub struct ArtistRepository;
 
@@ -65,24 +65,8 @@ impl ArtistRepository {
 
     /// 국적 코드(`artist_nationalities`)를 한 번의 질의로 채운다. 줄이 없는 연주자는 빈 배열이다.
     pub async fn attach_nationalities(pool: &DbPool, artists: &mut [Artist]) -> Result<(), Error> {
-        if artists.is_empty() {
-            return Ok(());
-        }
-        let query = format!(
-            // country_code 는 ascii_bin 이라 그대로 읽으면 BINARY 로 온다
-            "SELECT artist_id, CAST(country_code AS CHAR CHARACTER SET utf8mb4) FROM artist_nationalities
-             WHERE artist_id IN ({})
-             ORDER BY artist_id, display_order, country_code",
-            vec!["?"; artists.len()].join(", ")
-        );
-        let mut rows = sqlx::query_as::<_, (i32, String)>(&query);
-        for artist in artists.iter() {
-            rows = rows.bind(artist.id);
-        }
-        let mut codes: HashMap<i32, Vec<String>> = HashMap::new();
-        for (artist_id, code) in rows.fetch_all(pool).await? {
-            codes.entry(artist_id).or_default().push(code);
-        }
+        let ids: Vec<i32> = artists.iter().map(|artist| artist.id).collect();
+        let mut codes = nationalities_by_id(pool, NationalityOwner::Artist, &ids).await?;
         for artist in artists.iter_mut() {
             artist.nationalities = codes.remove(&artist.id).unwrap_or_default();
         }
@@ -122,7 +106,7 @@ impl ArtistRepository {
         .execute(&mut *tx)
         .await?;
         let id = result.last_insert_id() as i32;
-        Self::set_primary_nationality(&mut tx, id, &artist.nationality).await?;
+        set_primary_nationality(&mut tx, NationalityOwner::Artist, id, &artist.nationality).await?;
         tx.commit().await?;
 
         Ok(id)
@@ -164,60 +148,11 @@ impl ArtistRepository {
         .execute(&mut *tx)
         .await?;
         if let Some(value) = changed_nationality {
-            Self::set_primary_nationality(&mut tx, id, &value).await?;
+            set_primary_nationality(&mut tx, NationalityOwner::Artist, id, &value).await?;
         }
         tx.commit().await?;
 
         Ok(result.rows_affected())
-    }
-
-    /// 관리자가 넣은 nationality 값을 대응표(migration 202612190009 와 같은 표)로 나라 코드로 바꿔
-    /// 대표 국적 줄(display_order 0)을 바꿔 넣는다. 대표 국적이 이미 그 나라면 그대로 둔다.
-    /// 그 나라가 두 번째 국적으로 있었으면 그 줄을 지우고 대표 줄로 넣는다(같은 나라 줄은 하나).
-    /// 대응표에 없는 값이면 표는 그대로 두고 경고만 남긴다.
-    async fn set_primary_nationality(
-        tx: &mut Transaction<'_, MySql>,
-        artist_id: i32,
-        value: &str,
-    ) -> Result<(), Error> {
-        let Some(code) = nationality_code(value) else {
-            if !value.trim().is_empty() {
-                Logger::warn(
-                    "ARTIST",
-                    &format!(
-                        "nationality '{value}' has no ISO code mapping; artist_nationalities left unchanged (artist {artist_id})"
-                    ),
-                );
-            }
-            return Ok(());
-        };
-        let primary: Option<String> = sqlx::query_scalar(
-            "SELECT CAST(country_code AS CHAR CHARACTER SET utf8mb4) FROM artist_nationalities
-             WHERE artist_id = ? AND display_order = 0",
-        )
-        .bind(artist_id)
-        .fetch_optional(&mut **tx)
-        .await?;
-        if primary.as_deref() == Some(code) {
-            return Ok(());
-        }
-        sqlx::query(
-            "DELETE FROM artist_nationalities
-             WHERE artist_id = ? AND (display_order = 0 OR country_code = ?)",
-        )
-        .bind(artist_id)
-        .bind(code)
-        .execute(&mut **tx)
-        .await?;
-        sqlx::query(
-            "INSERT INTO artist_nationalities (artist_id, country_code, display_order, source)
-             VALUES (?, ?, 0, 'admin')",
-        )
-        .bind(artist_id)
-        .bind(code)
-        .execute(&mut **tx)
-        .await?;
-        Ok(())
     }
 
     pub async fn delete(pool: &DbPool, id: i32) -> Result<u64, Error> {

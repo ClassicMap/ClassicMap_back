@@ -27,6 +27,11 @@ pub struct Composer {
     #[sqlx(default)]
     pub influence_en: Option<String>,
     pub piece_count: Option<i64>,
+    /// 국적 ISO 3166-1 alpha-2 코드(대표 국적 먼저). `composer_nationalities` 에서 따로 채운다.
+    /// 줄이 없으면 빈 배열. 기존 `nationality` 는 호환용으로 그대로 낸다.
+    #[sqlx(skip)]
+    #[serde(default)]
+    pub nationalities: Vec<String>,
 }
 
 #[derive(Debug, Serialize, Deserialize, FromRow)]
@@ -63,6 +68,11 @@ pub struct ComposerWithMajorPieces {
     /// 지금 얼굴 그림(avatar_url)과 같은 파일의 공개된 출처 기록. 배너가 없을 때 화면이 이 그림을 쓴다
     #[sqlx(skip)]
     pub avatar_credit: Option<crate::artist::model::ImageCredit>,
+    /// 국적 ISO 3166-1 alpha-2 코드(대표 국적 먼저). `composer_nationalities` 에서 따로 채운다.
+    /// 줄이 없으면 빈 배열. 기존 `nationality` 는 호환용으로 그대로 낸다.
+    #[sqlx(skip)]
+    #[serde(default)]
+    pub nationalities: Vec<String>,
 }
 
 #[derive(Debug, Serialize, Deserialize, FromRow)]
@@ -125,4 +135,58 @@ pub struct UpdateComposer {
     pub bio: Option<String>,
     pub style: Option<String>,
     pub influence: Option<String>,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn composer() -> Composer {
+        Composer {
+            id: 81,
+            name: "스트라빈스키".to_string(),
+            full_name: "이고르 스트라빈스키".to_string(),
+            english_name: "Igor Stravinsky".to_string(),
+            period: "근현대".to_string(),
+            tier: Some("S".to_string()),
+            birth_year: 1882,
+            death_year: Some(1971),
+            nationality: "러시아/미국".to_string(),
+            avatar_url: None,
+            cover_image_url: None,
+            bio: None,
+            style: None,
+            influence: None,
+            bio_en: None,
+            style_en: None,
+            influence_en: None,
+            piece_count: Some(3),
+            nationalities: Vec::new(),
+        }
+    }
+
+    #[test]
+    fn response_has_nationality_codes_next_to_legacy_nationality() {
+        let mut value = composer();
+        let empty = serde_json::to_value(&value).expect("작곡가 직렬화");
+        assert_eq!(empty["nationalities"], serde_json::json!([]));
+        assert_eq!(empty["nationality"], "러시아/미국");
+
+        value.nationalities = vec!["RU".to_string(), "US".to_string(), "FR".to_string()];
+        let filled = serde_json::to_value(&value).expect("작곡가 직렬화");
+        assert_eq!(
+            filled["nationalities"],
+            serde_json::json!(["RU", "US", "FR"])
+        );
+    }
+
+    #[test]
+    fn request_without_nationalities_still_parses() {
+        let json = serde_json::to_value(composer()).expect("작곡가 직렬화");
+        let mut object = json.as_object().expect("객체").clone();
+        object.remove("nationalities");
+        let parsed: Composer =
+            serde_json::from_value(serde_json::Value::Object(object)).expect("옛 응답 읽기");
+        assert!(parsed.nationalities.is_empty());
+    }
 }
