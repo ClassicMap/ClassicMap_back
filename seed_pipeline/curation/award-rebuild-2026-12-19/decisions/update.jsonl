@@ -8,12 +8,12 @@
 {"artist_id": 188, "id": 15, "new": {"display_order": 190}, "old": {"display_order": 20}}
 {"artist_id": 189, "id": 16, "new": {"display_order": 20}, "old": {"display_order": 40}}
 {"artist_id": 189, "id": 18, "new": {"display_order": 220}, "old": {"display_order": 30}}
-{"artist_id": 190, "id": 19, "new": {"display_order": 590}, "old": {"display_order": 40}}
+{"artist_id": 190, "id": 19, "new": {"display_order": 590, "notes": null}, "old": {"display_order": 40, "notes": "5개 부문 특별상 수상"}}
 {"artist_id": 190, "id": 21, "new": {"display_order": 110}, "old": {"display_order": 30}}
 {"artist_id": 191, "id": 22, "new": {"display_order": 100}, "old": {"display_order": 70}}
 {"artist_id": 191, "id": 23, "new": {"display_order": 600}, "old": {"display_order": 60}}
 {"artist_id": 192, "id": 24, "new": {"display_order": 90}, "old": {"display_order": 70}}
-{"artist_id": 192, "id": 25, "new": {"display_order": 80}, "old": {"display_order": 70}}
+{"artist_id": 192, "id": 25, "new": {"display_order": 80, "notes": null}, "old": {"display_order": 70, "notes": "최초의 한국인 우승"}}
 {"artist_id": 193, "id": 26, "new": {"display_order": 150}, "old": {"display_order": 60}}
 {"artist_id": 196, "id": 28, "new": {"display_order": 10}, "old": {"display_order": 40}}
 {"artist_id": 197, "id": 29, "new": {"display_order": 10}, "old": {"display_order": 40}}
@@ -74,7 +74,7 @@
 {"artist_id": 310, "id": 91, "new": {"display_order": 40}, "old": {"display_order": 70}}
 {"artist_id": 311, "id": 93, "new": {"display_order": 200}, "old": {"display_order": 60}}
 {"artist_id": 312, "id": 94, "new": {"display_order": 40}, "old": {"display_order": 70}}
-{"artist_id": 249, "id": 99, "new": {"display_order": 60}, "old": {"display_order": 40}}
+{"artist_id": 249, "id": 99, "new": {"display_order": 60, "notes": null}, "old": {"display_order": 40, "notes": "특별상 3개 수상"}}
 {"artist_id": 249, "id": 100, "new": {"display_order": 280}, "old": {"display_order": 85}}
 {"artist_id": 249, "id": 101, "new": {"category": null, "display_order": 400}, "old": {"category": "Piano", "display_order": 90}}
 {"artist_id": 250, "id": 102, "new": {"display_order": 50}, "old": {"display_order": 100}}
@@ -85,7 +85,7 @@
 {"artist_id": 252, "id": 108, "new": {"display_order": 40}, "old": {"display_order": 100}}
 {"artist_id": 252, "id": 109, "new": {"display_order": 50}, "old": {"display_order": 100}}
 {"artist_id": 252, "id": 110, "new": {"display_order": 260}, "old": {"display_order": 80}}
-{"artist_id": 254, "id": 113, "new": {"display_order": 250}, "old": {"display_order": 40}}
+{"artist_id": 254, "id": 113, "new": {"display_order": 250, "notes": null}, "old": {"display_order": 40, "notes": "역대 최연소 우승"}}
 {"artist_id": 254, "id": 114, "new": {"display_order": 280}, "old": {"display_order": 30}}
 {"artist_id": 255, "id": 115, "new": {"display_order": 680}, "old": {"display_order": 50}}
 {"artist_id": 256, "id": 116, "new": {"display_order": 280}, "old": {"display_order": 80}}
@@ -154,7 +154,6 @@
 {"artist_id": 357, "id": 224, "new": {"display_order": 260}, "old": {"display_order": 90}}
 {"artist_id": 358, "id": 225, "new": {"display_order": 260}, "old": {"display_order": 90}}
 {"artist_id": 360, "id": 226, "new": {"display_order": 260}, "old": {"display_order": 90}}
-{"artist_id": 361, "id": 227, "new": {"display_order": 260}, "old": {"display_order": 80}}
 {"artist_id": 203, "id": 232, "new": {"display_order": 260}, "old": {"display_order": 80}}
 {"artist_id": 212, "id": 234, "new": {"display_order": 290}, "old": {"display_order": 40}}
 {"artist_id": 212, "id": 235, "new": {"display_order": 420}, "old": {"display_order": 50}}
@@ -167,16 +166,15 @@
 {"artist_id": 219, "id": 243, "new": {"display_order": 420}, "old": {"display_order": 50}}
 {"artist_id": 221, "id": 244, "new": {"display_order": 170}, "old": {"display_order": 60}}
 {"artist_id": 226, "id": 250, "new": {"display_order": 20}, "old": {"display_order": 40}}
-{"artist_id": 231, "id": 251, "new": {"display_order": 10}, "old": {"display_order": 20}}
+{"artist_id": 231, "id": 251, "new": {"display_order": 10, "notes": null}, "old": {"display_order": 20, "notes": "최연소 참가자"}}
 {"artist_id": 232, "id": 252, "new": {"display_order": 10}, "old": {"display_order": 30}}
-{"artist_id": 233, "id": 253, "new": {"display_order": 10}, "old": {"display_order": 30}}
+{"artist_id": 233, "id": 253, "new": {"display_order": 10, "notes": null}, "old": {"display_order": 30, "notes": "최연소 입상"}}
 {"artist_id": 274, "id": 263, "new": {"display_order": 310}, "old": {"display_order": 40}}
 {"artist_id": 278, "id": 265, "new": {"display_order": 570}, "old": {"display_order": 60}}
 {"artist_id": 278, "id": 266, "new": {"display_order": 290}, "old": {"display_order": 50}}
 {"artist_id": 281, "id": 267, "new": {"display_order": 20}, "old": {"display_order": 40}}
 {"artist_id": 282, "id": 269, "new": {"display_order": 20}, "old": {"display_order": 30}}
 {"artist_id": 304, "id": 274, "new": {"category": null, "display_order": 430}, "old": {"category": "Distinguished Achievement", "display_order": 50}}
-{"artist_id": 339, "id": 280, "new": {"display_order": 260}, "old": {"display_order": 80}}
 {"artist_id": 352, "id": 289, "new": {"category": null, "display_order": 480}, "old": {"category": "Orchestra", "display_order": 50}}
 {"artist_id": 354, "id": 291, "new": {"award_name": "그라모폰 어워드", "award_name_en": "Gramophone Award", "display_order": 280}, "old": {"award_name": "그라모폰 클래식 뮤직 어워드", "award_name_en": "Gramophone Classical Music Award", "display_order": 40}}
 {"artist_id": 359, "id": 294, "new": {"display_order": 260}, "old": {"display_order": 90}}
