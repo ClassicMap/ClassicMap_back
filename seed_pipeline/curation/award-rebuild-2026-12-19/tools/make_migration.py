@@ -23,6 +23,7 @@ LIMITS = {
     "award_type": 100,
     "organization": 200,
     "category": 300,
+    "category_en": 300,
     "ranking": 50,
     "source": 100,
     "evidence_url": 500,
@@ -36,6 +37,7 @@ COLS = [
     "award_type",
     "organization",
     "category",
+    "category_en",
     "ranking",
     "source",
     "display_order",
@@ -101,7 +103,8 @@ def main() -> None:
             v = r.get(c)
             if v is not None and len(str(v)) > n:
                 raise SystemExit(f"{c} too long: {v!r}")
-        values = ", ".join(lit(r[c]) if c != "artist_id" else "a.id" for c in COLS)
+        # category_en 이 없는 옛 산출(build 를 고치기 전)도 읽히게 get 으로 꺼낸다
+        values = ", ".join(lit(r.get(c)) if c != "artist_id" else "a.id" for c in COLS)
         lines.append(
             f"INSERT INTO artist_awards ({', '.join(COLS)})\n"
             f"SELECT {values}\n"

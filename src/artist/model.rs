@@ -1,4 +1,5 @@
 use super::category::serialize_category;
+use chrono::NaiveDate;
 use rust_decimal::Decimal;
 use serde::{Deserialize, Serialize};
 use sqlx::FromRow;
@@ -29,6 +30,11 @@ pub struct Artist {
     pub concert_count: i32,
     pub album_count: i32,
     pub top_award_id: Option<i32>,
+    /// 국적 ISO 3166-1 alpha-2 코드(대표 국적 먼저). `artist_nationalities` 에서 따로 채운다.
+    /// 줄이 없으면 빈 배열. 기존 `nationality` 는 호환용으로 그대로 낸다.
+    #[sqlx(skip)]
+    #[serde(default)]
+    pub nationalities: Vec<String>,
 }
 
 #[derive(Debug, Serialize, Deserialize, FromRow)]
@@ -43,10 +49,19 @@ pub struct ArtistAward {
     pub award_type: Option<String>,
     pub organization: Option<String>,
     pub category: Option<String>,
+    /// 부문의 원문 영어 표기. 근거가 없으면 null
+    #[sqlx(default)]
+    pub category_en: Option<String>,
     pub ranking: Option<String>,
     pub source: Option<String>,
     pub notes: Option<String>,
     pub display_order: i32,
+    /// 수상을 확인한 문서(위키백과 고정 판 등)
+    #[sqlx(default)]
+    pub evidence_url: Option<String>,
+    /// 그 근거로 확인한 날(YYYY-MM-DD)
+    #[sqlx(default)]
+    pub verified_at: Option<NaiveDate>,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -140,7 +155,8 @@ pub struct CreateArtistAward {
 
 #[cfg(test)]
 mod tests {
-    use super::Artist;
+    use super::{Artist, ArtistAward};
+    use chrono::NaiveDate;
     use rust_decimal::Decimal;
     use std::str::FromStr;
 
@@ -163,7 +179,59 @@ mod tests {
             concert_count: 0,
             album_count: 0,
             top_award_id: None,
+            nationalities: Vec::new(),
         }
+    }
+
+    #[test]
+    fn response_has_nationality_codes_next_to_legacy_nationality() {
+        let mut value = artist("피아노", None);
+        let empty = serde_json::to_value(&value).expect("아티스트 직렬화");
+        assert_eq!(empty["nationalities"], serde_json::json!([]));
+        assert_eq!(empty["nationality"], "대한민국");
+
+        value.nationalities = vec!["KR".to_string(), "JP".to_string()];
+        let filled = serde_json::to_value(&value).expect("아티스트 직렬화");
+        assert_eq!(filled["nationalities"], serde_json::json!(["KR", "JP"]));
+    }
+
+    #[test]
+    fn award_response_has_evidence_and_english_category() {
+        let award = ArtistAward {
+            id: 41,
+            artist_id: 204,
+            year: "2005".to_string(),
+            award_name: "그래미상".to_string(),
+            award_name_en: Some("Grammy Award".to_string()),
+            award_type: Some("Industry Award".to_string()),
+            organization: None,
+            category: Some("최우수 실내악 퍼포먼스".to_string()),
+            category_en: Some("Best Chamber Music Performance".to_string()),
+            ranking: Some("Winner".to_string()),
+            source: None,
+            notes: None,
+            display_order: 260,
+            evidence_url: Some("https://en.wikipedia.org/w/index.php?oldid=1".to_string()),
+            verified_at: NaiveDate::from_ymd_opt(2026, 12, 17),
+        };
+        let value = serde_json::to_value(&award).expect("수상 직렬화");
+        assert_eq!(value["categoryEn"], "Best Chamber Music Performance");
+        assert_eq!(
+            value["evidenceUrl"],
+            "https://en.wikipedia.org/w/index.php?oldid=1"
+        );
+        assert_eq!(value["verifiedAt"], "2026-12-17");
+
+        let bare = ArtistAward {
+            category_en: None,
+            evidence_url: None,
+            verified_at: None,
+            ..award
+        };
+        let value = serde_json::to_value(&bare).expect("수상 직렬화");
+        assert!(value["categoryEn"].is_null());
+        assert!(value["evidenceUrl"].is_null());
+        assert!(value["verifiedAt"].is_null());
     }
 
     #[test]
