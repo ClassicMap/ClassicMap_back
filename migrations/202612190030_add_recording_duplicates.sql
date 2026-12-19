@@ -49,8 +49,11 @@ SELECT
 FROM (
     SELECT
         queue.id AS queue_id,
-        CAST(queue.target_id AS UNSIGNED) AS loser_id,
-        CAST(JSON_UNQUOTE(JSON_EXTRACT(queue.evidence, '$.winnerRecordingId')) AS UNSIGNED) AS winner_id
+        -- 큐에는 숫자가 아닌 target_id 도 있다. 실행 계획과 상관없이 CAST 가 그 줄을 만나지 않게 CASE 로 막는다.
+        CASE WHEN REGEXP_LIKE(queue.target_id, '^[0-9]+$')
+             THEN CAST(queue.target_id AS UNSIGNED) END AS loser_id,
+        CASE WHEN REGEXP_LIKE(JSON_UNQUOTE(JSON_EXTRACT(queue.evidence, '$.winnerRecordingId')), '^[0-9]+$')
+             THEN CAST(JSON_UNQUOTE(JSON_EXTRACT(queue.evidence, '$.winnerRecordingId')) AS UNSIGNED) END AS winner_id
     FROM review_queue queue
     WHERE queue.target_type = 'recording'
       AND queue.reason_code = 'APPLE_ALBUM_DUPLICATE_RECORDING'

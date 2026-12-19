@@ -2,16 +2,16 @@
 # 중복 음반 표시 migration(202612190030) 과 앨범 목록 필터 시험.
 #
 # 운영에서 artists·recordings·recording_contributors 와 review_queue 중
-# APPLE_ALBUM_DUPLICATE_RECORDING 줄만 읽기 전용으로 내보내 임시 MySQL 8.0 에 올린다.
+# APPLE_ALBUM_DUPLICATE_RECORDING 줄(과 숫자 아닌 target_id 표본)만 읽기 전용으로 내보내 임시 MySQL 8.0 에 올린다.
 # 표는 운영 SHOW CREATE TABLE 그대로 만들고, 올리지 않은 표를 가리키는 외래 키만 뺀다.
-# 사용자 표(즐겨찾기 등)는 내보내지 않는다. 내보낸 값은 임시 폴더에만 두고 끝나면 지운다.
+# user_favorite_artists 는 정의만 올리고 줄은 내보내지 않는다. 내보낸 값은 임시 폴더에만 두고 끝나면 지운다.
 #
 # 보는 것:
 #   - 넣은 중복 줄 수, 다시 넣으면 0, recordings 는 그대로.
 #   - 남은 앨범 수, 같은 Apple 앨범이 두 번 남지 않음, 8086 → 6178.
 #   - winner 를 지우면 표시도 사라짐(트랜잭션 안에서 보고 되돌림).
 #   - 큐 줄이 없는 DB(빈 표)에서도 0 줄로 끝남.
-#   - 저장소(browse 페이지 끝까지·검색·연주자·레이블·GET /recordings·직접 조회) 통합 테스트.
+#   - 저장소(browse 페이지 끝까지·검색·연주자·레이블·GET /recordings·/me/recordings/new·직접 조회) 통합 테스트.
 #   - 서버가 쓰는 sqlx MIGRATOR 로 넣어도(두 번) 같은 결과.
 # 기대값은 12/19 운영 상태로 박혀 있어 운영에 넣은 뒤에는 그대로 다시 돌릴 수 없다.
 #
@@ -50,7 +50,11 @@ tables = {
     "artists": "1=1",
     "recordings": "1=1",
     "recording_contributors": "1=1",
-    "review_queue": "reason_code = 'APPLE_ALBUM_DUPLICATE_RECORDING'",
+    # 숫자가 아닌 target_id 줄도 조금 섞어 CAST 가 그 줄에서 오류를 내지 않는지 본다
+    "review_queue": "reason_code = 'APPLE_ALBUM_DUPLICATE_RECORDING'"
+                    " OR (NOT REGEXP_LIKE(target_id, '^[0-9]+$') AND id % 25 = 0)",
+    # 정의만 올린다(사용자 줄은 내보내지 않는다). /me/recordings/new 시험에서 가짜 줄을 넣는다.
+    "user_favorite_artists": None,
 }
 
 
@@ -101,6 +105,8 @@ for table, where in tables.items():
     ddl = re.sub(r",\n\)", "\n)", "\n".join(kept))
     fixture.append(ddl + ";")
     ddl_only.append(ddl + ";")
+    if where is None:
+        continue
     columns = query(
         "SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE()"
         f" AND TABLE_NAME = '{table}' AND GENERATION_EXPRESSION = '' ORDER BY ORDINAL_POSITION")
@@ -196,8 +202,10 @@ check "recording_contributors 그대로" "$contributors_before" "$(db --execute=
 check "남은 앨범" "12149" "$(db --execute="$visible")"
 check "8086 → 6178" "6178 same_apple_album" \
   "$(db --execute="SELECT CONCAT_WS(' ', canonical_recording_id, reason_code) FROM recording_duplicates WHERE recording_id = 8086")"
+check "숫자 아닌 target_id 표본이 들어 있음" "1" \
+  "$(db --execute="SELECT COUNT(*) > 1000 FROM review_queue WHERE NOT REGEXP_LIKE(target_id, '^[0-9]+$')")"
 check "큐 줄인데 행이 없어 빠진 수(566-542)" "24" \
-  "$(db --execute="SELECT COUNT(*) FROM review_queue q WHERE NOT EXISTS (SELECT 1 FROM recording_duplicates d WHERE d.recording_id = CAST(q.target_id AS UNSIGNED))")"
+  "$(db --execute="SELECT COUNT(*) FROM review_queue q WHERE q.reason_code = 'APPLE_ALBUM_DUPLICATE_RECORDING' AND NOT EXISTS (SELECT 1 FROM recording_duplicates d WHERE d.recording_id = CAST(q.target_id AS UNSIGNED))")"
 check "Apple id·UPC 다른 짝" "0" "$(db --execute="SELECT COUNT(*) FROM recording_duplicates d
   JOIN recordings l ON l.id = d.recording_id JOIN recordings w ON w.id = d.canonical_recording_id
   WHERE NOT (l.apple_music_id <=> w.apple_music_id) OR NOT (l.upc <=> w.upc)")"

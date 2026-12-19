@@ -4,7 +4,7 @@
 use std::collections::HashSet;
 use ClassicMap_back::{
     db,
-    recording::browse::{find_browse, find_labels, BrowseFilter, BrowseSort},
+    recording::browse::{find_browse, find_labels, find_new_for_user, BrowseFilter, BrowseSort},
     recording::repository::RecordingRepository,
 };
 
@@ -178,4 +178,42 @@ async fn direct_lookup_of_duplicate_still_answers_itself() {
     assert_eq!(loser.title, winner.title);
     assert_eq!(loser.apple_music_id, winner.apple_music_id);
     assert_eq!(loser.upc, winner.upc);
+}
+
+#[tokio::test]
+#[ignore = "운영 사본 MySQL 에서 실행: scripts/test_recording_duplicates.sh"]
+async fn new_albums_for_user_hide_duplicates() {
+    // 사본에는 사용자 줄이 없다. 가짜 사용자 하나가 중복 행 연주자를 담은 것으로 하고 끝나면 지운다.
+    const FAKE_USER: i32 = 2_000_000_001;
+    let pool = pool().await;
+    let (loser, winner, artist) = sqlx::query_as::<_, (i32, i32, i32)>(
+        "SELECT d.recording_id, d.canonical_recording_id, l.artist_id
+         FROM recording_duplicates d
+         JOIN recordings l ON l.id = d.recording_id
+         JOIN recordings w ON w.id = d.canonical_recording_id
+         WHERE w.release_date >= '1950-01-01'
+         ORDER BY d.recording_id LIMIT 1",
+    )
+    .fetch_one(&pool)
+    .await
+    .expect("짝");
+    sqlx::query("INSERT INTO user_favorite_artists (user_id, artist_id) VALUES (?, ?)")
+        .bind(FAKE_USER)
+        .bind(artist)
+        .execute(&pool)
+        .await
+        .expect("가짜 담기");
+    let found = find_new_for_user(&pool, FAKE_USER, 36_500, 0, 60_000).await;
+    sqlx::query("DELETE FROM user_favorite_artists WHERE user_id = ?")
+        .bind(FAKE_USER)
+        .execute(&pool)
+        .await
+        .expect("가짜 지우기");
+    let ids: Vec<i32> = found.expect("새 앨범").into_iter().map(|r| r.id).collect();
+    assert!(ids.contains(&winner), "{winner} 없음: {ids:?}");
+    assert!(!ids.contains(&loser));
+    println!(
+        "/me/recordings/new 연주자 {artist}: {} 줄, {winner} 있음·{loser} 없음",
+        ids.len()
+    );
 }
