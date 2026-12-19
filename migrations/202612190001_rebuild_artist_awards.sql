@@ -1,60 +1,67 @@
 -- 수상 기록을 출처 기반으로 다시 세운다(award-rebuild-2026-12-19).
 -- 1) 근거(evidence_url) 없는 줄을 지운다. 그새 근거가 채워진 줄은 조건에 걸려 남는다.
+--    근거가 있어도 후보 줄로 확인된 줄·여러 해를 한 줄에 적은 요약 줄은
+--    옛 값 조건으로 지운다.
 -- 2) 위키백과 수상자 목록에서 문서 링크→위키데이터 QID→artists 로 이은 수상을 넣는다.
 --    같은 연주자·상·해·부문·근거 줄이 이미 있으면 넣지 않는다(다시 돌려도 0줄).
--- 3) 남는 줄의 상 표기(이름·영어 이름·종류·주최)와 display_order 를 상별로 맞춘다.
+-- 3) 남는 줄의 상 표기(이름·영어 이름·종류·주최·부문)와 display_order 를 상별로 맞추고,
+--    출처 없는 꾸밈말 notes 를 비운다.
 --    옛 값을 조건으로 걸어 그새 바뀐 줄은 건드리지 않는다.
--- 지우기 49줄, 고치기 206줄, 넣기 2112줄. 근거·후보는 seed_pipeline/curation/award-rebuild-2026-12-19/ 에 있다.
+-- 지우기 53줄, 고치기 202줄, 넣기 2153줄. 근거·후보는 seed_pipeline/curation/award-rebuild-2026-12-19/ 에 있다.
 
-DELETE FROM artist_awards WHERE id = 30 AND artist_id = 199 AND year <=> '1993' AND award_name <=> '황금 기사상 (Golden Knight Award)' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 52 AND artist_id = 209 AND year <=> '1995' AND award_name <=> '에이버리 피셔 커리어 그랜트' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 57 AND artist_id = 211 AND year <=> '2008' AND award_name <=> '엘베 필하모니 음악상' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 84 AND artist_id = 289 AND year <=> '2005' AND award_name <=> '러시아 인민 예술가' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 95 AND artist_id = 236 AND year <=> '2024' AND award_name <=> '베르비에 페스티벌 아카데미 상' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 96 AND artist_id = 237 AND year <=> '2022' AND award_name <=> '윤이상 국제 음악 콩쿠르' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 97 AND artist_id = 238 AND year <=> '2020' AND award_name <=> '한국음악협회 해외파견 콩쿠르' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 98 AND artist_id = 239 AND year <=> '2021' AND award_name <=> '더블린 국제 피아노 콩쿠르' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 127 AND artist_id = 262 AND year <=> '2014' AND award_name <=> 'BBC 뮤직 매거진 상' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 151 AND artist_id = 277 AND year <=> '2000' AND award_name <=> '프랑크푸르트 유럽 문화상' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 157 AND artist_id = 285 AND year <=> '2011' AND award_name <=> '바그너 명예 훈장' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 169 AND artist_id = 291 AND year <=> '2020' AND award_name <=> '올해의 지휘자상' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 180 AND artist_id = 299 AND year <=> '2014' AND award_name <=> '프랑코 아바티 상' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 186 AND artist_id = 302 AND year <=> '2014' AND award_name <=> '오페르베트만 (Kammersänger)' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 189 AND artist_id = 306 AND year <=> '2003' AND award_name <=> 'BBC 뮤직 매거진 어워드' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 206 AND artist_id = 319 AND year <=> '2002' AND award_name <=> '빈 황금 훈장' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 222 AND artist_id = 345 AND year <=> '1990' AND award_name <=> '명예 훈장' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 229 AND artist_id = 194 AND year <=> '2019' AND award_name <=> '중앙 음악 콩쿠르' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 230 AND artist_id = 195 AND year <=> '2023' AND award_name <=> '예술의전당 예술대상' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 231 AND artist_id = 198 AND year <=> '2001' AND award_name <=> '에네스쿠 국제 콩쿠르' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 236 AND artist_id = 216 AND year <=> '1973' AND award_name <=> '카사도 국제 첼로 콩쿠르' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 247 AND artist_id = 224 AND year <=> '2012' AND award_name <=> '호르헤 볼렛 국제 피아노 콩쿠르' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 248 AND artist_id = 224 AND year <=> '2014' AND award_name <=> '오픈 클래식 상' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 249 AND artist_id = 225 AND year <=> '2018' AND award_name <=> '모스크바 국제 그랜드 피아노 콩쿠르' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 254 AND artist_id = 240 AND year <=> '2001' AND award_name <=> '동아 음악 콩쿠르' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 256 AND artist_id = 242 AND year <=> '2010' AND award_name <=> '이대웅 성악 콩쿠르' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 257 AND artist_id = 243 AND year <=> '2017' AND award_name <=> '금호 영 아티스트' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 258 AND artist_id = 244 AND year <=> '2018' AND award_name <=> '중앙 음악 콩쿠르' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 259 AND artist_id = 245 AND year <=> '1999' AND award_name <=> '난파 음악 콩쿠르' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 260 AND artist_id = 246 AND year <=> '2002' AND award_name <=> '삼익-자일러 피아노 콩쿠르' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 261 AND artist_id = 247 AND year <=> '2005' AND award_name <=> '동아 음악 콩쿠르' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 262 AND artist_id = 248 AND year <=> '2000' AND award_name <=> '중앙 음악 콩쿠르' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 264 AND artist_id = 274 AND year <=> '2010' AND award_name <=> '로열 필하모닉 협회 상' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 268 AND artist_id = 282 AND year <=> '2002' AND award_name <=> '에디슨 어워드' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 272 AND artist_id = 303 AND year <=> '2014' AND award_name <=> '비크투아르 드 라 뮤지크 클래식' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 273 AND artist_id = 304 AND year <=> '2004' AND award_name <=> '카를로스 모렐리 국제 성악 콩쿠르' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 275 AND artist_id = 329 AND year <=> '2006' AND award_name <=> '한국음악상' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 276 AND artist_id = 330 AND year <=> '2012' AND award_name <=> '한국평론가협회 올해의 음악가상' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 277 AND artist_id = 331 AND year <=> '2006' AND award_name <=> '한국의 10대 연주단체 선정' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 283 AND artist_id = 344 AND year <=> '2016' AND award_name <=> '비크투아르 드 라 뮤지크 클래식' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 287 AND artist_id = 350 AND year <=> '2016' AND award_name <=> '일본 레코드 아카데미상' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 288 AND artist_id = 351 AND year <=> '2012' AND award_name <=> '교향악단 연주 평가 1위' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 296 AND artist_id = 363 AND year <=> '1995' AND award_name <=> '주노상' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 298 AND artist_id = 365 AND year <=> '1991' AND award_name <=> '앨라배마 국제 피아노 콩쿠르 1위' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 303 AND artist_id = 365 AND year <=> '2000' AND award_name <=> '바르샤바 작곡가 국제 콩쿠르 1위' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 304 AND artist_id = 366 AND year <=> '1973' AND award_name <=> '루트비히 판 베토벤 국제 피아노 콩쿠르 우승' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 312 AND artist_id = 368 AND year <=> '1910' AND award_name <=> '안톤 루빈스타인 국제 콩쿠르' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 315 AND artist_id = 368 AND year <=> '1971' AND award_name <=> '프랑스 레지옹 도뇌르 훈장' AND evidence_url IS NULL;
-DELETE FROM artist_awards WHERE id = 323 AND artist_id = 367 AND year <=> '1972' AND award_name <=> '영국 왕립 필하모닉 협회 금메달' AND evidence_url IS NULL;
+DELETE FROM artist_awards WHERE id = 30 AND artist_id = 199 AND year <=> '1993' AND award_name <=> '황금 기사상 (Golden Knight Award)' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 52 AND artist_id = 209 AND year <=> '1995' AND award_name <=> '에이버리 피셔 커리어 그랜트' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 57 AND artist_id = 211 AND year <=> '2008' AND award_name <=> '엘베 필하모니 음악상' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 84 AND artist_id = 289 AND year <=> '2005' AND award_name <=> '러시아 인민 예술가' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 95 AND artist_id = 236 AND year <=> '2024' AND award_name <=> '베르비에 페스티벌 아카데미 상' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 96 AND artist_id = 237 AND year <=> '2022' AND award_name <=> '윤이상 국제 음악 콩쿠르' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 97 AND artist_id = 238 AND year <=> '2020' AND award_name <=> '한국음악협회 해외파견 콩쿠르' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 98 AND artist_id = 239 AND year <=> '2021' AND award_name <=> '더블린 국제 피아노 콩쿠르' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 127 AND artist_id = 262 AND year <=> '2014' AND award_name <=> 'BBC 뮤직 매거진 상' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 151 AND artist_id = 277 AND year <=> '2000' AND award_name <=> '프랑크푸르트 유럽 문화상' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 157 AND artist_id = 285 AND year <=> '2011' AND award_name <=> '바그너 명예 훈장' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 169 AND artist_id = 291 AND year <=> '2020' AND award_name <=> '올해의 지휘자상' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 180 AND artist_id = 299 AND year <=> '2014' AND award_name <=> '프랑코 아바티 상' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 184 AND artist_id = 301 AND year <=> '2014' AND award_name <=> '로렌스 올리비에 상' AND evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1386196802';
+DELETE FROM artist_awards WHERE id = 186 AND artist_id = 302 AND year <=> '2014' AND award_name <=> '오페르베트만 (Kammersänger)' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 189 AND artist_id = 306 AND year <=> '2003' AND award_name <=> 'BBC 뮤직 매거진 어워드' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 206 AND artist_id = 319 AND year <=> '2002' AND award_name <=> '빈 황금 훈장' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 222 AND artist_id = 345 AND year <=> '1990' AND award_name <=> '명예 훈장' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 229 AND artist_id = 194 AND year <=> '2019' AND award_name <=> '중앙 음악 콩쿠르' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 230 AND artist_id = 195 AND year <=> '2023' AND award_name <=> '예술의전당 예술대상' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 231 AND artist_id = 198 AND year <=> '2001' AND award_name <=> '에네스쿠 국제 콩쿠르' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 236 AND artist_id = 216 AND year <=> '1973' AND award_name <=> '카사도 국제 첼로 콩쿠르' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 247 AND artist_id = 224 AND year <=> '2012' AND award_name <=> '호르헤 볼렛 국제 피아노 콩쿠르' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 248 AND artist_id = 224 AND year <=> '2014' AND award_name <=> '오픈 클래식 상' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 249 AND artist_id = 225 AND year <=> '2018' AND award_name <=> '모스크바 국제 그랜드 피아노 콩쿠르' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 254 AND artist_id = 240 AND year <=> '2001' AND award_name <=> '동아 음악 콩쿠르' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 256 AND artist_id = 242 AND year <=> '2010' AND award_name <=> '이대웅 성악 콩쿠르' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 257 AND artist_id = 243 AND year <=> '2017' AND award_name <=> '금호 영 아티스트' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 258 AND artist_id = 244 AND year <=> '2018' AND award_name <=> '중앙 음악 콩쿠르' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 259 AND artist_id = 245 AND year <=> '1999' AND award_name <=> '난파 음악 콩쿠르' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 260 AND artist_id = 246 AND year <=> '2002' AND award_name <=> '삼익-자일러 피아노 콩쿠르' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 261 AND artist_id = 247 AND year <=> '2005' AND award_name <=> '동아 음악 콩쿠르' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 262 AND artist_id = 248 AND year <=> '2000' AND award_name <=> '중앙 음악 콩쿠르' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 264 AND artist_id = 274 AND year <=> '2010' AND award_name <=> '로열 필하모닉 협회 상' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 268 AND artist_id = 282 AND year <=> '2002' AND award_name <=> '에디슨 어워드' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 272 AND artist_id = 303 AND year <=> '2014' AND award_name <=> '비크투아르 드 라 뮤지크 클래식' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 273 AND artist_id = 304 AND year <=> '2004' AND award_name <=> '카를로스 모렐리 국제 성악 콩쿠르' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 275 AND artist_id = 329 AND year <=> '2006' AND award_name <=> '한국음악상' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 276 AND artist_id = 330 AND year <=> '2012' AND award_name <=> '한국평론가협회 올해의 음악가상' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 277 AND artist_id = 331 AND year <=> '2006' AND award_name <=> '한국의 10대 연주단체 선정' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 283 AND artist_id = 344 AND year <=> '2016' AND award_name <=> '비크투아르 드 라 뮤지크 클래식' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 287 AND artist_id = 350 AND year <=> '2016' AND award_name <=> '일본 레코드 아카데미상' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 288 AND artist_id = 351 AND year <=> '2012' AND award_name <=> '교향악단 연주 평가 1위' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 296 AND artist_id = 363 AND year <=> '1995' AND award_name <=> '주노상' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 298 AND artist_id = 365 AND year <=> '1991' AND award_name <=> '앨라배마 국제 피아노 콩쿠르 1위' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 303 AND artist_id = 365 AND year <=> '2000' AND award_name <=> '바르샤바 작곡가 국제 콩쿠르 1위' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 304 AND artist_id = 366 AND year <=> '1973' AND award_name <=> '루트비히 판 베토벤 국제 피아노 콩쿠르 우승' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 311 AND artist_id = 366 AND year <=> '1994, 1999' AND award_name <=> '그라모폰 상' AND evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1388511173';
+DELETE FROM artist_awards WHERE id = 312 AND artist_id = 368 AND year <=> '1910' AND award_name <=> '안톤 루빈스타인 국제 콩쿠르' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 315 AND artist_id = 368 AND year <=> '1971' AND award_name <=> '프랑스 레지옹 도뇌르 훈장' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 317 AND artist_id = 368 AND year <=> '1976 등' AND award_name <=> '총 6회 이상 그래미 어워드 수상 (베토벤 피아노 협주곡 전곡, 브람스 협주곡 등)' AND evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1383041487';
+DELETE FROM artist_awards WHERE id = 318 AND artist_id = 367 AND year <=> '1963 등' AND award_name <=> '그래미 어워드 총 25회 수상 (호로비츠 인 모스크바 등)' AND evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1391062332';
+DELETE FROM artist_awards WHERE id = 323 AND artist_id = 367 AND year <=> '1972' AND award_name <=> '영국 왕립 필하모닉 협회 금메달' AND evidence_url <=> NULL;
 
 UPDATE artist_awards SET display_order = 10 WHERE id = 8 AND artist_id = 186 AND display_order <=> 100;
 UPDATE artist_awards SET display_order = 20 WHERE id = 9 AND artist_id = 186 AND display_order <=> 30;
@@ -79,7 +86,7 @@ UPDATE artist_awards SET display_order = 260 WHERE id = 31 AND artist_id = 199 A
 UPDATE artist_awards SET display_order = 630 WHERE id = 32 AND artist_id = 199 AND display_order <=> 40;
 UPDATE artist_awards SET display_order = 620 WHERE id = 34 AND artist_id = 200 AND display_order <=> 60;
 UPDATE artist_awards SET category = '올해의 신인', display_order = 290 WHERE id = 35 AND artist_id = 201 AND category <=> '올해의 젊은 아티스트' AND display_order <=> 50;
-UPDATE artist_awards SET display_order = 410 WHERE id = 36 AND artist_id = 201 AND display_order <=> 40;
+UPDATE artist_awards SET category = NULL, display_order = 410, notes = NULL WHERE id = 36 AND artist_id = 201 AND category <=> 'Piano' AND display_order <=> 40 AND notes <=> 'Gilmore Young Artist Award';
 UPDATE artist_awards SET display_order = 60 WHERE id = 37 AND artist_id = 202 AND display_order <=> 70;
 UPDATE artist_awards SET display_order = 20 WHERE id = 38 AND artist_id = 202 AND display_order <=> 100;
 UPDATE artist_awards SET category = '최우수 클래식 기악 솔로', display_order = 260 WHERE id = 39 AND artist_id = 202 AND category <=> '최우수 기악 솔로' AND display_order <=> 80;
@@ -92,16 +99,16 @@ UPDATE artist_awards SET display_order = 710 WHERE id = 45 AND artist_id = 206 A
 UPDATE artist_awards SET display_order = 10 WHERE id = 46 AND artist_id = 207 AND display_order <=> 100;
 UPDATE artist_awards SET category = '최우수 기악 솔로 퍼포먼스', display_order = 260 WHERE id = 47 AND artist_id = 208 AND category <=> '최우수 기악 솔로' AND display_order <=> 80;
 UPDATE artist_awards SET category = '올해의 음반 / 기악 부문', display_order = 280 WHERE id = 49 AND artist_id = 209 AND category <=> '올해의 음반상 / 기악 부문' AND display_order <=> 90;
-UPDATE artist_awards SET display_order = 380 WHERE id = 50 AND artist_id = 209 AND display_order <=> 85;
+UPDATE artist_awards SET category = NULL, display_order = 380 WHERE id = 50 AND artist_id = 209 AND category <=> '최고 예술가상' AND display_order <=> 85;
 UPDATE artist_awards SET display_order = 260 WHERE id = 51 AND artist_id = 209 AND display_order <=> 80;
 UPDATE artist_awards SET display_order = 260 WHERE id = 53 AND artist_id = 210 AND display_order <=> 80;
-UPDATE artist_awards SET display_order = 380 WHERE id = 54 AND artist_id = 210 AND display_order <=> 70;
+UPDATE artist_awards SET category = NULL, display_order = 380 WHERE id = 54 AND artist_id = 210 AND category <=> '최고 예술가상' AND display_order <=> 70;
 UPDATE artist_awards SET display_order = 260 WHERE id = 55 AND artist_id = 211 AND display_order <=> 80;
 UPDATE artist_awards SET display_order = 30 WHERE id = 58 AND artist_id = 213 AND display_order <=> 70;
 UPDATE artist_awards SET category = 'Violin (Senior)', display_order = 130 WHERE id = 59 AND artist_id = 213 AND category <=> 'Senior Division' AND display_order <=> 60;
 UPDATE artist_awards SET display_order = 230 WHERE id = 60 AND artist_id = 214 AND display_order <=> 70;
 UPDATE artist_awards SET display_order = 260 WHERE id = 61 AND artist_id = 214 AND display_order <=> 80;
-UPDATE artist_awards SET display_order = 380 WHERE id = 62 AND artist_id = 215 AND display_order <=> 70;
+UPDATE artist_awards SET category = NULL, display_order = 380 WHERE id = 62 AND artist_id = 215 AND category <=> '최고 예술가상' AND display_order <=> 70;
 UPDATE artist_awards SET display_order = 260 WHERE id = 63 AND artist_id = 215 AND display_order <=> 90;
 UPDATE artist_awards SET display_order = 260 WHERE id = 64 AND artist_id = 215 AND display_order <=> 90;
 UPDATE artist_awards SET display_order = 810 WHERE id = 65 AND artist_id = 215 AND display_order <=> 50;
@@ -128,17 +135,17 @@ UPDATE artist_awards SET display_order = 260 WHERE id = 86 AND artist_id = 295 A
 UPDATE artist_awards SET display_order = 740 WHERE id = 87 AND artist_id = 300 AND display_order <=> 60;
 UPDATE artist_awards SET display_order = 850 WHERE id = 88 AND artist_id = 301 AND display_order <=> 60;
 UPDATE artist_awards SET display_order = 120 WHERE id = 89 AND artist_id = 305 AND display_order <=> 60;
-UPDATE artist_awards SET display_order = 290 WHERE id = 90 AND artist_id = 309 AND display_order <=> 50;
+UPDATE artist_awards SET display_order = 290, notes = NULL WHERE id = 90 AND artist_id = 309 AND display_order <=> 50 AND notes <=> '다수 수상 경력 보유';
 UPDATE artist_awards SET display_order = 40 WHERE id = 91 AND artist_id = 310 AND display_order <=> 70;
 UPDATE artist_awards SET display_order = 200 WHERE id = 93 AND artist_id = 311 AND display_order <=> 60;
 UPDATE artist_awards SET display_order = 40 WHERE id = 94 AND artist_id = 312 AND display_order <=> 70;
 UPDATE artist_awards SET display_order = 60 WHERE id = 99 AND artist_id = 249 AND display_order <=> 40;
 UPDATE artist_awards SET display_order = 280 WHERE id = 100 AND artist_id = 249 AND display_order <=> 85;
-UPDATE artist_awards SET display_order = 400 WHERE id = 101 AND artist_id = 249 AND display_order <=> 90;
+UPDATE artist_awards SET category = NULL, display_order = 400 WHERE id = 101 AND artist_id = 249 AND category <=> 'Piano' AND display_order <=> 90;
 UPDATE artist_awards SET display_order = 50 WHERE id = 102 AND artist_id = 250 AND display_order <=> 100;
 UPDATE artist_awards SET display_order = 260 WHERE id = 103 AND artist_id = 250 AND display_order <=> 80;
 UPDATE artist_awards SET display_order = 260 WHERE id = 104 AND artist_id = 250 AND display_order <=> 80;
-UPDATE artist_awards SET display_order = 400 WHERE id = 106 AND artist_id = 251 AND display_order <=> 90;
+UPDATE artist_awards SET category = NULL, display_order = 400 WHERE id = 106 AND artist_id = 251 AND category <=> 'Piano' AND display_order <=> 90;
 UPDATE artist_awards SET display_order = 420 WHERE id = 107 AND artist_id = 251 AND display_order <=> 50;
 UPDATE artist_awards SET display_order = 40 WHERE id = 108 AND artist_id = 252 AND display_order <=> 100;
 UPDATE artist_awards SET display_order = 50 WHERE id = 109 AND artist_id = 252 AND display_order <=> 100;
@@ -154,10 +161,10 @@ UPDATE artist_awards SET display_order = 550 WHERE id = 123 AND artist_id = 261 
 UPDATE artist_awards SET display_order = 780 WHERE id = 124 AND artist_id = 261 AND display_order <=> 90;
 UPDATE artist_awards SET award_name = '대영 제국 훈장 (CBE)', display_order = 760 WHERE id = 125 AND artist_id = 261 AND award_name <=> '대영 제국 기사단 (CBE)' AND display_order <=> 60;
 UPDATE artist_awards SET display_order = 640 WHERE id = 126 AND artist_id = 262 AND display_order <=> 60;
-UPDATE artist_awards SET display_order = 320 WHERE id = 128 AND artist_id = 263 AND display_order <=> 50;
+UPDATE artist_awards SET display_order = 320, notes = NULL WHERE id = 128 AND artist_id = 263 AND display_order <=> 50 AND notes <=> '다수 수상 경력 보유';
 UPDATE artist_awards SET display_order = 840 WHERE id = 133 AND artist_id = 266 AND display_order <=> 60;
-UPDATE artist_awards SET display_order = 370 WHERE id = 134 AND artist_id = 266 AND display_order <=> 70;
-UPDATE artist_awards SET display_order = 370 WHERE id = 136 AND artist_id = 267 AND display_order <=> 95;
+UPDATE artist_awards SET category = NULL, display_order = 370 WHERE id = 134 AND artist_id = 266 AND category <=> 'Lifetime Achievement' AND display_order <=> 70;
+UPDATE artist_awards SET category = NULL, display_order = 370 WHERE id = 136 AND artist_id = 267 AND category <=> 'Lifetime Achievement' AND display_order <=> 95;
 UPDATE artist_awards SET award_name = '그래미 평생 공로상', award_name_en = 'Grammy Lifetime Achievement Award', display_order = 270 WHERE id = 137 AND artist_id = 267 AND award_name <=> '그래미상' AND award_name_en <=> 'Grammy Award' AND display_order <=> 90;
 UPDATE artist_awards SET display_order = 260 WHERE id = 138 AND artist_id = 268 AND display_order <=> 80;
 UPDATE artist_awards SET display_order = 260 WHERE id = 139 AND artist_id = 268 AND display_order <=> 80;
@@ -170,7 +177,7 @@ UPDATE artist_awards SET display_order = 100 WHERE id = 146 AND artist_id = 273 
 UPDATE artist_awards SET display_order = 260 WHERE id = 147 AND artist_id = 273 AND display_order <=> 80;
 UPDATE artist_awards SET display_order = 700 WHERE id = 148 AND artist_id = 275 AND display_order <=> 50;
 UPDATE artist_awards SET display_order = 700 WHERE id = 149 AND artist_id = 276 AND display_order <=> 50;
-UPDATE artist_awards SET display_order = 290 WHERE id = 150 AND artist_id = 276 AND display_order <=> 50;
+UPDATE artist_awards SET display_order = 290, notes = NULL WHERE id = 150 AND artist_id = 276 AND display_order <=> 50 AND notes <=> '다수 수상 경력 보유';
 UPDATE artist_awards SET display_order = 250 WHERE id = 152 AND artist_id = 279 AND display_order <=> 40;
 UPDATE artist_awards SET award_name_en = 'Classic BRIT Award', display_order = 310 WHERE id = 153 AND artist_id = 279 AND award_name_en <=> 'Classic BRIT Awards' AND display_order <=> 30;
 UPDATE artist_awards SET display_order = 110 WHERE id = 154 AND artist_id = 280 AND display_order <=> 60;
@@ -191,10 +198,9 @@ UPDATE artist_awards SET award_name = '미국 국가 예술 훈장', display_ord
 UPDATE artist_awards SET display_order = 670 WHERE id = 178 AND artist_id = 296 AND display_order <=> 50;
 UPDATE artist_awards SET category = '올해의 성악가', display_order = 320 WHERE id = 179 AND artist_id = 297 AND category <=> '올해의 아티스트' AND display_order <=> 50;
 UPDATE artist_awards SET display_order = 280 WHERE id = 183 AND artist_id = 300 AND display_order <=> 80;
-UPDATE artist_awards SET display_order = 450, organization = 'Society of London Theatre' WHERE id = 184 AND artist_id = 301 AND display_order <=> 70 AND organization <=> 'Laurence Olivier Award';
 UPDATE artist_awards SET category = '올해의 기악 솔로', display_order = 290 WHERE id = 188 AND artist_id = 305 AND category <=> 'Instrumentalist of the Year' AND display_order <=> 50;
-UPDATE artist_awards SET category = '올해의 기악 솔로', display_order = 290 WHERE id = 190 AND artist_id = 307 AND category <=> 'Instrumentalist of the Year' AND display_order <=> 50;
-UPDATE artist_awards SET display_order = 350 WHERE id = 191 AND artist_id = 308 AND display_order <=> 70;
+UPDATE artist_awards SET category = '올해의 기악 솔로', display_order = 290, notes = NULL WHERE id = 190 AND artist_id = 307 AND category <=> 'Instrumentalist of the Year' AND display_order <=> 50 AND notes <=> '다수 수상 경력 보유';
+UPDATE artist_awards SET display_order = 350, notes = NULL WHERE id = 191 AND artist_id = 308 AND display_order <=> 70 AND notes <=> '북유럽 최고 음악상';
 UPDATE artist_awards SET display_order = 20 WHERE id = 197 AND artist_id = 313 AND display_order <=> 100;
 UPDATE artist_awards SET display_order = 20 WHERE id = 198 AND artist_id = 314 AND display_order <=> 40;
 UPDATE artist_awards SET display_order = 30 WHERE id = 199 AND artist_id = 315 AND display_order <=> 100;
@@ -202,7 +208,7 @@ UPDATE artist_awards SET display_order = 50 WHERE id = 200 AND artist_id = 316 A
 UPDATE artist_awards SET display_order = 290 WHERE id = 201 AND artist_id = 317 AND display_order <=> 30;
 UPDATE artist_awards SET display_order = 260 WHERE id = 202 AND artist_id = 318 AND display_order <=> 90;
 UPDATE artist_awards SET display_order = 260 WHERE id = 203 AND artist_id = 318 AND display_order <=> 90;
-UPDATE artist_awards SET award_name = '헤르베르트 폰 카라얀 음악상', award_name_en = 'Herbert von Karajan Music Prize', award_type = 'Industry Award', display_order = 360, organization = 'Festspielhaus Baden-Baden' WHERE id = 204 AND artist_id = 318 AND award_name <=> '카라얀 상' AND award_name_en <=> 'Karajan Prize' AND award_type <=> 'Honor' AND display_order <=> 80 AND organization <=> 'Karajan Academy';
+UPDATE artist_awards SET award_name = '헤르베르트 폰 카라얀 음악상', award_name_en = 'Herbert von Karajan Music Prize', award_type = 'Industry Award', category = NULL, display_order = 360, organization = 'Festspielhaus Baden-Baden' WHERE id = 204 AND artist_id = 318 AND award_name <=> '카라얀 상' AND award_name_en <=> 'Karajan Prize' AND award_type <=> 'Honor' AND category <=> 'Global Musical Achievement' AND display_order <=> 80 AND organization <=> 'Karajan Academy';
 UPDATE artist_awards SET display_order = 260 WHERE id = 207 AND artist_id = 320 AND display_order <=> 80;
 UPDATE artist_awards SET display_order = 260 WHERE id = 211 AND artist_id = 322 AND display_order <=> 90;
 UPDATE artist_awards SET display_order = 260 WHERE id = 212 AND artist_id = 323 AND display_order <=> 90;
@@ -234,9 +240,9 @@ UPDATE artist_awards SET display_order = 570 WHERE id = 265 AND artist_id = 278 
 UPDATE artist_awards SET display_order = 290 WHERE id = 266 AND artist_id = 278 AND display_order <=> 50;
 UPDATE artist_awards SET display_order = 20 WHERE id = 267 AND artist_id = 281 AND display_order <=> 40;
 UPDATE artist_awards SET display_order = 20 WHERE id = 269 AND artist_id = 282 AND display_order <=> 30;
-UPDATE artist_awards SET display_order = 430 WHERE id = 274 AND artist_id = 304 AND display_order <=> 50;
+UPDATE artist_awards SET category = NULL, display_order = 430 WHERE id = 274 AND artist_id = 304 AND category <=> 'Distinguished Achievement' AND display_order <=> 50;
 UPDATE artist_awards SET display_order = 260 WHERE id = 280 AND artist_id = 339 AND display_order <=> 80;
-UPDATE artist_awards SET display_order = 480 WHERE id = 289 AND artist_id = 352 AND display_order <=> 50;
+UPDATE artist_awards SET category = NULL, display_order = 480 WHERE id = 289 AND artist_id = 352 AND category <=> 'Orchestra' AND display_order <=> 50;
 UPDATE artist_awards SET award_name = '그라모폰 어워드', award_name_en = 'Gramophone Award', display_order = 280 WHERE id = 291 AND artist_id = 354 AND award_name <=> '그라모폰 클래식 뮤직 어워드' AND award_name_en <=> 'Gramophone Classical Music Award' AND display_order <=> 40;
 UPDATE artist_awards SET display_order = 260 WHERE id = 294 AND artist_id = 359 AND display_order <=> 90;
 UPDATE artist_awards SET display_order = 260 WHERE id = 295 AND artist_id = 362 AND display_order <=> 70;
@@ -249,14 +255,11 @@ UPDATE artist_awards SET award_type = 'Honor', display_order = 350, organization
 UPDATE artist_awards SET award_name = '레지옹 도뇌르 훈장', award_name_en = 'Legion of Honour', award_type = 'Honor', display_order = 770, organization = '프랑스 정부' WHERE id = 307 AND artist_id = 366 AND award_name <=> '프랑스 레지옹 도뇌르 훈장' AND award_name_en <=> 'French Legion of Honour' AND award_type <=> NULL AND display_order <=> 3 AND organization <=> NULL;
 UPDATE artist_awards SET display_order = 720 WHERE id = 308 AND artist_id = 366 AND display_order <=> 4;
 UPDATE artist_awards SET display_order = 730 WHERE id = 309 AND artist_id = 366 AND display_order <=> 5;
-UPDATE artist_awards SET award_type = 'Honor', display_order = 340, organization = 'Japan Art Association' WHERE id = 310 AND artist_id = 366 AND award_type <=> NULL AND display_order <=> 6 AND organization <=> NULL;
-UPDATE artist_awards SET award_name = '그라모폰 어워드', award_type = 'Industry Award', display_order = 280, organization = 'Gramophone' WHERE id = 311 AND artist_id = 366 AND award_name <=> '그라모폰 상' AND award_type <=> NULL AND display_order <=> 7 AND organization <=> NULL;
+UPDATE artist_awards SET award_type = 'Honor', category = 'Music', display_order = 340, organization = 'Japan Art Association' WHERE id = 310 AND artist_id = 366 AND award_type <=> NULL AND category <=> NULL AND display_order <=> 6 AND organization <=> NULL;
 UPDATE artist_awards SET award_type = 'Honor', display_order = 800, organization = '백악관' WHERE id = 313 AND artist_id = 368 AND award_type <=> NULL AND display_order <=> 1 AND organization <=> NULL;
 UPDATE artist_awards SET display_order = 690 WHERE id = 314 AND artist_id = 368 AND display_order <=> 2;
 UPDATE artist_awards SET award_name = '케네디 센터 명예상', award_type = 'Honor', display_order = 370, organization = 'Kennedy Center' WHERE id = 316 AND artist_id = 368 AND award_name <=> '케네디 센터 공로상' AND award_type <=> NULL AND display_order <=> 4 AND organization <=> NULL;
-UPDATE artist_awards SET display_order = 262 WHERE id = 317 AND artist_id = 368 AND display_order <=> 5;
-UPDATE artist_awards SET display_order = 261 WHERE id = 318 AND artist_id = 367 AND display_order <=> 0;
-UPDATE artist_awards SET award_type = 'Industry Award', display_order = 270, organization = 'Recording Academy' WHERE id = 319 AND artist_id = 367 AND award_type <=> NULL AND display_order <=> 1 AND organization <=> NULL;
+UPDATE artist_awards SET award_type = 'Industry Award', category = '평생 공로상', display_order = 270, organization = 'Recording Academy' WHERE id = 319 AND artist_id = 367 AND award_type <=> NULL AND category <=> NULL AND display_order <=> 1 AND organization <=> NULL;
 UPDATE artist_awards SET award_type = 'Honor', display_order = 800, organization = '백악관' WHERE id = 320 AND artist_id = 367 AND award_type <=> NULL AND display_order <=> 2 AND organization <=> NULL;
 UPDATE artist_awards SET award_type = 'Honor', display_order = 790, organization = '백악관' WHERE id = 321 AND artist_id = 367 AND award_type <=> NULL AND display_order <=> 3 AND organization <=> NULL;
 UPDATE artist_awards SET award_name = '레지옹 도뇌르 훈장', award_name_en = 'Legion of Honour', award_type = 'Honor', display_order = 770, organization = '프랑스 정부' WHERE id = 322 AND artist_id = 367 AND award_name <=> '프랑스 레지옹 도뇌르 훈장' AND award_name_en <=> 'French Legion of Honour' AND award_type <=> NULL AND display_order <=> 4 AND organization <=> NULL;
@@ -537,8 +540,8 @@ INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_typ
 SELECT a.id, '1997', '레오니 소닝 음악상', 'Léonie Sonning Music Prize', 'Honor', 'Léonie Sonning Music Foundation', NULL, 'Winner', 'Wikipedia list', 350, NULL, 'https://en.wikipedia.org/w/index.php?oldid=1386194845', '2026-12-19'
 FROM artists a WHERE a.id = 208 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 208 AND x.award_name = '레오니 소닝 음악상' AND x.year <=> '1997' AND x.category <=> NULL AND x.notes <=> NULL AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1386194845');
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
-SELECT a.id, '1995', '에이버리 피셔 커리어 그랜트', 'Avery Fisher Career Grant', 'Industry Award', 'Lincoln Center for the Performing Arts', '커리어 개발', 'Recipient', 'Wikipedia article', 390, '지우는 줄 52 의 재진입. 연주자 독일어 문서 수상 목록', 'https://de.wikipedia.org/w/index.php?oldid=271773256', '2026-12-19'
-FROM artists a WHERE a.id = 209 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 209 AND x.award_name = '에이버리 피셔 커리어 그랜트' AND x.year <=> '1995' AND x.category <=> '커리어 개발' AND x.notes <=> '지우는 줄 52 의 재진입. 연주자 독일어 문서 수상 목록' AND x.evidence_url <=> 'https://de.wikipedia.org/w/index.php?oldid=271773256');
+SELECT a.id, '1995', '에이버리 피셔 커리어 그랜트', 'Avery Fisher Career Grant', 'Industry Award', 'Lincoln Center for the Performing Arts', '커리어 개발', 'Recipient', 'Wikipedia article', 390, NULL, 'https://de.wikipedia.org/w/index.php?oldid=271773256', '2026-12-19'
+FROM artists a WHERE a.id = 209 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 209 AND x.award_name = '에이버리 피셔 커리어 그랜트' AND x.year <=> '1995' AND x.category <=> '커리어 개발' AND x.notes <=> NULL AND x.evidence_url <=> 'https://de.wikipedia.org/w/index.php?oldid=271773256');
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
 SELECT a.id, '1999', '에코 클래식 어워드', 'Echo Klassik Award', 'Industry Award', 'Echo Klassik', '올해의 신인', 'Winner', 'Wikipedia list', 290, NULL, 'https://de.wikipedia.org/w/index.php?oldid=272664264', '2026-12-19'
 FROM artists a WHERE a.id = 209 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 209 AND x.award_name = '에코 클래식 어워드' AND x.year <=> '1999' AND x.category <=> '올해의 신인' AND x.notes <=> NULL AND x.evidence_url <=> 'https://de.wikipedia.org/w/index.php?oldid=272664264');
@@ -732,8 +735,8 @@ INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_typ
 SELECT a.id, '2006', '레오니 소닝 음악상', 'Léonie Sonning Music Prize', 'Honor', 'Léonie Sonning Music Foundation', NULL, 'Winner', 'Wikipedia list', 350, NULL, 'https://en.wikipedia.org/w/index.php?oldid=1386194845', '2026-12-19'
 FROM artists a WHERE a.id = 215 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 215 AND x.award_name = '레오니 소닝 음악상' AND x.year <=> '2006' AND x.category <=> NULL AND x.notes <=> NULL AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1386194845');
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
-SELECT a.id, '1973', '카사도 국제 첼로 콩쿠르', 'Gaspar Cassadó International Cello Competition', 'Competition', 'Gaspar Cassadó International Cello Competition', 'Cello', '1st Prize / Winner', 'Wikipedia article', 510, '지우는 줄 236 의 재진입. 연주자 독일어 문서 수상 목록', 'https://de.wikipedia.org/w/index.php?oldid=270008663', '2026-12-19'
-FROM artists a WHERE a.id = 216 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 216 AND x.award_name = '카사도 국제 첼로 콩쿠르' AND x.year <=> '1973' AND x.category <=> 'Cello' AND x.notes <=> '지우는 줄 236 의 재진입. 연주자 독일어 문서 수상 목록' AND x.evidence_url <=> 'https://de.wikipedia.org/w/index.php?oldid=270008663');
+SELECT a.id, '1973', '카사도 국제 첼로 콩쿠르', 'Gaspar Cassadó International Cello Competition', 'Competition', 'Gaspar Cassadó International Cello Competition', 'Cello', '1st Prize / Winner', 'Wikipedia article', 510, NULL, 'https://de.wikipedia.org/w/index.php?oldid=270008663', '2026-12-19'
+FROM artists a WHERE a.id = 216 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 216 AND x.award_name = '카사도 국제 첼로 콩쿠르' AND x.year <=> '1973' AND x.category <=> 'Cello' AND x.notes <=> NULL AND x.evidence_url <=> 'https://de.wikipedia.org/w/index.php?oldid=270008663');
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
 SELECT a.id, '1996', '에코 클래식 어워드', 'Echo Klassik Award', 'Industry Award', 'Echo Klassik', '올해의 협주곡 음반', 'Winner', 'Wikipedia list', 290, 'Cellokonzerte', 'https://de.wikipedia.org/w/index.php?oldid=272664264', '2026-12-19'
 FROM artists a WHERE a.id = 216 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 216 AND x.award_name = '에코 클래식 어워드' AND x.year <=> '1996' AND x.category <=> '올해의 협주곡 음반' AND x.notes <=> 'Cellokonzerte' AND x.evidence_url <=> 'https://de.wikipedia.org/w/index.php?oldid=272664264');
@@ -918,8 +921,8 @@ INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_typ
 SELECT a.id, '2011', '루빈슈타인 국제 피아노 마스터 콩쿠르', 'Arthur Rubinstein International Piano Master Competition', 'Competition', 'Rubinstein International Piano Master Competition', 'Piano', '2nd Prize', 'Wikipedia list', 60, NULL, 'https://en.wikipedia.org/w/index.php?oldid=1383302152', '2026-12-19'
 FROM artists a WHERE a.id = 223 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 223 AND x.award_name = '루빈슈타인 국제 피아노 마스터 콩쿠르' AND x.year <=> '2011' AND x.category <=> 'Piano' AND x.notes <=> NULL AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1383302152');
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
-SELECT a.id, '2018', '모스크바 국제 그랜드 피아노 콩쿠르', 'Grand Piano Competition', 'Competition', 'Grand Piano Competition', 'Young Artist', '1st Prize / Winner', 'Wikipedia article', 520, '지우는 줄 249 의 재진입. 연주자 프랑스어 문서 수상 목록(Grand prix)', 'https://fr.wikipedia.org/w/index.php?oldid=239078175', '2026-12-19'
-FROM artists a WHERE a.id = 225 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 225 AND x.award_name = '모스크바 국제 그랜드 피아노 콩쿠르' AND x.year <=> '2018' AND x.category <=> 'Young Artist' AND x.notes <=> '지우는 줄 249 의 재진입. 연주자 프랑스어 문서 수상 목록(Grand prix)' AND x.evidence_url <=> 'https://fr.wikipedia.org/w/index.php?oldid=239078175');
+SELECT a.id, '2018', '모스크바 국제 그랜드 피아노 콩쿠르', 'Grand Piano Competition', 'Competition', 'Grand Piano Competition', 'Young Artist', '1st Prize / Winner', 'Wikipedia article', 520, NULL, 'https://fr.wikipedia.org/w/index.php?oldid=239078175', '2026-12-19'
+FROM artists a WHERE a.id = 225 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 225 AND x.award_name = '모스크바 국제 그랜드 피아노 콩쿠르' AND x.year <=> '2018' AND x.category <=> 'Young Artist' AND x.notes <=> NULL AND x.evidence_url <=> 'https://fr.wikipedia.org/w/index.php?oldid=239078175');
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
 SELECT a.id, '2017', '에코 클래식 어워드', 'Echo Klassik Award', 'Industry Award', 'Echo Klassik', '올해의 신인', 'Winner', 'Wikipedia list', 290, NULL, 'https://de.wikipedia.org/w/index.php?oldid=272664264', '2026-12-19'
 FROM artists a WHERE a.id = 226 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 226 AND x.award_name = '에코 클래식 어워드' AND x.year <=> '2017' AND x.category <=> '올해의 신인' AND x.notes <=> NULL AND x.evidence_url <=> 'https://de.wikipedia.org/w/index.php?oldid=272664264');
@@ -1308,8 +1311,8 @@ INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_typ
 SELECT a.id, '2000', '예후디 메뉴인 국제 바이올린 콩쿠르', 'Yehudi Menuhin International Violin Competition', 'Competition', 'Menuhin Competition', 'Violin (Junior)', '2nd Prize', 'Wikipedia list', 130, NULL, 'https://en.wikipedia.org/w/index.php?oldid=1356412218', '2026-12-19'
 FROM artists a WHERE a.id = 274 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 274 AND x.award_name = '예후디 메뉴인 국제 바이올린 콩쿠르' AND x.year <=> '2000' AND x.category <=> 'Violin (Junior)' AND x.notes <=> NULL AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1356412218');
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
-SELECT a.id, '2010', '로열 필하모닉 협회 상', 'Royal Philharmonic Society Award', 'Industry Award', 'Royal Philharmonic Society', 'Young Artist', 'Winner', 'Wikipedia article', 420, '지우는 줄 264 의 재진입. RPS 수상자 목록 문서에는 Young Artist 부문이 없어 연주자 문서의 해·상 이름이 함께 적힌 문장을 근거로 씀', 'https://en.wikipedia.org/w/index.php?oldid=1372131168', '2026-12-19'
-FROM artists a WHERE a.id = 274 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 274 AND x.award_name = '로열 필하모닉 협회 상' AND x.year <=> '2010' AND x.category <=> 'Young Artist' AND x.notes <=> '지우는 줄 264 의 재진입. RPS 수상자 목록 문서에는 Young Artist 부문이 없어 연주자 문서의 해·상 이름이 함께 적힌 문장을 근거로 씀' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1372131168');
+SELECT a.id, '2010', '로열 필하모닉 협회 상', 'Royal Philharmonic Society Award', 'Industry Award', 'Royal Philharmonic Society', 'Young Artist', 'Winner', 'Wikipedia article', 420, NULL, 'https://en.wikipedia.org/w/index.php?oldid=1372131168', '2026-12-19'
+FROM artists a WHERE a.id = 274 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 274 AND x.award_name = '로열 필하모닉 협회 상' AND x.year <=> '2010' AND x.category <=> 'Young Artist' AND x.notes <=> NULL AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1372131168');
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
 SELECT a.id, '2019', '로열 필하모닉 협회 상', 'Royal Philharmonic Society Award', 'Industry Award', 'Royal Philharmonic Society', 'Instrumentalist', 'Winner', 'Wikipedia list', 420, NULL, 'https://en.wikipedia.org/w/index.php?oldid=1386197045', '2026-12-19'
 FROM artists a WHERE a.id = 274 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 274 AND x.award_name = '로열 필하모닉 협회 상' AND x.year <=> '2019' AND x.category <=> 'Instrumentalist' AND x.notes <=> NULL AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1386197045');
@@ -1647,8 +1650,29 @@ INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_typ
 SELECT a.id, '2020', '인터내셔널 오페라 어워드', 'International Opera Awards', 'Industry Award', 'International Opera Awards', 'Conductor', 'Winner', 'Wikipedia list', 440, NULL, 'https://en.wikipedia.org/w/index.php?oldid=1390356539', '2026-12-19'
 FROM artists a WHERE a.id = 291 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 291 AND x.award_name = '인터내셔널 오페라 어워드' AND x.year <=> '2020' AND x.category <=> 'Conductor' AND x.notes <=> NULL AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1390356539');
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
-SELECT a.id, '2020', '오페른벨트 올해의 지휘자', 'Opernwelt Conductor of the Year', 'Industry Award', 'Opernwelt', 'Conductor', 'Winner', 'Wikipedia article', 460, '지우는 줄 169 의 재진입(상 이름을 오페른벨트 비평가 설문으로 바로잡음). 문서에는 2007·2009·2014·2015·2020·2022·2023·2025 여덟 해가 있으나 지운 줄의 2020 만 다시 넣음', 'https://de.wikipedia.org/w/index.php?oldid=269705552', '2026-12-19'
-FROM artists a WHERE a.id = 291 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 291 AND x.award_name = '오페른벨트 올해의 지휘자' AND x.year <=> '2020' AND x.category <=> 'Conductor' AND x.notes <=> '지우는 줄 169 의 재진입(상 이름을 오페른벨트 비평가 설문으로 바로잡음). 문서에는 2007·2009·2014·2015·2020·2022·2023·2025 여덟 해가 있으나 지운 줄의 2020 만 다시 넣음' AND x.evidence_url <=> 'https://de.wikipedia.org/w/index.php?oldid=269705552');
+SELECT a.id, '2007', '오페른벨트 올해의 지휘자', 'Opernwelt Conductor of the Year', 'Industry Award', 'Opernwelt', 'Conductor', 'Winner', 'Wikipedia article', 460, NULL, 'https://de.wikipedia.org/w/index.php?oldid=269705552', '2026-12-19'
+FROM artists a WHERE a.id = 291 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 291 AND x.award_name = '오페른벨트 올해의 지휘자' AND x.year <=> '2007' AND x.category <=> 'Conductor' AND x.notes <=> NULL AND x.evidence_url <=> 'https://de.wikipedia.org/w/index.php?oldid=269705552');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '2009', '오페른벨트 올해의 지휘자', 'Opernwelt Conductor of the Year', 'Industry Award', 'Opernwelt', 'Conductor', 'Winner', 'Wikipedia article', 460, NULL, 'https://de.wikipedia.org/w/index.php?oldid=269705552', '2026-12-19'
+FROM artists a WHERE a.id = 291 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 291 AND x.award_name = '오페른벨트 올해의 지휘자' AND x.year <=> '2009' AND x.category <=> 'Conductor' AND x.notes <=> NULL AND x.evidence_url <=> 'https://de.wikipedia.org/w/index.php?oldid=269705552');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '2014', '오페른벨트 올해의 지휘자', 'Opernwelt Conductor of the Year', 'Industry Award', 'Opernwelt', 'Conductor', 'Winner', 'Wikipedia article', 460, NULL, 'https://de.wikipedia.org/w/index.php?oldid=269705552', '2026-12-19'
+FROM artists a WHERE a.id = 291 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 291 AND x.award_name = '오페른벨트 올해의 지휘자' AND x.year <=> '2014' AND x.category <=> 'Conductor' AND x.notes <=> NULL AND x.evidence_url <=> 'https://de.wikipedia.org/w/index.php?oldid=269705552');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '2015', '오페른벨트 올해의 지휘자', 'Opernwelt Conductor of the Year', 'Industry Award', 'Opernwelt', 'Conductor', 'Winner', 'Wikipedia article', 460, NULL, 'https://de.wikipedia.org/w/index.php?oldid=269705552', '2026-12-19'
+FROM artists a WHERE a.id = 291 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 291 AND x.award_name = '오페른벨트 올해의 지휘자' AND x.year <=> '2015' AND x.category <=> 'Conductor' AND x.notes <=> NULL AND x.evidence_url <=> 'https://de.wikipedia.org/w/index.php?oldid=269705552');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '2020', '오페른벨트 올해의 지휘자', 'Opernwelt Conductor of the Year', 'Industry Award', 'Opernwelt', 'Conductor', 'Winner', 'Wikipedia article', 460, NULL, 'https://de.wikipedia.org/w/index.php?oldid=269705552', '2026-12-19'
+FROM artists a WHERE a.id = 291 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 291 AND x.award_name = '오페른벨트 올해의 지휘자' AND x.year <=> '2020' AND x.category <=> 'Conductor' AND x.notes <=> NULL AND x.evidence_url <=> 'https://de.wikipedia.org/w/index.php?oldid=269705552');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '2022', '오페른벨트 올해의 지휘자', 'Opernwelt Conductor of the Year', 'Industry Award', 'Opernwelt', 'Conductor', 'Winner', 'Wikipedia article', 460, NULL, 'https://de.wikipedia.org/w/index.php?oldid=269705552', '2026-12-19'
+FROM artists a WHERE a.id = 291 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 291 AND x.award_name = '오페른벨트 올해의 지휘자' AND x.year <=> '2022' AND x.category <=> 'Conductor' AND x.notes <=> NULL AND x.evidence_url <=> 'https://de.wikipedia.org/w/index.php?oldid=269705552');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '2023', '오페른벨트 올해의 지휘자', 'Opernwelt Conductor of the Year', 'Industry Award', 'Opernwelt', 'Conductor', 'Winner', 'Wikipedia article', 460, NULL, 'https://de.wikipedia.org/w/index.php?oldid=269705552', '2026-12-19'
+FROM artists a WHERE a.id = 291 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 291 AND x.award_name = '오페른벨트 올해의 지휘자' AND x.year <=> '2023' AND x.category <=> 'Conductor' AND x.notes <=> NULL AND x.evidence_url <=> 'https://de.wikipedia.org/w/index.php?oldid=269705552');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '2025', '오페른벨트 올해의 지휘자', 'Opernwelt Conductor of the Year', 'Industry Award', 'Opernwelt', 'Conductor', 'Winner', 'Wikipedia article', 460, NULL, 'https://de.wikipedia.org/w/index.php?oldid=269705552', '2026-12-19'
+FROM artists a WHERE a.id = 291 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 291 AND x.award_name = '오페른벨트 올해의 지휘자' AND x.year <=> '2025' AND x.category <=> 'Conductor' AND x.notes <=> NULL AND x.evidence_url <=> 'https://de.wikipedia.org/w/index.php?oldid=269705552');
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
 SELECT a.id, '2022', '오푸스 클래식 어워드', 'Opus Klassik Award', 'Industry Award', 'Opus Klassik', '올해의 오페라 음반', 'Winner', 'Wikipedia list', 300, 'Korngold: Die tote Stadt', 'https://de.wikipedia.org/w/index.php?oldid=271905018', '2026-12-19'
 FROM artists a WHERE a.id = 291 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 291 AND x.award_name = '오푸스 클래식 어워드' AND x.year <=> '2022' AND x.category <=> '올해의 오페라 음반' AND x.notes <=> 'Korngold: Die tote Stadt' AND x.evidence_url <=> 'https://de.wikipedia.org/w/index.php?oldid=271905018');
@@ -1878,8 +1902,8 @@ INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_typ
 SELECT a.id, '2020', '인터내셔널 오페라 어워드', 'International Opera Awards', 'Industry Award', 'International Opera Awards', 'Male Singer', 'Winner', 'Wikipedia list', 440, NULL, 'https://en.wikipedia.org/w/index.php?oldid=1390356539', '2026-12-19'
 FROM artists a WHERE a.id = 304 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 304 AND x.award_name = '인터내셔널 오페라 어워드' AND x.year <=> '2020' AND x.category <=> 'Male Singer' AND x.notes <=> NULL AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1390356539');
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
-SELECT a.id, '2004', '카를로 모렐리 성악 콩쿠르', 'Carlo Morelli Singing Competition', 'Competition', 'Concurso de Canto Carlo Morelli', 'Voice', '1st Prize / Winner', 'Wikipedia article', 530, '지우는 줄 273 의 재진입(멕시코 국내 콩쿠르라 이름에서 「국제」를 뺌)', 'https://de.wikipedia.org/w/index.php?oldid=272024351', '2026-12-19'
-FROM artists a WHERE a.id = 304 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 304 AND x.award_name = '카를로 모렐리 성악 콩쿠르' AND x.year <=> '2004' AND x.category <=> 'Voice' AND x.notes <=> '지우는 줄 273 의 재진입(멕시코 국내 콩쿠르라 이름에서 「국제」를 뺌)' AND x.evidence_url <=> 'https://de.wikipedia.org/w/index.php?oldid=272024351');
+SELECT a.id, '2004', '카를로 모렐리 성악 콩쿠르', 'Carlo Morelli Singing Competition', 'Competition', 'Concurso de Canto Carlo Morelli', 'Voice', '1st Prize / Winner', 'Wikipedia article', 530, NULL, 'https://de.wikipedia.org/w/index.php?oldid=272024351', '2026-12-19'
+FROM artists a WHERE a.id = 304 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 304 AND x.award_name = '카를로 모렐리 성악 콩쿠르' AND x.year <=> '2004' AND x.category <=> 'Voice' AND x.notes <=> NULL AND x.evidence_url <=> 'https://de.wikipedia.org/w/index.php?oldid=272024351');
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
 SELECT a.id, '1998', '에코 클래식 어워드', 'Echo Klassik Award', 'Industry Award', 'Echo Klassik', '올해의 협주곡 음반', 'Winner', 'Wikipedia list', 290, 'Flötenkonzerte 1 & 2', 'https://de.wikipedia.org/w/index.php?oldid=272664264', '2026-12-19'
 FROM artists a WHERE a.id = 305 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 305 AND x.award_name = '에코 클래식 어워드' AND x.year <=> '1998' AND x.category <=> '올해의 협주곡 음반' AND x.notes <=> 'Flötenkonzerte 1 & 2' AND x.evidence_url <=> 'https://de.wikipedia.org/w/index.php?oldid=272664264');
@@ -2847,8 +2871,8 @@ INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_typ
 SELECT a.id, '1995', '루빈슈타인 국제 피아노 마스터 콩쿠르', 'Arthur Rubinstein International Piano Master Competition', 'Competition', 'Rubinstein International Piano Master Competition', 'Piano', '2nd Prize', 'Wikipedia list', 60, NULL, 'https://en.wikipedia.org/w/index.php?oldid=1383302152', '2026-12-19'
 FROM artists a WHERE a.id = 365 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 365 AND x.award_name = '루빈슈타인 국제 피아노 마스터 콩쿠르' AND x.year <=> '1995' AND x.category <=> 'Piano' AND x.notes <=> NULL AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1383302152');
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
-SELECT a.id, '1973', '루트비히 판 베토벤 국제 피아노 콩쿠르', 'Ludwig van Beethoven International Piano Competition', 'Competition', 'Ludwig van Beethoven International Piano Competition', 'Piano', '1st Prize / Winner', 'Wikipedia article', 540, '지우는 줄 304 의 재진입. 연주자 영어 문서 본문', 'https://en.wikipedia.org/w/index.php?oldid=1389120787', '2026-12-19'
-FROM artists a WHERE a.id = 366 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 366 AND x.award_name = '루트비히 판 베토벤 국제 피아노 콩쿠르' AND x.year <=> '1973' AND x.category <=> 'Piano' AND x.notes <=> '지우는 줄 304 의 재진입. 연주자 영어 문서 본문' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1389120787');
+SELECT a.id, '1973', '루트비히 판 베토벤 국제 피아노 콩쿠르', 'Ludwig van Beethoven International Piano Competition', 'Competition', 'Ludwig van Beethoven International Piano Competition', 'Piano', '1st Prize / Winner', 'Wikipedia article', 540, NULL, 'https://en.wikipedia.org/w/index.php?oldid=1389120787', '2026-12-19'
+FROM artists a WHERE a.id = 366 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 366 AND x.award_name = '루트비히 판 베토벤 국제 피아노 콩쿠르' AND x.year <=> '1973' AND x.category <=> 'Piano' AND x.notes <=> NULL AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1389120787');
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
 SELECT a.id, '1995', '에코 클래식 어워드', 'Echo Klassik Award', 'Industry Award', 'Echo Klassik', '올해의 실내악 음반', 'Winner', 'Wikipedia list', 290, NULL, 'https://de.wikipedia.org/w/index.php?oldid=272664264', '2026-12-19'
 FROM artists a WHERE a.id = 366 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 366 AND x.award_name = '에코 클래식 어워드' AND x.year <=> '1995' AND x.category <=> '올해의 실내악 음반' AND x.notes <=> NULL AND x.evidence_url <=> 'https://de.wikipedia.org/w/index.php?oldid=272664264');
@@ -2859,6 +2883,15 @@ INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_typ
 SELECT a.id, '1990', '그라모폰 어워드', 'Gramophone Award', 'Industry Award', 'Gramophone', '실내악 부문', 'Winner', 'Wikipedia list', 280, 'Respighi: Violin Sonata in B minor', 'https://en.wikipedia.org/w/index.php?oldid=1388511173', '2026-12-19'
 FROM artists a WHERE a.id = 366 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 366 AND x.award_name = '그라모폰 어워드' AND x.year <=> '1990' AND x.category <=> '실내악 부문' AND x.notes <=> 'Respighi: Violin Sonata in B minor' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1388511173');
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1994', '그라모폰 어워드', 'Gramophone Award', 'Industry Award', 'Gramophone', '기악 부문', 'Winner', 'Wikipedia list', 280, 'Debussy: Préludes', 'https://en.wikipedia.org/w/index.php?oldid=1388511173', '2026-12-19'
+FROM artists a WHERE a.id = 366 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 366 AND x.award_name = '그라모폰 어워드' AND x.year <=> '1994' AND x.category <=> '기악 부문' AND x.notes <=> 'Debussy: Préludes' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1388511173');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1994', '그라모폰 어워드', 'Gramophone Award', 'Industry Award', 'Gramophone', '올해의 음반', 'Winner', 'Wikipedia list', 280, 'Debussy: Préludes (Instrumental)', 'https://en.wikipedia.org/w/index.php?oldid=1388511173', '2026-12-19'
+FROM artists a WHERE a.id = 366 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 366 AND x.award_name = '그라모폰 어워드' AND x.year <=> '1994' AND x.category <=> '올해의 음반' AND x.notes <=> 'Debussy: Préludes (Instrumental)' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1388511173');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1999', '그라모폰 어워드', 'Gramophone Award', 'Industry Award', 'Gramophone', '20세기 협주곡 부문', 'Winner', 'Wikipedia list', 280, 'Ravel: Piano Concertos', 'https://en.wikipedia.org/w/index.php?oldid=1388511173', '2026-12-19'
+FROM artists a WHERE a.id = 366 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 366 AND x.award_name = '그라모폰 어워드' AND x.year <=> '1999' AND x.category <=> '20세기 협주곡 부문' AND x.notes <=> 'Ravel: Piano Concertos' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1388511173');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
 SELECT a.id, '2005', '그라모폰 어워드', 'Gramophone Award', 'Industry Award', 'Gramophone', '협주곡 부문', 'Winner', 'Wikipedia list', 280, 'Bartók Piano Concertos {{abbr|Nos.|Numbers}} 1–3', 'https://en.wikipedia.org/w/index.php?oldid=1388511173', '2026-12-19'
 FROM artists a WHERE a.id = 366 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 366 AND x.award_name = '그라모폰 어워드' AND x.year <=> '2005' AND x.category <=> '협주곡 부문' AND x.notes <=> 'Bartók Piano Concertos {{abbr|Nos.|Numbers}} 1–3' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1388511173');
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
@@ -2867,6 +2900,99 @@ FROM artists a WHERE a.id = 366 AND NOT EXISTS (SELECT 1 FROM artist_awards x WH
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
 SELECT a.id, '2025', '그라모폰 어워드', 'Gramophone Award', 'Industry Award', 'Gramophone', '실내악 부문', 'Winner', 'Wikipedia list', 280, NULL, 'https://en.wikipedia.org/w/index.php?oldid=1388511173', '2026-12-19'
 FROM artists a WHERE a.id = 366 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 366 AND x.award_name = '그라모폰 어워드' AND x.year <=> '2025' AND x.category <=> '실내악 부문' AND x.notes <=> NULL AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1388511173');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1963', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 클래식 앨범', 'Winner', 'Wikipedia list', 260, 'Columbia Records Presents Vladimir Horowitz', 'https://en.wikipedia.org/w/index.php?oldid=1387342377', '2026-12-19'
+FROM artists a WHERE a.id = 367 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 367 AND x.award_name = '그래미상' AND x.year <=> '1963' AND x.category <=> '최우수 클래식 앨범' AND x.notes <=> 'Columbia Records Presents Vladimir Horowitz' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1387342377');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1963', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 기악 솔로 퍼포먼스', 'Winner', 'Wikipedia list', 260, 'Columbia Records Presents Vladimir Horowitz', 'https://en.wikipedia.org/w/index.php?oldid=1391062332', '2026-12-19'
+FROM artists a WHERE a.id = 367 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 367 AND x.award_name = '그래미상' AND x.year <=> '1963' AND x.category <=> '최우수 기악 솔로 퍼포먼스' AND x.notes <=> 'Columbia Records Presents Vladimir Horowitz' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1391062332');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1964', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 기악 솔로 퍼포먼스', 'Winner', 'Wikipedia list', 260, 'The Sound of Horowitz', 'https://en.wikipedia.org/w/index.php?oldid=1391062332', '2026-12-19'
+FROM artists a WHERE a.id = 367 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 367 AND x.award_name = '그래미상' AND x.year <=> '1964' AND x.category <=> '최우수 기악 솔로 퍼포먼스' AND x.notes <=> 'The Sound of Horowitz' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1391062332');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1965', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 기악 솔로 퍼포먼스', 'Winner', 'Wikipedia list', 260, 'Horowitz Plays Beethoven, Debussy, Chopin', 'https://en.wikipedia.org/w/index.php?oldid=1391062332', '2026-12-19'
+FROM artists a WHERE a.id = 367 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 367 AND x.award_name = '그래미상' AND x.year <=> '1965' AND x.category <=> '최우수 기악 솔로 퍼포먼스' AND x.notes <=> 'Horowitz Plays Beethoven, Debussy, Chopin' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1391062332');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1966', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 클래식 앨범', 'Winner', 'Wikipedia list', 260, 'Horowitz at Carnegie Hall, An Historic Return', 'https://en.wikipedia.org/w/index.php?oldid=1387342377', '2026-12-19'
+FROM artists a WHERE a.id = 367 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 367 AND x.award_name = '그래미상' AND x.year <=> '1966' AND x.category <=> '최우수 클래식 앨범' AND x.notes <=> 'Horowitz at Carnegie Hall, An Historic Return' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1387342377');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1966', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 기악 솔로 퍼포먼스', 'Winner', 'Wikipedia list', 260, 'Horowitz at Carnegie Hall - An Historic Return', 'https://en.wikipedia.org/w/index.php?oldid=1391062332', '2026-12-19'
+FROM artists a WHERE a.id = 367 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 367 AND x.award_name = '그래미상' AND x.year <=> '1966' AND x.category <=> '최우수 기악 솔로 퍼포먼스' AND x.notes <=> 'Horowitz at Carnegie Hall - An Historic Return' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1391062332');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1972', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 클래식 앨범', 'Winner', 'Wikipedia list', 260, 'Horowitz Plays Rachmaninoff', 'https://en.wikipedia.org/w/index.php?oldid=1387342377', '2026-12-19'
+FROM artists a WHERE a.id = 367 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 367 AND x.award_name = '그래미상' AND x.year <=> '1972' AND x.category <=> '최우수 클래식 앨범' AND x.notes <=> 'Horowitz Plays Rachmaninoff' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1387342377');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1972', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 기악 솔로 퍼포먼스', 'Winner', 'Wikipedia list', 260, 'Horowitz Plays Rachmaninoff (Etudes-Tableaux Piano Music; Sonatas)', 'https://en.wikipedia.org/w/index.php?oldid=1391062332', '2026-12-19'
+FROM artists a WHERE a.id = 367 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 367 AND x.award_name = '그래미상' AND x.year <=> '1972' AND x.category <=> '최우수 기악 솔로 퍼포먼스' AND x.notes <=> 'Horowitz Plays Rachmaninoff (Etudes-Tableaux Piano Music; Sonatas)' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1391062332');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1973', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 기악 솔로 퍼포먼스', 'Winner', 'Wikipedia list', 260, 'Horowitz Plays Chopin', 'https://en.wikipedia.org/w/index.php?oldid=1391062332', '2026-12-19'
+FROM artists a WHERE a.id = 367 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 367 AND x.award_name = '그래미상' AND x.year <=> '1973' AND x.category <=> '최우수 기악 솔로 퍼포먼스' AND x.notes <=> 'Horowitz Plays Chopin' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1391062332');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1974', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 기악 솔로 퍼포먼스', 'Winner', 'Wikipedia list', 260, 'Horowitz Plays Scriabin', 'https://en.wikipedia.org/w/index.php?oldid=1391062332', '2026-12-19'
+FROM artists a WHERE a.id = 367 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 367 AND x.award_name = '그래미상' AND x.year <=> '1974' AND x.category <=> '최우수 기악 솔로 퍼포먼스' AND x.notes <=> 'Horowitz Plays Scriabin' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1391062332');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1977', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 기악 솔로 퍼포먼스', 'Winner', 'Wikipedia list', 260, 'The Horowitz Concerts 1975/76', 'https://en.wikipedia.org/w/index.php?oldid=1391062332', '2026-12-19'
+FROM artists a WHERE a.id = 367 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 367 AND x.award_name = '그래미상' AND x.year <=> '1977' AND x.category <=> '최우수 기악 솔로 퍼포먼스' AND x.notes <=> 'The Horowitz Concerts 1975/76' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1391062332');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1978', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 클래식 앨범', 'Winner', 'Wikipedia list', 260, 'Concert of the Century', 'https://en.wikipedia.org/w/index.php?oldid=1387342377', '2026-12-19'
+FROM artists a WHERE a.id = 367 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 367 AND x.award_name = '그래미상' AND x.year <=> '1978' AND x.category <=> '최우수 클래식 앨범' AND x.notes <=> 'Concert of the Century' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1387342377');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1979', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 기악 솔로 퍼포먼스', 'Winner', 'Wikipedia list', 260, 'The Horowitz Concerts 77/78', 'https://en.wikipedia.org/w/index.php?oldid=1391062332', '2026-12-19'
+FROM artists a WHERE a.id = 367 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 367 AND x.award_name = '그래미상' AND x.year <=> '1979' AND x.category <=> '최우수 기악 솔로 퍼포먼스' AND x.notes <=> 'The Horowitz Concerts 77/78' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1391062332');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1979', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 기악 솔로 퍼포먼스', 'Winner', 'Wikipedia list', 260, 'Rachmaninoff: Piano Concerto No. 3 in D Minor, Op. 30', 'https://en.wikipedia.org/w/index.php?oldid=1383041487', '2026-12-19'
+FROM artists a WHERE a.id = 367 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 367 AND x.award_name = '그래미상' AND x.year <=> '1979' AND x.category <=> '최우수 기악 솔로 퍼포먼스' AND x.notes <=> 'Rachmaninoff: Piano Concerto No. 3 in D Minor, Op. 30' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1383041487');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1980', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 기악 솔로 퍼포먼스', 'Winner', 'Wikipedia list', 260, 'The Horowitz Concerts 78/79', 'https://en.wikipedia.org/w/index.php?oldid=1391062332', '2026-12-19'
+FROM artists a WHERE a.id = 367 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 367 AND x.award_name = '그래미상' AND x.year <=> '1980' AND x.category <=> '최우수 기악 솔로 퍼포먼스' AND x.notes <=> 'The Horowitz Concerts 78/79' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1391062332');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1982', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 기악 솔로 퍼포먼스', 'Winner', 'Wikipedia list', 260, 'The Horowitz Concerts 79/80', 'https://en.wikipedia.org/w/index.php?oldid=1391062332', '2026-12-19'
+FROM artists a WHERE a.id = 367 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 367 AND x.award_name = '그래미상' AND x.year <=> '1982' AND x.category <=> '최우수 기악 솔로 퍼포먼스' AND x.notes <=> 'The Horowitz Concerts 79/80' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1391062332');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1987', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 클래식 앨범', 'Winner', 'Wikipedia list', 260, 'Horowitz: The Studio Recordings, New York ''85', 'https://en.wikipedia.org/w/index.php?oldid=1387342377', '2026-12-19'
+FROM artists a WHERE a.id = 367 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 367 AND x.award_name = '그래미상' AND x.year <=> '1987' AND x.category <=> '최우수 클래식 앨범' AND x.notes <=> 'Horowitz: The Studio Recordings, New York ''85' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1387342377');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1988', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 클래식 앨범', 'Winner', 'Wikipedia list', 260, 'Horowitz in Moscow', 'https://en.wikipedia.org/w/index.php?oldid=1387342377', '2026-12-19'
+FROM artists a WHERE a.id = 367 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 367 AND x.award_name = '그래미상' AND x.year <=> '1988' AND x.category <=> '최우수 클래식 앨범' AND x.notes <=> 'Horowitz in Moscow' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1387342377');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1988', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 기악 솔로 퍼포먼스', 'Winner', 'Wikipedia list', 260, 'Horowitz in Moscow', 'https://en.wikipedia.org/w/index.php?oldid=1391062332', '2026-12-19'
+FROM artists a WHERE a.id = 367 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 367 AND x.award_name = '그래미상' AND x.year <=> '1988' AND x.category <=> '최우수 기악 솔로 퍼포먼스' AND x.notes <=> 'Horowitz in Moscow' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1391062332');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1989', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 기악 솔로 퍼포먼스', 'Winner', 'Wikipedia list', 260, 'Mozart: Piano Concerto No. 23 in A Major, K. 488', 'https://en.wikipedia.org/w/index.php?oldid=1383041487', '2026-12-19'
+FROM artists a WHERE a.id = 367 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 367 AND x.award_name = '그래미상' AND x.year <=> '1989' AND x.category <=> '최우수 기악 솔로 퍼포먼스' AND x.notes <=> 'Mozart: Piano Concerto No. 23 in A Major, K. 488' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1383041487');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1991', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 기악 솔로 퍼포먼스', 'Winner', 'Wikipedia list', 260, 'The Last Recording', 'https://en.wikipedia.org/w/index.php?oldid=1391062332', '2026-12-19'
+FROM artists a WHERE a.id = 367 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 367 AND x.award_name = '그래미상' AND x.year <=> '1991' AND x.category <=> '최우수 기악 솔로 퍼포먼스' AND x.notes <=> 'The Last Recording' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1391062332');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1993', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 기악 솔로 퍼포먼스', 'Winner', 'Wikipedia list', 260, 'Horowitz - Discovered Treasures (Chopin, Liszt, Scarlatti, Scriabin, Clementi)', 'https://en.wikipedia.org/w/index.php?oldid=1391062332', '2026-12-19'
+FROM artists a WHERE a.id = 367 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 367 AND x.award_name = '그래미상' AND x.year <=> '1993' AND x.category <=> '최우수 기악 솔로 퍼포먼스' AND x.notes <=> 'Horowitz - Discovered Treasures (Chopin, Liszt, Scarlatti, Scriabin, Clementi)' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1391062332');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1960', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 실내악 퍼포먼스', 'Winner', 'Wikipedia list', 260, 'Beethoven: Sonata No. 21 in C (Waldstein); Sonata No. 18 in E Flat', 'https://en.wikipedia.org/w/index.php?oldid=1391067180', '2026-12-19'
+FROM artists a WHERE a.id = 368 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 368 AND x.award_name = '그래미상' AND x.year <=> '1960' AND x.category <=> '최우수 실내악 퍼포먼스' AND x.notes <=> 'Beethoven: Sonata No. 21 in C (Waldstein); Sonata No. 18 in E Flat' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1391067180');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1960', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 기악 솔로 퍼포먼스', 'Winner', 'Wikipedia list', 260, 'Beethoven: Sonatas No. 21 in C Major, Op. 53 & No. 18 in E Flat Major, Op. 53, No. 3', 'https://en.wikipedia.org/w/index.php?oldid=1391062332', '2026-12-19'
+FROM artists a WHERE a.id = 368 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 368 AND x.award_name = '그래미상' AND x.year <=> '1960' AND x.category <=> '최우수 기악 솔로 퍼포먼스' AND x.notes <=> 'Beethoven: Sonatas No. 21 in C Major, Op. 53 & No. 18 in E Flat Major, Op. 53, No. 3' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1391062332');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1964', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 기악 솔로 퍼포먼스', 'Winner', 'Wikipedia list', 260, 'Tchaikovsky: Piano Concerto No. 1 in B Flat Minor, Op. 23', 'https://en.wikipedia.org/w/index.php?oldid=1383041487', '2026-12-19'
+FROM artists a WHERE a.id = 368 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 368 AND x.award_name = '그래미상' AND x.year <=> '1964' AND x.category <=> '최우수 기악 솔로 퍼포먼스' AND x.notes <=> 'Tchaikovsky: Piano Concerto No. 1 in B Flat Minor, Op. 23' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1383041487');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1966', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 기악 솔로 퍼포먼스', 'Winner', 'Wikipedia list', 260, 'Beethoven: Piano Concerto No. 4 in G Major, Op. 58', 'https://en.wikipedia.org/w/index.php?oldid=1383041487', '2026-12-19'
+FROM artists a WHERE a.id = 368 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 368 AND x.award_name = '그래미상' AND x.year <=> '1966' AND x.category <=> '최우수 기악 솔로 퍼포먼스' AND x.notes <=> 'Beethoven: Piano Concerto No. 4 in G Major, Op. 58' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1383041487');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1973', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 기악 솔로 퍼포먼스', 'Winner', 'Wikipedia list', 260, 'Brahms: Piano Concerto No. 2 in B Flat Minor, Op. 83', 'https://en.wikipedia.org/w/index.php?oldid=1383041487', '2026-12-19'
+FROM artists a WHERE a.id = 368 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 368 AND x.award_name = '그래미상' AND x.year <=> '1973' AND x.category <=> '최우수 기악 솔로 퍼포먼스' AND x.notes <=> 'Brahms: Piano Concerto No. 2 in B Flat Minor, Op. 83' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1383041487');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1975', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 실내악 퍼포먼스', 'Winner', 'Wikipedia list', 260, 'Brahms: Trios (Complete)/Schumann: Trio No. 1 in D Minor', 'https://en.wikipedia.org/w/index.php?oldid=1391067180', '2026-12-19'
+FROM artists a WHERE a.id = 368 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 368 AND x.award_name = '그래미상' AND x.year <=> '1975' AND x.category <=> '최우수 실내악 퍼포먼스' AND x.notes <=> 'Brahms: Trios (Complete)/Schumann: Trio No. 1 in D Minor' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1391067180');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1976', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 실내악 퍼포먼스', 'Winner', 'Wikipedia list', 260, 'Schubert: Trios No. 1 in B Flat Major, Op. 99 and No. 2 in E Flat Major, Op. 100 (Piano Trios)', 'https://en.wikipedia.org/w/index.php?oldid=1391067180', '2026-12-19'
+FROM artists a WHERE a.id = 368 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 368 AND x.award_name = '그래미상' AND x.year <=> '1976' AND x.category <=> '최우수 실내악 퍼포먼스' AND x.notes <=> 'Schubert: Trios No. 1 in B Flat Major, Op. 99 and No. 2 in E Flat Major, Op. 100 (Piano Trios)' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1391067180');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1977', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 기악 솔로 퍼포먼스', 'Winner', 'Wikipedia list', 260, 'Beethoven: Complete Piano Concertos', 'https://en.wikipedia.org/w/index.php?oldid=1383041487', '2026-12-19'
+FROM artists a WHERE a.id = 368 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 368 AND x.award_name = '그래미상' AND x.year <=> '1977' AND x.category <=> '최우수 기악 솔로 퍼포먼스' AND x.notes <=> 'Beethoven: Complete Piano Concertos' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1383041487');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
+SELECT a.id, '1978', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 기악 솔로 퍼포먼스', 'Winner', 'Wikipedia list', 260, 'Beethoven: Piano Sonata No. 18 in E Flat/Schumann: Fantasiestücke, Op. 12', 'https://en.wikipedia.org/w/index.php?oldid=1391062332', '2026-12-19'
+FROM artists a WHERE a.id = 368 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 368 AND x.award_name = '그래미상' AND x.year <=> '1978' AND x.category <=> '최우수 기악 솔로 퍼포먼스' AND x.notes <=> 'Beethoven: Piano Sonata No. 18 in E Flat/Schumann: Fantasiestücke, Op. 12' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1391062332');
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, notes, evidence_url, verified_at)
 SELECT a.id, '1994', '그래미 평생 공로상', 'Grammy Lifetime Achievement Award', 'Industry Award', 'Recording Academy', '평생 공로상', 'Recipient', 'Wikipedia list', 270, NULL, 'https://en.wikipedia.org/w/index.php?oldid=1386187674', '2026-12-19'
 FROM artists a WHERE a.id = 368 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 368 AND x.award_name = '그래미 평생 공로상' AND x.year <=> '1994' AND x.category <=> '평생 공로상' AND x.notes <=> NULL AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1386187674');

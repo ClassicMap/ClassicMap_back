@@ -150,7 +150,7 @@ mixed=$(db --execute="SELECT COUNT(*) FROM (SELECT award_name FROM artist_awards
 shared_order=$(db --execute="SELECT COUNT(*) FROM (SELECT display_order FROM artist_awards
   GROUP BY display_order HAVING COUNT(DISTINCT award_name) > 1) s")
 size=$(wc -c < "$migration" | tr -d ' ')
-# notes 를 빼고 묶었을 때 겹치는 줄: 같은 해 같은 부문의 다른 음반(REPORT 에 적은 두 묶음)만 나와야 한다
+# notes 를 빼고 묶었을 때 겹치는 줄: 같은 해 같은 부문의 다른 음반(REPORT 에 적은 세 묶음)만 나와야 한다
 same_cat=$(db --execute="SELECT COUNT(*) FROM (SELECT artist_id, award_name, year, category, COUNT(*) c
   FROM artist_awards GROUP BY artist_id, award_name, year, category HAVING c > 1) d")
 
@@ -161,12 +161,12 @@ echo "줄 수 ${before} → ${after} (기대 ${expected}), 근거 없는 줄 ${n
 echo "처음 적용 뒤: ${first}"
 echo "다시 적용 뒤: ${second}"
 echo "통째로 넣은 표: ${timed}"
-echo "notes 를 빼면 겹치는 묶음 ${same_cat}개(기대 2: 펄만 1981 그래미, 베를린 방송 합창단 2009 에코)"
+echo "notes 를 빼면 겹치는 묶음 ${same_cat}개(기대 3: 펄만 1981·호로비츠 1979 그래미, 베를린 방송 합창단 2009 에코)"
 echo "상 이름은 같은데 표기·순서가 갈린 상 ${mixed}개, 여러 상이 같은 display_order 를 쓰는 값 ${shared_order}개"
 
 if [[ "$not_one" != 0 || "$again_changed" != 0 || "$first" != "$second" || "$after" != "$expected" \
   || "$no_evidence" != 0 || "$nominee" != 0 || "$dup" != 0 || "$timed" != "$first" \
-  || "$mixed" != 0 || "$shared_order" != 0 || "$same_cat" != 2 ]]; then
+  || "$mixed" != 0 || "$shared_order" != 0 || "$same_cat" != 3 ]]; then
   echo "수상 기록 다시 세우기 migration 시험 실패" >&2
   exit 1
 fi
