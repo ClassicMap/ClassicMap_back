@@ -3,12 +3,12 @@
 decisions/ 로 쓴다. 인용(quote)은 evidence_*.jsonl 의 원문 글에 그대로 들어 있어야 한다(아니면 멈춘다).
 
 연주자 대표 국적(2026-12-19 리드 지시):
-- 위키데이터 P27(현대 국가) 과 위키백과 문서(en 또는 ko) 첫 문장·정보 상자가 같은 나라를 가리킬 때만
-  그 나라를 대표(display_order 0)로 한다. 출생지(「Chinese-born」「~ 태생」「~ 출신」)는 나라로 치지 않는다.
-- 지금 대표 나라가 두 근거(P27, 위키백과 문서) 어디에도 없으면 그 줄을 뺀다.
-  한쪽에라도 있으면(첫 문장 꾸밈말·귀화 분류 등) 뒤로 보낸다.
+- 대표는 지금 대표 나라가 두 근거(P27, 위키백과 문서 en 또는 ko 의 첫 문장·정보 상자·국적 문장·귀화 분류)
+  어디에도 없을 때만 바꾼다(12/19 리드 결정). 그때 새 대표는 P27 과 문서가 함께 가리키는 나라이고,
+  지금 대표 줄은 뺀다. 출생지(「Chinese-born」「~ 태생」「~ 출신」)는 나라로 치지 않는다.
+- 지금 대표가 근거 하나에라도 있으면 그대로 두고, P27 과 문서가 함께 가리키는 나라가 아직 없으면 뒤에 더한다.
 - 근거가 갈리면(P27 과 문서가 다른 나라) 그대로 두고 보고한다.
-- artists.nationality 칸도 #210·202612190012 와 같은 영어 국가명으로 맞춘다.
+- 대표를 바꾼 사람만 artists.nationality 칸도 #210·202612190012 와 같은 영어 국가명으로 맞춘다.
 
 작곡가 두 번째 국적(2026-12-19 리드 지시, 연주자 202612190011 과 같은 규칙):
 - add: P27 에 그 나라(현대 국가)가 있고, 위키백과 문서(en 또는 ko)가 국적·시민권·귀화로 적을 때.
@@ -24,22 +24,25 @@ from typing import Any
 
 Quote = tuple[str, str]  # (언어, 원문 일부)
 
-# 연주자 id → 판정. order 는 바꾼 뒤 나라 순서(대표 먼저), 나라마다 (근거 인용들, 까닭).
-# drop 은 빼는 나라와 까닭. verdict: change | keep_split | already_ok
+# 연주자 id → 판정. verdict:
+# - change: 지금 대표가 두 근거 어디에도 없어 대표를 바꾼다. value 는 새 nationality 칸.
+# - add_second: 지금 대표가 근거 하나에라도 있어 그대로 두고, P27·문서가 함께 가리키는 나라를 뒤에 더한다.
+# - keep: 지금 대표가 근거 하나에라도 있고 P27 나라는 이미 뒤에 있다. 바꾸지 않는다.
+# - keep_split: 근거가 갈려 그대로. already_ok: 이미 맞음.
+# order 는 바뀐 뒤 나라 순서(대표 먼저), 나라마다 (근거 인용들, 까닭). drop 은 빼는 나라와 까닭.
 ARTISTS: dict[int, dict[str, Any]] = {
     191: {
-        "verdict": "change",
-        "value": "Germany",
+        "verdict": "add_second",
         "order": [
-            (
-                "DE",
-                [("ko", "한국계 독일의 바이올린 연주자")],
-                "P27 독일, ko 첫 문장 「한국계 독일의」",
-            ),
             (
                 "KR",
                 [("en", "is a South Korean and German classical violinist")],
-                "P27 에 없고 en 첫 문장 꾸밈말에만 있어 뒤로",
+                "지금 대표. en 첫 문장이 South Korean 을 먼저 적어 그대로(12/19 리드 결정)",
+            ),
+            (
+                "DE",
+                [("ko", "한국계 독일의 바이올린 연주자")],
+                "P27 독일, en 첫 문장 「South Korean and German」·ko 첫 문장 「한국계 독일의」",
             ),
         ],
         "drop": [],
@@ -57,38 +60,25 @@ ARTISTS: dict[int, dict[str, Any]] = {
         "drop": [("CN", "P27 에 없고 문서는 「Chinese-born」(출생지)뿐")],
     },
     213: {
-        "verdict": "change",
-        "value": "Australia",
+        "verdict": "add_second",
         "order": [
-            (
-                "AU",
-                [("en", "is a Taiwanese-Australian violinist")],
-                "P27 오스트레일리아, en 첫 문장 「Taiwanese-Australian」(ko 문서 없음)",
-            ),
             (
                 "TW",
                 [("en", "is a Taiwanese-Australian violinist")],
-                "P27 에 없고 en 첫 문장 꾸밈말에만 있어 뒤로",
+                "지금 대표. en 첫 문장 「Taiwanese-Australian」에 있어 그대로",
+            ),
+            (
+                "AU",
+                [("en", "is a Taiwanese-Australian violinist")],
+                "P27 오스트레일리아, en 첫 문장(ko 문서 없음)",
             ),
         ],
         "drop": [],
     },
     249: {
-        "verdict": "change",
-        "value": "Germany",
-        "order": [
-            (
-                "DE",
-                [("ko", "국적 = 독일")],
-                "P27 독일, ko 정보 상자 국적·첫 문장 「러시아 출신 독일의」",
-            ),
-            (
-                "RU",
-                [("en", "is a Russian-German pianist")],
-                "P27 에 없고 en 첫 문장 꾸밈말에만 있어 뒤로",
-            ),
-        ],
-        "drop": [],
+        "verdict": "keep",
+        "why": "지금 대표 RU 가 en 첫 문장 「Russian-German」에 있어 그대로. P27 독일은 이미 둘째(202612190011)",
+        "quotes": {"RU": [("en", "is a Russian-German pianist")]},
     },
     270: {
         "verdict": "change",
@@ -108,41 +98,25 @@ ARTISTS: dict[int, dict[str, Any]] = {
         "drop": [("GB", "P27·en 문서 어디에도 영국 국적 없음(ko 문서 없음)")],
     },
     284: {
-        "verdict": "change",
-        "value": "Belgium",
+        "verdict": "add_second",
         "order": [
-            (
-                "BE",
-                [("en", "is a Franco-Belgian cellist")],
-                "P27 벨기에, en 첫 문장 「Franco-Belgian」(ko 문서 없음)",
-            ),
             (
                 "FR",
                 [("en", "is a Franco-Belgian cellist")],
-                "P27 에 없고 en 첫 문장 꾸밈말에만 있어 뒤로",
+                "지금 대표. en 첫 문장 「Franco-Belgian」에 있어 그대로",
+            ),
+            (
+                "BE",
+                [("en", "is a Franco-Belgian cellist")],
+                "P27 벨기에, en 첫 문장(ko 문서 없음)",
             ),
         ],
         "drop": [],
     },
     291: {
-        "verdict": "change",
-        "value": "Austria",
-        "order": [
-            (
-                "AT",
-                [
-                    ("en", "is a Russian-Austrian conductor"),
-                    ("ko", "러시아-오스트리아 국적의 지휘자"),
-                ],
-                "P27 오스트리아, en·ko 첫 문장",
-            ),
-            (
-                "RU",
-                [("ko", "러시아-오스트리아 국적의 지휘자")],
-                "P27 은 소련뿐(옛 국가)이고 en·ko 첫 문장에 있어 뒤로",
-            ),
-        ],
-        "drop": [],
+        "verdict": "keep",
+        "why": "지금 대표 RU 가 en·ko 첫 문장 「Russian-Austrian」「러시아-오스트리아 국적」에 있어 그대로. P27 오스트리아는 이미 둘째(202612190011)",
+        "quotes": {"RU": [("ko", "러시아-오스트리아 국적의 지휘자")]},
     },
     306: {
         "verdict": "keep_split",
@@ -176,31 +150,26 @@ ARTISTS: dict[int, dict[str, Any]] = {
         "quotes": {"AT": [("en", "was a German-born Austrian conductor")]},
     },
     567: {
-        "verdict": "change",
-        "value": "United States",
-        "order": [
-            (
-                "US",
-                [("ko", "국적 = 미국")],
-                "P27 미국, ko 정보 상자 국적·첫 문장 「우크라이나 태생 미국의」",
-            ),
-            (
-                "UA",
-                [("en", "is a Ukrainian classical concert pianist")],
-                "P27 에 없고 en 첫 문장에만 있어 뒤로",
-            ),
-        ],
-        "drop": [],
+        "verdict": "keep",
+        "why": "지금 대표 UA 가 en 첫 문장 「Ukrainian」에 있고 ko 는 「국적 = 미국」이라 근거가 갈려 그대로(12/19 리드 결정). P27 미국은 이미 둘째(202612190011)",
+        "quotes": {
+            "UA": [("en", "is a Ukrainian classical concert pianist")],
+            "US": [("ko", "국적 = 미국")],
+        },
     },
     585: {
         "verdict": "already_ok",
-        "why": "12/19 저녁 위키데이터 P27 이 미국으로 바뀌어 지금 대표 국적(US)과 같음, en 첫 문장 「American conductor」",
+        "why": "위키데이터 P27 이 12/19 낮 스냅샷(#211)의 영국에서 저녁 스냅샷의 미국으로 바뀌어 지금 대표 국적(US)과 같음, en 첫 문장 「American conductor」",
         "quotes": {"US": [("en", "is an American conductor")]},
     },
     739: {
-        "verdict": "change",
-        "value": "United States",
+        "verdict": "add_second",
         "order": [
+            (
+                "CZ",
+                [("en", "was a Czech and American classical pianist")],
+                "지금 대표. en 첫 문장 「Czech and American」에 있어 그대로",
+            ),
             (
                 "US",
                 [
@@ -209,30 +178,13 @@ ARTISTS: dict[int, dict[str, Any]] = {
                 ],
                 "P27 미국(체코슬로바키아는 옛 국가), en 첫 문장·본문 시민권(ko 문서 없음)",
             ),
-            (
-                "CZ",
-                [("en", "was a Czech and American classical pianist")],
-                "P27 에 없고 en 첫 문장 꾸밈말에만 있어 뒤로",
-            ),
         ],
         "drop": [],
     },
     862: {
-        "verdict": "change",
-        "value": "United Kingdom",
-        "order": [
-            (
-                "GB",
-                [("en", "was a British conductor"), ("ko", "국적 = 영국")],
-                "P27 영국, en 첫 문장·ko 정보 상자 국적",
-            ),
-            (
-                "US",
-                [("en", "Naturalized citizens of the United States")],
-                "P27 에 없고 en 「미국으로 귀화한 사람」 분류에 있어 뒤로",
-            ),
-        ],
-        "drop": [],
+        "verdict": "keep",
+        "why": "지금 대표 US 가 en 「Naturalized citizens of the United States」 분류에 있어 그대로. P27 영국은 이미 둘째(202612190011)",
+        "quotes": {"US": [("en", "Naturalized citizens of the United States")]},
     },
 }
 
@@ -357,7 +309,7 @@ def judge_artists(root: str) -> None:
             "p27": r["usable"],
             "verdict": d["verdict"],
         }
-        if d["verdict"] == "change":
+        if d["verdict"] in ("change", "add_second"):
             target = []
             for code, quotes, why in d["order"]:
                 cites = [find(ev[(aid, code)]["hits"], q, (aid, code)) for q in quotes]
@@ -371,14 +323,18 @@ def judge_artists(root: str) -> None:
                         ],
                     }
                 )
-            if not target[0]["in_p27"]:
-                raise SystemExit(f"대표 국적이 P27 에 없음: {aid}")
+            if d["verdict"] == "change" and not target[0]["in_p27"]:
+                raise SystemExit(f"새 대표 국적이 P27 에 없음: {aid}")
+            if d["verdict"] == "add_second" and target[0]["code"] != current[0]:
+                raise SystemExit(f"대표를 그대로 두는 판정인데 순서가 바뀜: {aid}")
             dropped = [{"code": c, "why": w} for c, w in d["drop"]]
             if sorted([t["code"] for t in target] + [x["code"] for x in dropped]) != sorted(
                 set(current) | {t["code"] for t in target}
             ):
                 raise SystemExit(f"나라가 빠지거나 남음: {aid}")
-            rec.update({"value": d["value"], "target": target, "drop": dropped})
+            rec.update(
+                {"value": d.get("value", r["nationality"]), "target": target, "drop": dropped}
+            )
         else:
             rec["why"] = d["why"]
             rec["evidence"] = [
@@ -390,7 +346,7 @@ def judge_artists(root: str) -> None:
     with open(os.path.join(root, "decisions", "artist_primary.jsonl"), "w", encoding="utf-8") as f:
         for x in out:
             f.write(json.dumps(x, ensure_ascii=False, sort_keys=True) + "\n")
-    for v in ("change", "keep_split", "already_ok"):
+    for v in ("change", "add_second", "keep", "keep_split", "already_ok"):
         print("artist", v, sum(x["verdict"] == v for x in out))
 
 

@@ -6,7 +6,7 @@
 - 작곡가 두 번째 국적: decisions/composer_second_nationality.jsonl 의 add 만 INSERT … SELECT.
   작곡가의 지금 nationality 값이 판정 때와 같고, 대표 국적 줄이 있고, 같은 나라 줄이 없을 때만 넣는다.
   display_order 는 대표 국적(0) 다음에 빗금 값 뒤 나라를 1, 나머지는 나라 코드 순.
-- 연주자 대표 국적: decisions/artist_primary.jsonl 의 change 만.
+- 연주자 대표 국적: decisions/artist_primary.jsonl 의 change·add_second 만(add_second 는 칸을 안 바꿈).
   연주자마다 국적 줄 지우기·순서 바꾸기·넣기를 「지금 nationality 값이 판정 때와 같을 때」로 묶고,
   nationality 칸(영어 국가명, #210·202612190012 와 같은 꼴)을 그 사람의 맨 마지막 문장에서 바꾼다.
   그래서 다시 돌리면 모든 문장이 0줄이다.
@@ -110,18 +110,18 @@ def artist_sql(root: str) -> str:
     decisions = [
         d
         for d in load(os.path.join(root, "decisions", "artist_primary.jsonl"))
-        if d["verdict"] == "change"
+        if d["verdict"] in ("change", "add_second")
     ]
     current = {a["id"]: a for a in load(os.path.join(root, "artists.jsonl"))}
     out = [
-        "-- 연주자 대표 국적 바로잡기: 위키데이터 P27 과 위키백과 문서(en 또는 ko) 첫 문장·정보 상자가",
-        "-- 같은 나라를 가리키면 그 나라를 대표(display_order 0)로 한다(2026-12-19 리드 지시).",
-        "-- 지금 대표 나라가 두 근거 어디에도 없으면 그 줄을 빼고, 한쪽에라도 있으면 뒤로 보낸다.",
-        "-- nationality 칸도 #210·202612190012 와 같은 영어 국가명으로 맞춘다.",
+        "-- 연주자 대표 국적 바로잡기(2026-12-19 리드 지시·결정): 지금 대표 나라가 두 근거(위키데이터 P27,",
+        "-- 위키백과 문서 en 또는 ko)어디에도 없을 때만 대표를 P27 과 문서가 함께 가리키는 나라로 바꾸고 옛 대표 줄을 뺀다.",
+        "-- 이때 nationality 칸도 #210·202612190012 와 같은 영어 국가명으로 맞춘다.",
+        "-- 지금 대표가 근거 하나에라도 있으면 그대로 두고, P27 과 문서가 함께 가리키는 나라가 없으면 뒤에 더한다.",
         "-- 연주자마다 모든 문장이 「id 와 지금 nationality 값이 판정 때와 같을 때」만 바꾸고,",
         "-- nationality 칸은 그 사람의 맨 마지막 문장에서 바꾼다(다시 돌려도 0줄).",
         "-- 판정·인용: seed_pipeline/curation/composer-nation-2026-12-19/decisions/artist_primary.jsonl",
-        f"-- 연주자 {len(decisions)}명.",
+        f"-- 연주자 {len(decisions)}명(대표 바꿈 {sum(d['verdict'] == 'change' for d in decisions)}, 둘째 더함 {sum(d['verdict'] == 'add_second' for d in decisions)}).",
     ]
     for d in decisions:
         aid = d["id"]
@@ -138,7 +138,9 @@ def artist_sql(root: str) -> str:
         after = ",".join(t["code"] for t in d["target"])
         out += [
             "",
-            f"-- {aid} {d['name']}: nationality {old} → {d['value']}, 국적 {before} → {after}",
+            f"-- {aid} {d['name']}: nationality {old} → {d['value']}, 국적 {before} → {after}"
+            if d["verdict"] == "change"
+            else f"-- {aid} {d['name']}: nationality {old} 그대로, 국적 {before} → {after}",
         ]
         for t in d["target"]:
             out.append(f"--   {t['code']}: {t['why']}")
@@ -168,9 +170,10 @@ def artist_sql(root: str) -> str:
                     f"WHERE artist_id = {aid} AND country_code = {lit(t['code'])}"
                     f" AND display_order = {n['display_order']} AND {guard};"
                 )
-        out.append(
-            f"UPDATE artists SET nationality = {lit(d['value'])}\nWHERE id = {aid} AND nationality <=> {lit(old)};"
-        )
+        if d["verdict"] == "change":
+            out.append(
+                f"UPDATE artists SET nationality = {lit(d['value'])}\nWHERE id = {aid} AND nationality <=> {lit(old)};"
+            )
     return "\n".join(out) + "\n"
 
 

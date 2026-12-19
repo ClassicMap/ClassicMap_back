@@ -8,6 +8,7 @@
 #
 # 보는 것:
 #   - 데이터 문장마다 영향 행 수(작곡가 1단계 한 문장, 2단계·연주자 대표 국적은 문장마다 1), 다시 넣으면 0.
+#   - 연주자는 대표를 바꾼 3명(201·270·367)과 둘째를 더한 4명(191·213·284·739)만 바뀜.
 #   - 작곡가 국적 값이 대응표·판정 파일과 같고, composers 는 그대로.
 #   - 연주자 국적이 판정 파일대로 바뀌고, 다른 연주자·다른 국적 줄은 그대로.
 #   - 저장소(목록·상세·검색·관리자) 통합 테스트: tests/composer_nationalities_integration.rs,
@@ -174,7 +175,7 @@ check() { # 이름 기대 실제
 ones() { awk -F'\t' '$2 != 1' "$1" | wc -l | tr -d ' '; }
 zeros() { awk -F'\t' '$2 != 0' "$1" | wc -l | tr -d ' '; }
 
-fixed_artists="191, 201, 213, 249, 270, 284, 291, 367, 567, 739, 862"
+fixed_artists="191, 201, 213, 270, 284, 367, 739"
 composers_sum="SELECT COUNT(*), BIT_XOR(CRC32(CONCAT_WS('|', id, name, full_name, english_name, nationality,
   birth_year, death_year, MD5(COALESCE(bio, '')), hidden_reason, editor_locked, updated_at))) FROM composers"
 artists_sum="SELECT COUNT(*), BIT_XOR(CRC32(CONCAT_WS('|', id, name, english_name, nationality, birth_year,
@@ -246,21 +247,23 @@ db < "$work_dir/202612190016_stepwise.sql" > "$work_dir/a_first.tsv"
 a_state=$(db --execute="$artist_nation_all")
 a_full=$(db --execute="$artists_full_sum")
 db < "$work_dir/202612190016_stepwise.sql" > "$work_dir/a_again.tsv"
-check "연주자 대표 국적 문장 수" "34" "$(wc -l < "$work_dir/a_first.tsv" | tr -d ' ')"
+check "연주자 대표 국적 문장 수" "14" "$(wc -l < "$work_dir/a_first.tsv" | tr -d ' ')"
 check "연주자 대표 국적 영향 행 수가 1 이 아닌 문장" "0" "$(ones "$work_dir/a_first.tsv")"
 check "연주자 대표 국적 다시 넣었을 때 바뀐 문장" "0" "$(zeros "$work_dir/a_again.tsv")"
 check "연주자 대표 국적 다시 넣은 뒤 상태 같음" "$a_state $a_full" "$(db --execute="$artist_nation_all") $(db --execute="$artists_full_sum")"
 expected_artists=$("$py" -I -c "
 import json, sys
 rows = [json.loads(l) for l in open(sys.argv[1], encoding='utf-8')]
-print('\n'.join(f\"{r['id']}\t{r['value']}\t{','.join(t['code'] for t in r['target'])}\" for r in rows if r['verdict'] == 'change'))
+print('\n'.join(f\"{r['id']}\t{r['value']}\t{','.join(t['code'] for t in r['target'])}\" for r in rows if r['verdict'] in ('change', 'add_second')))
 " "$curation/decisions/artist_primary.jsonl")
 check "연주자 nationality 칸·국적이 판정 파일과 같음" "$(printf '%s\n' "$expected_artists" | cksum)" \
   "$(db --execute="SELECT a.id, a.nationality, GROUP_CONCAT(n.country_code ORDER BY n.display_order) FROM artists a JOIN artist_nationalities n ON n.artist_id = a.id WHERE a.id IN ($fixed_artists) GROUP BY a.id, a.nationality ORDER BY a.id" | cksum)"
 check "고친 연주자 display_order 가 0부터 이어짐" "0" "$(db --execute="SELECT COUNT(*) FROM (SELECT artist_id FROM artist_nationalities WHERE artist_id IN ($fixed_artists) GROUP BY artist_id HAVING MIN(display_order) <> 0 OR MAX(display_order) <> COUNT(*) - 1 OR COUNT(DISTINCT display_order) <> COUNT(*)) x")"
-check "보류 연주자(306·561·585) 그대로" "306:Israel:IL 561:Austria:AT 585:United States:US" \
-  "$(db --execute="SELECT CONCAT(a.id, ':', a.nationality, ':', GROUP_CONCAT(n.country_code ORDER BY n.display_order)) FROM artists a JOIN artist_nationalities n ON n.artist_id = a.id WHERE a.id IN (306, 561, 585) GROUP BY a.id, a.nationality ORDER BY a.id" | tr '\n' ' ' | sed 's/ $//')"
-check "artists 그대로(고친 11명 빼고)" "$artists_before" "$(db --execute="$artists_sum")"
+check "그대로 둔 연주자(249·291·306·561·567·585·862)" "249:Russia:RU,DE 291:Russia:RU,AT 306:Israel:IL 561:Austria:AT 567:Ukraine:UA,US 585:United States:US 862:United States:US,GB" \
+  "$(db --execute="SELECT CONCAT(a.id, ':', a.nationality, ':', GROUP_CONCAT(n.country_code ORDER BY n.display_order)) FROM artists a JOIN artist_nationalities n ON n.artist_id = a.id WHERE a.id IN (249, 291, 306, 561, 567, 585, 862) GROUP BY a.id, a.nationality ORDER BY a.id" | tr '\n' ' ' | sed 's/ $//')"
+check "nationality 칸을 바꾼 연주자는 3명뿐(201·270·367)" "201 270 367" \
+  "$(db --execute="SELECT id FROM artists WHERE id IN ($fixed_artists) AND nationality IN ('United States', 'Germany') ORDER BY id" | tr '\n' ' ' | sed 's/ $//')"
+check "artists 그대로(고친 7명 빼고)" "$artists_before" "$(db --execute="$artists_sum")"
 check "다른 연주자 국적 줄 그대로" "$artist_nation_before" "$(db --execute="$artist_nation_sum")"
 
 # 저장소 통합 테스트(목록·상세·검색·관리자 경로)

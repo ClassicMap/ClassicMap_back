@@ -98,12 +98,14 @@ async fn composer_list_and_search_have_nationalities() {
 async fn artist_primary_fix_shows_in_artist_responses() {
     let pool = pool().await;
     for (id, value, want) in [
-        (191, "Germany", vec!["DE", "KR"]),
-        (201, "United States", vec!["US"]),
-        (270, "Germany", vec!["DE", "IE"]),
-        (862, "United Kingdom", vec!["GB", "US"]),
-        (306, "Israel", vec!["IL"]),  // 근거가 갈려 그대로
-        (561, "Austria", vec!["AT"]), // 근거가 갈려 그대로
+        (191, "South Korea", vec!["KR", "DE"]), // 대표 그대로, 둘째 더함
+        (201, "United States", vec!["US"]),     // 대표 바꿈
+        (270, "Germany", vec!["DE", "IE"]),     // 대표 바꿈
+        (739, "Czechia", vec!["CZ", "US"]),     // 대표 그대로, 둘째 더함
+        (567, "Ukraine", vec!["UA", "US"]),     // 근거가 갈려 그대로
+        (862, "United States", vec!["US", "GB"]), // 지금 대표가 귀화 분류에 있어 그대로
+        (306, "Israel", vec!["IL"]),            // 근거가 갈려 그대로
+        (561, "Austria", vec!["AT"]),           // 근거가 갈려 그대로
     ] {
         let artist = ArtistRepository::find_by_id(&pool, id)
             .await
