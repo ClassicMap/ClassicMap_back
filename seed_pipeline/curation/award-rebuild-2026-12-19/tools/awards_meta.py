@@ -445,6 +445,14 @@ GERMAN_CATEGORY_KO: dict[str, str] = {
     "Klassik ohne Grenzen und Klassik ohne Grenzen live": "클래식 크로스오버",
     "Live-Performance des Jahres (Solist*in und Ensemble/Orchester)": "올해의 라이브 공연",
     "Welt am Sonntag Publikumspreis": "관객상",
+    "Klassik-Musik-Video des Jahres / Musik-DVD/Blu-ray-Produktion des Jahres": "올해의 음악 영상",
+    "Musik-DVD-/Blu-ray-Produktion des Jahres": "올해의 음악 영상",
+    "Audiovisuelle Musikproduktion des Jahres": "올해의 음악 영상",
+    "Videoclip des Jahres": "올해의 뮤직비디오",
+    "Klassik für Kinder": "어린이를 위한 클래식",
+    "Innovatives Konzert des Jahres": "올해의 혁신 공연",
+    "Tournee des Jahres": "올해의 투어",
+    "Neue Klassik / Neoklassik": "네오클래식",
 }
 GRAMOPHONE_CATEGORY_KO: dict[str, str] = {
     "Chamber": "실내악 부문",
@@ -465,16 +473,93 @@ GRAMOPHONE_CATEGORY_KO: dict[str, str] = {
     "Debut Recording": "데뷔 음반 부문",
     "Concept Album": "콘셉트 앨범 부문",
     "Lifetime Achievement Award": "평생 공로상",
-    "Special Achievement Award": "Special Achievement",
+    "Special Achievement Award": "특별 공로상",
+    "Special Achievement": "특별 공로상",
+    "Outstanding Achievement Award": "공로상",
+    "Record of the Year": "올해의 음반",
+    "Operatic": "오페라 부문",
+    "Opera Recording": "오페라 부문",
+    "Historic": "역사적 녹음 부문",
+    "Historic Reissue": "역사적 녹음 부문 (재발매)",
+    "Historic Archive": "역사적 녹음 부문 (아카이브)",
+    "Historical Non-Vocal": "역사적 녹음 부문 (기악)",
+    "Non-Vocal Historic": "역사적 녹음 부문 (기악)",
+    "Historical Vocal": "역사적 녹음 부문 (성악)",
+    "Editor's Choice": "편집자 선정상",
+    "The Gold Disc": "골드 디스크",
+    "DVD": "DVD 부문",
+    "DVD Performance": "DVD 공연 부문",
+    "DVD Documentary": "DVD 다큐멘터리 부문",
+    "Video": "영상 부문",
+    "20th-Century Orchestral": "20세기 오케스트라 부문",
+    "20th-Century Vocal": "20세기 보컬 부문",
+    "20th-Century Concerto": "20세기 협주곡 부문",
+    "20th-Century Chamber": "20세기 실내악 부문",
+    "Classic FM People's Choice Award": "클래식 FM 청취자상",
+    "Classic FM Listeners' Choice Award": "클래식 FM 청취자상",
+    "Classic FM Listeners' Choice": "클래식 FM 청취자상",
+    "Britannia Music Members' Award": "브리태니아 뮤직 회원상",
+    "Spatial Audio": "공간 음향 부문",
+    "Music Theatre": "뮤지컬 부문",
+    "Remastered CD": "리마스터 부문",
+    "Best-Selling Disc": "최다 판매 음반",
+    "Best-Selling Record": "최다 판매 음반",
+    "Period Performance": "시대 악기 연주 부문",
+    "Early Baroque Music": "초기 바로크 부문",
+    "Early Opera": "초기 오페라 부문",
+    "Voice & Ensemble": "성악·앙상블 부문",
+    "Film Music": "영화음악 부문",
+    "Orchestra of the Year": "올해의 오케스트라",
+}
+
+BRIT_CATEGORY_KO: dict[str, str] = {
+    "Album of the Year": "올해의 앨범",
+    "Classical Recording of the Year": "올해의 클래식 음반",
+    "Critics Award": "비평가상",
+    "Critics' Award": "비평가상",
+    "Critics' Choice in association with Apple Music": "비평가상",
+    "Ensemble/Orchestral Album of the Year": "올해의 앙상블·오케스트라 앨범",
+    "Female of the Year": "올해의 여성 아티스트",
+    "Male of the Year": "올해의 남성 아티스트",
+    "Instrumentalist of the Year": "올해의 기악 연주자",
+    "Newcomer Award": "올해의 신인상",
 }
 CATEGORY_KO_BY_KEY: dict[str, dict[str, str]] = {
     "echo": GERMAN_CATEGORY_KO,
     "opus": GERMAN_CATEGORY_KO,
     "gramophone": GRAMOPHONE_CATEGORY_KO,
+    "classic_brit": BRIT_CATEGORY_KO,
 }
+# 기존 줄이 부문을 영어로 적는 상: 따옴표만 맞춘다
+ENGLISH_CATEGORY_KEYS = {"rps", "intl_opera"}
 
 
 def category_ko(key: str, src: str | None) -> str | None:
     if src is None:
         return None
+    if key in ENGLISH_CATEGORY_KEYS:
+        return src.replace("\u2019", "'")
     return CATEGORY_KO_BY_KEY.get(key, {}).get(src) or CATEGORY_KO.get(src, src)
+
+
+# 남는 줄의 부문 표기를 새 줄 표기에 맞춘다: (묶음 키, 옛 부문) → 새 부문
+KEPT_CATEGORY: dict[tuple[str, str], str] = {
+    ("grammy", "최우수 클래식 솔로 보컬 앨범"): "최우수 클래식 보컬 솔로",
+    ("gramophone", "올해의 레코딩"): "올해의 음반",
+    ("gramophone", "올해의 음반상 / 기악 부문"): "올해의 음반 / 기악 부문",
+    ("echo", "올해의 젊은 아티스트"): "올해의 신인",
+    ("echo", "Instrumentalist of the Year"): "올해의 기악 솔로",
+    ("opus", "올해의 독주 음반 (피아노)"): "올해의 독주 음반",
+    ("victoires", "올해의 신인상"): "올해의 신인상 (기악)",
+    ("victoires", "올해의 아티스트"): "올해의 성악가",
+    ("menuhin", "Senior Division"): "Violin (Senior)",
+}
+
+
+def kept_category(key: str | None, year: str, category: str | None) -> str | None:
+    """남는 줄 부문의 새 표기. 그래미 「최우수 기악 솔로」는 2012 부문 개편 전후로 나뉜다."""
+    if key is None or category is None:
+        return category
+    if key == "grammy" and category == "최우수 기악 솔로":
+        return "최우수 기악 솔로 퍼포먼스" if int(year[:4]) < 2012 else "최우수 클래식 기악 솔로"
+    return KEPT_CATEGORY.get((key, category), category)

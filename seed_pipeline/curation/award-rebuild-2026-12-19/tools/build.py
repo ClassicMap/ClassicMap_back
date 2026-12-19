@@ -26,6 +26,7 @@ from awards_meta import (
     RANK_IN_NAME,
     SUMMARY_NAMES,
     category_ko,
+    kept_category,
 )
 from specs import SPECS
 
@@ -36,14 +37,13 @@ SOURCE = "Wikipedia list"
 GRAMMY_SUB = {
     "최우수 기악 솔로": "solo",
     "최우수 기악 솔로 퍼포먼스": "solo",
-    "최우수 기악 솔로 퍼포먼스 (협연 없음)": "solo",
-    "최우수 기악 솔로 퍼포먼스 (오케스트라 협연)": "solo",
     "최우수 클래식 기악 솔로": "solo",
     "최우수 실내악 퍼포먼스": "chamber",
     "최우수 오케스트라 퍼포먼스": "orchestral",
     "최우수 오페라 레코딩": "opera",
     "최우수 클래식 보컬 솔로": "vocal",
     "최우수 클래식 솔로 보컬": "vocal",
+    "최우수 클래식 솔로 보컬 앨범": "vocal",
     "최우수 합창 퍼포먼스": "choral",
     "최우수 클래식 앨범": "album",
 }
@@ -181,16 +181,19 @@ NAME_CATEGORY = {"인터내셔널 오페라 어워드 독자상": "Readers' Awar
 def normalize_kept(kept: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """남는 줄의 상 표기를 맞춘다(화면에서 상별로 묶으려고).
 
-    바꾸는 칸: 상 이름·영어 이름·종류·주최·display_order, 그리고 이름에 순위가 붙어 있고 순위 칸이
-    빈 줄의 순위. 해·부문·근거·notes 는 건드리지 않는다. 요약 줄(「그래미 총 25회」)은 이름을
-    그대로 두고 묶음 순서만 맞춘다.
+    바꾸는 칸: 상 이름·영어 이름·종류·주최·display_order, 이름에 순위가 붙어 있고 순위 칸이
+    빈 줄의 순위, 새 줄과 표기가 다른 부문(`KEPT_CATEGORY`). 해·근거·notes 는 건드리지 않는다.
+    요약 줄(「그래미 총 25회」)은 이름을 그대로 두고 묶음 순서만 맞춘다.
     """
     other_names: set[str] = set()
+    canon_key: dict[int, str] = {}
     canon_of: dict[int, tuple[str, str | None, str | None, str | None, int | None]] = {}
     for r in kept:
         k = key_of_name(r["award_name"])
         if k == "grammy" and "평생" in (r["category"] or ""):
             k = "grammy_lifetime"
+        if k:
+            canon_key[r["id"]] = k
         if k and r["award_name"] in SUMMARY_NAMES:
             canon_of[r["id"]] = (
                 r["award_name"],
@@ -241,7 +244,9 @@ def normalize_kept(kept: list[dict[str, Any]]) -> list[dict[str, Any]]:
             "award_name_en": en,
             "award_type": kind,
             "organization": org,
-            "category": NAME_CATEGORY.get(r["award_name"], r["category"]),
+            "category": NAME_CATEGORY.get(
+                r["award_name"], kept_category(canon_key.get(r["id"]), r["year"], r["category"])
+            ),
             "ranking": ranking,
             "display_order": order,
         }
@@ -283,7 +288,9 @@ def main() -> None:
         if k == "grammy" and "평생" in (r["category"] or ""):
             k = "grammy_lifetime"
         if k:
-            kept_rows[(r["artist_id"], k)].append(r)
+            # 부문 비교는 맞춘 뒤 표기로(「올해의 젊은 아티스트」→「올해의 신인」 등)
+            norm = {**r, "category": kept_category(k, r["year"], r["category"])}
+            kept_rows[(r["artist_id"], k)].append(norm)
     # 남는 줄과 같은 해인데 부문 표기가 다른 새 줄: 손으로 대조한 판정(insert | dup)
     same_path = os.path.join(root, "decisions", "same_year.jsonl")
     same_year = {
@@ -367,23 +374,22 @@ def main() -> None:
                 continue
         else:
             same = [r for r in kept_rows.get((aid, key), []) if year in years_of(r["year"])]
-            if same:
+            # 손으로 정한 판정이 있으면 그것을 따른다(같은 부문의 다른 음반 등)
+            if same and override != "insert":
+                if override == "dup":
+                    continue
                 if key not in MULTI_CATEGORY or any(
                     (r["category"] or "") == (f["category"] or "") for r in same
                 ):
                     continue
-                verdict = override
-                if verdict == "dup":
-                    continue
-                if verdict != "insert":
-                    candidates.append(
-                        {
-                            **base,
-                            "why": "남는 줄과 같은 해, 부문 표기가 달라 손으로 대조해야 함",
-                            "kept": [r["id"] for r in same],
-                        }
-                    )
-                    continue
+                candidates.append(
+                    {
+                        **base,
+                        "why": "남는 줄과 같은 해, 부문 표기가 달라 손으로 대조해야 함",
+                        "kept": [r["id"] for r in same],
+                    }
+                )
+                continue
         near_rows = [
             r
             for r in kept_rows.get((aid, key), [])

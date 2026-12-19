@@ -102,25 +102,48 @@ def work_note(text: str) -> str | None:
     return t[:500] or None
 
 
-def split_paren_work(text: str) -> tuple[str, str | None]:
+# 음반 부문 줄의 괄호 가운데 작품이 아닌 것: 시대·갈래·형식 설명(「(Musik 19. Jahrhundert)」)
+PAREN_NOT_WORK = re.compile(r"Jahrh|^(Musik|Oper|Vocal|Chor|Konzert|Dokumentation|Gesang)\b", re.I)
+# 음반에 주는 부문(괄호가 작품). 사람에게 주는 부문(가수·기악·지휘·신인)의 괄호는 악기·역할이다.
+RECORDING_SECTION = re.compile(
+    r"einspielung|Bestseller|Klassik ohne Grenzen|Video|DVD|Kinder|Neue Klassik", re.I
+)
+
+
+def split_paren_work(text: str, recording: bool = False) -> tuple[str, str | None]:
     """「연주자, 연주자 (작곡가: ''작품'') (설명)」을 (연주자 부분, 작품 글)로 나눈다.
 
     연주자는 맨 위 단계의 첫 괄호 앞까지만 본다(괄호 안 작곡가 링크가 수상자로 잡히지 않게).
     줄이 괄호로 시작하면(「([[삼테너]]) …」) 그 괄호는 건너뛴다.
     작품 글은 「''」나 「:」가 든 첫 괄호. 「(Cello)」 같은 악기 괄호는 작품이 아니다.
+    음반 부문(recording)이면 연주자 뒤 첫 괄호가 작품이다(시대 설명 괄호는 뺌).
     """
     groups: list[tuple[int, int]] = []
     depth = 0
     start = -1
-    for i, ch in enumerate(text):
-        if ch == "(":
+    # 링크·틀 안 괄호(「[[Daniel Hope (Violinist)|…]]」)는 괄호로 보지 않는다
+    inner_depth = 0
+    i = 0
+    while i < len(text):
+        two = text[i : i + 2]
+        if two in ("[[", "{{"):
+            inner_depth += 1
+            i += 2
+            continue
+        if two in ("]]", "}}") and inner_depth > 0:
+            inner_depth -= 1
+            i += 2
+            continue
+        ch = text[i]
+        if inner_depth == 0 and ch == "(":
             if depth == 0:
                 start = i
             depth += 1
-        elif ch == ")" and depth > 0:
+        elif inner_depth == 0 and ch == ")" and depth > 0:
             depth -= 1
             if depth == 0:
                 groups.append((start, i))
+        i += 1
     lead = re.match(r"^[\s*#:]*", text)
     head = lead.end() if lead else 0
     cut = len(text)
@@ -132,6 +155,9 @@ def split_paren_work(text: str) -> tuple[str, str | None]:
     for a, b in groups:
         inner = text[a + 1 : b]
         if "''" in inner or ":" in plain(inner):
+            note = work_note(inner)
+            break
+        if recording and a >= cut and not PAREN_NOT_WORK.search(plain(inner).strip()):
             note = work_note(inner)
             break
     return text[:cut], note
@@ -448,7 +474,7 @@ class Runner:
                     )
                     continue
                 for e in entries(body):
-                    who, note = split_paren_work(e)
+                    who, note = split_paren_work(e, bool(RECORDING_SECTION.search(sec)))
                     self.emit(
                         spec,
                         page,

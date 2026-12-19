@@ -59,14 +59,10 @@ GRAMMY_PAGES: list[tuple[str, str]] = [
     ("Best Classical Album", "최우수 클래식 앨범"),
     ("Best Classical Instrumental Solo", "최우수 클래식 기악 솔로"),
     ("Best Classical Solo Vocal Album", "최우수 클래식 보컬 솔로"),
-    (
-        "Best Instrumental Soloist Performance (without orchestra)",
-        "최우수 기악 솔로 퍼포먼스 (협연 없음)",
-    ),
-    (
-        "Best Instrumental Soloist(s) Performance (with orchestra)",
-        "최우수 기악 솔로 퍼포먼스 (오케스트라 협연)",
-    ),
+    # 협연 있음·없음 두 부문은 기존 줄 표기(「최우수 기악 솔로 퍼포먼스」)로 합친다.
+    # 같은 해 두 부문 수상은 notes(음반)로 갈린다.
+    ("Best Instrumental Soloist Performance (without orchestra)", "최우수 기악 솔로 퍼포먼스"),
+    ("Best Instrumental Soloist(s) Performance (with orchestra)", "최우수 기악 솔로 퍼포먼스"),
     ("Best Opera Recording", "최우수 오페라 레코딩"),
 ]
 
@@ -643,11 +639,16 @@ SPECS += [
 
 
 # 독일 음반상(독일어 위키백과 수상자 목록). 작곡가·제작·엔지니어·교육 사업에 주는 부문은 뺀다.
+# 연주자가 받는 부문만. 엔지니어(Audiophile·Innovative Audio-Produktion)·레이블(Editorische
+# Leistung)·작곡가(Komponist·Filmmusik)·기관(Nachwuchsförderung·Nachhaltigkeit·School)·
+# 성격이 섞인 Sonderpreise·Innovatives Hörerlebnis 는 뺀다.
 ECHO_OPUS_SECTIONS = (
     r"^(Sänger|Sängerin|Instrumentalist|Dirigent|Ensemble|Nachwuchskünstler|Würdigung"
     r"|Konzerteinspielung|Kammermusik|Sinfonische|Operneinspielung|Chorwerk|Solistische"
-    r"|Liedeinspielung|Welt-?ersteinspielung|Einspielung des Jahres|Operetten|Bestseller"
-    r"|Klassik ohne Grenzen|Live-Performance|Welt am Sonntag)"
+    r"|Liedeinspielung|Welt-?[Ee]rsteinspielung|Einspielung des Jahres|Operetten|Bestseller"
+    r"|Klassik ohne Grenzen|Live-Performance|Welt am Sonntag|Klassik-Musik-Video"
+    r"|Musik-DVD|Audiovisuelle Musikproduktion|Videoclip|Klassik für Kinder"
+    r"|Innovatives Konzert|Tournee|Neue Klassik)"
 )
 
 
