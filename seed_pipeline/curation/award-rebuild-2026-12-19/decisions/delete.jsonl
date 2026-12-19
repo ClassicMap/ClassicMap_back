@@ -1,5 +1,5 @@
 {"artist": "조수미", "artist_id": 199, "award_name": "황금 기사상 (Golden Knight Award)", "category": "Best Soprano", "has_qid": true, "id": 30, "key": null, "ranking": "Winner", "state": "사라짐", "year": "1993"}
-{"artist": "힐러리 한", "artist_id": 209, "award_name": "에이버리 피셔 커리어 그랜트", "category": "커리어 개발", "has_qid": true, "id": 52, "key": null, "ranking": "Recipient", "state": "사라짐", "year": "1995"}
+{"artist": "힐러리 한", "artist_id": 209, "award_name": "에이버리 피셔 커리어 그랜트", "category": "커리어 개발", "has_qid": true, "id": 52, "key": "avery_fisher_grant", "ranking": "Recipient", "state": "다시 들어옴", "year": "1995"}
 {"artist": "안네 소피 무터", "artist_id": 211, "award_name": "엘베 필하모니 음악상", "category": "Musical Achievement", "has_qid": true, "id": 57, "key": null, "ranking": "Winner", "state": "사라짐", "year": "2008"}
 {"artist": "발레리 게르기예프", "artist_id": 289, "award_name": "러시아 인민 예술가", "category": "최고 예술가 명예", "has_qid": true, "id": 84, "key": null, "ranking": "Recipient", "state": "사라짐", "year": "2005"}
 {"artist": "권헤이든", "artist_id": 236, "award_name": "베르비에 페스티벌 아카데미 상", "category": "Piano", "has_qid": false, "id": 95, "key": null, "ranking": "Recipient", "state": "사라짐", "year": "2024"}
@@ -9,7 +9,7 @@
 {"artist": "장 에플람 바부제", "artist_id": 262, "award_name": "BBC 뮤직 매거진 상", "category": "올해의 음반상", "has_qid": true, "id": 127, "key": null, "ranking": "Winner", "state": "사라짐", "year": "2014"}
 {"artist": "고티에 카푸송", "artist_id": 277, "award_name": "프랑크푸르트 유럽 문화상", "category": "Musical Talent", "has_qid": true, "id": 151, "key": null, "ranking": "Winner", "state": "사라짐", "year": "2000"}
 {"artist": "크리스티안 틸레만", "artist_id": 285, "award_name": "바그너 명예 훈장", "category": "Artistic Achievement", "has_qid": true, "id": 157, "key": null, "ranking": "Recipient", "state": "사라짐", "year": "2011"}
-{"artist": "키릴 페트렌코", "artist_id": 291, "award_name": "올해의 지휘자상", "category": "Conductor", "has_qid": true, "id": 169, "key": null, "ranking": "Winner", "state": "사라짐", "year": "2020"}
+{"artist": "키릴 페트렌코", "artist_id": 291, "award_name": "올해의 지휘자상", "category": "Conductor", "has_qid": true, "id": 169, "key": "opernwelt", "ranking": "Winner", "state": "다시 들어옴", "year": "2020"}
 {"artist": "마리아 아그레스타", "artist_id": 299, "award_name": "프랑코 아바티 상", "category": "최우수 오페라 아티스트", "has_qid": false, "id": 180, "key": null, "ranking": "Winner", "state": "사라짐", "year": "2014"}
 {"artist": "피오트르 베차와", "artist_id": 302, "award_name": "오페르베트만 (Kammersänger)", "category": "궁정 가수", "has_qid": true, "id": 186, "key": null, "ranking": "Appointed", "state": "사라짐", "year": "2014"}
 {"artist": "샤론 베잘리", "artist_id": 306, "award_name": "BBC 뮤직 매거진 어워드", "category": "올해의 신인", "has_qid": true, "id": 189, "key": null, "ranking": "Winner", "state": "사라짐", "year": "2003"}
@@ -18,10 +18,10 @@
 {"artist": "권형준", "artist_id": 194, "award_name": "중앙 음악 콩쿠르", "category": "Violin", "has_qid": false, "id": 229, "key": null, "ranking": "1st Prize", "state": "사라짐", "year": "2019"}
 {"artist": "대니구", "artist_id": 195, "award_name": "예술의전당 예술대상", "category": "공연예술부문", "has_qid": false, "id": 230, "key": null, "ranking": "Winner", "state": "사라짐", "year": "2023"}
 {"artist": "임효선", "artist_id": 198, "award_name": "에네스쿠 국제 콩쿠르", "category": "Piano", "has_qid": false, "id": 231, "key": "enescu", "ranking": "2nd Prize", "state": "사라짐", "year": "2001"}
-{"artist": "미샤 마이스키", "artist_id": 216, "award_name": "카사도 국제 첼로 콩쿠르", "category": "Cello", "has_qid": true, "id": 236, "key": null, "ranking": "1st Prize / Winner", "state": "사라짐", "year": "1973"}
+{"artist": "미샤 마이스키", "artist_id": 216, "award_name": "카사도 국제 첼로 콩쿠르", "category": "Cello", "has_qid": true, "id": 236, "key": "cassado", "ranking": "1st Prize / Winner", "state": "다시 들어옴", "year": "1973"}
 {"artist": "파벨 콜레스니코프", "artist_id": 224, "award_name": "호르헤 볼렛 국제 피아노 콩쿠르", "category": "Piano", "has_qid": true, "id": 247, "key": null, "ranking": "1st Prize / Winner", "state": "사라짐", "year": "2012"}
 {"artist": "파벨 콜레스니코프", "artist_id": 224, "award_name": "오픈 클래식 상", "category": "Best Album", "has_qid": true, "id": 248, "key": null, "ranking": "Winner", "state": "사라짐", "year": "2014"}
-{"artist": "알렉산드라 도브간", "artist_id": 225, "award_name": "모스크바 국제 그랜드 피아노 콩쿠르", "category": "Young Artist", "has_qid": true, "id": 249, "key": null, "ranking": "1st Prize / Winner", "state": "사라짐", "year": "2018"}
+{"artist": "알렉산드라 도브간", "artist_id": 225, "award_name": "모스크바 국제 그랜드 피아노 콩쿠르", "category": "Young Artist", "has_qid": true, "id": 249, "key": "grand_piano", "ranking": "1st Prize / Winner", "state": "다시 들어옴", "year": "2018"}
 {"artist": "황준호", "artist_id": 240, "award_name": "동아 음악 콩쿠르", "category": "Piano", "has_qid": false, "id": 254, "key": null, "ranking": "3rd Prize", "state": "사라짐", "year": "2001"}
 {"artist": "송현아", "artist_id": 242, "award_name": "이대웅 성악 콩쿠르", "category": "Voice", "has_qid": false, "id": 256, "key": null, "ranking": "1st Prize", "state": "사라짐", "year": "2010"}
 {"artist": "김태현", "artist_id": 243, "award_name": "금호 영 아티스트", "category": "Violin", "has_qid": false, "id": 257, "key": null, "ranking": "선정", "state": "사라짐", "year": "2017"}
@@ -33,7 +33,7 @@
 {"artist": "알리나 이브라기모바", "artist_id": 274, "award_name": "로열 필하모닉 협회 상", "category": "Instrumentalist", "has_qid": true, "id": 264, "key": "rps", "ranking": "Winner", "state": "다시 들어옴", "year": "2010"}
 {"artist": "트룰스 뫼르크", "artist_id": 282, "award_name": "에디슨 어워드", "category": "클래식 솔로", "has_qid": true, "id": 268, "key": "edison", "ranking": "Winner", "state": "사라짐", "year": "2002"}
 {"artist": "마이클 파비아노", "artist_id": 303, "award_name": "비크투아르 드 라 뮤지크 클래식", "category": "올해의 해외 아티스트", "has_qid": true, "id": 272, "key": "victoires", "ranking": "Winner", "state": "사라짐", "year": "2014"}
-{"artist": "하비에르 카마레나", "artist_id": 304, "award_name": "카를로스 모렐리 국제 성악 콩쿠르", "category": "Voice", "has_qid": true, "id": 273, "key": null, "ranking": "1st Prize / Winner", "state": "사라짐", "year": "2004"}
+{"artist": "하비에르 카마레나", "artist_id": 304, "award_name": "카를로스 모렐리 국제 성악 콩쿠르", "category": "Voice", "has_qid": true, "id": 273, "key": "morelli", "ranking": "1st Prize / Winner", "state": "다시 들어옴", "year": "2004"}
 {"artist": "KBS 교향악단", "artist_id": 329, "award_name": "한국음악상", "category": "오케스트라 부문", "has_qid": true, "id": 275, "key": null, "ranking": "Winner", "state": "사라짐", "year": "2006"}
 {"artist": "코리안 심포니 오케스트라", "artist_id": 330, "award_name": "한국평론가협회 올해의 음악가상", "category": "음악 부문", "has_qid": true, "id": 276, "key": null, "ranking": "Winner", "state": "사라짐", "year": "2012"}
 {"artist": "부천필하모닉오케스트라", "artist_id": 331, "award_name": "한국의 10대 연주단체 선정", "category": "Orchestra", "has_qid": true, "id": 277, "key": null, "ranking": "Selected", "state": "사라짐", "year": "2006"}
@@ -43,7 +43,7 @@
 {"artist": "토론토 심포니", "artist_id": 363, "award_name": "주노상", "category": "올해의 클래식 앨범", "has_qid": true, "id": 296, "key": null, "ranking": "Winner", "state": "사라짐", "year": "1995"}
 {"artist": "세르게이 타라소프", "artist_id": 365, "award_name": "앨라배마 국제 피아노 콩쿠르 1위", "category": null, "has_qid": true, "id": 298, "key": null, "ranking": null, "state": "사라짐", "year": "1991"}
 {"artist": "세르게이 타라소프", "artist_id": 365, "award_name": "바르샤바 작곡가 국제 콩쿠르 1위", "category": null, "has_qid": true, "id": 303, "key": null, "ranking": null, "state": "사라짐", "year": "2000"}
-{"artist": "크리스티안 짐머만", "artist_id": 366, "award_name": "루트비히 판 베토벤 국제 피아노 콩쿠르 우승", "category": null, "has_qid": true, "id": 304, "key": null, "ranking": null, "state": "사라짐", "year": "1973"}
+{"artist": "크리스티안 짐머만", "artist_id": 366, "award_name": "루트비히 판 베토벤 국제 피아노 콩쿠르 우승", "category": null, "has_qid": true, "id": 304, "key": "beethoven_hk", "ranking": null, "state": "다시 들어옴", "year": "1973"}
 {"artist": "아르투르 루빈스타인", "artist_id": 368, "award_name": "안톤 루빈스타인 국제 콩쿠르", "category": null, "has_qid": true, "id": 312, "key": null, "ranking": null, "state": "사라짐", "year": "1910"}
 {"artist": "아르투르 루빈스타인", "artist_id": 368, "award_name": "프랑스 레지옹 도뇌르 훈장", "category": null, "has_qid": true, "id": 315, "key": null, "ranking": null, "state": "사라짐", "year": "1971"}
 {"artist": "블라디미르 호로비츠", "artist_id": 367, "award_name": "영국 왕립 필하모닉 협회 금메달", "category": null, "has_qid": true, "id": 323, "key": null, "ranking": null, "state": "사라짐", "year": "1972"}
