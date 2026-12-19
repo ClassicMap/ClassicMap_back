@@ -10,7 +10,8 @@
 #   - 데이터 문장마다 영향 행 수(작곡가 1단계 한 문장, 2단계·연주자 대표 국적은 문장마다 1), 다시 넣으면 0.
 #   - 작곡가 국적 값이 대응표·판정 파일과 같고, composers 는 그대로.
 #   - 연주자 국적이 판정 파일대로 바뀌고, 다른 연주자·다른 국적 줄은 그대로.
-#   - 저장소(목록·상세·검색·관리자) 통합 테스트: tests/composer_nationalities_integration.rs
+#   - 저장소(목록·상세·검색·관리자) 통합 테스트: tests/composer_nationalities_integration.rs,
+#     tests/artist_nationalities_integration.rs(연주자 관리자 경로가 공용 함수로 바뀌어서)
 #   - 서버가 쓰는 sqlx MIGRATOR 로 넣어도(두 번) 같은 결과.
 # 기대값은 12/19 운영 상태로 박혀 있어 운영에 넣은 뒤에는 그대로 다시 돌릴 수 없다.
 # 도구는 python 3.10 이상이 필요하다(PYTHON 으로 바꿀 수 있음, 기본 python3).
@@ -265,11 +266,15 @@ check "다른 연주자 국적 줄 그대로" "$artist_nation_before" "$(db --ex
 # 저장소 통합 테스트(목록·상세·검색·관리자 경로)
 host_port=$(docker port "$container_name" 3306/tcp | awk -F: 'NR == 1 { print $NF }')
 export DATABASE_URL="mysql://root:${database_password}@127.0.0.1:${host_port}/classicmap"
-if ! cargo test --quiet --manifest-path "$repo_root/Cargo.toml" \
-  --test composer_nationalities_integration -- --ignored --test-threads=1 --nocapture; then
-  echo "실패: 저장소 통합 테스트" >&2
-  fail=1
-fi
+# 연주자 통합 테스트도 돌린다: 연주자 관리자 경로가 공용 set_primary_nationality 로 바뀌었고,
+# 그 테스트가 보는 연주자(186·204·206·228·244·495)는 0016 이 건드리지 않는다.
+for integration in composer_nationalities_integration artist_nationalities_integration; do
+  if ! cargo test --quiet --manifest-path "$repo_root/Cargo.toml" \
+    --test "$integration" -- --ignored --test-threads=1 --nocapture; then
+    echo "실패: 저장소 통합 테스트 $integration" >&2
+    fail=1
+  fi
+done
 
 # 서버가 넣는 길(sqlx MIGRATOR)로도 넣어 본다. 같은 사본을 새 DB 에 올리고, 0012 까지는 이미 들어간 것으로 적는다.
 db --execute="CREATE DATABASE classicmap_sqlx"

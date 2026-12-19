@@ -7,7 +7,11 @@
 - `202612190015_add_second_composer_nationalities.sql`: 작곡가 두 번째 국적, 12명 13줄
 - `202612190016_fix_artist_primary_nationalities.sql`: 연주자 대표 국적 바로잡기, 11명
 
-연주자 migration 은 맨 뒤 번호의 따로 된 파일입니다. 빼야 하면 이 파일만 지우면 되고 다른 번호는 그대로입니다.
+연주자 migration 은 맨 뒤 번호의 따로 된 파일이라, 빼도 다른 번호는 그대로입니다. 뺄 때는 함께 고칠 곳이 있습니다.
+
+- `scripts/test_composer_nation.sh` 의 「연주자 대표 국적」 검사 묶음(34문장 등)과 sqlx 기대 목록의 202612190016
+- `tests/composer_nationalities_integration.rs` 의 `artist_primary_fix_shows_in_artist_responses`
+- 이 보고서 1절, `decisions/artist_primary.jsonl`·`artists.jsonl`·`p27_artists.jsonl`·`evidence_artists.jsonl`
 
 ## 1. 연주자 대표 국적(14명)
 
@@ -113,7 +117,7 @@
 | 499 | 리게티 | 헝가리/오스트리아 | HU, AT | en 본문 시민권(1968)·ko 정보 상자 | 「He became an Austrian citizen in 1968」 |
 | 503 | 크라이슬러 | 오스트리아/미국 | AT, US | en 본문 귀화(1943) | 「becoming a naturalized citizen in 1943」 |
 
-넣지 않은 7쌍: 바그너(31) 오스트리아·스위스·이탈리아(문서에 국적 없음, 거주뿐), 부르크뮐러(72) 프랑스(활동만), 스트라빈스키(81) 스위스(거주뿐), 쇤베르크(82) 독일(en 「never sought German citizenship」), 백남준(102) 독일(활동만).
+넣지 않은 7쌍: 바그너(31) 오스트리아·스위스·이탈리아(문서에 국적 없음, 거주뿐), 부르크뮐러(72) 프랑스(활동만, ko 「프랑스에 거주한 독일인」 분류), 스트라빈스키(81) 스위스(거주뿐), 쇤베르크(82) 독일(en 「never sought German citizenship」), 백남준(102) 독일(활동만).
 
 리드가 물은 사람:
 
@@ -161,6 +165,7 @@
 - composers 는 그대로
 - 연주자 대표 국적: 34문장이 모두 1줄, 다시 넣으면 0(artists 칸 포함). 11명의 nationality·국적 순서가 판정 파일과 같고 display_order 가 0부터 이어짐. 306·561·585 그대로, 다른 연주자·다른 국적 줄 그대로
 - 저장소 통합 테스트(`tests/composer_nationalities_integration.rs`): 작곡가 상세 8명·소련 143 의 `[]`, 목록 100명, find_all, 검색 「스트라빈스키」, 연주자 상세 6명
+- 연주자 통합 테스트(`tests/artist_nationalities_integration.rs`)도 다시 돌립니다. 연주자 관리자 경로가 공용 함수로 바뀌었기 때문입니다.
   - 관리자 경로: 시험 작곡가를 「덴마크 왕국」으로 만들고 「러시아/미국」「독일 (본)」「미국」(두 번째 국적이던 US)「United States」「체코슬로바키아」로 바꿔 대표 줄·경고를 보고 지웁니다.
 - sqlx MIGRATOR(서버가 넣는 길)로 0013~0016 을 두 번 넣어 mysql 길과 같은 결과인지 봅니다.
 - HTTP 서버를 띄워 부르지는 않았습니다. 처리기는 저장소 값을 그대로 `Json` 으로 냅니다.
