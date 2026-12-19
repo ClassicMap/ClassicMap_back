@@ -5,15 +5,18 @@ use sqlx::Error;
 pub struct RecordingRepository;
 
 impl RecordingRepository {
+    /// 중복 음반(recording_duplicates)은 빼고 남긴 쪽만 돌려준다.
     pub async fn find_all(pool: &DbPool) -> Result<Vec<Recording>, Error> {
-        sqlx::query_as::<_, Recording>(
+        let sql = format!(
             "SELECT id, artist_id, title, year, release_date, label, cover_url, upc, apple_music_id,
              track_count, is_single, is_compilation, genre_names, copyright, editorial_notes,
              artwork_width, artwork_height, spotify_url, apple_music_url, youtube_music_url, external_url
-             FROM recordings ORDER BY year DESC"
-        )
-        .fetch_all(pool)
-        .await
+             FROM recordings recording
+             WHERE {}
+             ORDER BY year DESC",
+            super::not_duplicate("recording")
+        );
+        sqlx::query_as::<_, Recording>(&sql).fetch_all(pool).await
     }
 
     pub async fn find_by_id(pool: &DbPool, id: i32) -> Result<Option<Recording>, Error> {
@@ -32,21 +35,24 @@ impl RecordingRepository {
     /// 같은 앨범이 참여 아티스트마다 따로 등록돼 있던 중복(검수 큐 566건)을
     /// 202608050011 이 이 테이블로 통합했다.
     pub async fn find_by_artist(pool: &DbPool, artist_id: i32) -> Result<Vec<Recording>, Error> {
-        sqlx::query_as::<_, Recording>(
+        let sql = format!(
             "SELECT id, artist_id, title, year, release_date, label, cover_url, upc, apple_music_id,
              track_count, is_single, is_compilation, genre_names, copyright, editorial_notes,
              artwork_width, artwork_height, spotify_url, apple_music_url, youtube_music_url, external_url
-             FROM recordings
+             FROM recordings recording
              WHERE id IN (
                  SELECT contributor.recording_id
                  FROM recording_contributors contributor
                  WHERE contributor.artist_id = ?
              )
-             ORDER BY year DESC"
-        )
-        .bind(artist_id)
-        .fetch_all(pool)
-        .await
+               AND {}
+             ORDER BY year DESC",
+            super::not_duplicate("recording")
+        );
+        sqlx::query_as::<_, Recording>(&sql)
+            .bind(artist_id)
+            .fetch_all(pool)
+            .await
     }
 
     pub async fn create(pool: &DbPool, recording: CreateRecording) -> Result<u64, Error> {
