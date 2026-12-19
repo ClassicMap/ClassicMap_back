@@ -191,6 +191,16 @@ NAME_CATEGORY = {"인터내셔널 오페라 어워드 독자상": "Readers' Awar
 GENERIC_NOTES = {"다수 수상 경력 보유", "북유럽 최고 음악상", "Gilmore Young Artist Award"}
 
 
+def clean_note(note: str | None) -> str | None:
+    """글자·숫자가 하나도 없는 notes(목록 표 빈 칸의 「—」·「-」 등)는 NULL 로 둔다.
+
+    202612190006 이 운영의 「—」 3줄을 비웠다. 다시 돌려도 같은 값이 들어가지 않게 한다.
+    """
+    if note is None or not any(ch.isalnum() for ch in note):
+        return None
+    return note
+
+
 def normalize_kept(
     kept: list[dict[str, Any]],
     single_cat: dict[str, str | None],
@@ -264,7 +274,9 @@ def normalize_kept(
             "category": NAME_CATEGORY.get(
                 r["award_name"], kept_category(canon_key.get(r["id"]), r["year"], r["category"])
             ),
-            "notes": None if r["notes"] in GENERIC_NOTES or r["id"] in notes_drop else r["notes"],
+            "notes": None
+            if r["notes"] in GENERIC_NOTES or r["id"] in notes_drop
+            else clean_note(r["notes"]),
             "ranking": ranking,
             "display_order": order,
         }
@@ -444,7 +456,7 @@ def main() -> None:
                 "ranking": f["ranking"],
                 "source": f.get("source", SOURCE),
                 "display_order": GROUP_ORDER[key],
-                "notes": f.get("note"),
+                "notes": clean_note(f.get("note")),
                 "evidence_url": f["url"],
                 "verified_at": VERIFIED_AT,
                 "key": key,

@@ -1,0 +1,40 @@
+{
+ "verdict": "same_orchestra",
+ "keep": 680,
+ "drop": 347,
+ "checked_at": "2026-12-19",
+ "rows": {
+  "347": {"name": "산타 체칠리아 국립 아카데미", "english_name": "Accademia Nazionale di Santa Cecilia", "category": "orchestra", "tier": "A", "birth_year": "1908", "nationality": "Italy", "authority_entity_id": null, "apple_music_artist_id": null, "hidden_reason": null, "bio_head": "산타 체칠리아 국립 아카데미 오케스트라(Accademia Nazionale di Santa Cecilia)는 1908년 이탈리아 로마에서 창단되었다.", "image_url": "external-content.duckduckgo.com 프록시(bing 썸네일)", "cover_image_url": "external-content.duckduckgo.com 프록시(bing 썸네일)", "concert_count": 5000, "album_count": 100},
+  "680": {"name": "산타 체칠리아 국립음악원 관현악단", "english_name": "Orchestra dell'Accademia Nazionale di Santa Cecilia", "category": "orchestra", "tier": "S", "birth_year": "1908", "nationality": "Italy", "authority_entity_id": "029bb6fe-50e3-5417-9932-b1dba6e81387", "wikidata": "Q1328398", "apple_music_artist_id": "2583528", "hidden_reason": null, "bio": null, "image_url": "is1-ssl.mzstatic.com (Apple Music)", "cover_image_url": null, "concert_count": 0, "album_count": 0}
+ },
+ "same_entity_evidence": [
+  "347 은 category orchestra·창단 1908·이탈리아이고 소개 글이 「…오케스트라는 1908년 이탈리아 로마에서 창단」이라 악단을 가리킨다",
+  "680 의 위키데이터 Q1328398 은 P31 Q239582(관현악단)·P571 1908 이다(raw/wd/entities.json)",
+  "en 문서 「Orchestra dell'Accademia Nazionale di Santa Cecilia」(oldid 1384237706): 「The orchestra was founded in 1908」, it 문서(oldid 153878360): 「fondata nel 1908」",
+  "ko 문서 「산타 체칠리아 국립음악원 관현악단」(oldid 39099890) 첫 줄이 「산타 체칠리아 국립 아카데미 관현악단」으로 347 의 이름과 같은 꼴이다",
+  "347 의 이름은 음악원 Q181410(P571 1585, 교육·학술 기관)의 이름이지만 연주자 행이고 소개 글·창단 연도가 악단의 것이다",
+  "#209 수상 후보에서 347 로 이름만 맞은 4건(그라모폰 2009·2016, 클래식 브릿 2010, 오푸스 2021)이 모두 「Orchestra (e Coro) dell'Accademia Nazionale di Santa Cecilia」와 파파노의 음반이다"
+ ],
+ "keep_reason": "680 에 위키데이터 엔티티·Apple Music 아티스트·S 티어·근거 있는 수상 3줄·연주 크레딧 1줄·음반 참여 25줄이 있다. 347 은 음반 2줄뿐이고, 즐겨찾기·공연·연주는 두 행 모두 0이다",
+ "references": {
+  "artist_awards": {"347": 0, "680": 3},
+  "artist_specialties": {"347": 0, "680": 0},
+  "concert_artists": {"347": 0, "680": 0},
+  "performance_credits": {"347": 0, "680": 1},
+  "performances": {"347": 0, "680": 0},
+  "recording_contributors": {"347": 1, "680": 25},
+  "recordings": {"347": 1, "680": 10},
+  "user_favorite_artists": {"347": 0, "680": 0},
+  "field_provenance(artists)": {"347": 0, "680": 0},
+  "review_queue(target_id)": {"347": 0, "680": 0},
+  "seed_natural_keys·seed_mutations(artists)": {"347": 0, "680": 0},
+  "screen_music_cues·listening_notes·featured_pairs·review_queue JSON 의 artist id": {"347": 0, "680": 0}
+ },
+ "moves": [
+  {"table": "recording_contributors", "id": 8555, "recording_id": 6178, "action": "delete", "why": "6178 「Berlioz: Requiem, Op. 5」(2021, ℗ Koninklijk Concertgebouworkest)는 Apple 앨범 1577799458 표기(https://itunes.apple.com/lookup?id=1577799458&entity=song, 12/19 받음, raw/apple/lookup_1577799458.json)가 「Chorus of the Accademia Nazionale di Santa Cecilia, Royal Concertgebouw Orchestra, Antonio Pappano & Javier Camarena」라 악단이 아니라 합창단의 참여다. 합창단 행이 없어 옮길 곳이 없다. 합창단 행이 생기면 그때 6178 에 다시 붙인다", "decided_by": "리드 12/19 (B안)"},
+  {"table": "recordings", "id": 8086, "action": "artist_id 347 → 286(파파노, 6178 의 주 연주자)", "why": "6178 과 UPC·Apple id 가 같은 중복(loser) 행이다(review_queue 302 APPROVED). 링크·트랙·참여 0개라 연주자 상세 음반 목록에는 나오지 않는다. 다만 전체 앨범 목록(/recordings/browse)과 /recordings/8086 은 recordings.artist_id 로 연주자 이름을 붙이므로, 악단(680)으로 옮기면 RCO 앨범이 악단 이름으로 보인다. 그래서 같은 앨범 6178 의 주 연주자 파파노(286)로 옮긴다. 202608050011 이 loser 행을 지우지 않기로 했으므로 행은 두고 FK 만 옮긴다(리드 12/19)"},
+  {"table": "artists", "id": 680, "action": "bio·style·bio_en·style_en 을 347 에서 옮김(680 쪽이 모두 NULL 일 때만)", "why": "옮기지 않으면 지금 공개된 소개 글이 사라진다. 소개 글은 따로 다시 쓰는 중이라 그때 바뀐다", "decided_by": "리드 12/19 승인"},
+  {"table": "artists", "id": 347, "action": "옮기지 않음: image_url·cover_image_url(duckduckgo 프록시), concert_count 5000·album_count 100, tier A", "why": "680 의 Apple Music 사진이 낫고, 수치는 근거 없는 값이다"}
+ ],
+ "old_url": "/artists/347 은 합친 뒤 404 가 아니라 200 과 null 을 준다(ArtistService::get_artist_by_id_with_awards → Option). 앱(1.4.2 app/artist/[id].tsx)은 「아티스트 정보를 불러오지 못했어요 / 다시 시도」 빈 화면을 띄운다. /artists/347/recordings·performances·concerts 는 빈 목록이다. 코드는 바꾸지 않았다"
+}

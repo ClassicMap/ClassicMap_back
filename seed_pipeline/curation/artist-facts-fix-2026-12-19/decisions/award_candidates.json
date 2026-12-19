@@ -1,0 +1,12 @@
+{
+ "checked_at": "2026-12-19",
+ "rule": "#209 후보 가운데 347 로 이름만 맞은 4건은, 목록 문서 원문 링크가 Q1328398(680) 문서로 이어질 때만 680 에 넣는다. 이름만 맞으면 후보로 남긴다(12/19 리드 결정).",
+ "link_lookup": "raw/links/en.json·de.json (action=query&prop=pageprops&redirects=1, 12/19 받음)",
+ "result": "넣을 줄 0. 0007 migration 은 만들지 않았다.",
+ "candidates": [
+  {"year": 2009, "award": "그라모폰 어워드 오페라 부문", "evidence_url": "https://en.wikipedia.org/w/index.php?oldid=1388511173", "link": "[[Accademia Nazionale di Santa Cecilia]]", "qid": "Q181410", "verdict": "candidate", "why": "링크가 1585년 음악원(Q181410) 문서라 악단으로 이어지지 않음"},
+  {"year": 2016, "award": "그라모폰 어워드 오페라 부문 (Verdi: Aida)", "evidence_url": "https://en.wikipedia.org/w/index.php?oldid=1388511173", "link": "[[Orchestra dell'Accademia Nazionale di Santa Cecilia]]", "qid": "Q1328398", "verdict": "already_present", "why": "링크는 680 으로 이어지지만 운영 artist_awards 1906(680, 2016 오페라 부문 Winner, notes 「Verdi: Aida」)으로 이미 있음"},
+  {"year": 2010, "award": "클래식 브릿 어워드 비평가상", "evidence_url": "https://en.wikipedia.org/w/index.php?oldid=1386188600", "link": "Orchestra e Coro dell'[[Accademia Nazionale di Santa Cecilia]]", "qid": "Q181410", "verdict": "candidate", "why": "링크가 음악원(Q181410) 문서이고 「Orchestra e Coro」는 링크 밖 글자"},
+  {"year": 2021, "award": "오푸스 클래식 올해의 오페라 음반", "evidence_url": "https://de.wikipedia.org/w/index.php?oldid=271905018", "link": "[[Orchestra e Choro dell’ Accademia Nazionale di Santa Cecilia]]", "qid": null, "verdict": "candidate", "why": "de 위키에 없는 문서(빨간 링크)라 항목으로 이어지지 않음"}
+ ]
+}
