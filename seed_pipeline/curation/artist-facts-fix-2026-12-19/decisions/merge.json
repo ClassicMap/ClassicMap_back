@@ -31,8 +31,8 @@
   "screen_music_cues·listening_notes·featured_pairs·review_queue JSON 의 artist id": {"347": 0, "680": 0}
  },
  "moves": [
-  {"table": "recording_contributors", "id": 8555, "recording_id": 6178, "action": "delete", "why": "6178 「Berlioz: Requiem, Op. 5」(2021, ℗ Koninklijk Concertgebouworkest)는 Apple 앨범 1577799458 표기가 「Chorus of the Accademia Nazionale di Santa Cecilia, Royal Concertgebouw Orchestra, Antonio Pappano & Javier Camarena」라 악단이 아니라 합창단의 참여다. 합창단 행이 없어 옮길 곳이 없다. 합창단 행이 생기면 그때 6178 에 다시 붙인다", "decided_by": "리드 12/19 (B안)"},
-  {"table": "recordings", "id": 8086, "action": "artist_id 347 → 680", "why": "6178 과 UPC·Apple id 가 같은 중복(loser) 행이다(review_queue 302 APPROVED). 링크·트랙·참여 0개라 화면에 나오지 않는다. 202608050011 이 loser 행을 지우지 않기로 했으므로 행은 두고 FK 만 옮긴다"},
+  {"table": "recording_contributors", "id": 8555, "recording_id": 6178, "action": "delete", "why": "6178 「Berlioz: Requiem, Op. 5」(2021, ℗ Koninklijk Concertgebouworkest)는 Apple 앨범 1577799458 표기(https://itunes.apple.com/lookup?id=1577799458&entity=song, 12/19 받음, raw/apple/lookup_1577799458.json)가 「Chorus of the Accademia Nazionale di Santa Cecilia, Royal Concertgebouw Orchestra, Antonio Pappano & Javier Camarena」라 악단이 아니라 합창단의 참여다. 합창단 행이 없어 옮길 곳이 없다. 합창단 행이 생기면 그때 6178 에 다시 붙인다", "decided_by": "리드 12/19 (B안)"},
+  {"table": "recordings", "id": 8086, "action": "artist_id 347 → 680", "why": "6178 과 UPC·Apple id 가 같은 중복(loser) 행이다(review_queue 302 APPROVED). 링크·트랙·참여 0개라 연주자 상세 음반 목록에는 나오지 않는다. 다만 전체 앨범 목록(/recordings/browse)과 /recordings/8086 은 recordings.artist_id 로 연주자 이름을 붙이므로, 이름이 347 에서 680 으로 바뀌어 보인다(지금도 산타 체칠리아로 보임). 202608050011 이 loser 행을 지우지 않기로 했으므로 행은 두고 FK 만 옮긴다(리드 12/19)"},
   {"table": "artists", "id": 680, "action": "bio·style·bio_en·style_en 을 347 에서 옮김(680 쪽이 모두 NULL 일 때만)", "why": "옮기지 않으면 지금 공개된 소개 글이 사라진다. 소개 글은 따로 다시 쓰는 중이라 그때 바뀐다"},
   {"table": "artists", "id": 347, "action": "옮기지 않음: image_url·cover_image_url(duckduckgo 프록시), concert_count 5000·album_count 100, tier A", "why": "680 의 Apple Music 사진이 낫고, 수치는 근거 없는 값이다"}
  ],
