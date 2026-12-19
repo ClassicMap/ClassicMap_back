@@ -54,10 +54,10 @@ D: dict[tuple[int, str], tuple[str, str | None, str | None, str]] = {
         "en 본문: 오스트리아 시민권을 버리고 영국 시민권을 받음",
     ),
     (208, "HU"): (
-        "add",
+        "candidate",
         "ko",
         "국적 = 헝가리, 오스트리아, 영국",
-        "ko 정보 상자 국적(en 첫 문장도 Hungarian and British)",
+        "ko 정보 상자뿐이고 같은 칸의 오스트리아는 en 이 버렸다고 적음(솔티 664 와 같게 후보)",
     ),
     (213, "AU"): (
         "candidate",

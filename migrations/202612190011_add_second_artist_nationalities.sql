@@ -3,7 +3,7 @@
 -- 연주자의 지금 nationality 값이 판정 때와 같고 같은 나라 줄이 없을 때만 넣는다(다시 돌려도 0줄).
 -- 대표 국적(display_order 0, 202612190009)이 있는 연주자에게만 넣는다.
 -- 판정·인용: seed_pipeline/curation/award-nation-2026-12-19/decisions/second_nationality.jsonl
--- 연주자 29명, 32줄.
+-- 연주자 28명, 31줄.
 
 INSERT INTO artist_nationalities (artist_id, country_code, display_order, source, evidence_url)
 SELECT a.id, 'US', 1, 'wikidata+wikipedia', 'https://en.wikipedia.org/w/index.php?oldid=1388440190'
@@ -23,9 +23,6 @@ FROM artists a WHERE a.id = 206 AND a.nationality <=> '러시아/이스라엘' A
 INSERT INTO artist_nationalities (artist_id, country_code, display_order, source, evidence_url)
 SELECT a.id, 'GB', 2, 'wikidata+wikipedia', 'https://en.wikipedia.org/w/index.php?oldid=1383646725'
 FROM artists a WHERE a.id = 206 AND a.nationality <=> '러시아/이스라엘' AND EXISTS (SELECT 1 FROM artist_nationalities z WHERE z.artist_id = a.id AND z.display_order = 0) AND NOT EXISTS (SELECT 1 FROM artist_nationalities n WHERE n.artist_id = a.id AND n.country_code = 'GB');
-INSERT INTO artist_nationalities (artist_id, country_code, display_order, source, evidence_url)
-SELECT a.id, 'HU', 1, 'wikidata+wikipedia', 'https://ko.wikipedia.org/w/index.php?oldid=39625139'
-FROM artists a WHERE a.id = 208 AND a.nationality <=> '영국/헝가리' AND EXISTS (SELECT 1 FROM artist_nationalities z WHERE z.artist_id = a.id AND z.display_order = 0) AND NOT EXISTS (SELECT 1 FROM artist_nationalities n WHERE n.artist_id = a.id AND n.country_code = 'HU');
 INSERT INTO artist_nationalities (artist_id, country_code, display_order, source, evidence_url)
 SELECT a.id, 'IL', 1, 'wikidata+wikipedia', 'https://en.wikipedia.org/w/index.php?oldid=1381372610'
 FROM artists a WHERE a.id = 216 AND a.nationality <=> '라트비아/이스라엘' AND EXISTS (SELECT 1 FROM artist_nationalities z WHERE z.artist_id = a.id AND z.display_order = 0) AND NOT EXISTS (SELECT 1 FROM artist_nationalities n WHERE n.artist_id = a.id AND n.country_code = 'IL');
