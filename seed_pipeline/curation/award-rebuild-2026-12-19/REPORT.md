@@ -1,7 +1,7 @@
 # 수상 기록 다시 세우기 (2026-12-19)
 
 기존 수상 기록은 AI 가 채웠을 수 있어서, 출처로 확인되는 줄만 남기고 새로 모았습니다(사용자 결정 12/19).
-범위는 리드가 확정한 Q1~Q5 를 따릅니다(아래 「범위 규칙」). 맨 앞 표가 넣는 상과 그 순서입니다.
+범위는 리드가 확정한 Q1~Q5 와 12/19 추가 결정을 따릅니다(아래 「범위 규칙」). 맨 앞 표가 넣는 상과 그 순서입니다.
 
 ## 넣는 상 (범위와 묶음 순서)
 
@@ -34,9 +34,9 @@
 | 230 | 칼 플레시 국제 바이올린 콩쿠르 | Carl Flesch International Violin Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Carl Flesch International Violin Competition | 0 | 0 |
 | 240 | 구스타프 말러 지휘 콩쿠르 | Gustav Mahler Conducting Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Gustav Mahler Conducting Competition | 0 | 0 |
 | 250 | BBC 영 뮤지션 오브 더 이어 | BBC Young Musician of the Year | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: BBC Young Musician | 0 | 0 |
-| 260 | 그래미상 | Grammy Award | 상 | 부문 전부(작곡가·프로듀서·엔지니어·레이블 몫 제외) | en: Grammy Award for Best Orchestral Performance<br>en: Grammy Award for Best Chamber Music Performance<br>en: Grammy Award for Best Chamber Music/Small Ensemble Performance<br>en: Grammy Award for Best Choral Performance<br>en: Grammy Award for Best Classical Album<br>en: Grammy Award for Best Classical Instrumental Solo<br>en: Grammy Award for Best Classical Solo Vocal Album<br>en: Grammy Award for Best Instrumental Soloist Performance (without orchestra)<br>en: Grammy Award for Best Instrumental Soloist(s) Performance (with orchestra)<br>en: Grammy Award for Best Opera Recording | 452 | 114 |
+| 260 | 그래미상 | Grammy Award | 상 | 부문 전부(작곡가·프로듀서·엔지니어·레이블 몫 제외) | en: Grammy Award for Best Orchestral Performance<br>en: Grammy Award for Best Chamber Music Performance<br>en: Grammy Award for Best Chamber Music/Small Ensemble Performance<br>en: Grammy Award for Best Choral Performance<br>en: Grammy Award for Best Classical Album<br>en: Grammy Award for Best Classical Instrumental Solo<br>en: Grammy Award for Best Classical Solo Vocal Album<br>en: Grammy Award for Best Instrumental Soloist Performance (without orchestra)<br>en: Grammy Award for Best Instrumental Soloist(s) Performance (with orchestra)<br>en: Grammy Award for Best Opera Recording | 483 | 116 |
 | 270 | 그래미 평생 공로상 | Grammy Lifetime Achievement Award | 상 | 수상 | en: Grammy Lifetime Achievement Award | 9 | 9 |
-| 280 | 그라모폰 어워드 | Gramophone Award | 상 | 부문 전부(작곡가·프로듀서·엔지니어·레이블 몫 제외) | en: Gramophone Classical Music Awards | 616 | 212 |
+| 280 | 그라모폰 어워드 | Gramophone Award | 상 | 부문 전부(작곡가·프로듀서·엔지니어·레이블 몫 제외) | en: Gramophone Classical Music Awards | 619 | 212 |
 | 290 | 에코 클래식 어워드 | Echo Klassik Award | 상 | 부문 전부(작곡가·프로듀서·엔지니어·레이블 몫 제외) | de: Liste der Echo-Klassik-Preisträger | 519 | 192 |
 | 300 | 오푸스 클래식 어워드 | Opus Klassik Award | 상 | 부문 전부(작곡가·프로듀서·엔지니어·레이블 몫 제외) | de: Liste der Opus-Klassik-Preisträger | 121 | 78 |
 | 310 | 클래식 브리트 어워드 | Classic BRIT Award | 상 | 부문 전부(작곡가·프로듀서·엔지니어·레이블 몫 제외) | en: Classic Brit Awards | 57 | 34 |
@@ -54,7 +54,7 @@
 | 430 | 오페라 뉴스상 | Opera News Award | 상 | 수상 | en: Opera News | 21 | 21 |
 | 440 | 인터내셔널 오페라 어워드 | International Opera Awards | 상 | 부문 전부(작곡가·프로듀서·엔지니어·레이블 몫 제외) | en: International Opera Awards | 18 | 16 |
 | 450 | 로렌스 올리비에 상 | Laurence Olivier Award | 상 | 수상 | en: Laurence Olivier Award for Outstanding Achievement in Opera | 7 | 5 |
-| 460 | 오페른벨트 올해의 지휘자 | Opernwelt Conductor of the Year | 상 | 지운 줄을 연주자 문서로 다시 확인한 것만 | 연주자 문서 | 1 | 1 |
+| 460 | 오페른벨트 올해의 지휘자 | Opernwelt Conductor of the Year | 상 | 지운 줄의 연주자(페트렌코) 문서에 적힌 해 전부 | 연주자 문서 | 8 | 1 |
 | 470 | 프랑크푸르트 음악상 | Frankfurt Music Prize | 상 | 수상 | de: Frankfurter Musikpreis | 8 | 8 |
 | 480 | 산토리 음악상 | Suntory Music Award | 상 | 수상 | en: Suntory Music Award | 3 | 3 |
 | 490 | 호암상 | Ho-Am Prize | 상 | 수상 | ko: 호암 예술상 | 6 | 6 |
@@ -69,20 +69,22 @@
 | | 줄 | 연주자 |
 |---|---:|---:|
 | 지금 운영(12/19 읽기 전용으로 내보냄) | 262 | 155 |
-| 근거(evidence_url) 있는 줄: 남김 | 213 | |
-| 그 가운데 표기·부문·순서를 고치는 줄 | 206 | |
-| 근거 없는 줄: 지움 | 49 | |
-| 출처에서 새로 모아 넣는 줄 | 2,112 | |
-| 적용 뒤 | 2,325 | 412 |
+| 근거(evidence_url) 없는 줄: 지움 | 49 | |
+| 근거는 있지만 지우는 줄(후보 줄 1, 요약 줄 3) | 4 | |
+| 근거 있는 줄: 남김 | 209 | |
+| 그 가운데 표기·부문·notes·순서를 고치는 줄 | 202 | |
+| 출처에서 새로 모아 넣는 줄 | 2,153 | |
+| 적용 뒤 | 2,362 | 412 |
 
-- 넣는 2,112줄 가운데 2,105줄은 위키백과 수상자 목록에서, 7줄은 연주자 본인 문서에서 왔습니다.
+- 넣는 2,153줄 가운데 2,139줄은 위키백과 수상자 목록에서, 14줄은 연주자 본인 문서에서 왔습니다.
 - 모든 새 줄에 `evidence_url`(고정 판 주소)과 `verified_at = 2026-12-19` 를 넣었습니다.
   `source` 에는 `Wikipedia list` 또는 `Wikipedia article` 을 넣었습니다.
-- 음반상이 대부분입니다. 그라모폰 616, 에코 클래식 519, 그래미 452, 오푸스 클래식 121, 클래식 브리트 57줄입니다.
-- 지우는 49줄 가운데 7줄은 출처와 함께 다시 들어오고, 42줄은 사라집니다(아래 「지우는 줄에서 볼 것」).
-- 후보 파일(`candidates.jsonl`)에는 170줄이 있습니다. migration 에는 넣지 않았습니다.
-- migration 파일은 1,672,575바이트(약 1.6MB), 문장 2,367개입니다(지우기 49, 고치기 206, 넣기 2,112).
-  - 운영 DDL 사본(MySQL 8.0, docker)에 `mysql` 클라이언트로 통째로 넣는 데 처음 약 1.7초, 두 번째 약 0.3초 걸렸습니다.
+- 음반상이 대부분입니다. 그라모폰 619, 에코 클래식 519, 그래미 483, 오푸스 클래식 121, 클래식 브리트 57줄입니다.
+- 근거 없는 49줄 가운데 7줄은 출처와 함께 다시 들어오고, 42줄은 사라집니다(아래 「지우는 줄에서 볼 것」).
+- 근거 있는 줄 가운데 4줄도 지웁니다. 184 플로레스 올리비에 2014(목록상 후보 줄), 그리고 여러 해를 한 줄에 적은 요약 줄 3개(호로비츠·루빈스타인 「그래미 총 N회」, 짐머만 그라모폰 「1994, 1999」)입니다. 요약 줄 대신 개별 수상 34줄이 들어갑니다.
+- 후보 파일(`candidates.jsonl`)에는 139줄이 있습니다. migration 에는 넣지 않았습니다.
+- migration 파일은 1,705,121바이트(약 1.6MB), 문장 2,408개입니다(지우기 53, 고치기 202, 넣기 2,153).
+  - 운영 DDL 사본(MySQL 8.0, docker)에 `mysql` 클라이언트로 통째로 넣는 데 처음 약 2.1초, 두 번째 약 0.3초 걸렸습니다.
   - 앱은 sqlx 로 파일 전체를 한 번에 보냅니다. 운영 `max_allowed_packet` 은 64MB(67,108,864)라 1.6MB 파일이 들어갑니다(12/19 읽기 전용 조회).
 
 ## 화면 묶기를 위한 데이터 규칙 (Q5)
@@ -90,13 +92,13 @@
 화면에서 「그래미상 12회」처럼 묶고 누르면 연도·부문을 펼치는 일은 프론트 몫입니다. 이번 PR 은 데이터만 맞춥니다.
 
 - **같은 상은 같은 표기**: 한 `award_name` 에는 `award_name_en`·`award_type`·`organization`·`display_order` 가 하나씩입니다.
-  남는 줄과 새 줄을 합친 2,325줄 전체에서 시험으로 확인합니다(갈린 상 0개).
+  남는 줄과 새 줄을 합친 2,362줄 전체에서 시험으로 확인합니다(갈린 상 0개).
 - **부문은 `category`**, 상마다 한 가지 표기 방식입니다.
   - 그래미·그라모폰·에코·오푸스·클래식 브리트·빅투아르·대원: 한국어(예: 「최우수 오케스트라 퍼포먼스」 「협주곡 부문」 「올해의 기악 솔로」). 영어 원문 부문 이름은 `tools/awards_meta.py` 의 표로 옮깁니다(그라모폰 「Record of the Year」→「올해의 음반」, 브리트 「Critics' Award」→「비평가상」 등).
   - RPS·인터내셔널 오페라 어워드: 기존 줄처럼 영어(「Conductor」 「Lifetime Achievement」).
   - 콩쿠르: 기존 줄처럼 악기 영어(Piano·Violin…).
   - 그래미 1959~2011 기악 솔로는 협연 있음·없음 두 부문이지만 기존 줄 표기 「최우수 기악 솔로 퍼포먼스」 하나로 씁니다. 같은 해 두 부문 수상은 notes(음반)로 갈립니다.
-- **음반·작품명은 `notes`**: 새 줄에만 넣었고 남는 줄의 `notes` 는 건드리지 않았습니다(새 줄 1,486줄에 있음).
+- **음반·작품명은 `notes`**: 새 줄에만 넣었고 남는 줄의 `notes` 는 건드리지 않았습니다(새 줄 1,513줄에 있음).
   - 그래미: 표의 Title·Work·Recording 칸
   - 그라모폰: 「연주자 – 작품」에서 줄표 뒤
   - 에코: 음반 부문(…Einspielung·Bestseller·Klassik ohne Grenzen·영상)은 수상자 뒤 첫 괄호, 사람 부문(가수·기악·지휘·신인)은 「작곡가: 작품」 꼴 괄호만. 악기·역할 괄호(「(Klavier)」 「(Dirigat)」)와 시대 설명 괄호(「(Musik 19. Jahrhundert)」)는 notes 로 쓰지 않습니다
@@ -107,17 +109,17 @@
   - 「그래미 총 25회」 같은 요약 줄은 그 상 묶음 바로 뒤(예: 그래미 261)에 둡니다.
   - 지금 앱 상세 화면은 `displayOrder` 를 쓰지 않고 연도 내림차순으로만 정렬합니다. 관리 화면은 저장할 때 `displayOrder` 를 목록 순번으로 다시 씁니다. 그래서 기존 값을 덮어써도 지금 화면은 바뀌지 않습니다.
 - **같은 해 같은 부문에서 음반이 둘 이상이면 줄도 그만큼**입니다. 그래서 시험의 겹침 열쇠는 (연주자, 상, 해, 부문, notes)입니다.
-  notes 를 빼고 (연주자, 상, 해, 부문)으로 묶으면 겹치는 묶음은 두 개뿐이고 둘 다 실제로 다른 수상입니다.
+  notes 를 빼고 (연주자, 상, 해, 부문)으로 묶으면 겹치는 묶음은 세 개뿐이고 모두 실제로 다른 수상입니다.
   - 펄만 1981 그래미 기악 솔로: 남는 줄 81(베르크·스트라빈스키, 협연), 새 줄 「The Spanish Album」(협연 없음), 새 줄 브람스 이중 협주곡(협연, 로스트로포비치와 공동)
+  - 호로비츠 1979 그래미 기악 솔로: 「The Horowitz Concerts 77/78」(협연 없음), 라흐마니노프 협주곡 3번(협연)
   - 베를린 방송 합창단 2009 에코 합창 음반: 스트라빈스키 「시편 교향곡」, 페핑 「마태 수난 보고」
 
-### 남는 줄 고치기 206줄
+### 남는 줄 고치기 202줄 (12/19 리드 승인)
 
 남는 근거 있는 줄도 같은 상끼리 묶이게 표기와 순서를 맞춥니다. migration 의 `UPDATE` 는 id·연주자와 바꾸는 칸의 옛 값을 모두 조건으로 겁니다. 그새 누가 고친 줄은 건드리지 않고, 두 번째에는 0줄입니다.
-「기존 213줄은 그대로」라는 처음 지시보다 넓은 변경이라, 아래 범위로 줄일지 리드 확인이 필요합니다(보고의 열린 결정 1).
 
-- 166줄은 `display_order` 만 바뀝니다.
-- 40줄은 이름·종류·주최·부문도 바뀝니다. 줄마다 옛 값과 새 값은 아래 「남는 줄 표기 맞추기」 표에 있습니다. 주요한 것:
+- 150줄은 `display_order` 만 바뀝니다.
+- 52줄은 이름·종류·주최·부문·notes 도 바뀝니다. 줄마다 옛 값과 새 값은 아래 「남는 줄 표기 맞추기」 표에 있습니다. 주요한 것:
   - 그라모폰: 「그라모폰 클래식 뮤직 어워드」 「그라모폰 상」 → 「그라모폰 어워드」
   - 오푸스·클래식 브리트 영어 이름: 「OPUS KLASSIK Award」 「Opus Klassik」 → 「Opus Klassik Award」, 「Classic BRIT Awards」 → 「Classic BRIT Award」
   - 「카라얀 상」(Karajan Academy) → 「헤르베르트 폰 카라얀 음악상」(Festspielhaus Baden-Baden). 줄의 근거 문서가 바덴바덴 음악상 문서입니다
@@ -127,13 +129,15 @@
   - 이름에 순위가 붙은 콩쿠르 줄 5개(「차이콥스키 국제 콩쿠르 4위」 「제9회 쇼팽 국제 피아노 콩쿠르 우승」 등): 이름에서 순위를 떼어 `ranking` 으로 옮김
   - 훈장 표기: 「프랑스 레지옹 도뇌르 훈장」 → 「레지옹 도뇌르 훈장」, 「대영 제국 기사단 (CBE)」 → 「대영 제국 훈장 (CBE)」, 「미국 예술 훈장」 → 「미국 국가 예술 훈장」
   - 184 플로레스 올리비에 상: 주최를 「Laurence Olivier Award」 → 「Society of London Theatre」(다른 올리비에 줄과 같게)
-  - 부문 16줄: 새 줄 표기에 맞춤(`tools/awards_meta.py` 의 `KEPT_CATEGORY`). 예: 에코 「올해의 젊은 아티스트」→「올해의 신인」, 「Instrumentalist of the Year」→「올해의 기악 솔로」, 그래미 「최우수 기악 솔로」→ 2011년까지 「최우수 기악 솔로 퍼포먼스」·2012년부터 「최우수 클래식 기악 솔로」, 빅투아르 「올해의 아티스트」(드비에일, 2015)→「올해의 성악가」, 메뉴인 「Senior Division」→「Violin (Senior)」
-- `ranking`·`notes`·`evidence_url`·해는 위 예외 말고는 건드리지 않았습니다.
-- 그래도 남는 부문 표기 차이(남는 줄에만 있는 표기)는 이렇습니다. 새 줄에 같은 부문이 없거나 원래 줄이 한 줄 요약이라 맞출 대상이 없습니다.
-  - 그라모폰 「올해의 음반 / 오케스트라 부문」 2줄·「올해의 음반 / 기악 부문」 1줄(두 부문을 한 줄에 적은 줄), 짐머만 요약 줄(부문 없음)
-  - 한 부문뿐인 상의 기존 부문 글: 에이버리 피셔 「최고 예술가상」 3, 케네디 「Lifetime Achievement」 2, 카라얀 「Global Musical Achievement」, 오페라 뉴스 「Distinguished Achievement」, 올리비에 「Outstanding Achievement in Opera」, 산토리 「Orchestra」, 길모어 「Piano」 3. 새 줄은 이런 상에 부문을 비워 둡니다
+  - 부문 29줄. 여러 부문 상은 새 줄 표기에 맞춤(`tools/awards_meta.py` 의 `KEPT_CATEGORY`). 예: 에코 「올해의 젊은 아티스트」→「올해의 신인」, 「Instrumentalist of the Year」→「올해의 기악 솔로」, 그래미 「최우수 기악 솔로」→ 2011년까지 「최우수 기악 솔로 퍼포먼스」·2012년부터 「최우수 클래식 기악 솔로」, 빅투아르 「올해의 아티스트」(드비에일, 2015)→「올해의 성악가」, 메뉴인 「Senior Division」→「Violin (Senior)」
+  - 한 부문뿐인 상(에이버리 피셔·케네디·카라얀·오페라 뉴스·산토리·길모어·프리미엄 임페리알·그래미 평생 공로상 등)은 새 줄과 같은 값으로 맞춤. 출처에 부문이 없는 상은 비움(에이버리 피셔 「최고 예술가상」 3줄, 케네디 「Lifetime Achievement」 2줄, 카라얀 「Global Musical Achievement」, 오페라 뉴스 「Distinguished Achievement」, 산토리 「Orchestra」, 길모어 「Piano」 3줄). 프리미엄 임페리알은 「Music」, 그래미 평생 공로상은 「평생 공로상」으로 채움
+  - notes 6줄: 출처 없는 꾸밈말을 비움(「다수 수상 경력 보유」 4줄, 「북유럽 최고 음악상」, 상 이름을 되풀이한 「Gilmore Young Artist Award」)
+- `ranking`·`evidence_url`·해는 위 예외 말고는 건드리지 않았습니다.
+- 그래도 남는 부문 표기 차이는 이렇습니다.
+  - 그라모폰 「올해의 음반 / 오케스트라 부문」 2줄·「올해의 음반 / 기악 부문」 1줄: 두 부문을 한 줄에 적은 줄입니다(새 줄 가운데 같은 수상은 겹침으로 넣지 않음)
   - 콩쿠르 악기·부문: 차이콥스키 「Cello」 3, 제네바 「Flute」, 클리블랜드 「Junior Section」 등. 같은 표기 방식(악기 영어)이라 그대로 둡니다
-  - 부문이 빈 기존 줄: 쇼팽 1(짐머만 1975), 차이콥스키 1(타라소프 1998), 프리미엄 임페리알 1, 그래미 평생 공로상 1
+  - 부문이 빈 콩쿠르 줄: 쇼팽 1(짐머만 1975), 차이콥스키 1(타라소프 1998)
+- 남는 줄 notes 가운데 수상 사실이 아닌 주장(「최연소 우승 (18세)」 「최초의 한국인 우승」 「역대 최연소 우승」 「최연소 참가자」 「Grand Prix 동시 수상」 「특별상 3개 수상」 등 11줄)은 꾸밈말이 아니라 사실 주장이라 그대로 두었습니다. 출처 확인은 하지 않았습니다.
 
 ## 방법
 
@@ -193,9 +197,9 @@
 - 같은 해:
   - 부문이 하나뿐인 상(카라얀·케네디·에이버리 피셔 등)이면 겹침입니다.
   - 부문이 여럿인 상(그래미·그라모폰·에코·오푸스·브리트·빅투아르·RPS·인터내셔널 오페라·대원)은 부문이 같으면 겹침입니다.
-    부문은 남는 줄 표기를 위 규칙으로 맞춘 뒤 비교합니다. 그래도 자동으로 못 가린 27건은 원문을 읽고 손으로 정했습니다(`decisions/same_year.jsonl`, 겹침 18·넣기 9). 손으로 정한 판정은 자동 판정보다 앞섭니다. 예: 그라모폰 2014 래틀 「Orchestral」과 「Record of the Year」는 기존 줄 둘과 같은 수상이라 겹침, 카우프만 그라모폰 2014 「Vocal」은 기존 줄(올해의 아티스트)과 다른 수상이라 넣기.
+    부문은 남는 줄 표기를 위 규칙으로 맞춘 뒤 비교합니다. 그래도 자동으로 못 가린 24건은 원문을 읽고 손으로 정했습니다(`decisions/same_year.jsonl`, 겹침 15·넣기 9). 손으로 정한 판정은 자동 판정보다 앞섭니다. 예: 그라모폰 2014 래틀 「Orchestral」과 「Record of the Year」는 기존 줄 둘과 같은 수상이라 겹침, 카우프만 그라모폰 2014 「Vocal」은 기존 줄(올해의 아티스트)과 다른 수상이라 넣기.
 - 해가 1년만 다르면(그래미 말고) 같은 수상일 수 있어 후보로 보냅니다. 이번에는 1줄이었고(올라프손 오푸스 2019·2020), 원문상 다른 음반이라 손으로 넣기로 정했습니다.
-- 「그래미 총 25회」 같은 요약 줄이 있는 연주자(호로비츠·루빈스타인·짐머만)에게는 그 상의 개별 줄을 넣지 않고 후보로 보냈습니다(31줄).
+- 「그래미 총 25회」 같은 요약 줄은 지우고 개별 줄을 넣습니다(12/19 리드 결정, 화면이 상별로 묶으므로). 호로비츠 그래미 22, 루빈스타인 그래미 9, 짐머만 그라모폰 3줄입니다.
 - 위키데이터 「수상(P166)」에만 있고 목록 문서에서 못 찾은 수상은 후보로만 보냈습니다(45줄).
 
 ## 범위 규칙 (12/19 리드 확정)
@@ -211,6 +215,7 @@
   - 특별상, 순위 없는 결선 진출, 퀸 엘리자베스의 순위 없는 laureate 는 넣지 않습니다.
 - Q4: 수상 칸에 링크된 우리 연주자를 모두 넣습니다(지휘자·독주자·악단·합창단). 작곡가·프로듀서·엔지니어는 뺍니다.
 - Q5: 음반상은 부문 전부 넣고 화면에서 묶습니다(사용자 답 「다 넣고 화면에서 묶기」).
+  - 에코·오푸스의 영상·어린이·투어·혁신 공연·네오클래식 부문(30줄)도 연주자가 받는 부문이라 넣었습니다(리드 승인).
   - 그래미·그라모폰·클래식 브리트·빅투아르는 이제 음반 부문(Concerto·Orchestral·Album of the Year 등)도 넣습니다.
   - **에코 클래식·오푸스 클래식을 새로 더했습니다.** 근거는 독일어 위키백과 「Liste der Echo-Klassik-Preisträger」 「Liste der Opus-Klassik-Preisträger」입니다. 영어 문서에는 부문 셋만 있어 쓰지 않았습니다.
   - **BBC 뮤직 매거진 어워드는 넣지 못했습니다.** 위키백과(en)에 수상자 목록 문서가 없고, 잡지 문서에도 목록이 없습니다. 공식 사이트 표는 이름 글자뿐이라 아래 이유로 넣는 근거로 쓰지 않습니다.
@@ -222,7 +227,7 @@
 - 그 표의 줄을 우리 연주자에 이으려면 이름을 비교해야 합니다. 이름만으로 인물을 잇지 않는다는 저장소 규칙에 어긋납니다. 동명이인·표기 차이(Ashkenazy/Ashkenazi 등)로 다른 사람에게 붙을 위험도 있습니다.
 - 그래서 넣는 근거는 링크로 이어지는 위키백과 목록·연주자 문서만 썼습니다. 공식 표는 교차 확인용입니다.
   - #207 감사 때 공식 표로 해·순위를 확인했습니다.
-  - 이번에 새로 넣는 2,112줄은 공식 표와 한 줄씩 대조하지 않았습니다.
+  - 이번에 새로 넣는 2,153줄은 공식 표와 한 줄씩 대조하지 않았습니다.
 
 ## 지우는 줄에서 볼 것
 
@@ -239,7 +244,7 @@
   - 도브간 그랜드 피아노 콩쿠르 2018: 프랑스어 문서(Grand prix)
   - 카마레나 카를로 모렐리 2004: 독일어 문서. 멕시코 국내 콩쿠르라 이름에서 「국제」를 뺐습니다.
   - 짐머만 베토벤 콩쿠르 1973: 영어 문서
-  - 페트렌코 2020 「올해의 지휘자상」: 독일어 문서에 오페른벨트 비평가 설문 「Dirigent des Jahres」로 여덟 해가 적혀 있습니다. 지운 줄의 2020만 이름을 바로잡아 다시 넣었습니다.
+  - 페트렌코 2020 「올해의 지휘자상」: 독일어 문서에 오페른벨트 비평가 설문 「Dirigent des Jahres」로 여덟 해(2007·2009·2014·2015·2020·2022·2023·2025)가 적혀 있습니다. 이름을 바로잡아 여덟 해를 모두 넣었습니다(나머지 일곱 해는 리드 결정으로 추가, 연주자 문서 근거 14줄 가운데 7줄).
 - **QID 없는 연주자의 줄 16줄**(중앙·동아·난파·이대웅·삼익 콩쿠르 등)은 이을 수 없어 사라집니다.
   - 주최 측 발표로 확인해 넣으려면 연주자 QID 를 먼저 채워야 합니다.
 - **이름이 다르게 적힌 줄**은 넣지 않았습니다.
@@ -252,9 +257,10 @@
   - 16명은 QID 없는 연주자입니다(숨긴 권헤이든, 이탈리아 성악가 아그레스타 포함).
   - 7명은 위 이유입니다: 콜레스니코프, 파비아노, KBS 교향악단, 코리안 심포니, NHK 교향악단, 도쿄 도립 교향악단, 토론토 심포니.
 
-## QID 가 없는 보이는 연주자 24명
+## 다음 일: QID 가 없는 보이는 연주자 24명
 
 이 작업에서는 이을 수 없습니다. 목록에 이름이 나오면 `name_only.jsonl` 에 후보로 남겼습니다.
+QID 채우기는 이번 PR 과 따로 합니다(12/19 리드 결정). 이름만으로 이으면 안 되므로 생년·악기·문서 내용으로 사람이 확인해야 합니다. QID 를 채운 뒤 이 도구를 다시 돌리면 국내 콩쿠르·쇼팽 2021 등 지금 사라지는 줄이 출처와 함께 들어올 수 있습니다.
 
 - 양인모(192), 김대진(193), 권형준(194), 대니구(195), 임효선(198), 일리야 라쉬코프스키(221)
 - 소리타 교헤이(229), 마르틴 가르시아(230), 하오 라오(231), 백민경(237), 나두리(238), 김준찬(239)
@@ -271,8 +277,8 @@
   - 8줄: 연주자 QID 없음(양인모·김대진·소리타·가르시아·라쉬코프스키·하오 라오)
   - 3줄: 목록에 링크 없이 이름만 있음(김봄소리 ARD 2013, 쇼팽 2021 6위, 요요 마 2026 그래미)
   - 1줄: 설정하지 않은 표(BBC 영 뮤지션 2004 부문 결선 표)
-  - 2줄: 그래미 「Performing ensembles」 칸의 악단(메트 오페라 오케스트라 1992, BBC 심포니 1973). 이번 규칙으로는 넣지 않는 칸입니다.
-  - 1줄: **기존 줄이 틀렸을 수 있음**. 184 플로레스 올리비에 상 2014 는 목록 문서에서 후보 줄(굵지 않음)이고, 수상은 English Touring Opera 입니다. 남겨 둔 근거 있는 줄이라 이번 migration 에서는 지우지 않았습니다(주최 표기만 맞춤).
+  - 2줄: 그래미 오페라 레코딩 표의 「Performing ensembles / orchestras / choirs (did not receive an award)」 칸 악단(227 메트 오페라 오케스트라 1992, 280 BBC 심포니 1973). 칸 머리 글이 「상을 받지 않았다」고 적고 있어 넣지 않았고, 227·280 을 어떻게 할지는 리드 답을 기다립니다.
+  - 1줄: 184 플로레스 올리비에 상 2014 는 목록 문서에서 후보 줄(굵지 않음)이고, 수상은 English Touring Opera 입니다. 리드 결정으로 지웁니다.
 - #207 에서 반대 근거·후보·상 아닌 기록으로 지운 줄은 한 줄도 다시 나오지 않았습니다.
 
 ## 파일
@@ -281,11 +287,12 @@
 - `found.jsonl`: 목록 문서에서 링크로 이은 수상 전부(겹침 판정 전, 2,308건). 링크 대상(`link_title`)·보이는 글(`link_text`)·작품(`note`)도 함께 적었습니다
 - `name_only.jsonl`: 이름만 맞은 항목(후보 전용)
 - `decisions/insert.jsonl`·`delete.jsonl`·`update.jsonl`: 넣을 줄·지울 줄·남는 줄 고치기(옛 값과 새 값)
-- `decisions/same_year.jsonl`: 기존 줄과 겹치는지 손으로 정한 27건(이유 포함)
-- `decisions/article.jsonl`: 연주자 문서 근거 7줄(인용문·고정 판 주소)
+- `decisions/delete_kept.jsonl`: 근거는 있지만 지우는 4줄과 이유
+- `decisions/same_year.jsonl`: 기존 줄과 겹치는지 손으로 정한 24건(이유 포함)
+- `decisions/article.jsonl`: 연주자 문서 근거 14줄(인용문·고정 판 주소·이유)
 - `decisions/delete_reason.jsonl`: 지울 줄마다 대조 결과
 - `decisions/exclude.jsonl`: 링크로 이었지만 원문상 그 연주자 수상이 아니라 뺀 줄
-- `candidates.jsonl`: 후보 170줄(이유별 표 아래)
+- `candidates.jsonl`: 후보 139줄(이유별 표 아래)
 - `raw/pages.tsv`: 근거로 쓴 문서와 고정 판. `raw/manifest.tsv`: 받은 파일 SHA-256
   - `raw/article/manifest.tsv`: 대조에 쓴 연주자 문서의 SHA-256
   - `raw/wiki`·`raw/wd`·`raw/article/wiki` 는 커밋하지 않습니다
@@ -306,14 +313,14 @@ bash scripts/test_artist_award_rebuild.sh
 ## 시험
 
 - `scripts/test_artist_award_rebuild.sh` 를 돌렸습니다. 운영에서 내보낸 741명·262줄을 임시 MySQL 8.0 에 올렸습니다.
-  - 문장 2,367개(지우기 49, 고치기 206, 넣기 2,112)가 모두 영향 행 수 1 이었습니다.
+  - 문장 2,408개(지우기 53, 고치기 202, 넣기 2,153)가 모두 영향 행 수 1 이었습니다.
   - 다시 넣었을 때 바뀐 문장은 0개였고, 표 체크섬이 같았습니다.
-  - 적용 뒤 2,325줄, 근거 없는 줄 0, 후보 줄 0, (연주자, 상, 해, 부문, notes) 겹친 줄 0 이었습니다.
+  - 적용 뒤 2,362줄, 근거 없는 줄 0, 후보 줄 0, (연주자, 상, 해, 부문, notes) 겹친 줄 0 이었습니다.
   - 같은 상 이름인데 영어 이름·종류·주최·순서가 갈린 상 0개, 여러 상이 같은 `display_order` 를 쓰는 값 0개였습니다.
   - 파일을 통째로 넣는 데 처음 약 1.7초, 두 번째 약 0.3초였습니다(`mysql` 클라이언트, 문장을 하나씩 보냄).
 - 운영 `artists`(실제 DDL)·`artist_awards`(실제 DDL·인덱스) 사본에도 넣어 봤습니다(scratchpad).
-  - 262줄이 2,325줄이 됐고, 다시 넣어도 그대로였습니다. 처음 약 1.7초, 두 번째 약 0.3초.
-  - 근거 없는 줄 0, 수상 줄이 있는 연주자 412명, 상 이름 88가지였습니다.
+  - 262줄이 2,362줄이 됐고, 다시 넣어도 그대로였습니다. 처음 약 2.1초, 두 번째 약 0.3초.
+  - 근거 없는 줄 0, 꾸밈말 notes 0, 수상 줄이 있는 연주자 412명, 상 이름 86가지였습니다.
 - 시간은 이 맥의 docker MySQL 에서 잰 값입니다. 운영 MySQL 에서는 재지 않았습니다.
 
 ## 표
@@ -337,6 +344,7 @@ bash scripts/test_artist_award_rebuild.sh
 | 요나스 카우프만 | 300 | 2 | 0 | 22 | 24 |
 | 머레이 페라이아 | 250 | 3 | 0 | 21 | 24 |
 | 빈 필하모닉 오케스트라 | 319 | 1 | 1 | 22 | 22 |
+| 블라디미르 호로비츠 | 367 | 6 | 2 | 22 | 26 |
 | 니콜라우스 아르농쿠르 | 665 | 0 | 0 | 19 | 19 |
 | 마이클 틸슨 토머스 | 630 | 0 | 0 | 19 | 19 |
 | 브린 터펠 | 651 | 0 | 0 | 19 | 19 |
@@ -356,6 +364,7 @@ bash scripts/test_artist_award_rebuild.sh
 | 안네 소피 무터 | 211 | 2 | 1 | 16 | 17 |
 | 이츠하크 펄만 | 267 | 5 | 0 | 15 | 20 |
 | 크리스티안 게르하허 | 681 | 0 | 0 | 15 | 15 |
+| 키릴 페트렌코 | 291 | 1 | 1 | 16 | 16 |
 | 랑랑 | 200 | 1 | 0 | 14 | 15 |
 | 레이프 오베 안스네스 | 371 | 0 | 0 | 14 | 14 |
 | 버밍엄 시립교향악단 | 795 | 0 | 0 | 14 | 14 |
@@ -391,12 +400,13 @@ bash scripts/test_artist_award_rebuild.sh
 | 레너드 슬래트킨 | 775 | 0 | 0 | 8 | 8 |
 | 빌데 프랑 | 275 | 1 | 0 | 8 | 9 |
 | 사이먼 킨리사이드 | 487 | 0 | 0 | 8 | 8 |
+| 아르투르 루빈스타인 | 368 | 6 | 3 | 11 | 14 |
 | 안젤라 게오르기우 | 678 | 0 | 0 | 8 | 8 |
 | 알렉상드르 타로 | 754 | 0 | 0 | 8 | 8 |
 | 앨리슨 발솜 | 819 | 0 | 0 | 8 | 8 |
 | 잉글리시 바로크 솔로이스츠 | 835 | 0 | 0 | 8 | 8 |
 | 주빈 메타 | 574 | 0 | 0 | 8 | 8 |
-| 키릴 페트렌코 | 291 | 1 | 1 | 9 | 9 |
+| 크리스티안 짐머만 | 366 | 8 | 2 | 10 | 16 |
 | 헤르베르트 폰 카라얀 | 422 | 0 | 0 | 8 | 8 |
 | 호세 카레라스 | 825 | 0 | 0 | 8 | 8 |
 | Sakari Oramo | 384 | 0 | 0 | 7 | 7 |
@@ -416,7 +426,6 @@ bash scripts/test_artist_award_rebuild.sh
 | 토마스 헹엘브로크 | 626 | 0 | 0 | 7 | 7 |
 | 파보 예르비 | 583 | 0 | 0 | 7 | 7 |
 | 표트르 안데르셰프스키 | 251 | 2 | 0 | 7 | 9 |
-| 후안 디에고 플로레스 | 301 | 2 | 0 | 7 | 9 |
 | 고티에 카푸송 | 277 | 1 | 1 | 7 | 7 |
 | 다니엘 호프 | 270 | 1 | 0 | 6 | 7 |
 | 레오니다스 카바코스 | 264 | 2 | 0 | 6 | 8 |
@@ -430,11 +439,11 @@ bash scripts/test_artist_award_rebuild.sh
 | 자비네 마이어 | 309 | 1 | 0 | 6 | 7 |
 | 줄리아드 현악 4중주단 | 802 | 0 | 0 | 6 | 6 |
 | 카를로 마리아 줄리니 | 871 | 0 | 0 | 6 | 6 |
-| 크리스티안 짐머만 | 366 | 8 | 1 | 7 | 14 |
 | 클리블랜드 오케스트라 | 358 | 1 | 0 | 6 | 7 |
 | 키리 테 카나와 | 749 | 0 | 0 | 6 | 6 |
 | 프랑크푸르트 방송 교향악단 | 923 | 0 | 0 | 6 | 6 |
 | 필라델피아 오케스트라 | 357 | 1 | 0 | 6 | 7 |
+| 후안 디에고 플로레스 | 301 | 2 | 1 | 7 | 8 |
 | WDR 교향악단 | 341 | 0 | 0 | 5 | 5 |
 | 그레이엄 존슨 | 683 | 0 | 0 | 5 | 5 |
 | 네마냐 라둘로비치 | 724 | 0 | 0 | 5 | 5 |
@@ -711,7 +720,6 @@ bash scripts/test_artist_award_rebuild.sh
 | 상트페테르부르크 필하모닉 | 345 | 1 | 1 | 1 | 1 |
 | 샤론 베잘리 | 306 | 1 | 1 | 1 | 1 |
 | 세르게이 타라소프 | 365 | 6 | 2 | 2 | 6 |
-| 아르투르 루빈스타인 | 368 | 6 | 2 | 2 | 6 |
 | 알렉산드라 도브간 | 225 | 1 | 1 | 1 | 1 |
 | KBS 교향악단 | 329 | 1 | 1 | 0 | 0 |
 | NHK 교향악단 | 350 | 1 | 1 | 0 | 0 |
@@ -728,7 +736,6 @@ bash scripts/test_artist_award_rebuild.sh
 | 마이클 파비아노 | 303 | 1 | 1 | 0 | 0 |
 | 배희철 | 245 | 1 | 1 | 0 | 0 |
 | 백민경 | 237 | 1 | 1 | 0 | 0 |
-| 블라디미르 호로비츠 | 367 | 6 | 1 | 0 | 5 |
 | 송현아 | 242 | 1 | 1 | 0 | 0 |
 | 이지윤 | 244 | 1 | 1 | 0 | 0 |
 | 이택기 | 247 | 1 | 1 | 0 | 0 |
@@ -781,6 +788,7 @@ bash scripts/test_artist_award_rebuild.sh
 | 157 | 크리스티안 틸레만 | 2011 | 바그너 명예 훈장 | Recipient | 있음 | 사라짐 | 훈장이라 범위 밖. 문서에도 문장 없음 |
 | 169 | 키릴 페트렌코 | 2020 | 올해의 지휘자상 | Winner | 있음 | 다시 들어옴 | 연주자 문서(de)로 다시 넣음. 상 이름을 오페른벨트 비평가 설문 「올해의 지휘자」로 바로잡음 |
 | 180 | 마리아 아그레스타 | 2014 | 프랑코 아바티 상 | Winner | 없음 | 사라짐 | 연주자 QID 없음(목록·문서 링크로 이을 수 없음) |
+| 184 | 후안 디에고 플로레스 | 2014 | 로렌스 올리비에 상 | Winner | 있음 | 사라짐 | 목록 문서(Laurence Olivier Award for Outstanding Achievement in Opera) 2014 에서 플로레스는 굵지 않은 후보 줄이고 수상은 English Touring Opera. 후보는 넣지 않는 원칙으로 지움(리드 결정 12/19) |
 | 186 | 피오트르 베차와 | 2014 | 오페르베트만 (Kammersänger) | Appointed | 있음 | 사라짐 | 칭호(궁정가수)라 범위 밖. 독일어 문서에는 2019년 오스트리아 궁정가수로 적혀 해도 다름 |
 | 189 | 샤론 베잘리 | 2003 | BBC 뮤직 매거진 어워드 | Winner | 있음 | 사라짐 | 문서 확인(en·fr): 2003년은 Cannes Classical 젊은 아티스트(다른 상) |
 | 206 | 빈 필하모닉 오케스트라 | 2002 | 빈 황금 훈장 | Recipient | 있음 | 사라짐 | 훈장이라 범위 밖 |
@@ -814,39 +822,55 @@ bash scripts/test_artist_award_rebuild.sh
 | 298 | 세르게이 타라소프 | 1991 | 앨라배마 국제 피아노 콩쿠르 1위 |  | 있음 | 사라짐 | 문서 확인: 문장 없음 |
 | 303 | 세르게이 타라소프 | 2000 | 바르샤바 작곡가 국제 콩쿠르 1위 |  | 있음 | 사라짐 | 문서 확인: 문장 없음 |
 | 304 | 크리스티안 짐머만 | 1973 | 루트비히 판 베토벤 국제 피아노 콩쿠르 우승 |  | 있음 | 다시 들어옴 | 연주자 문서(en) 본문으로 다시 넣음 |
+| 311 | 크리스티안 짐머만 | 1994, 1999 | 그라모폰 상 |  | 있음 | 다시 들어옴 | 「1994, 1999」 두 해를 한 줄에 적은 요약 줄. 개별 수상 줄(1994 기악·올해의 음반, 1999 20세기 협주곡)로 바꿈(리드 결정 12/19) |
 | 312 | 아르투르 루빈스타인 | 1910 | 안톤 루빈스타인 국제 콩쿠르 |  | 있음 | 사라짐 | 문서 확인(fr): 참가만 적혀 있고 입상 문장 없음 |
 | 315 | 아르투르 루빈스타인 | 1971 | 프랑스 레지옹 도뇌르 훈장 |  | 있음 | 사라짐 | 훈장이라 범위 밖 |
+| 317 | 아르투르 루빈스타인 | 1976 등 | 총 6회 이상 그래미 어워드 수상 (베토벤 피아노 협주곡 전곡, 브람스 협주곡 등) |  | 있음 | 다시 들어옴 | 「총 6회 이상 그래미」 요약 줄. 화면이 상별로 묶으므로 그래미 수상자 목록의 개별 줄로 바꿈(리드 결정 12/19) |
+| 318 | 블라디미르 호로비츠 | 1963 등 | 그래미 어워드 총 25회 수상 (호로비츠 인 모스크바 등) |  | 있음 | 다시 들어옴 | 「그래미 총 25회」 요약 줄. 화면이 상별로 묶으므로 그래미 수상자 목록의 개별 줄로 바꿈(리드 결정 12/19) |
 | 323 | 블라디미르 호로비츠 | 1972 | 영국 왕립 필하모닉 협회 금메달 |  | 있음 | 사라짐 | 문서 확인: 1972년 문장 없음. 위키데이터에는 1974년으로 있어 후보로만 둠 |
 
 ### 남는 줄 표기 맞추기
 
-고치는 줄 206개 가운데 166개는 display_order 만 바뀝니다. 나머지는 아래 표와 같습니다.
+고치는 줄 202개 가운데 150개는 display_order 만 바뀝니다. 나머지는 아래 표와 같습니다.
 
 | id | 연주자 | 바뀌는 칸 | 옛 값 | 새 값 |
 |---:|---|---|---|---|
 | 35 | 유자 왕 | category | 올해의 젊은 아티스트 | 올해의 신인 |
+| 36 | 유자 왕 | category, notes | Piano / Gilmore Young Artist Award | None / None |
 | 39 | 다닐 트리포노프 | category | 최우수 기악 솔로 | 최우수 클래식 기악 솔로 |
 | 42 | 마르타 아르헤리치 | category | 최우수 기악 솔로 | 최우수 기악 솔로 퍼포먼스 |
 | 44 | 예브게니 키신 | category | 최우수 기악 솔로 | 최우수 기악 솔로 퍼포먼스 |
 | 47 | 안드라시 쉬프 | category | 최우수 기악 솔로 | 최우수 기악 솔로 퍼포먼스 |
 | 49 | 힐러리 한 | category | 올해의 음반상 / 기악 부문 | 올해의 음반 / 기악 부문 |
+| 50 | 힐러리 한 | category | 최고 예술가상 | None |
+| 54 | 조슈아 벨 | category | 최고 예술가상 | None |
 | 59 | 레이 첸 | category | Senior Division | Violin (Senior) |
+| 62 | 요요 마 | category | 최고 예술가상 | None |
 | 70 | 보리스 길트부르그 | award_name_en, organization | OPUS KLASSIK Award / OPUS KLASSIK | Opus Klassik Award / Opus Klassik |
 | 75 | 정경화 | award_name, award_name_en | 에드거 레번트릿 콩쿠르 / Edgar Leventritt Competition | 레번트릿 국제 콩쿠르 / Leventritt International Competition |
+| 90 | 자비네 마이어 | notes | 다수 수상 경력 보유 | None |
+| 101 | 이고르 레비트 | category | Piano | None |
+| 106 | 표트르 안데르셰프스키 | category | Piano | None |
 | 117 | 비킹구르 올라프손 | award_name_en, category | Opus Klassik / 올해의 독주 음반 (피아노) | Opus Klassik Award / 올해의 독주 음반 |
 | 121 | 폴 루이스 | category | 올해의 레코딩 | 올해의 음반 |
 | 125 | 스티븐 허프 | award_name | 대영 제국 기사단 (CBE) | 대영 제국 훈장 (CBE) |
+| 128 | 베르트랑 샤마유 | notes | 다수 수상 경력 보유 | None |
+| 134 | 미도리 | category | Lifetime Achievement | None |
+| 136 | 이츠하크 펄만 | category | Lifetime Achievement | None |
 | 137 | 이츠하크 펄만 | award_name, award_name_en | 그래미상 / Grammy Award | 그래미 평생 공로상 / Grammy Lifetime Achievement Award |
 | 142 | 다니엘 호프 | category | 올해의 젊은 아티스트 | 올해의 신인 |
+| 150 | 솔 가베타 | notes | 다수 수상 경력 보유 | None |
 | 153 | 셰쿠 카네 메이슨 | award_name_en | Classic BRIT Awards | Classic BRIT Award |
 | 156 | 카미유 토마 | category | 올해의 신인상 | 올해의 신인상 (기악) |
 | 161 | 안토니오 파파노 | category | 최우수 클래식 솔로 보컬 앨범 | 최우수 클래식 보컬 솔로 |
 | 177 | 르네 플레밍 | award_name | 미국 예술 훈장 | 미국 국가 예술 훈장 |
 | 179 | 사비네 드비엘헤 | category | 올해의 아티스트 | 올해의 성악가 |
-| 184 | 후안 디에고 플로레스 | organization | Laurence Olivier Award | Society of London Theatre |
 | 188 | 엠마누엘 파위 | category | Instrumentalist of the Year | 올해의 기악 솔로 |
-| 190 | 알브레히트 마이어 | category | Instrumentalist of the Year | 올해의 기악 솔로 |
-| 204 | 베를린 필하모닉 오케스트라 | award_name, award_name_en, award_type, organization | 카라얀 상 / Karajan Prize / Honor / Karajan Academy | 헤르베르트 폰 카라얀 음악상 / Herbert von Karajan Music Prize / Industry Award / Festspielhaus Baden-Baden |
+| 190 | 알브레히트 마이어 | category, notes | Instrumentalist of the Year / 다수 수상 경력 보유 | 올해의 기악 솔로 / None |
+| 191 | 마르틴 프뢰스트 | notes | 북유럽 최고 음악상 | None |
+| 204 | 베를린 필하모닉 오케스트라 | award_name, award_name_en, award_type, category, organization | 카라얀 상 / Karajan Prize / Honor / Global Musical Achievement / Karajan Academy | 헤르베르트 폰 카라얀 음악상 / Herbert von Karajan Music Prize / Industry Award / None / Festspielhaus Baden-Baden |
+| 274 | 하비에르 카마레나 | category | Distinguished Achievement | None |
+| 289 | 요미우리 일본 교향악단 | category | Orchestra | None |
 | 291 | 홍콩 필하모닉 | award_name, award_name_en | 그라모폰 클래식 뮤직 어워드 / Gramophone Classical Music Award | 그라모폰 어워드 / Gramophone Award |
 | 297 | 세르게이 타라소프 | award_name, award_name_en, award_type, organization, ranking | 프라하의 봄 국제 음악 콩쿠르 1위 / Prague Spring International Music Competition, 1st prize / None / None / None | 프라하의 봄 국제 음악 콩쿠르 / Prague Spring International Music Competition / Competition / Prague Spring International Music Competition / 1st Prize / Winner |
 | 299 | 세르게이 타라소프 | award_name, award_name_en, award_type, organization, ranking | 시드니 국제 피아노 콩쿠르 1위 / Sydney International Piano Competition, 1st prize / None / None / None | 시드니 국제 피아노 콩쿠르 / Sydney International Piano Competition / Competition / Sydney International Piano Competition / 1st Prize / Winner |
@@ -855,11 +879,10 @@ bash scripts/test_artist_award_rebuild.sh
 | 305 | 크리스티안 짐머만 | award_name, award_name_en, award_type, organization, ranking | 제9회 쇼팽 국제 피아노 콩쿠르 우승 / 9th International Chopin Piano Competition, winner / None / None / None | 쇼팽 국제 피아노 콩쿠르 / International Chopin Piano Competition / Competition / Fryderyk Chopin Institute / 1st Prize / Winner |
 | 306 | 크리스티안 짐머만 | award_type, organization | None / None | Honor / Léonie Sonning Music Foundation |
 | 307 | 크리스티안 짐머만 | award_name, award_name_en, award_type, organization | 프랑스 레지옹 도뇌르 훈장 / French Legion of Honour / None / None | 레지옹 도뇌르 훈장 / Legion of Honour / Honor / 프랑스 정부 |
-| 310 | 크리스티안 짐머만 | award_type, organization | None / None | Honor / Japan Art Association |
-| 311 | 크리스티안 짐머만 | award_name, award_type, organization | 그라모폰 상 / None / None | 그라모폰 어워드 / Industry Award / Gramophone |
+| 310 | 크리스티안 짐머만 | award_type, category, organization | None / None / None | Honor / Music / Japan Art Association |
 | 313 | 아르투르 루빈스타인 | award_type, organization | None / None | Honor / 백악관 |
 | 316 | 아르투르 루빈스타인 | award_name, award_type, organization | 케네디 센터 공로상 / None / None | 케네디 센터 명예상 / Honor / Kennedy Center |
-| 319 | 블라디미르 호로비츠 | award_type, organization | None / None | Industry Award / Recording Academy |
+| 319 | 블라디미르 호로비츠 | award_type, category, organization | None / None / None | Industry Award / 평생 공로상 / Recording Academy |
 | 320 | 블라디미르 호로비츠 | award_type, organization | None / None | Honor / 백악관 |
 | 321 | 블라디미르 호로비츠 | award_type, organization | None / None | Honor / 백악관 |
 | 322 | 블라디미르 호로비츠 | award_name, award_name_en, award_type, organization | 프랑스 레지옹 도뇌르 훈장 / French Legion of Honour / None / None | 레지옹 도뇌르 훈장 / Legion of Honour / Honor / 프랑스 정부 |
@@ -869,9 +892,9 @@ bash scripts/test_artist_award_rebuild.sh
 
 | 상 | 줄 | 연주자 |
 |---|---:|---:|
-| 그라모폰 어워드 | 616 | 212 |
+| 그라모폰 어워드 | 619 | 212 |
 | 에코 클래식 어워드 | 519 | 192 |
-| 그래미상 | 452 | 114 |
+| 그래미상 | 483 | 116 |
 | 오푸스 클래식 어워드 | 121 | 78 |
 | 클래식 브리트 어워드 | 57 | 34 |
 | 로열 필하모닉 협회 상 | 44 | 41 |
@@ -890,6 +913,7 @@ bash scripts/test_artist_award_rebuild.sh
 | 에이버리 피셔 상 | 9 | 9 |
 | 그래미 평생 공로상 | 9 | 9 |
 | 리즈 국제 피아노 콩쿠르 | 8 | 8 |
+| 오페른벨트 올해의 지휘자 | 8 | 1 |
 | 프랑크푸르트 음악상 | 8 | 8 |
 | 쇼팽 국제 피아노 콩쿠르 | 7 | 6 |
 | 로렌스 올리비에 상 | 7 | 5 |
@@ -909,7 +933,6 @@ bash scripts/test_artist_award_rebuild.sh
 | 에이버리 피셔 커리어 그랜트 | 1 | 1 |
 | 카사도 국제 첼로 콩쿠르 | 1 | 1 |
 | 모스크바 국제 그랜드 피아노 콩쿠르 | 1 | 1 |
-| 오페른벨트 올해의 지휘자 | 1 | 1 |
 | 카를로 모렐리 성악 콩쿠르 | 1 | 1 |
 | 길모어 영 아티스트 상 | 1 | 1 |
 | 루트비히 판 베토벤 국제 피아노 콩쿠르 | 1 | 1 |
@@ -925,6 +948,5 @@ bash scripts/test_artist_award_rebuild.sh
 |---|---:|
 | 이름만 맞음(문서 링크로 못 이음) | 87 |
 | 위키데이터에만 있음(목록 문서에서 링크로 못 찾음) | 45 |
-| 요약 줄이 있는 연주자(개별 줄을 넣으면 겹침) | 31 |
 | 이름만 맞음(문서 링크로 못 이음), 연주자 QID 없음 | 6 |
 | 손으로 뺌: 수상은 바렌보임과 시카고·베를린 관악 단원 다섯 명의 실내악(앨범 Quintets (Chicago-Berlin))이고, 칸의 「Berlin Philharmonic」 링크는 단원 소속 표시임 | 1 |

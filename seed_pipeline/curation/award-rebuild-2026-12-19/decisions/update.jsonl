@@ -21,7 +21,7 @@
 {"artist_id": 199, "id": 32, "new": {"display_order": 630}, "old": {"display_order": 40}}
 {"artist_id": 200, "id": 34, "new": {"display_order": 620}, "old": {"display_order": 60}}
 {"artist_id": 201, "id": 35, "new": {"category": "올해의 신인", "display_order": 290}, "old": {"category": "올해의 젊은 아티스트", "display_order": 50}}
-{"artist_id": 201, "id": 36, "new": {"display_order": 410}, "old": {"display_order": 40}}
+{"artist_id": 201, "id": 36, "new": {"category": null, "display_order": 410, "notes": null}, "old": {"category": "Piano", "display_order": 40, "notes": "Gilmore Young Artist Award"}}
 {"artist_id": 202, "id": 37, "new": {"display_order": 60}, "old": {"display_order": 70}}
 {"artist_id": 202, "id": 38, "new": {"display_order": 20}, "old": {"display_order": 100}}
 {"artist_id": 202, "id": 39, "new": {"category": "최우수 클래식 기악 솔로", "display_order": 260}, "old": {"category": "최우수 기악 솔로", "display_order": 80}}
@@ -34,16 +34,16 @@
 {"artist_id": 207, "id": 46, "new": {"display_order": 10}, "old": {"display_order": 100}}
 {"artist_id": 208, "id": 47, "new": {"category": "최우수 기악 솔로 퍼포먼스", "display_order": 260}, "old": {"category": "최우수 기악 솔로", "display_order": 80}}
 {"artist_id": 209, "id": 49, "new": {"category": "올해의 음반 / 기악 부문", "display_order": 280}, "old": {"category": "올해의 음반상 / 기악 부문", "display_order": 90}}
-{"artist_id": 209, "id": 50, "new": {"display_order": 380}, "old": {"display_order": 85}}
+{"artist_id": 209, "id": 50, "new": {"category": null, "display_order": 380}, "old": {"category": "최고 예술가상", "display_order": 85}}
 {"artist_id": 209, "id": 51, "new": {"display_order": 260}, "old": {"display_order": 80}}
 {"artist_id": 210, "id": 53, "new": {"display_order": 260}, "old": {"display_order": 80}}
-{"artist_id": 210, "id": 54, "new": {"display_order": 380}, "old": {"display_order": 70}}
+{"artist_id": 210, "id": 54, "new": {"category": null, "display_order": 380}, "old": {"category": "최고 예술가상", "display_order": 70}}
 {"artist_id": 211, "id": 55, "new": {"display_order": 260}, "old": {"display_order": 80}}
 {"artist_id": 213, "id": 58, "new": {"display_order": 30}, "old": {"display_order": 70}}
 {"artist_id": 213, "id": 59, "new": {"category": "Violin (Senior)", "display_order": 130}, "old": {"category": "Senior Division", "display_order": 60}}
 {"artist_id": 214, "id": 60, "new": {"display_order": 230}, "old": {"display_order": 70}}
 {"artist_id": 214, "id": 61, "new": {"display_order": 260}, "old": {"display_order": 80}}
-{"artist_id": 215, "id": 62, "new": {"display_order": 380}, "old": {"display_order": 70}}
+{"artist_id": 215, "id": 62, "new": {"category": null, "display_order": 380}, "old": {"category": "최고 예술가상", "display_order": 70}}
 {"artist_id": 215, "id": 63, "new": {"display_order": 260}, "old": {"display_order": 90}}
 {"artist_id": 215, "id": 64, "new": {"display_order": 260}, "old": {"display_order": 90}}
 {"artist_id": 215, "id": 65, "new": {"display_order": 810}, "old": {"display_order": 50}}
@@ -70,17 +70,17 @@
 {"artist_id": 300, "id": 87, "new": {"display_order": 740}, "old": {"display_order": 60}}
 {"artist_id": 301, "id": 88, "new": {"display_order": 850}, "old": {"display_order": 60}}
 {"artist_id": 305, "id": 89, "new": {"display_order": 120}, "old": {"display_order": 60}}
-{"artist_id": 309, "id": 90, "new": {"display_order": 290}, "old": {"display_order": 50}}
+{"artist_id": 309, "id": 90, "new": {"display_order": 290, "notes": null}, "old": {"display_order": 50, "notes": "다수 수상 경력 보유"}}
 {"artist_id": 310, "id": 91, "new": {"display_order": 40}, "old": {"display_order": 70}}
 {"artist_id": 311, "id": 93, "new": {"display_order": 200}, "old": {"display_order": 60}}
 {"artist_id": 312, "id": 94, "new": {"display_order": 40}, "old": {"display_order": 70}}
 {"artist_id": 249, "id": 99, "new": {"display_order": 60}, "old": {"display_order": 40}}
 {"artist_id": 249, "id": 100, "new": {"display_order": 280}, "old": {"display_order": 85}}
-{"artist_id": 249, "id": 101, "new": {"display_order": 400}, "old": {"display_order": 90}}
+{"artist_id": 249, "id": 101, "new": {"category": null, "display_order": 400}, "old": {"category": "Piano", "display_order": 90}}
 {"artist_id": 250, "id": 102, "new": {"display_order": 50}, "old": {"display_order": 100}}
 {"artist_id": 250, "id": 103, "new": {"display_order": 260}, "old": {"display_order": 80}}
 {"artist_id": 250, "id": 104, "new": {"display_order": 260}, "old": {"display_order": 80}}
-{"artist_id": 251, "id": 106, "new": {"display_order": 400}, "old": {"display_order": 90}}
+{"artist_id": 251, "id": 106, "new": {"category": null, "display_order": 400}, "old": {"category": "Piano", "display_order": 90}}
 {"artist_id": 251, "id": 107, "new": {"display_order": 420}, "old": {"display_order": 50}}
 {"artist_id": 252, "id": 108, "new": {"display_order": 40}, "old": {"display_order": 100}}
 {"artist_id": 252, "id": 109, "new": {"display_order": 50}, "old": {"display_order": 100}}
@@ -96,10 +96,10 @@
 {"artist_id": 261, "id": 124, "new": {"display_order": 780}, "old": {"display_order": 90}}
 {"artist_id": 261, "id": 125, "new": {"award_name": "대영 제국 훈장 (CBE)", "display_order": 760}, "old": {"award_name": "대영 제국 기사단 (CBE)", "display_order": 60}}
 {"artist_id": 262, "id": 126, "new": {"display_order": 640}, "old": {"display_order": 60}}
-{"artist_id": 263, "id": 128, "new": {"display_order": 320}, "old": {"display_order": 50}}
+{"artist_id": 263, "id": 128, "new": {"display_order": 320, "notes": null}, "old": {"display_order": 50, "notes": "다수 수상 경력 보유"}}
 {"artist_id": 266, "id": 133, "new": {"display_order": 840}, "old": {"display_order": 60}}
-{"artist_id": 266, "id": 134, "new": {"display_order": 370}, "old": {"display_order": 70}}
-{"artist_id": 267, "id": 136, "new": {"display_order": 370}, "old": {"display_order": 95}}
+{"artist_id": 266, "id": 134, "new": {"category": null, "display_order": 370}, "old": {"category": "Lifetime Achievement", "display_order": 70}}
+{"artist_id": 267, "id": 136, "new": {"category": null, "display_order": 370}, "old": {"category": "Lifetime Achievement", "display_order": 95}}
 {"artist_id": 267, "id": 137, "new": {"award_name": "그래미 평생 공로상", "award_name_en": "Grammy Lifetime Achievement Award", "display_order": 270}, "old": {"award_name": "그래미상", "award_name_en": "Grammy Award", "display_order": 90}}
 {"artist_id": 268, "id": 138, "new": {"display_order": 260}, "old": {"display_order": 80}}
 {"artist_id": 268, "id": 139, "new": {"display_order": 260}, "old": {"display_order": 80}}
@@ -112,7 +112,7 @@
 {"artist_id": 273, "id": 147, "new": {"display_order": 260}, "old": {"display_order": 80}}
 {"artist_id": 275, "id": 148, "new": {"display_order": 700}, "old": {"display_order": 50}}
 {"artist_id": 276, "id": 149, "new": {"display_order": 700}, "old": {"display_order": 50}}
-{"artist_id": 276, "id": 150, "new": {"display_order": 290}, "old": {"display_order": 50}}
+{"artist_id": 276, "id": 150, "new": {"display_order": 290, "notes": null}, "old": {"display_order": 50, "notes": "다수 수상 경력 보유"}}
 {"artist_id": 279, "id": 152, "new": {"display_order": 250}, "old": {"display_order": 40}}
 {"artist_id": 279, "id": 153, "new": {"award_name_en": "Classic BRIT Award", "display_order": 310}, "old": {"award_name_en": "Classic BRIT Awards", "display_order": 30}}
 {"artist_id": 280, "id": 154, "new": {"display_order": 110}, "old": {"display_order": 60}}
@@ -133,10 +133,9 @@
 {"artist_id": 296, "id": 178, "new": {"display_order": 670}, "old": {"display_order": 50}}
 {"artist_id": 297, "id": 179, "new": {"category": "올해의 성악가", "display_order": 320}, "old": {"category": "올해의 아티스트", "display_order": 50}}
 {"artist_id": 300, "id": 183, "new": {"display_order": 280}, "old": {"display_order": 80}}
-{"artist_id": 301, "id": 184, "new": {"display_order": 450, "organization": "Society of London Theatre"}, "old": {"display_order": 70, "organization": "Laurence Olivier Award"}}
 {"artist_id": 305, "id": 188, "new": {"category": "올해의 기악 솔로", "display_order": 290}, "old": {"category": "Instrumentalist of the Year", "display_order": 50}}
-{"artist_id": 307, "id": 190, "new": {"category": "올해의 기악 솔로", "display_order": 290}, "old": {"category": "Instrumentalist of the Year", "display_order": 50}}
-{"artist_id": 308, "id": 191, "new": {"display_order": 350}, "old": {"display_order": 70}}
+{"artist_id": 307, "id": 190, "new": {"category": "올해의 기악 솔로", "display_order": 290, "notes": null}, "old": {"category": "Instrumentalist of the Year", "display_order": 50, "notes": "다수 수상 경력 보유"}}
+{"artist_id": 308, "id": 191, "new": {"display_order": 350, "notes": null}, "old": {"display_order": 70, "notes": "북유럽 최고 음악상"}}
 {"artist_id": 313, "id": 197, "new": {"display_order": 20}, "old": {"display_order": 100}}
 {"artist_id": 314, "id": 198, "new": {"display_order": 20}, "old": {"display_order": 40}}
 {"artist_id": 315, "id": 199, "new": {"display_order": 30}, "old": {"display_order": 100}}
@@ -144,7 +143,7 @@
 {"artist_id": 317, "id": 201, "new": {"display_order": 290}, "old": {"display_order": 30}}
 {"artist_id": 318, "id": 202, "new": {"display_order": 260}, "old": {"display_order": 90}}
 {"artist_id": 318, "id": 203, "new": {"display_order": 260}, "old": {"display_order": 90}}
-{"artist_id": 318, "id": 204, "new": {"award_name": "헤르베르트 폰 카라얀 음악상", "award_name_en": "Herbert von Karajan Music Prize", "award_type": "Industry Award", "display_order": 360, "organization": "Festspielhaus Baden-Baden"}, "old": {"award_name": "카라얀 상", "award_name_en": "Karajan Prize", "award_type": "Honor", "display_order": 80, "organization": "Karajan Academy"}}
+{"artist_id": 318, "id": 204, "new": {"award_name": "헤르베르트 폰 카라얀 음악상", "award_name_en": "Herbert von Karajan Music Prize", "award_type": "Industry Award", "category": null, "display_order": 360, "organization": "Festspielhaus Baden-Baden"}, "old": {"award_name": "카라얀 상", "award_name_en": "Karajan Prize", "award_type": "Honor", "category": "Global Musical Achievement", "display_order": 80, "organization": "Karajan Academy"}}
 {"artist_id": 320, "id": 207, "new": {"display_order": 260}, "old": {"display_order": 80}}
 {"artist_id": 322, "id": 211, "new": {"display_order": 260}, "old": {"display_order": 90}}
 {"artist_id": 323, "id": 212, "new": {"display_order": 260}, "old": {"display_order": 90}}
@@ -176,9 +175,9 @@
 {"artist_id": 278, "id": 266, "new": {"display_order": 290}, "old": {"display_order": 50}}
 {"artist_id": 281, "id": 267, "new": {"display_order": 20}, "old": {"display_order": 40}}
 {"artist_id": 282, "id": 269, "new": {"display_order": 20}, "old": {"display_order": 30}}
-{"artist_id": 304, "id": 274, "new": {"display_order": 430}, "old": {"display_order": 50}}
+{"artist_id": 304, "id": 274, "new": {"category": null, "display_order": 430}, "old": {"category": "Distinguished Achievement", "display_order": 50}}
 {"artist_id": 339, "id": 280, "new": {"display_order": 260}, "old": {"display_order": 80}}
-{"artist_id": 352, "id": 289, "new": {"display_order": 480}, "old": {"display_order": 50}}
+{"artist_id": 352, "id": 289, "new": {"category": null, "display_order": 480}, "old": {"category": "Orchestra", "display_order": 50}}
 {"artist_id": 354, "id": 291, "new": {"award_name": "그라모폰 어워드", "award_name_en": "Gramophone Award", "display_order": 280}, "old": {"award_name": "그라모폰 클래식 뮤직 어워드", "award_name_en": "Gramophone Classical Music Award", "display_order": 40}}
 {"artist_id": 359, "id": 294, "new": {"display_order": 260}, "old": {"display_order": 90}}
 {"artist_id": 362, "id": 295, "new": {"display_order": 260}, "old": {"display_order": 70}}
@@ -191,14 +190,11 @@
 {"artist_id": 366, "id": 307, "new": {"award_name": "레지옹 도뇌르 훈장", "award_name_en": "Legion of Honour", "award_type": "Honor", "display_order": 770, "organization": "프랑스 정부"}, "old": {"award_name": "프랑스 레지옹 도뇌르 훈장", "award_name_en": "French Legion of Honour", "award_type": null, "display_order": 3, "organization": null}}
 {"artist_id": 366, "id": 308, "new": {"display_order": 720}, "old": {"display_order": 4}}
 {"artist_id": 366, "id": 309, "new": {"display_order": 730}, "old": {"display_order": 5}}
-{"artist_id": 366, "id": 310, "new": {"award_type": "Honor", "display_order": 340, "organization": "Japan Art Association"}, "old": {"award_type": null, "display_order": 6, "organization": null}}
-{"artist_id": 366, "id": 311, "new": {"award_name": "그라모폰 어워드", "award_type": "Industry Award", "display_order": 280, "organization": "Gramophone"}, "old": {"award_name": "그라모폰 상", "award_type": null, "display_order": 7, "organization": null}}
+{"artist_id": 366, "id": 310, "new": {"award_type": "Honor", "category": "Music", "display_order": 340, "organization": "Japan Art Association"}, "old": {"award_type": null, "category": null, "display_order": 6, "organization": null}}
 {"artist_id": 368, "id": 313, "new": {"award_type": "Honor", "display_order": 800, "organization": "백악관"}, "old": {"award_type": null, "display_order": 1, "organization": null}}
 {"artist_id": 368, "id": 314, "new": {"display_order": 690}, "old": {"display_order": 2}}
 {"artist_id": 368, "id": 316, "new": {"award_name": "케네디 센터 명예상", "award_type": "Honor", "display_order": 370, "organization": "Kennedy Center"}, "old": {"award_name": "케네디 센터 공로상", "award_type": null, "display_order": 4, "organization": null}}
-{"artist_id": 368, "id": 317, "new": {"display_order": 262}, "old": {"display_order": 5}}
-{"artist_id": 367, "id": 318, "new": {"display_order": 261}, "old": {"display_order": 0}}
-{"artist_id": 367, "id": 319, "new": {"award_type": "Industry Award", "display_order": 270, "organization": "Recording Academy"}, "old": {"award_type": null, "display_order": 1, "organization": null}}
+{"artist_id": 367, "id": 319, "new": {"award_type": "Industry Award", "category": "평생 공로상", "display_order": 270, "organization": "Recording Academy"}, "old": {"award_type": null, "category": null, "display_order": 1, "organization": null}}
 {"artist_id": 367, "id": 320, "new": {"award_type": "Honor", "display_order": 800, "organization": "백악관"}, "old": {"award_type": null, "display_order": 2, "organization": null}}
 {"artist_id": 367, "id": 321, "new": {"award_type": "Honor", "display_order": 790, "organization": "백악관"}, "old": {"award_type": null, "display_order": 3, "organization": null}}
 {"artist_id": 367, "id": 322, "new": {"award_name": "레지옹 도뇌르 훈장", "award_name_en": "Legion of Honour", "award_type": "Honor", "display_order": 770, "organization": "프랑스 정부"}, "old": {"award_name": "프랑스 레지옹 도뇌르 훈장", "award_name_en": "French Legion of Honour", "award_type": null, "display_order": 4, "organization": null}}
