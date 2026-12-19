@@ -1,12 +1,13 @@
 # 수상 근거·부문 영어와 연주자 국적 여러 개 (2026-12-19)
 
-리드 지시 세 가지입니다. migration 다섯 개를 만들었고, 운영에는 넣지 않았습니다.
+리드 지시 세 가지와 리뷰 뒤 결정 두 가지입니다. migration 여섯 개를 만들었고, 운영에는 넣지 않았습니다.
 
 - `202612190007_add_artist_award_category_en.sql`: `artist_awards.category_en` 칸(DDL)
 - `202612190008_add_artist_nationalities.sql`: `artist_nationalities` 표(DDL)
 - `202612190009_fill_artist_nationalities_from_legacy.sql`: 국적 1단계, 729명
 - `202612190010_fill_artist_award_category_en.sql`: 부문 영어, 1,638줄
 - `202612190011_add_second_artist_nationalities.sql`: 두 번째 국적, 28명 31줄
+- `202612190012_set_primary_nationality_for_international_artists.sql`: International 이던 2명의 대표 국적
 
 DDL 과 데이터는 파일을 나눴습니다. MySQL 은 DDL 을 되돌리지 못하기 때문입니다.
 
@@ -18,8 +19,14 @@ DDL 과 데이터는 파일을 나눴습니다. MySQL 은 DDL 을 되돌리지 �
   - 목록 `GET /artists`, 상세 `GET /artists/{id}`, 검색 `GET /artists/search` 입니다. `nationality` 가 나가는 곳은 `Artist` 하나뿐입니다.
   - 한 번의 `artist_id IN (…)` 질의로 채웁니다(목록에서 연주자마다 묻지 않음).
   - 표에 줄이 없으면 빈 배열입니다. 기존 `nationality` 는 그대로 나갑니다.
-  - 앞으로 API(`POST /artists`)로 만든 연주자는 국적 줄이 없어 빈 배열입니다. 화면은 이때 `nationality` 를 쓰면 됩니다.
-  - `PUT /artists/{id}` 로 `nationality` 를 바꿔도 새 표는 따라가지 않습니다.
+- 관리자 `POST /artists`·`PUT /artists/{id}` 가 `nationality` 를 넣거나 바꾸면 대표 국적 줄(display_order 0)을 맞춥니다.
+  - 대응표는 `src/artist/nationality.rs` 한 곳에 있고, migration 202612190009 의 값·`nationality_map.json` 과 같은지 단위 테스트가 맞대어 봅니다.
+  - 대응표로 코드가 나오면 대표 줄을 `source='admin'` 으로 바꿔 넣습니다. 대표 국적이 이미 그 나라면 그대로 둡니다.
+  - 그 나라가 두 번째 국적으로 있었으면 그 줄을 지우고 대표 줄로 넣습니다(같은 나라 줄은 하나).
+  - 대응 못 하는 값(소련·International 등)이면 표는 그대로 두고 경고 로그만 남깁니다. 칸만 바뀌므로 `nationality` 와 `nationalities[0]` 이 어긋날 수 있습니다.
+  - 로마자는 대소문자를 가리지 않고 앞뒤 공백을 뗍니다(migration 은 utf8mb4_unicode_ci 로 맞댐).
+  - `nationality` 를 안 보내거나 지금 값과 같으면 표를 건드리지 않습니다.
+  - 0008 의 `source` CHECK 에 `admin` 을 더했습니다(0008 은 아직 어디에도 적용되지 않음).
 
 응답 예(운영 사본에 migration 을 넣은 뒤):
 
@@ -129,7 +136,7 @@ NULL 로 남은 611줄의 부문 이름은 서로 다른 것이 36가지입니�
 - Scotland(왕립 스코틀랜드 국립 관현악단 814)는 GB, Hong Kong(홍콩 필하모닉 354)은 HK, 중화민국(Hu Nai-yuan 484)은 TW, 네덜란드 왕국은 NL 입니다.
 - 빗금 값 8가지는 앞 나라만 옮겼습니다. 뒤 나라는 2단계 규칙을 따랐습니다(아래).
 
-옮기지 않은 값(11명, 국적 줄 없음 → `nationalities: []`):
+옮기지 않은 값(11명, 국적 줄 없음 → `nationalities: []`). 이 가운데 228·232 는 아래 「대표 국적 고치기」로 채웠습니다.
 
 | 값 | 연주자 |
 |---|---|
@@ -148,7 +155,7 @@ NULL 로 남은 611줄의 부문 이름은 서로 다른 것이 36가지입니�
   - 인정한 글: 시민권·국적·귀화 문장, 정보 상자의 국적·시민권 칸, 「…로 귀화한 사람」 분류
   - 인정하지 않은 글: 첫 문장 꾸밈말(「Taiwanese-Australian」)뿐인 것, 「~계」, 출생지(「German-born」)
 
-후보는 67명 77쌍이었습니다. 넣기 31쌍, 후보 18쌍, 넣지 않음 28쌍입니다.
+후보는 67명 77쌍이었습니다. 넣기 31쌍, 대표 국적 2쌍(아래), 후보 16쌍, 넣지 않음 28쌍입니다.
 
 - 문서는 2026-12-19 판을 받았고, `evidence_url` 은 그 판 주소(oldid)입니다.
 - `display_order` 는 대표 국적(0) 다음에 빗금 값 뒤 나라를 1, 나머지는 나라 코드 순입니다.
@@ -189,7 +196,7 @@ NULL 로 남은 611줄의 부문 이름은 서로 다른 것이 36가지입니�
 | 862 | 레오폴드 스토코프스키 | United States | GB | ko 정보 상자 국적(en 첫 문장 British conductor) | 「국적 = 영국」 |
 | 913 | 바실리 페트렌코 | Russia | GB | en 본문 시민권 | 「He became a British citizen in 2015」 |
 
-후보로 남긴 18쌍(`decisions/second_nationality.jsonl` verdict=candidate):
+후보로 남긴 16쌍(`decisions/second_nationality.jsonl` verdict=candidate):
 
 | id | 이름 | 지금 값 | 나라 | 까닭 | 인용 |
 |---:|---|---|---|---|---|
@@ -197,8 +204,6 @@ NULL 로 남은 611줄의 부문 이름은 서로 다른 것이 36가지입니�
 | 208 | 안드라시 쉬프 | 영국/헝가리 | HU | ko 정보 상자뿐이고 같은 칸의 오스트리아는 en 이 버렸다고 적음(솔티 664 와 같게 후보) | 「국적 = 헝가리, 오스트리아, 영국」 |
 | 213 | 레이 첸 | 대만/호주 | AU | 첫 문장 꾸밈말뿐, ko 문서 없음 | 「is a Taiwanese-Australian violinist」 |
 | 215 | 요요 마 | 프랑스/미국 | US | ko 정보 상자 국적이 「중국계 미국인」, en 은 첫 문장 「American cellist」뿐 | 「국적 = 중국계 미국인」 |
-| 228 | 브루스 리우 | International | CA | 지금 값 International(대표 국적 없음). 첫 문장 꾸밈말뿐 | 「is a Canadian pianist」 |
-| 232 | 레오노라 아르멜리니 | International | IT | 지금 값 International(대표 국적 없음). 첫 문장 꾸밈말뿐 | 「is an Italian pianist」 |
 | 266 | 미도리 | Japan | US | 첫 문장 꾸밈말뿐, ko 문서 없음 | 「is a Japanese-born American violinist」 |
 | 267 | 이츠하크 펄만 | USA | IL | en 첫 문장 꾸밈말, ko 정보 상자는 「이스라엘계 미국인」 | 「is an Israeli-American violinist」 |
 | 284 | 카미유 토마 | France | BE | 첫 문장 꾸밈말뿐, ko 문서 없음 | 「is a Franco-Belgian cellist」 |
@@ -235,6 +240,23 @@ NULL 로 남은 611줄의 부문 이름은 서로 다른 것이 36가지입니�
 | 216 | 미샤 마이스키 | 라트비아/이스라엘 | IL | 넣음 |
 | 220 | 사이먼 래틀 | 영국/독일 | DE | P27 에 독일 없음 |
 
+### 대표 국적 고치기(202612190012)
+
+리뷰 뒤 리드 결정입니다. 지금 값이 International 이라 대표 국적이 없던 4명 가운데, 202612190005(#210)의 소리타·가르시아처럼 위키데이터 P27 과 위키백과 문서가 같은 나라인 사람만 고쳤습니다.
+
+- `nationality` 칸을 #210 과 같은 영어 국가명으로 바꾸고, 대표 국적 줄(display_order 0, `wikidata+wikipedia`, 근거 문서)을 넣습니다.
+- id 와 옛 값(International)이 같을 때만 바꾸고, 국적 줄이 없을 때만 넣습니다.
+
+| id | 이름 | 고친 값 | 코드 | 근거 |
+|---:|---|---|---|---|
+| 228 | 브루스 리우 | Canada | CA | P27 캐나다, en 「Bruce Liu (…) is a Canadian pianist.」 (oldid=1391837422) |
+| 232 | 레오노라 아르멜리니 | Italy | IT | P27 이탈리아, en 「Leonora Armellini (born 25 June 1992) is an Italian pianist.」 (oldid=1307378873) |
+
+보류한 2명(`nationality` International, `nationalities: []` 그대로):
+
+- 하오 라오(231): 위키데이터와 이어져 있지 않습니다.
+- 제이제이 준 리 부이(233): P27 은 캐나다지만 en·ko 위키백과 문서가 없습니다.
+
 ### 대표 국적(지금 값)이 P27 과 어긋나는 사람
 
 이번에는 고치지 않았습니다. 지금 값은 호환용 칸에서 옮긴 것이라 그대로 두었습니다. 대표 국적(display_order 0)이라 화면에 맨 앞으로 나갑니다.
@@ -247,9 +269,10 @@ NULL 로 남은 611줄의 부문 이름은 서로 다른 것이 36가지입니�
 
 ## 다음 일
 
-- 브루스 리우(228, P27 캐나다·en 「a Canadian pianist」)·아르멜리니(232, P27 이탈리아·en 「an Italian pianist」)는 #210 의 소리타·가르시아처럼 `nationality` 칸(International)을 고칠 수 있는 경우입니다. 이번 범위(두 번째 국적)가 아니라 후보로만 남겼습니다.
-- 에코·오푸스·빅투아르의 영어는 수상자 대조가 아니라 부문 이름끼리 맞춘 것입니다. 빅투아르 en 목록은 표기가 거칩니다(「Revelation opera singer」). 그대로 둘지 NULL 로 돌릴지 정해야 합니다.
-- 위 「대표 국적이 P27 과 어긋나는 사람」 14명의 대표 국적.
+- 위 「대표 국적이 P27 과 어긋나는 사람」 14명의 대표 국적(12/19 리드 결정: 이번에는 안 고침).
+- 하오 라오(231)·제이제이 준 리 부이(233)는 근거가 생기면 같은 규칙으로 고칩니다.
+
+에코·오푸스·빅투아르의 영어 부문(부문 이름끼리 맞춘 것)은 12/19 리드 결정으로 그대로 둡니다.
 
 ## 시험
 
@@ -259,11 +282,14 @@ NULL 로 남은 611줄의 부문 이름은 서로 다른 것이 36가지입니�
 
 - 국적 1단계: 729줄, 다시 넣으면 0. 줄 없는 연주자 11명(값별 수까지), 값이 대응표와 같음
 - 부문 영어: 1,638문장이 모두 1줄, 다시 넣으면 0. 값이 `decisions/category_en.jsonl` 과 같고, 수상 줄의 다른 칸은 그대로. 부문 없는 줄·한글 값 0
-- 국적 2단계: 31문장이 모두 1줄, 다시 넣으면 0. 전체 760줄, 두 나라 이상 28명, 연주자 안 순서 겹침 0
-- artists 는 그대로
-- 저장소 통합 테스트(`tests/artist_nationalities_integration.rs`): 상세(204·186·244·206·495), 목록 100명, 검색 「아르헤리치」의 `nationalities` 와 수상 줄 JSON 칸
+- 국적 2단계: 31문장이 모두 1줄, 다시 넣으면 0. 두 나라 이상 28명, 연주자 안 순서 겹침 0
+- 대표 국적: 4문장이 모두 1줄, 다시 넣으면 0. 228 Canada·CA, 232 Italy·IT, 줄 없는 연주자 9명(International 2·소련 6·유고슬라비아 1), 국적 줄 전체 762
+- artists 는 228·232 말고 그대로
+- 저장소 통합 테스트(`tests/artist_nationalities_integration.rs`): 상세(204·186·244·206·495), 목록 100명, 검색 「아르헤리치」의 `nationalities` 와 수상 줄 JSON 칸, 228 의 `["CA"]`
+  - 관리자 경로: 시험 연주자를 「캐나다」로 만들고 「중국/미국」「United States」(두 번째 국적이던 US)「미국」「소련」으로 바꿔 대표 줄·경고를 보고 지웁니다.
   - 이 시험으로 `country_code`(ascii_bin)가 BINARY 로 읽혀 디코드가 실패하는 것을 찾아 고쳤습니다.
 - HTTP 서버를 띄워 부르지는 않았습니다. 처리기는 저장소 값을 그대로 `Json` 으로 냅니다.
+- sqlx MIGRATOR(서버가 넣는 길)로 0007~0012 를 두 번 넣어 mysql 길과 같은 결과인지 봅니다.
 - 기대값이 12/19 운영 상태로 박혀 있어, 운영에 넣은 뒤에는 그대로 다시 돌릴 수 없습니다.
 
 ## 파일
@@ -275,7 +301,7 @@ NULL 로 남은 611줄의 부문 이름은 서로 다른 것이 36가지입니�
 - `decisions/second_nationality.jsonl`: 두 번째 국적 판정(`tools/judge.py` 의 판정표, 인용이 원문에 있는지 검사)
 - `decisions/category_en.jsonl`: 수상 줄마다 부문 영어·규칙·근거(`tools/category_en_fill.py`)
 - `raw/manifest.tsv`: 받은 파일 SHA-256(`raw/wd`·`raw/wiki` 는 커밋하지 않음)
-- `tools/make_migrations.py`: migration 0009~0011 생성
+- `tools/make_migrations.py`: migration 0009~0012 생성
 
 ## 다시 만들기
 
@@ -293,6 +319,7 @@ python3 -I $R/tools/build.py <임시 #208> <임시 #208>/found.jsonl <임시 #20
 python3 -I $R/tools/build.py <임시 #209> <임시 #209>/found.jsonl <임시 #209>/name_only.jsonl
 python3 -I $D/tools/category_en_fill.py $D $R <임시 #208> <임시 #209>
 python3 -I $D/tools/make_migrations.py $D migrations/202612190009_fill_artist_nationalities_from_legacy.sql \
-  migrations/202612190010_fill_artist_award_category_en.sql migrations/202612190011_add_second_artist_nationalities.sql
+  migrations/202612190010_fill_artist_award_category_en.sql migrations/202612190011_add_second_artist_nationalities.sql \
+  migrations/202612190012_set_primary_nationality_for_international_artists.sql
 QP=<qp.sh> bash scripts/test_award_nation.sh
 ```
