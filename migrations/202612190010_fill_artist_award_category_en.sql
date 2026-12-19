@@ -1,5 +1,6 @@
 -- 수상 부문 영어(category_en)를 줄마다 채운다.
--- 값은 원문 영어 부문명이다. 원문이 영어가 아닌 상은 같은 상 영어 문서에 대응 부문이 있을 때만 채웠다.
+-- 재구축·QID 채우기가 넣은 줄은 원문 영어 부문명이다. 원문이 영어가 아닌 상은 같은 상 영어 문서에
+-- 대응 부문이 있을 때만 채웠다. already_english 줄은 재구축 전부터 있던 영어 표기를 그대로 복사한 것이다.
 -- id·연주자·지금 category 를 조건으로 걸고, category_en 이 비어 있을 때만 바꾼다(다시 돌려도 0줄).
 -- 근거·규칙: seed_pipeline/curation/award-nation-2026-12-19/decisions/category_en.jsonl, REPORT.md
 -- 채우는 줄 1638: already_english 103, insert_208 1475, insert_209 4, kept_grammy_single_page 4, kept_matched_found 52
