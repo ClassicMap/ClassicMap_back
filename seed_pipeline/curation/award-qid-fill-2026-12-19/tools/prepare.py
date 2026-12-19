@@ -49,8 +49,15 @@ def main() -> None:
         ents: dict[str, Any] = json.load(f)
     with open(os.path.join(wd, "qidfill_entities.json"), encoding="utf-8") as f:
         new: dict[str, Any] = json.load(f)
-    if set(new) != set(confirm.values()):
-        raise SystemExit("qidfill_entities.json 과 확정 QID 가 다름")
+    missing = set(confirm.values()) - set(new)
+    if missing:
+        raise SystemExit(f"qidfill_entities.json 에 확정 QID 가 없음: {sorted(missing)}")
+    # 받아 둔 항목 가운데 확정한 것만 더한다(보류로 돌린 사람은 잇지 않음)
+    new = {q: e for q, e in new.items() if q in set(confirm.values())}
+    titles = {
+        lang: {e.get("sitelinks", {}).get(f"{lang}wiki", {}).get("title") for e in new.values()}
+        for lang in ("en", "ko", "de", "fr")
+    }
     for q, e in new.items():
         if q in ents and ents[q] != e:
             raise SystemExit(f"{q} 가 #208 스냅샷과 다름")
@@ -64,6 +71,8 @@ def main() -> None:
         with open(os.path.join(wd, f"qidfill_redirects_{lang}.json"), encoding="utf-8") as f:
             add: dict[str, list[str]] = json.load(f)
         for title, sources in add.items():
+            if title not in titles[lang]:
+                continue
             if title in rd and sorted(rd[title]) != sorted(sources):
                 raise SystemExit(f"{lang}:{title} 넘겨주기가 #208 스냅샷과 다름")
             rd[title] = sources

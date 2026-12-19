@@ -114,7 +114,8 @@ def main() -> None:
         f"{len(confirm)}명을 엔티티에 잇는다(award-qid-fill-2026-12-19).",
         "-- 확정 근거(근거 있는 기존 수상 줄·DB 음반·bio 의 구체 사실과 위키백과 문서 대조)는",
         "-- seed_pipeline/curation/award-qid-fill-2026-12-19/decisions/qid.jsonl 에 있다.",
-        "-- 이름만으로 확정한 연주자는 없다. 나머지 15명은 보류(같은 파일에 이유).",
+        "-- 이름만으로 확정한 연주자는 없다. 나머지 "
+        f"{len(decisions) - len(confirm)}명은 보류(같은 파일에 이유).",
         "-- 엔티티 id 는 식별자 집합의 uuid5(202610110001 과 같은 규칙),",
         "-- 이름은 우리 artists 행 그대로다.",
         "",
