@@ -1,7 +1,7 @@
--- QID 가 없던 보이는 연주자 24명 가운데 위키데이터 항목을 확정한 9명을 엔티티에 잇는다(award-qid-fill-2026-12-19).
+-- QID 가 없던 보이는 연주자 24명 가운데 위키데이터 항목을 확정한 8명을 엔티티에 잇는다(award-qid-fill-2026-12-19).
 -- 확정 근거(근거 있는 기존 수상 줄·DB 음반·bio 의 구체 사실과 위키백과 문서 대조)는
 -- seed_pipeline/curation/award-qid-fill-2026-12-19/decisions/qid.jsonl 에 있다.
--- 이름만으로 확정한 연주자는 없다. 나머지 15명은 보류(같은 파일에 이유).
+-- 이름만으로 확정한 연주자는 없다. 나머지 16명은 보류(같은 파일에 이유).
 -- 엔티티 id 는 식별자 집합의 uuid5(202610110001 과 같은 규칙),
 -- 이름은 우리 artists 행 그대로다.
 
@@ -225,49 +225,6 @@ UPDATE artists artist SET artist.authority_entity_id = 'ad0d8cb3-e8ae-5d26-8987-
 WHERE artist.id = 244 AND artist.authority_entity_id IS NULL
   AND artist.english_name = 'Ji-Yoon Lee' AND artist.origin = 'manual'
   AND NOT EXISTS (SELECT 1 FROM (SELECT authority_entity_id FROM artists) linked WHERE linked.authority_entity_id = 'ad0d8cb3-e8ae-5d26-8987-71cea3e4c8cd');
-
--- Maria Agresta (Q16977426) → artists 299
-INSERT INTO authority_entities (id, entity_kind, editorial_status, origin, editor_locked)
-SELECT '6be82343-a6cc-5e11-8e10-78f9912f3679', 'person', 'IDENTIFIERS_MATCHED', 'manual', 1
-WHERE NOT EXISTS (SELECT 1 FROM (SELECT id FROM authority_entities) existing WHERE existing.id = '6be82343-a6cc-5e11-8e10-78f9912f3679');
-INSERT INTO entity_names
-    (authority_entity_id, locale, name_kind, name_value, normalized_value, is_preferred, origin, editor_locked)
-SELECT '6be82343-a6cc-5e11-8e10-78f9912f3679', 'en', 'canonical', 'Maria Agresta', 'maria agresta', 1, 'manual', 1
-WHERE NOT EXISTS (SELECT 1 FROM (SELECT authority_entity_id, locale, name_kind FROM entity_names) existing
-    WHERE existing.authority_entity_id = '6be82343-a6cc-5e11-8e10-78f9912f3679' AND existing.locale = 'en' AND existing.name_kind = 'canonical');
-INSERT INTO entity_names
-    (authority_entity_id, locale, name_kind, name_value, normalized_value, is_preferred, origin, editor_locked)
-SELECT '6be82343-a6cc-5e11-8e10-78f9912f3679', 'ko', 'canonical', '마리아 아그레스타', '마리아 아그레스타', 1, 'manual', 1
-WHERE NOT EXISTS (SELECT 1 FROM (SELECT authority_entity_id, locale, name_kind FROM entity_names) existing
-    WHERE existing.authority_entity_id = '6be82343-a6cc-5e11-8e10-78f9912f3679' AND existing.locale = 'ko' AND existing.name_kind = 'canonical');
-INSERT INTO external_identifiers (authority_entity_id, namespace, external_id)
-SELECT '6be82343-a6cc-5e11-8e10-78f9912f3679', 'gnd', '1020369191'
-WHERE NOT EXISTS (SELECT 1 FROM (SELECT namespace, external_id FROM external_identifiers) existing
-    WHERE existing.namespace = 'gnd' AND existing.external_id = '1020369191');
-INSERT INTO external_identifiers (authority_entity_id, namespace, external_id)
-SELECT '6be82343-a6cc-5e11-8e10-78f9912f3679', 'isni', '0000000453080067'
-WHERE NOT EXISTS (SELECT 1 FROM (SELECT namespace, external_id FROM external_identifiers) existing
-    WHERE existing.namespace = 'isni' AND existing.external_id = '0000000453080067');
-INSERT INTO external_identifiers (authority_entity_id, namespace, external_id)
-SELECT '6be82343-a6cc-5e11-8e10-78f9912f3679', 'lccn', 'no2012041531'
-WHERE NOT EXISTS (SELECT 1 FROM (SELECT namespace, external_id FROM external_identifiers) existing
-    WHERE existing.namespace = 'lccn' AND existing.external_id = 'no2012041531');
-INSERT INTO external_identifiers (authority_entity_id, namespace, external_id)
-SELECT '6be82343-a6cc-5e11-8e10-78f9912f3679', 'musicbrainz_artist', 'eb0b103a-49da-4f1e-8070-1d96d450ec66'
-WHERE NOT EXISTS (SELECT 1 FROM (SELECT namespace, external_id FROM external_identifiers) existing
-    WHERE existing.namespace = 'musicbrainz_artist' AND existing.external_id = 'eb0b103a-49da-4f1e-8070-1d96d450ec66');
-INSERT INTO external_identifiers (authority_entity_id, namespace, external_id)
-SELECT '6be82343-a6cc-5e11-8e10-78f9912f3679', 'viaf', '232947655'
-WHERE NOT EXISTS (SELECT 1 FROM (SELECT namespace, external_id FROM external_identifiers) existing
-    WHERE existing.namespace = 'viaf' AND existing.external_id = '232947655');
-INSERT INTO external_identifiers (authority_entity_id, namespace, external_id)
-SELECT '6be82343-a6cc-5e11-8e10-78f9912f3679', 'wikidata', 'Q16977426'
-WHERE NOT EXISTS (SELECT 1 FROM (SELECT namespace, external_id FROM external_identifiers) existing
-    WHERE existing.namespace = 'wikidata' AND existing.external_id = 'Q16977426');
-UPDATE artists artist SET artist.authority_entity_id = '6be82343-a6cc-5e11-8e10-78f9912f3679'
-WHERE artist.id = 299 AND artist.authority_entity_id IS NULL
-  AND artist.english_name = 'Maria Agresta' AND artist.origin = 'manual'
-  AND NOT EXISTS (SELECT 1 FROM (SELECT authority_entity_id FROM artists) linked WHERE linked.authority_entity_id = '6be82343-a6cc-5e11-8e10-78f9912f3679');
 
 -- Dmitri Masleev (Q20635115) → artists 313
 INSERT INTO authority_entities (id, entity_kind, editorial_status, origin, editor_locked)

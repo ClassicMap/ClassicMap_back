@@ -108,7 +108,7 @@
 {"authority_entity_id": "b4828d43-d73e-57db-ad50-2452455e8abe", "category": "soprano", "english_name": "Pretty Yende", "hidden_reason": null, "id": 296, "name": "프리티 옌데", "origin": "manual", "wikidata": ["Q7242299"]}
 {"authority_entity_id": "5a5106e7-b7a3-5e88-92de-3a33f3e81d98", "category": "soprano", "english_name": "Sabine Devieilhe", "hidden_reason": null, "id": 297, "name": "사비네 드비엘헤", "origin": "manual", "wikidata": ["Q6497759"]}
 {"authority_entity_id": "f175544e-002e-52cc-a82d-516da68d3853", "category": "soprano", "english_name": "Aleksandra Kurzak", "hidden_reason": null, "id": 298, "name": "알렉산드라 쿠르작", "origin": "manual", "wikidata": ["Q1708573"]}
-{"authority_entity_id": null, "category": "soprano", "english_name": "Maria Agresta", "hidden_reason": null, "id": 299, "name": "마리아 아그레스타", "origin": "manual", "wikidata": ["Q16977426"]}
+{"authority_entity_id": null, "category": "soprano", "english_name": "Maria Agresta", "hidden_reason": null, "id": 299, "name": "마리아 아그레스타", "origin": "manual", "wikidata": null}
 {"authority_entity_id": "0afeb9a7-d193-5216-836f-12d3f2a9251a", "category": "tenor", "english_name": "Jonas Kaufmann", "hidden_reason": null, "id": 300, "name": "요나스 카우프만", "origin": "manual", "wikidata": ["Q62358"]}
 {"authority_entity_id": "16e2fb92-c504-5c8a-bb13-dd09cfb1f384", "category": "tenor", "english_name": "Juan Diego Flórez", "hidden_reason": null, "id": 301, "name": "후안 디에고 플로레스", "origin": "manual", "wikidata": ["Q160427"]}
 {"authority_entity_id": "92af2496-4b55-53ad-8804-c25b345b94a1", "category": "tenor", "english_name": "Piotr Beczała", "hidden_reason": null, "id": 302, "name": "피오트르 베차와", "origin": "manual", "wikidata": ["Q614016"]}
