@@ -2,7 +2,7 @@
 -- 1) 근거(evidence_url) 없는 줄을 지운다. 그새 근거가 채워진 줄은 조건에 걸려 남는다.
 -- 2) 위키백과 수상자 목록에서 문서 링크→위키데이터 QID→artists 로 이은 수상을 넣는다.
 --    같은 연주자·상·해·부문·근거 줄이 이미 있으면 넣지 않는다(다시 돌려도 0줄).
--- 지우기 49줄, 넣기 788줄. 근거·후보는 seed_pipeline/curation/award-rebuild-2026-12-19/ 에 있다.
+-- 지우기 49줄, 넣기 793줄. 근거·후보는 seed_pipeline/curation/award-rebuild-2026-12-19/ 에 있다.
 
 DELETE FROM artist_awards WHERE id = 30 AND artist_id = 199 AND year <=> '1993' AND award_name <=> '황금 기사상 (Golden Knight Award)' AND evidence_url IS NULL;
 DELETE FROM artist_awards WHERE id = 52 AND artist_id = 209 AND year <=> '1995' AND award_name <=> '에이버리 피셔 커리어 그랜트' AND evidence_url IS NULL;
@@ -172,6 +172,9 @@ INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_typ
 SELECT a.id, '1997', '레오니 소닝 음악상', 'Léonie Sonning Music Prize', 'Honor', 'Léonie Sonning Music Foundation', NULL, 'Winner', 'Wikipedia list', 50, 'https://en.wikipedia.org/w/index.php?oldid=1386194845', '2026-12-19'
 FROM artists a WHERE a.id = 208 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 208 AND x.award_name = '레오니 소닝 음악상' AND x.year <=> '1997' AND x.category <=> NULL AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1386194845');
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, evidence_url, verified_at)
+SELECT a.id, '1995', '에이버리 피셔 커리어 그랜트', 'Avery Fisher Career Grant', 'Industry Award', 'Lincoln Center for the Performing Arts', '커리어 개발', 'Recipient', 'Wikipedia article', 70, 'https://de.wikipedia.org/w/index.php?oldid=271773256', '2026-12-19'
+FROM artists a WHERE a.id = 209 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 209 AND x.award_name = '에이버리 피셔 커리어 그랜트' AND x.year <=> '1995' AND x.category <=> '커리어 개발' AND x.evidence_url <=> 'https://de.wikipedia.org/w/index.php?oldid=271773256');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, evidence_url, verified_at)
 SELECT a.id, '2009', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 기악 솔로 퍼포먼스', 'Winner', 'Wikipedia list', 50, 'https://en.wikipedia.org/w/index.php?oldid=1383041487', '2026-12-19'
 FROM artists a WHERE a.id = 209 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 209 AND x.award_name = '그래미상' AND x.year <=> '2009' AND x.category <=> '최우수 기악 솔로 퍼포먼스' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1383041487');
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, evidence_url, verified_at)
@@ -244,6 +247,9 @@ INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_typ
 SELECT a.id, '2006', '레오니 소닝 음악상', 'Léonie Sonning Music Prize', 'Honor', 'Léonie Sonning Music Foundation', NULL, 'Winner', 'Wikipedia list', 50, 'https://en.wikipedia.org/w/index.php?oldid=1386194845', '2026-12-19'
 FROM artists a WHERE a.id = 215 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 215 AND x.award_name = '레오니 소닝 음악상' AND x.year <=> '2006' AND x.category <=> NULL AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1386194845');
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, evidence_url, verified_at)
+SELECT a.id, '1973', '카사도 국제 첼로 콩쿠르', 'Gaspar Cassadó International Cello Competition', 'Competition', 'Gaspar Cassadó International Cello Competition', 'Cello', '1st Prize / Winner', 'Wikipedia article', 40, 'https://de.wikipedia.org/w/index.php?oldid=270008663', '2026-12-19'
+FROM artists a WHERE a.id = 216 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 216 AND x.award_name = '카사도 국제 첼로 콩쿠르' AND x.year <=> '1973' AND x.category <=> 'Cello' AND x.evidence_url <=> 'https://de.wikipedia.org/w/index.php?oldid=270008663');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, evidence_url, verified_at)
 SELECT a.id, '2012', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 오케스트라 퍼포먼스', 'Winner', 'Wikipedia list', 50, 'https://en.wikipedia.org/w/index.php?oldid=1391583959', '2026-12-19'
 FROM artists a WHERE a.id = 218 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 218 AND x.award_name = '그래미상' AND x.year <=> '2012' AND x.category <=> '최우수 오케스트라 퍼포먼스' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1391583959');
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, evidence_url, verified_at)
@@ -288,6 +294,9 @@ FROM artists a WHERE a.id = 220 AND NOT EXISTS (SELECT 1 FROM artist_awards x WH
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, evidence_url, verified_at)
 SELECT a.id, '2011', '루빈슈타인 국제 피아노 마스터 콩쿠르', 'Arthur Rubinstein International Piano Master Competition', 'Competition', 'Rubinstein International Piano Master Competition', 'Piano', '2nd Prize', 'Wikipedia list', 40, 'https://en.wikipedia.org/w/index.php?oldid=1383302152', '2026-12-19'
 FROM artists a WHERE a.id = 223 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 223 AND x.award_name = '루빈슈타인 국제 피아노 마스터 콩쿠르' AND x.year <=> '2011' AND x.category <=> 'Piano' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1383302152');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, evidence_url, verified_at)
+SELECT a.id, '2018', '모스크바 국제 그랜드 피아노 콩쿠르', 'Grand Piano Competition', 'Competition', 'Grand Piano Competition', 'Young Artist', '1st Prize / Winner', 'Wikipedia article', 40, 'https://fr.wikipedia.org/w/index.php?oldid=239078175', '2026-12-19'
+FROM artists a WHERE a.id = 225 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 225 AND x.award_name = '모스크바 국제 그랜드 피아노 콩쿠르' AND x.year <=> '2018' AND x.category <=> 'Young Artist' AND x.evidence_url <=> 'https://fr.wikipedia.org/w/index.php?oldid=239078175');
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, evidence_url, verified_at)
 SELECT a.id, '2014', '대원음악상', 'Daewon Music Award', 'Industry Award', '대원문화재단', '대상', 'Winner', 'Wikipedia list', 50, 'https://ko.wikipedia.org/w/index.php?oldid=40380296', '2026-12-19'
 FROM artists a WHERE a.id = 234 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 234 AND x.award_name = '대원음악상' AND x.year <=> '2014' AND x.category <=> '대상' AND x.evidence_url <=> 'https://ko.wikipedia.org/w/index.php?oldid=40380296');
@@ -484,6 +493,9 @@ INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_typ
 SELECT a.id, '2020', '인터내셔널 오페라 어워드', 'International Opera Awards', 'Industry Award', 'International Opera Awards', 'Conductor', 'Winner', 'Wikipedia list', 50, 'https://en.wikipedia.org/w/index.php?oldid=1390356539', '2026-12-19'
 FROM artists a WHERE a.id = 291 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 291 AND x.award_name = '인터내셔널 오페라 어워드' AND x.year <=> '2020' AND x.category <=> 'Conductor' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1390356539');
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, evidence_url, verified_at)
+SELECT a.id, '2020', '오페른벨트 올해의 지휘자', 'Opernwelt Conductor of the Year', 'Industry Award', 'Opernwelt', 'Conductor', 'Winner', 'Wikipedia article', 50, 'https://de.wikipedia.org/w/index.php?oldid=269705552', '2026-12-19'
+FROM artists a WHERE a.id = 291 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 291 AND x.award_name = '오페른벨트 올해의 지휘자' AND x.year <=> '2020' AND x.category <=> 'Conductor' AND x.evidence_url <=> 'https://de.wikipedia.org/w/index.php?oldid=269705552');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, evidence_url, verified_at)
 SELECT a.id, '2026', '레오니 소닝 음악상', 'Léonie Sonning Music Prize', 'Honor', 'Léonie Sonning Music Foundation', NULL, 'Winner', 'Wikipedia list', 50, 'https://en.wikipedia.org/w/index.php?oldid=1386194845', '2026-12-19'
 FROM artists a WHERE a.id = 291 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 291 AND x.award_name = '레오니 소닝 음악상' AND x.year <=> '2026' AND x.category <=> NULL AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1386194845');
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, evidence_url, verified_at)
@@ -568,6 +580,9 @@ INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_typ
 SELECT a.id, '2020', '인터내셔널 오페라 어워드', 'International Opera Awards', 'Industry Award', 'International Opera Awards', 'Male Singer', 'Winner', 'Wikipedia list', 50, 'https://en.wikipedia.org/w/index.php?oldid=1390356539', '2026-12-19'
 FROM artists a WHERE a.id = 304 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 304 AND x.award_name = '인터내셔널 오페라 어워드' AND x.year <=> '2020' AND x.category <=> 'Male Singer' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1390356539');
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, evidence_url, verified_at)
+SELECT a.id, '2004', '카를로 모렐리 성악 콩쿠르', 'Carlo Morelli Singing Competition', 'Competition', 'Concurso de Canto Carlo Morelli', 'Voice', '1st Prize / Winner', 'Wikipedia article', 40, 'https://de.wikipedia.org/w/index.php?oldid=272024351', '2026-12-19'
+FROM artists a WHERE a.id = 304 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 304 AND x.award_name = '카를로 모렐리 성악 콩쿠르' AND x.year <=> '2004' AND x.category <=> 'Voice' AND x.evidence_url <=> 'https://de.wikipedia.org/w/index.php?oldid=272024351');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, evidence_url, verified_at)
 SELECT a.id, '2024', '레오니 소닝 음악상', 'Léonie Sonning Music Prize', 'Honor', 'Léonie Sonning Music Foundation', NULL, 'Winner', 'Wikipedia list', 50, 'https://en.wikipedia.org/w/index.php?oldid=1386194845', '2026-12-19'
 FROM artists a WHERE a.id = 305 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 305 AND x.award_name = '레오니 소닝 음악상' AND x.year <=> '2024' AND x.category <=> NULL AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1386194845');
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, evidence_url, verified_at)
@@ -594,9 +609,6 @@ FROM artists a WHERE a.id = 318 AND NOT EXISTS (SELECT 1 FROM artist_awards x WH
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, evidence_url, verified_at)
 SELECT a.id, '1993', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 클래식 앨범', 'Winner', 'Wikipedia list', 50, 'https://en.wikipedia.org/w/index.php?oldid=1387342377', '2026-12-19'
 FROM artists a WHERE a.id = 318 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 318 AND x.award_name = '그래미상' AND x.year <=> '1993' AND x.category <=> '최우수 클래식 앨범' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1387342377');
-INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, evidence_url, verified_at)
-SELECT a.id, '1995', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 실내악 퍼포먼스', 'Winner', 'Wikipedia list', 50, 'https://en.wikipedia.org/w/index.php?oldid=1391067180', '2026-12-19'
-FROM artists a WHERE a.id = 318 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 318 AND x.award_name = '그래미상' AND x.year <=> '1995' AND x.category <=> '최우수 실내악 퍼포먼스' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1391067180');
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, evidence_url, verified_at)
 SELECT a.id, '1998', '그래미상', 'Grammy Award', 'Industry Award', 'Recording Academy', '최우수 실내악 퍼포먼스', 'Winner', 'Wikipedia list', 50, 'https://en.wikipedia.org/w/index.php?oldid=1391155882', '2026-12-19'
 FROM artists a WHERE a.id = 318 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 318 AND x.award_name = '그래미상' AND x.year <=> '1998' AND x.category <=> '최우수 실내악 퍼포먼스' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1391155882');
@@ -864,6 +876,9 @@ FROM artists a WHERE a.id = 365 AND NOT EXISTS (SELECT 1 FROM artist_awards x WH
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, evidence_url, verified_at)
 SELECT a.id, '1995', '루빈슈타인 국제 피아노 마스터 콩쿠르', 'Arthur Rubinstein International Piano Master Competition', 'Competition', 'Rubinstein International Piano Master Competition', 'Piano', '2nd Prize', 'Wikipedia list', 40, 'https://en.wikipedia.org/w/index.php?oldid=1383302152', '2026-12-19'
 FROM artists a WHERE a.id = 365 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 365 AND x.award_name = '루빈슈타인 국제 피아노 마스터 콩쿠르' AND x.year <=> '1995' AND x.category <=> 'Piano' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1383302152');
+INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, evidence_url, verified_at)
+SELECT a.id, '1973', '루트비히 판 베토벤 국제 피아노 콩쿠르', 'Ludwig van Beethoven International Piano Competition', 'Competition', 'Ludwig van Beethoven International Piano Competition', 'Piano', '1st Prize / Winner', 'Wikipedia article', 40, 'https://en.wikipedia.org/w/index.php?oldid=1389120787', '2026-12-19'
+FROM artists a WHERE a.id = 366 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 366 AND x.award_name = '루트비히 판 베토벤 국제 피아노 콩쿠르' AND x.year <=> '1973' AND x.category <=> 'Piano' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1389120787');
 INSERT INTO artist_awards (artist_id, year, award_name, award_name_en, award_type, organization, category, ranking, source, display_order, evidence_url, verified_at)
 SELECT a.id, '1994', '그래미 평생 공로상', 'Grammy Lifetime Achievement Award', 'Industry Award', 'Recording Academy', '평생 공로상', 'Recipient', 'Wikipedia list', 50, 'https://en.wikipedia.org/w/index.php?oldid=1386187674', '2026-12-19'
 FROM artists a WHERE a.id = 368 AND NOT EXISTS (SELECT 1 FROM artist_awards x WHERE x.artist_id = 368 AND x.award_name = '그래미 평생 공로상' AND x.year <=> '1994' AND x.category <=> '평생 공로상' AND x.evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1386187674');
