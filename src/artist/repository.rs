@@ -3,9 +3,11 @@ use super::model::{
     Artist, ArtistAward, ArtistBanner, ArtistWithAwards, CreateArtist, CreateArtistAward,
     ImageCredit, UpdateArtist,
 };
+use super::nationality::nationality_code;
 use crate::db::DbPool;
+use crate::logger::Logger;
 use crate::search::SearchText;
-use sqlx::Error;
+use sqlx::{Error, MySql, Transaction};
 use std::collections::HashMap;
 
 pub struct ArtistRepository;
@@ -98,6 +100,7 @@ impl ArtistRepository {
         Ok(Some(artist))
     }
     pub async fn create(pool: &DbPool, artist: CreateArtist) -> Result<i32, Error> {
+        let mut tx = pool.begin().await?;
         let result = sqlx::query(
             "INSERT INTO artists (name, english_name, category, tier, nationality, rating, image_url, cover_image_url, birth_year, bio, style, concert_count, album_count, top_award_id)
              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
@@ -116,10 +119,13 @@ impl ArtistRepository {
         .bind(artist.concert_count.unwrap_or(0))
         .bind(artist.album_count.unwrap_or(0))
         .bind(artist.top_award_id)
-        .execute(pool)
+        .execute(&mut *tx)
         .await?;
+        let id = result.last_insert_id() as i32;
+        Self::set_primary_nationality(&mut tx, id, &artist.nationality).await?;
+        tx.commit().await?;
 
-        Ok(result.last_insert_id() as i32)
+        Ok(id)
     }
 
     pub async fn update(pool: &DbPool, id: i32, artist: UpdateArtist) -> Result<u64, Error> {
@@ -128,7 +134,12 @@ impl ArtistRepository {
             return Ok(0);
         }
         let current = current.unwrap();
+        let changed_nationality = artist
+            .nationality
+            .clone()
+            .filter(|value| *value != current.nationality);
 
+        let mut tx = pool.begin().await?;
         let result = sqlx::query(
             "UPDATE artists SET name = ?, english_name = ?, category = ?, tier = ?, nationality = ?,
              rating = ?, image_url = ?, cover_image_url = ?, birth_year = ?, bio = ?, style = ?,
@@ -150,10 +161,63 @@ impl ArtistRepository {
         .bind(artist.album_count.unwrap_or(current.album_count))
         .bind(artist.top_award_id.or(current.top_award_id))
         .bind(id)
-        .execute(pool)
+        .execute(&mut *tx)
         .await?;
+        if let Some(value) = changed_nationality {
+            Self::set_primary_nationality(&mut tx, id, &value).await?;
+        }
+        tx.commit().await?;
 
         Ok(result.rows_affected())
+    }
+
+    /// 관리자가 넣은 nationality 값을 대응표(migration 202612190009 와 같은 표)로 나라 코드로 바꿔
+    /// 대표 국적 줄(display_order 0)을 바꿔 넣는다. 대표 국적이 이미 그 나라면 그대로 둔다.
+    /// 그 나라가 두 번째 국적으로 있었으면 그 줄을 지우고 대표 줄로 넣는다(같은 나라 줄은 하나).
+    /// 대응표에 없는 값이면 표는 그대로 두고 경고만 남긴다.
+    async fn set_primary_nationality(
+        tx: &mut Transaction<'_, MySql>,
+        artist_id: i32,
+        value: &str,
+    ) -> Result<(), Error> {
+        let Some(code) = nationality_code(value) else {
+            if !value.trim().is_empty() {
+                Logger::warn(
+                    "ARTIST",
+                    &format!(
+                        "nationality '{value}' has no ISO code mapping; artist_nationalities left unchanged (artist {artist_id})"
+                    ),
+                );
+            }
+            return Ok(());
+        };
+        let primary: Option<String> = sqlx::query_scalar(
+            "SELECT CAST(country_code AS CHAR CHARACTER SET utf8mb4) FROM artist_nationalities
+             WHERE artist_id = ? AND display_order = 0",
+        )
+        .bind(artist_id)
+        .fetch_optional(&mut **tx)
+        .await?;
+        if primary.as_deref() == Some(code) {
+            return Ok(());
+        }
+        sqlx::query(
+            "DELETE FROM artist_nationalities
+             WHERE artist_id = ? AND (display_order = 0 OR country_code = ?)",
+        )
+        .bind(artist_id)
+        .bind(code)
+        .execute(&mut **tx)
+        .await?;
+        sqlx::query(
+            "INSERT INTO artist_nationalities (artist_id, country_code, display_order, source)
+             VALUES (?, ?, 0, 'admin')",
+        )
+        .bind(artist_id)
+        .bind(code)
+        .execute(&mut **tx)
+        .await?;
+        Ok(())
     }
 
     pub async fn delete(pool: &DbPool, id: i32) -> Result<u64, Error> {
