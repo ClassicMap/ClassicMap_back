@@ -1,0 +1,389 @@
+"""설정한 목록 문서에서 우리 연주자의 수상 줄을 뽑는다.
+
+연주자는 칸 안 문서 링크 → (넘겨주기) → 위키데이터 QID → artists 로만 잇는다.
+문서마다 어느 표·칸이 수상자이고 해·순위·부문을 어디서 읽는지 specs.py 에 적는다.
+설정이 없는 문서·칸에서는 줄을 만들지 않는다.
+
+사용: python3 -I tools/extract.py <rebuild 폴더> <출력 found.jsonl> <출력 misses.jsonl>
+"""
+
+import json
+import os
+import re
+import sys
+from dataclasses import asdict, dataclass
+from typing import Any
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from links import Link, extract
+from resolve import title_index
+from specs import SPECS, Spec, rank_text
+from table import Table, parse_tables, split_top
+from units import YEAR, plain, split_units
+from wiki import safe_name
+
+# 링크 바로 뒤가 이런 역할이면 수상자가 아니다(그래미 프로듀서·엔지니어·작곡가 등)
+NOT_PERFORMER = re.compile(
+    r"^[^\[\]{};]{0,6}[(,]\s*(?:co-)?(?:producer|engineer|mastering|composer|librettist|"
+    r"arranger|album notes|surround|mixer|recording)"
+    # 「[[바르토크]]: 현악 사중주」 처럼 링크 바로 뒤 쌍점은 작곡가(작품 이름 앞)
+    r"|^\s*:",
+    re.I,
+)
+
+
+@dataclass
+class Found:
+    key: str
+    lang: str
+    page: str
+    url: str
+    year: int | None
+    artist_id: int
+    qid: str
+    category: str | None
+    ranking: str | None
+    quote: str
+    rule: str
+
+
+@dataclass
+class Miss:
+    key: str
+    page: str
+    year: int | None
+    name: str
+    quote: str
+    why: str
+
+
+def instrument(section: str) -> str | None:
+    s = plain(section).lower()
+    for rx, out in (
+        (r"piano|фортепиано|klavier|피아노", "Piano"),
+        (r"violin|скрипка|violine|바이올린", "Violin"),
+        (r"cello|виолончель|violoncello|첼로", "Cello"),
+        (r"vocal|voice|singing|пение|gesang|성악", "Voice"),
+    ):
+        if re.search(rx, s):
+            return out
+    return None
+
+
+RANK_LABEL = re.compile(
+    r"(grand prix|\b\d\.\s*(?:prize|preis)e?s?|\b(?:1st|2nd|3rd|[4-9]th)(?:\s+prizes?)?|"
+    r"\b(?:first|second|third|fourth|fifth|sixth)\s+prizes?|^\s*[*#]+\s*[1-6]\s*:)",
+    re.I,
+)
+
+
+def name_chunk(s: str) -> str:
+    """이름 덩어리: 맨 위 단계의 첫 「,」「(」 앞까지."""
+    s = s.lstrip(" :–-")  # noqa: RUF001
+    cut = len(s)
+    for sep in (",", "("):
+        parts = split_top(s, sep)
+        if len(parts) > 1:
+            cut = min(cut, len(parts[0]))
+    return s[:cut]
+
+
+def year_of(text: str) -> int | None:
+    m = YEAR.search(plain(text))
+    return int(m.group(1)) if m else None
+
+
+def performer_links(lang: str, text: str) -> list[Link]:
+    out: list[Link] = []
+    for link in extract(lang, text):
+        tail = text[link.pos :]
+        close = tail.find("]]") if tail.startswith("[[") else tail.find("}}")
+        after = tail[close + 2 :] if close >= 0 else ""
+        if NOT_PERFORMER.match(after):
+            continue
+        out.append(link)
+    return out
+
+
+def col_index(table: Table, pattern: str) -> list[int]:
+    rx = re.compile(pattern, re.I)
+    return [i for i, h in enumerate(table.header) if rx.search(plain(h))]
+
+
+def gold(table: Table, i: int) -> bool:
+    row = table.rows[i]
+    return "FAEB86" in table.row_style[i].upper() or any(
+        "FAEB86" in c.style.upper() for c in row.values()
+    )
+
+
+class Runner:
+    def __init__(self, root: str) -> None:
+        self.root = root
+        self.idx, self.qid_artist = title_index(root)
+        self.found: list[Found] = []
+        self.misses: list[Miss] = []
+
+    def page(self, spec: Spec) -> dict[str, Any]:
+        path = os.path.join(self.root, "raw", "wiki", spec.lang, safe_name(spec.title) + ".json")
+        with open(path, encoding="utf-8") as f:
+            page: dict[str, Any] = json.load(f)
+        return page
+
+    def emit(
+        self,
+        spec: Spec,
+        page: dict[str, Any],
+        links: list[Link],
+        year: int | None,
+        category: str | None,
+        ranking: str | None,
+        quote: str,
+        rule: str,
+    ) -> None:
+        seen: set[int] = set()
+        for link in links:
+            q = self.idx.get((link.lang, link.title))
+            if not q:
+                continue
+            aid = self.qid_artist[q]
+            if aid in seen:
+                continue
+            seen.add(aid)
+            self.found.append(
+                Found(
+                    spec.key,
+                    spec.lang,
+                    page["title"],
+                    page["url"],
+                    year,
+                    aid,
+                    q,
+                    category,
+                    ranking,
+                    plain(quote)[:400],
+                    rule,
+                )
+            )
+
+    def run(self, spec: Spec) -> None:
+        page = self.page(spec)
+        if spec.kind == "grid":
+            self.grid(spec, page)
+        elif spec.kind == "units":
+            self.units(spec, page)
+        else:
+            raise ValueError(spec.kind)
+
+    def grid(self, spec: Spec, page: dict[str, Any]) -> None:
+        for t in parse_tables(page["content"]):
+            if spec.section and not re.search(spec.section, plain(t.section), re.I):
+                continue
+            if spec.header and not re.search(
+                spec.header, " | ".join(plain(h) for h in t.header), re.I
+            ):
+                continue
+            win_cols = col_index(t, spec.winner_col) if spec.winner_col else []
+            year_cols = col_index(t, spec.year_col) if spec.year_col else []
+            if spec.year_header:
+                self.year_header_table(spec, page, t)
+                continue
+            has_gold = spec.gold and any(gold(t, i) for i in range(len(t.rows)))
+            for i, row in enumerate(t.rows):
+                if has_gold and not gold(t, i):
+                    continue
+                if spec.skip_line and any(
+                    re.search(spec.skip_line, plain(c.text), re.I) for c in row.values()
+                ):
+                    continue
+                year = spec.year
+                if year is None and year_cols and year_cols[0] in row:
+                    year = year_of(row[year_cols[0]].text)
+                if year is None and spec.year_from_row:
+                    year = year_of(row[min(row)].text) if row else None
+                category = spec.category_of(t.section, row) if spec.category_of else spec.category
+                if spec.category_from_section:
+                    category = instrument(t.section) or category
+                if spec.rank_from_header:
+                    for col, cell in row.items():
+                        h = t.header[col] if col < len(t.header) else ""
+                        rank = rank_text(plain(h)) if col not in year_cols else None
+                        if rank:
+                            self.emit(
+                                spec,
+                                page,
+                                performer_links(spec.lang, cell.text),
+                                year,
+                                category,
+                                rank,
+                                cell.text,
+                                "rank_header",
+                            )
+                    continue
+                if spec.rank_bold:
+                    for c in win_cols:
+                        if c in row and "'''" in row[c].text:
+                            bold = re.findall(r"\'\'\'(.*?)\'\'\'", row[c].text, re.S)
+                            self.emit(
+                                spec,
+                                page,
+                                [x for b in bold for x in performer_links(spec.lang, b)],
+                                year,
+                                category,
+                                spec.ranking,
+                                row[c].text,
+                                "bold",
+                            )
+                    continue
+                if spec.rank_cols:
+                    for col, rank in spec.rank_cols.items():
+                        if col in row:
+                            self.emit(
+                                spec,
+                                page,
+                                performer_links(spec.lang, row[col].text),
+                                year,
+                                category,
+                                rank,
+                                row[col].text,
+                                "rank_col",
+                            )
+                    continue
+                cols = win_cols or [c for c in row if c not in year_cols]
+                ranking = spec.ranking
+                if spec.rank_of_row:
+                    ranking = spec.rank_of_row(row)
+                    if ranking is None:
+                        continue
+                for c in cols:
+                    if c in row:
+                        self.emit(
+                            spec,
+                            page,
+                            performer_links(spec.lang, row[c].text),
+                            year,
+                            category,
+                            ranking,
+                            row[c].text,
+                            "winner_col",
+                        )
+
+    def year_header_table(self, spec: Spec, page: dict[str, Any], t: Table) -> None:
+        """머리 줄이 「부문 | 1977 | 1978 …」 인 표: 칸마다 그 열의 해, 첫 칸이 부문."""
+        years = [year_of(h) for h in t.header]
+        for row in t.rows:
+            if 0 not in row:
+                continue
+            label = plain(row[0].text)
+            category = spec.category_of(label, row) if spec.category_of else label
+            for c, cell in row.items():
+                if c == 0 or c >= len(years) or years[c] is None:
+                    continue
+                if spec.skip_line and re.search(spec.skip_line, plain(cell.text), re.I):
+                    continue
+                links = performer_links(spec.lang, cell.text)
+                self.emit(
+                    spec, page, links, years[c], category, spec.ranking, cell.text, "year_header"
+                )
+
+    def units(self, spec: Spec, page: dict[str, Any]) -> None:
+        """목록 한 줄. 줄을 「;」 로 나눈 조각마다 순위 표시(1st, 2. Preis …)를 읽고,
+        그 표시 바로 뒤 이름 덩어리(첫 「,」「(」 앞까지)의 링크만 수상자로 본다.
+        특별상 후원 악단 같은 같은 줄의 다른 링크를 수상자로 읽지 않기 위해서다."""
+        for u in split_units(page["title"], page["url"], page["content"]):
+            text = "\n".join(u.lines)
+            if text.lstrip().startswith(("{|", "|", "!")):
+                continue
+            sec = u.text[1 : u.text.find("]")] if u.text.startswith("[") else ""
+            if spec.section and not re.search(spec.section, sec, re.I):
+                continue
+            if spec.skip_line and re.search(spec.skip_line, plain(text), re.I):
+                continue
+            year = spec.year if spec.year is not None else u.year
+            if spec.year_in_line:
+                year = year_of(text)
+            if year is None:
+                continue
+            category = (
+                spec.category_of_text(sec, plain(text)) if spec.category_of_text else spec.category
+            )
+            if spec.all_links:
+                # 수상자 목록 줄(「* 1975: 페라이아, 해럴」): 해·순번 머리를 떼고 줄의 링크 전부
+                body = re.sub(
+                    r"^[\s*#:]*(?:\d+(?:st|nd|rd|th)(?:\{\{[^{}]*\}\}|[\s:–—-])*)?(?:\d{4}[\s:–—-]*)?",  # noqa: RUF001
+                    "",
+                    text,
+                )
+                self.emit(
+                    spec,
+                    page,
+                    performer_links(spec.lang, body),
+                    year,
+                    category,
+                    spec.ranking,
+                    text,
+                    "unit_all",
+                )
+                continue
+            if spec.dash:
+                # 「* 부문 - 연주자 - 작품」(가운데 줄표): 첫 조각이 부문, 둘째 조각만 수상자
+                parts = split_top(re.sub(r"^[\s*#]*", "", text), " \u2013 ")
+                if len(parts) < 2:
+                    continue
+                cat = plain(parts[0])
+                if spec.category_of_text:
+                    cat = spec.category_of_text(cat, plain(text)) or ""
+                if not cat:
+                    continue
+                self.emit(
+                    spec,
+                    page,
+                    performer_links(spec.lang, parts[1]),
+                    year,
+                    cat,
+                    spec.ranking,
+                    text,
+                    "unit_dash",
+                )
+                continue
+            for seg in split_top(text, ";"):
+                if spec.rank_of_text:
+                    m = RANK_LABEL.search(seg)
+                    if not m:
+                        continue
+                    ranking = spec.rank_of_text(m.group(0))
+                    rest = seg[m.end() :]
+                else:
+                    ranking = spec.ranking
+                    rest = re.sub(r"^[\s*#:]*(?:\[\[[^\]]*\]\]|\d{4})?[\s:–-]*", "", seg)  # noqa: RUF001
+                if ranking is None:
+                    continue
+                chunk = name_chunk(rest)
+                self.emit(
+                    spec,
+                    page,
+                    performer_links(spec.lang, chunk),
+                    year,
+                    category,
+                    ranking,
+                    seg,
+                    "unit",
+                )
+
+
+def main() -> None:
+    root, out_found, out_miss = sys.argv[1], sys.argv[2], sys.argv[3]
+    r = Runner(root)
+    for spec in SPECS:
+        r.run(spec)
+    with open(out_found, "w", encoding="utf-8") as f:
+        for x in r.found:
+            f.write(json.dumps(asdict(x), ensure_ascii=False, sort_keys=True) + "\n")
+    with open(out_miss, "w", encoding="utf-8") as f:
+        for m in r.misses:
+            f.write(json.dumps(asdict(m), ensure_ascii=False, sort_keys=True) + "\n")
+    print("found", len(r.found))
+
+
+if __name__ == "__main__":
+    main()

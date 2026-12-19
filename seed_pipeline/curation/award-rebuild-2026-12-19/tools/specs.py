@@ -1,0 +1,616 @@
+"""문서별 뽑기 설정: 어느 표·칸이 수상자이고 해·순위·부문을 어디서 읽는지.
+
+kind="grid": parse_tables 로 푼 표.
+  section/header 로 표를 고르고, winner_col(머리 글 정규식) 칸의 링크만 수상자로 본다.
+  gold=True 면 금색(FAEB86) 줄만 수상, 나머지는 후보(넣지 않음).
+  rank_cols 가 있으면 열 번호 → 순위로 읽는다(해-순위 표).
+kind="units": 목록·문단 한 줄씩. 표 줄은 건너뛴다.
+"""
+
+import re
+from collections.abc import Callable
+from dataclasses import dataclass, field
+
+from table import Cell
+
+
+@dataclass
+class Spec:
+    key: str
+    lang: str
+    title: str
+    kind: str
+    section: str | None = None
+    header: str | None = None
+    winner_col: str | None = None
+    year_col: str | None = None
+    year_from_row: bool = False
+    year_header: bool = False
+    rank_from_header: bool = False
+    rank_bold: bool = False
+    category_from_section: bool = False
+    all_links: bool = False
+    dash: bool = False
+    year_in_line: bool = False
+    year: int | None = None
+    gold: bool = False
+    rank_cols: dict[int, str] = field(default_factory=dict)
+    ranking: str | None = "Winner"
+    category: str | None = None
+    category_of: Callable[[str, dict[int, Cell]], str | None] | None = None
+    rank_of_row: Callable[[dict[int, Cell]], str | None] | None = None
+    rank_of_text: Callable[[str], str | None] | None = None
+    category_of_text: Callable[[str, str], str | None] | None = None
+    skip_line: str | None = None
+
+
+GRAMMY = "Grammy Award for "
+GRAMMY_PAGES: list[tuple[str, str]] = [
+    ("Best Orchestral Performance", "최우수 오케스트라 퍼포먼스"),
+    ("Best Chamber Music Performance", "최우수 실내악 퍼포먼스"),
+    ("Best Chamber Music/Small Ensemble Performance", "최우수 실내악 퍼포먼스"),
+    ("Best Choral Performance", "최우수 합창 퍼포먼스"),
+    ("Best Classical Album", "최우수 클래식 앨범"),
+    ("Best Classical Instrumental Solo", "최우수 클래식 기악 솔로"),
+    ("Best Classical Solo Vocal Album", "최우수 클래식 보컬 솔로"),
+    ("Best Instrumental Soloist Performance (without orchestra)", "최우수 기악 솔로 퍼포먼스"),
+    ("Best Instrumental Soloist(s) Performance (with orchestra)", "최우수 기악 솔로 퍼포먼스"),
+    ("Best Opera Recording", "최우수 오페라 레코딩"),
+]
+
+SPECS: list[Spec] = [
+    Spec(
+        "grammy",
+        "en",
+        GRAMMY + title,
+        "grid",
+        header=r"^Year",
+        winner_col=r"^(Winner|Recipient|Artist)",
+        year_col=r"^Year",
+        gold=True,
+        category=ko,
+    )
+    for title, ko in GRAMMY_PAGES
+]
+
+
+def gramophone_category(label: str, row: dict[int, Cell]) -> str | None:
+    known = {
+        "Artist of the Year": "올해의 아티스트",
+        "Young Artist of the Year": "올해의 젊은 아티스트",
+        "Recording of the Year": "올해의 음반",
+        "Lifetime Achievement": "평생 공로상",
+        "Orchestra of the Year": "올해의 오케스트라",
+        "Label of the Year": None,
+    }
+    if label in known:
+        return known[label]
+    return label
+
+
+SPECS.append(
+    Spec(
+        "gramophone",
+        "en",
+        "Gramophone Classical Music Awards",
+        "grid",
+        header=r"^Category",
+        year_header=True,
+        category_of=gramophone_category,
+    )
+)
+
+
+def rank_text(s: str) -> str | None:
+    s = s.lower()
+    table = [
+        (
+            r"grand prix|1st|first|gold|1\.\s*pr|1er|premier|winner|перв|1위|1등|^\W*1\W*$",
+            "1st Prize / Winner",
+        ),
+        (r"2nd|second|silver|2\.\s*pr|deuxième|втор|2위|2등|^\W*2\W*$", "2nd Prize"),
+        (r"3rd|third|bronze|3\.\s*pr|troisième|трет|3위|3등|^\W*3\W*$", "3rd Prize"),
+        (r"4th|fourth|4\.\s*pr|четв|4위|^\W*4\W*$", "4th Prize"),
+        (r"5th|fifth|5\.\s*pr|пят|5위|^\W*5\W*$", "5th Prize"),
+        (r"6th|sixth|6\.\s*pr|шест|6위|^\W*6\W*$", "6th Prize"),
+    ]
+    for rx, out in table:
+        if re.search(rx, s):
+            return out
+    return None
+
+
+def row_rank(col: int) -> Callable[[dict[int, Cell]], str | None]:
+    def f(row: dict[int, Cell]) -> str | None:
+        return rank_text(row[col].text) if col in row else None
+
+    return f
+
+
+# 해-순위 표: 머리 칸 글(1st, First prize, Gold 등)로 순위를 읽는다
+YEAR_RANK = r"^(Year|Edition|Год)"
+SPECS += [
+    Spec(
+        "chopin",
+        "en",
+        "International Chopin Piano Competition",
+        "grid",
+        section="Prize winners",
+        header=r"^Edition",
+        year_col=r"^Edition",
+        rank_from_header=True,
+        category="Piano",
+    ),
+    Spec(
+        "rubinstein",
+        "en",
+        "Arthur Rubinstein International Piano Master Competition",
+        "grid",
+        section="Winners",
+        header=YEAR_RANK,
+        year_col=r"^Year",
+        rank_from_header=True,
+        category="Piano",
+    ),
+    Spec(
+        "cleveland",
+        "en",
+        "Cleveland International Piano Competition",
+        "grid",
+        header=YEAR_RANK,
+        year_col=r"^Year",
+        rank_from_header=True,
+        category="Piano",
+    ),
+    Spec(
+        "busoni",
+        "en",
+        "Ferruccio Busoni International Piano Competition",
+        "grid",
+        section="Winners",
+        header=YEAR_RANK,
+        year_col=r"^Year",
+        rank_from_header=True,
+        category="Piano",
+    ),
+    Spec(
+        "enescu",
+        "en",
+        "George Enescu International Competition",
+        "grid",
+        header=YEAR_RANK,
+        year_col=r"^Year",
+        rank_from_header=True,
+        category_from_section=True,
+    ),
+    Spec(
+        "mahler_cond",
+        "en",
+        "Gustav Mahler Conducting Competition",
+        "grid",
+        section="Winners",
+        header=YEAR_RANK,
+        year_col=r"^Year",
+        rank_from_header=True,
+        category="Conducting",
+    ),
+    Spec(
+        "indianapolis",
+        "en",
+        "International Violin Competition of Indianapolis",
+        "grid",
+        section="Past winners",
+        header=YEAR_RANK,
+        year_col=r"^Year",
+        rank_from_header=True,
+        category="Violin",
+    ),
+    Spec(
+        "leeds",
+        "en",
+        "Leeds International Piano Competition",
+        "grid",
+        section="Prize winners",
+        header=YEAR_RANK,
+        year_col=r"^Year",
+        rank_from_header=True,
+        category="Piano",
+    ),
+    Spec(
+        "qe",
+        "en",
+        "Queen Elisabeth Competition",
+        "grid",
+        header=YEAR_RANK,
+        year_col=r"^Year",
+        rank_from_header=True,
+        category_from_section=True,
+    ),
+    Spec(
+        "menuhin",
+        "en",
+        "Yehudi Menuhin International Competition for Young Violinists",
+        "grid",
+        header=YEAR_RANK,
+        year_col=r"^Year",
+        rank_from_header=True,
+        category_of=lambda sec, row: f"Violin ({sec.split()[0]})",
+    ),
+    Spec(
+        "tchaikovsky",
+        "ru",
+        "Международный конкурс имени П. И. Чайковского",
+        "grid",
+        header=YEAR_RANK,
+        year_col=r"^Год",
+        rank_from_header=True,
+        category_from_section=True,
+    ),
+    Spec(
+        "clara_haskil",
+        "en",
+        "Clara Haskil International Piano Competition",
+        "grid",
+        header=r"^Year",
+        year_col=r"^Year",
+        winner_col=r"^Winner",
+        category="Piano",
+        ranking="1st Prize / Winner",
+    ),
+    Spec(
+        "paganini",
+        "en",
+        "Paganini Competition",
+        "grid",
+        section="Winners",
+        header=r"^Year",
+        year_col=r"^Year",
+        winner_col=r"^Winner",
+        category="Violin",
+        ranking="1st Prize / Winner",
+    ),
+    Spec(
+        "sibelius",
+        "en",
+        "International Jean Sibelius Violin Competition",
+        "grid",
+        section="Laureates",
+        year_from_row=True,
+        rank_cols={1: "1st Prize / Winner", 2: "2nd Prize", 3: "3rd Prize"},
+        category="Violin",
+    ),
+    Spec(
+        "cliburn",
+        "en",
+        "Van Cliburn International Piano Competition",
+        "grid",
+        section="Medalists",
+        year_from_row=True,
+        rank_cols={
+            1: "Gold Medal / Winner",
+            2: "Silver Medal / 2nd Prize",
+            3: "Bronze Medal / 3rd Prize",
+        },
+        category="Piano",
+    ),
+    Spec(
+        "sydney",
+        "en",
+        "Sydney International Piano Competition",
+        "grid",
+        header=r"Prize winners",
+        year_col=r"^Year",
+        winner_col=r"^Prize winners",
+        rank_bold=True,
+        category="Piano",
+        ranking="1st Prize / Winner",
+    ),
+    Spec(
+        "operalia",
+        "en",
+        "Operalia",
+        "grid",
+        header=r"^Year",
+        year_col=r"^Year",
+        winner_col=r"^Name",
+        rank_of_row=row_rank(1),
+        category="Voice",
+    ),
+    Spec(
+        "bbc_young",
+        "en",
+        "BBC Young Musician",
+        "grid",
+        section="Classical Award",
+        header=r"^Year",
+        year_col=r"^Year",
+        winner_col=r"^Name",
+        category=None,
+        ranking="Winner",
+    ),
+]
+
+# 회차 문서(한 해): 첫 칸이 순위(금·은·동, 4th …), 해는 문서로 정해짐
+for title, year, _col in [
+    ("VI International Chopin Piano Competition", 1960, 2),
+    ("VII International Chopin Piano Competition", 1965, 2),
+    ("IX International Chopin Piano Competition", 1975, 1),
+    ("XV International Chopin Piano Competition", 2005, 2),
+    ("XVII International Chopin Piano Competition", 2015, 2),
+    ("XVIII International Chopin Piano Competition", 2021, 2),
+]:
+    SPECS.append(
+        Spec(
+            "chopin",
+            "en",
+            title,
+            "grid",
+            section="Awards",
+            header=r"^Prize",
+            year=year,
+            winner_col=r"^Winner",
+            rank_of_row=row_rank(0),
+            category="Piano",
+        )
+    )
+for title, year in [
+    ("Thirteenth Van Cliburn International Piano Competition", 2009),
+    ("Fourteenth Van Cliburn International Piano Competition", 2013),
+]:
+    SPECS.append(
+        Spec(
+            "cliburn",
+            "en",
+            title,
+            "grid",
+            section="Awards",
+            header=r"^(Award|Prize)",
+            year=year,
+            winner_col=r"^Winner",
+            rank_of_row=row_rank(0),
+            category="Piano",
+        )
+    )
+
+SKIP_REFUSED = r"refused|declined|unawarded|not awarded|withdr"
+for sp in SPECS:
+    if sp.skip_line is None:
+        sp.skip_line = SKIP_REFUSED
+
+# 목록 줄로 된 콩쿠르
+SPECS += [
+    Spec(
+        "ard",
+        "en",
+        "ARD International Music Competition",
+        "units",
+        section=r"^(?!\d)",
+        rank_of_text=rank_text,
+        category_of_text=lambda sec, t: sec or None,
+        skip_line=SKIP_REFUSED,
+    ),
+    Spec(
+        "ard",
+        "de",
+        "Internationaler Musikwettbewerb der ARD",
+        "units",
+        section=r"^\d{4}$",
+        rank_of_text=rank_text,
+        skip_line=SKIP_REFUSED,
+    ),
+    Spec(
+        "geneva",
+        "en",
+        "Geneva International Music Competition",
+        "units",
+        section=r"1st prize winners",
+        ranking="1st Prize / Winner",
+        skip_line=SKIP_REFUSED,
+    ),
+    Spec(
+        "hamamatsu",
+        "en",
+        "Hamamatsu International Piano Competition",
+        "units",
+        section=r"Top prize winners",
+        ranking="1st Prize / Winner",
+        category="Piano",
+        skip_line=SKIP_REFUSED,
+    ),
+    Spec(
+        "leventritt",
+        "en",
+        "Leventritt Competition",
+        "units",
+        section=r"Award winners",
+        ranking="Winner",
+        skip_line=SKIP_REFUSED,
+    ),
+    Spec(
+        "montreal",
+        "en",
+        "Montreal International Music Competition",
+        "units",
+        section=r"Main laureates",
+        rank_of_text=rank_text,
+        skip_line=SKIP_REFUSED,
+    ),
+    Spec(
+        "viotti",
+        "en",
+        "Viotti International Music Competition",
+        "units",
+        section=r"^\d{4}$",
+        rank_of_text=rank_text,
+        skip_line=SKIP_REFUSED,
+    ),
+    Spec(
+        "flesch",
+        "en",
+        "Carl Flesch International Violin Competition",
+        "units",
+        section=r"^Winners$",
+        ranking="1st Prize / Winner",
+        category="Violin",
+        skip_line=SKIP_REFUSED,
+    ),
+]
+
+
+def section_category(sec: str, text: str) -> str | None:
+    return sec or None
+
+
+# 한 해에 한 명(또는 몇 명)이 받는 상: 「* 해: 이름, 이름」 줄의 링크 전부
+SPECS += [
+    Spec(
+        "avery_fisher",
+        "en",
+        "Avery Fisher Prize",
+        "units",
+        section="List of winners",
+        all_links=True,
+    ),
+    Spec(
+        "karajan",
+        "de",
+        "Herbert-von-Karajan-Musikpreis",
+        "units",
+        section=r"Preisträger|Neuer",
+        all_links=True,
+    ),
+    Spec(
+        "rps",
+        "en",
+        "Royal Philharmonic Society Music Awards",
+        "units",
+        all_links=True,
+        section=r"^(Instrumentalist|Singer|Vocalist|Conductor|Young Artist|Chamber|Ensemble|Opera)",
+        category_of_text=section_category,
+    ),
+    Spec(
+        "edison",
+        "en",
+        "Edison Award",
+        "units",
+        section=r"^Oeuvreprijs$",
+        all_links=True,
+        category="평생 공로상",
+    ),
+    Spec(
+        "victoires",
+        "fr",
+        "Victoires de la musique classique",
+        "units",
+        all_links=True,
+        section=r"artiste|soliste|révélation|chef|ensemble|interprète",
+        category_of_text=section_category,
+    ),
+    Spec(
+        "frankfurt", "de", "Frankfurter Musikpreis", "units", section=r"Preisträger", all_links=True
+    ),
+    Spec(
+        "gilmore",
+        "en",
+        "Gilmore Artist Award",
+        "units",
+        section=r"Previous winners",
+        all_links=True,
+    ),
+    Spec(
+        "gilmore_young",
+        "en",
+        "Gilmore Artist Award",
+        "grid",
+        section=r"Young Artist",
+        header=r"^Year",
+        year_col=r"^Year",
+        winner_col=r"^Recipient",
+    ),
+    Spec(
+        "opera_news",
+        "en",
+        "Opera News",
+        "units",
+        section=r"Opera News Awards",
+        all_links=True,
+        year_in_line=True,
+    ),
+    Spec("classic_brit", "en", "Classic Brit Awards", "units", section=r"^\d{4}$", dash=True),
+    Spec(
+        "sonning",
+        "en",
+        "Léonie Sonning Music Prize",
+        "grid",
+        section="Laureates",
+        header=r"^Year",
+        year_col=r"^Year",
+        winner_col=r"^Laureate",
+    ),
+    Spec(
+        "praemium",
+        "en",
+        "Praemium Imperiale",
+        "grid",
+        header=r"Music",
+        year_col=r"^Year",
+        winner_col=r"^Music",
+        category="Music",
+    ),
+    Spec(
+        "kennedy",
+        "en",
+        "Kennedy Center Honors",
+        "grid",
+        header=r"^Year",
+        year_col=r"^Year",
+        winner_col=r"^Honorees",
+        ranking="Recipient",
+    ),
+    Spec(
+        "suntory",
+        "en",
+        "Suntory Music Award",
+        "grid",
+        header=r"Recipient",
+        year_col=r"^Year",
+        winner_col=r"^Recipient",
+    ),
+    Spec(
+        "intl_opera",
+        "en",
+        "International Opera Awards",
+        "grid",
+        header=r"Award",
+        year_col=r"Year",
+        winner_col=r"^Winner",
+        category_of=lambda sec, row: plain_cell(row, 1),
+    ),
+    Spec(
+        "olivier",
+        "en",
+        "Laurence Olivier Award for Outstanding Achievement in Opera",
+        "grid",
+        header=r"^Year",
+        year_col=r"^Year",
+        winner_col=r"^(Recipient|Nominee)",
+        rank_bold=True,
+    ),
+    Spec(
+        "grammy_lifetime",
+        "en",
+        "Grammy Lifetime Achievement Award",
+        "grid",
+        header=r"^Year",
+        year_col=r"^Year",
+        winner_col=r"^Recipient",
+        category="평생 공로상",
+        ranking="Recipient",
+    ),
+]
+
+
+def plain_cell(row: dict[int, Cell], col: int) -> str | None:
+    if col not in row:
+        return None
+    return re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", row[col].text).strip() or None
