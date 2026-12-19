@@ -1,0 +1,34 @@
+{"id":107,"status":"match","ev":["en","Royal Philharmonic Society Music Awards",2001,"2001 Piotr Anderszewski"]}
+{"id":238,"status":"match","ev":["en","Royal Philharmonic Society Music Awards",1993,"1993 Steven Isserlis"]}
+{"id":160,"status":"mismatch","fix":{"year":"2005"},"ev":["en","Royal Philharmonic Society Music Awards",2005,"2005 Antonio Pappano"],"note":"RPS 지휘자 상은 2005. 2009 수상자는 게르기예프."}
+{"id":162,"status":"mismatch","fix":{"year":"2011"},"ev":["en","Royal Philharmonic Society Music Awards",2011,"2011 Iván Fischer"],"note":"RPS 지휘자 상은 2011. 2018 수상자는 유롭스키."}
+{"id":235,"status":"mismatch","fix":{"year":"2009"},"ev":["en","Royal Philharmonic Society Music Awards",2009,"2009 Janine Jansen"],"note":"RPS 기악 연주자 상은 2009. 2015 수상자는 콜린 커리."}
+{"id":264,"status":"mismatch","fix":{"year":"2019"},"ev":["en","Royal Philharmonic Society Music Awards",2019,"2019 Alina Ibragimova"],"note":"RPS 기악 연주자 상은 2019(2010 수상자는 스티븐 허프). 2010 은 RPS 「젊은 아티스트」 상일 수 있으나 그 부문 목록이 문서에 없어 확인 못 함 — 운영자 판단."}
+{"id":168,"status":"not_found","fix":"delete","ev":["en","Royal Philharmonic Society Music Awards",2013,"2013 Kirill Karabits"],"note":"2013 RPS 지휘자 상은 카라비츠. 역대 지휘자 상 목록에 샤이 없음."}
+{"id": 243, "status": "mismatch", "fix": {"year": "2009", "category": "Young Artist"}, "ev": ["bio-en", null, null, "Royal Philharmonic Society Young artists (2009)"], "note": "RPS 지휘자 상 역대 목록에 없음(2010 수상자는 크누센). 연주자 문서상 받은 것은 2009 RPS 젊은 아티스트 상."}
+{"id": 323, "status": "unverifiable", "ev": ["bio-en", null, null, "Category:Royal Philharmonic Society Gold Medallists"], "note": "RPS 금메달은 연주자 문서 분류로 확인되나 수여 연도(1972)는 확인 못 함."}
+{"id":36,"status":"match","ev":["en","Gilmore Artist Award",2006,"Yuja Wang"],"note":"길모어 영 아티스트 상 2006."}
+{"id":106,"status":"match","ev":["en","Gilmore Artist Award",2002,"Piotr Anderszewski"]}
+{"id":101,"status":"mismatch","fix":{"year":"2018"},"ev":["en","Gilmore Artist Award",2018,"Igor Levit"],"note":"길모어 아티스트 상은 2018. 2020 수상 기록 없음."}
+{"id":119,"status":"not_found","fix":"delete","ev":["en","Gilmore Artist Award",2008,"Adam Golka"],"note":"2008 길모어 영 아티스트는 애덤 골카·레이철 나오미 구도. 역대 영 아티스트 목록에 킷 암스트롱 없음."}
+{"id":50,"status":"match","ev":["en","Avery Fisher Prize",2024,"Hilary Hahn"]}
+{"id":54,"status":"match","ev":["en","Avery Fisher Prize",2007,"Joshua Bell"]}
+{"id":141,"status":"mismatch","fix":{"year":"1995","award_name":"에이버리 피셔 커리어 그랜트","award_name_en":"Avery Fisher Career Grant","category":"커리어 개발","ranking":"Recipient"},"ev":["bio-en",null,null,"She received an Avery Fisher Career Grant in 1995"],"note":"에이버리 피셔 상(Prize) 목록에 고 없음. 받은 것은 1995 커리어 그랜트."}
+{"id":52,"status":"unverifiable","ev":["en","Avery Fisher Career Grant",null,"Hilary Hahn"],"note":"커리어 그랜트 수상자 명단에 이름은 있으나 해 표시가 없어 1995 는 확인 못 함."}
+{"id":134,"status":"mismatch","fix":{"year":"2020"},"ev":["en","Kennedy Center Honors",2020,"Midori"],"note":"제43회(2020년도) 수상자. 시상식이 2021년 5월로 미뤄졌을 뿐 공식 연도는 2020."}
+{"id":136,"status":"match","ev":["en","Kennedy Center Honors",2003,"Itzhak Perlman"]}
+{"id":316,"status":"match","ev":["en","Kennedy Center Honors",1978,"Arthur Ru"],"note":"상 이름에 「공로상」으로 적혀 있으나 케네디 센터 명예상(Honors)."}
+{"id":118,"status":"mismatch","fix":{"notes":"모차르트 피아노 협주곡 20·21번"},"ev":["en","Juno Awards of 2013",null,"Mozart: Piano Concertos Nos. 20 & 21"],"note":"2013 주노 후보작은 모차르트 협주곡 20·21번. 쇼팽 협주곡 앨범은 2013 후보에 없음."}
+{"id":296,"status":"mismatch","fix":{"year":"2001"},"ev":["en","Juno Award for Classical Album of the Year – Large Ensemble",2001,"Toronto Symphony Orchestra with Jukka-Pekka Saraste"],"note":"1995 대편성 수상은 타펠무지크(바흐 브란덴부르크), 독주·실내악 수상은 에리카 굿먼. 목록상 토론토 심포니의 수상 연도는 2001(사라스테). 다른 해 수상이 더 있을 수 있어 운영자 확인 권장."}
+{"id":153,"status":"mismatch","fix":{"year":"2018","award_name":"클래식 브리트 어워드","award_name_en":"Classic BRIT Awards","category":"올해의 남성 아티스트"},"ev":["bio-en",null,null,"In June 2018, he won both the Male Artist of the Year and the Critics' Choice Award at the Classic BRIT Awards"],"note":"브리트 어워드 클래식 부문은 1982~1993 에만 있었음. 받은 상은 2018 클래식 브리트(남성 아티스트·비평가상)."}
+{"id":143,"status":"not_found","fix":"delete","ev":["en","Brit Awards",null,"Classical Recording"],"note":"브리트 어워드 클래식 부문은 1982~1993 에만 있었고, 클래식 브리트도 2014~2017 엔 열리지 않아 2015 후보는 있을 수 없음. 연주자 문서에도 없음."}
+{"id":263,"status":"mismatch","fix":{"year":"2009"},"ev":["en","Classic Brit Awards",2009,"Alina Ibragimova"],"note":"클래식 브리트 젊은 영국 클래식 연주자 상은 2009."}
+{"id":128,"status":"match","ev":["fr","Victoires de la musique classique",2011,"Bertrand Chamayou"],"note":"올해의 기악 독주자 2011·2016·2023."}
+{"id":179,"status":"match","ev":["fr","Victoires de la musique classique",2015,"Sabine Devieilhe"],"note":"2015 올해의 성악가(Artiste lyrique)."}
+{"id":156,"status":"match","ev":["bio-en",null,null,"In 2014, Thomas was awarded the title of Revelation, Instrumental soloist"]}
+{"id": 272, "status": "unverifiable", "fix": "review", "ev": null, "note": "빅투아르 수상자 목록(프랑스어 위키백과)에 파비아노가 없고 「올해의 해외 아티스트」 부문도 목록에서 못 찾음. 부문 목록 자체가 없을 수 있어 반대 근거로 쓰지 않음. 연주자 문서에도 언급 없음 — 운영자 확인."}
+{"id": 283, "status": "unverifiable", "fix": "review", "ev": null, "note": "빅투아르 「올해의 기악 앙상블」 목록이 2008 에서 끝나 2016 은 대조할 목록이 없음. 연주자 문서에도 언급 없음 — 운영자 확인."}
+{"id":113,"status":"match","ev":["en","BBC Young Musician",2004,"Grosvenor"]}
+{"id":152,"status":"match","ev":["en","BBC Young Musician",2016,"Kanneh-Mason"]}
+{"id":191,"status":"match","flags":["column_shift"],"fix":{"category":null,"ranking":"Winner","source":"Manual Entry","notes":"북유럽 최고 음악상"},"ev":["en","Léonie Sonning Music Prize",2014,"Fröst"],"note":"수상은 맞음. 다만 category 칸에 「Winner」, ranking 칸에 「Manual Entry」, source 칸에 설명 글이 들어가 칸이 한 칸씩 밀림."}
+{"id":306,"status":"match","ev":["en","Léonie Sonning Music Prize",1994,"Zimerman"]}
