@@ -2,7 +2,7 @@
 
 표: 연주자별 늘고 준 수, 지우는 줄 상태, 상별 넣는 수.
 
-사용: python3 -I tools/make_report.py <rebuild 폴더>  → tables.md, raw/pages.tsv
+사용: python3 -I tools/make_report.py <rebuild 폴더>  → scope.md, tables.md, raw/pages.tsv
 """
 
 import glob
@@ -12,10 +12,53 @@ import sys
 from collections import Counter
 from typing import Any
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from awards_meta import AWARDS
+from build import SCOPE
+from specs import SPECS
+
 
 def load(path: str) -> list[dict[str, Any]]:
     with open(path, encoding="utf-8") as f:
         return [json.loads(x) for x in f if x.strip()]
+
+
+def scope_table(ins: list[dict[str, Any]]) -> list[str]:
+    """범위로 정한 상 목록: 목록 문서를 설정한 상 + 지운 줄을 연주자 문서로 다시 넣은 상."""
+    pages: dict[str, list[str]] = {}
+    for s in SPECS:
+        page = f"{s.lang}: {s.title}"
+        if page not in pages.setdefault(s.key, []):
+            pages[s.key].append(page)
+    n = Counter(r["key"] for r in ins)
+    who: dict[str, set[int]] = {}
+    for r in ins:
+        who.setdefault(r["key"], set()).add(r["artist_id"])
+    out = [
+        "| 상 | 영어 이름 | 종류 | 넣는 범위 | 근거 문서 | 넣는 줄 | 연주자 |",
+        "|---|---|---|---|---|---:|---:|",
+    ]
+    keys = [k for k in AWARDS if k in pages] + [k for k in AWARDS if k not in pages and n[k]]
+    for k in sorted(keys, key=lambda k: (k not in pages, AWARDS[k].award_type != "Competition")):
+        a = AWARDS[k]
+        if k not in pages:
+            scope = "지운 줄을 연주자 문서로 다시 확인한 것만"
+            src = "연주자 문서"
+        elif a.award_type == "Competition":
+            scope = "순위 있는 입상 1~6위(공동 포함)"
+            src = "<br>".join(pages[k])
+        elif SCOPE.get(k) is not None:
+            scope = "사람 부문만(음반 부문은 후보)"
+            src = "<br>".join(pages[k])
+        else:
+            scope = "수상(부문 전부)" if k == "grammy" else "수상"
+            src = "<br>".join(pages[k])
+        kind = "콩쿠르" if a.award_type == "Competition" else "상"
+        out.append(
+            f"| {a.name} | {a.name_en} | {kind} | {scope} | {src} | {n[k]} |"
+            f" {len(who.get(k, set()))} |"
+        )
+    return out
 
 
 def main() -> None:
@@ -78,6 +121,8 @@ def main() -> None:
     out += ["", "### 후보 파일 이유별", "", "| 이유 | 줄 |", "|---|---:|"]
     for why, n in Counter(c["why"] for c in cands).most_common():
         out.append(f"| {why} | {n} |")
+    with open(os.path.join(root, "scope.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(scope_table(ins)) + "\n")
     with open(os.path.join(root, "tables.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(out) + "\n")
     print("artists changed", len(ids), "zero", len(zero))
