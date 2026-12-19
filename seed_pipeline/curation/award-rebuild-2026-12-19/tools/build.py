@@ -5,7 +5,7 @@
 - 후보: 범위 밖, 해가 1년 어긋나 겹칠 수 있는 것, 요약 줄이 있는 연주자, 위키데이터에만 있는 것.
 - 지울 줄: 지금 evidence_url 이 비어 있는 줄 전부. 줄마다 새 줄로 다시 들어오는지 적는다.
 
-사용: python3 -I tools/build.py <rebuild 폴더> <found.jsonl>
+사용: python3 -I tools/build.py <rebuild 폴더> <found.jsonl> <miss.jsonl>
   → decisions/insert.jsonl, decisions/delete.jsonl, candidates.jsonl, summary.json
 """
 
@@ -40,7 +40,7 @@ GRAMMY_SUB = {
 # 범위: 묶음 키 → 넣을 부문 판정. None 이면 그 묶음 전부.
 RECORDING_PERSON = re.compile(
     r"artist of the year|young artist|lifetime|orchestra of the year|special achievement|"
-    r"female artist|male artist|young british|outstanding contribution|올해의|평생|공로",
+    r"female artist|male artist|young british|outstanding contribution",
     re.I,
 )
 SCOPE: dict[str, re.Pattern[str] | None] = {k: None for k in AWARDS}
@@ -161,10 +161,15 @@ def wikidata_awards(root: str) -> list[tuple[int, str, int | None, str]]:
 
 
 def main() -> None:
-    root, found_path = sys.argv[1], sys.argv[2]
+    root, found_path, miss_path = sys.argv[1], sys.argv[2], sys.argv[3]
     artists = {a["id"]: a for a in load(os.path.join(root, "artists.jsonl"))}
     rows = load(os.path.join(root, "awards.jsonl"))
     found = load(found_path)
+
+    # 목록 문서에 없는 수상 중 연주자 문서에 해·상 이름이 한 문장에 적힌 것(손으로 고름)
+    article_path = os.path.join(root, "decisions", "article.jsonl")
+    for a in load(article_path) if os.path.exists(article_path) else []:
+        found.append({**a, "source": "Wikipedia article"})
 
     kept = [r for r in rows if r["evidence_url"]]
     doomed = [r for r in rows if not r["evidence_url"]]
@@ -173,6 +178,8 @@ def main() -> None:
     have: dict[tuple[int, str], list[tuple[list[int], str | None, bool]]] = defaultdict(list)
     for r in kept:
         k = key_of_name(r["award_name"])
+        if k == "grammy" and "평생" in (r["category"] or ""):
+            k = "grammy_lifetime"
         if k:
             have[(r["artist_id"], k)].append(
                 (years_of(r["year"]), sub_of(k, r["category"]), r["award_name"] in SUMMARY_NAMES)
@@ -183,6 +190,7 @@ def main() -> None:
     for f in found:
         if f["year"] is None:
             continue
+        f["category_src"] = f["category"]
         cat = CATEGORY_KO.get(f["category"] or "", f["category"])
         f["category"] = cat
         ident = (
@@ -215,7 +223,7 @@ def main() -> None:
             "page": f["page"],
             "quote": f["quote"],
         }
-        if scope is not None and not scope.search(f["category"] or ""):
+        if scope is not None and not scope.search(f.get("category_src") or ""):
             candidates.append({**base, "why": "범위 밖(음반 부문상)"})
             continue
         prev = have.get((aid, key), [])
@@ -244,7 +252,7 @@ def main() -> None:
                 "organization": meta.organization,
                 "category": f["category"],
                 "ranking": f["ranking"],
-                "source": SOURCE,
+                "source": f.get("source", SOURCE),
                 "display_order": meta.display_order,
                 "evidence_url": f["url"],
                 "verified_at": VERIFIED_AT,
@@ -280,6 +288,29 @@ def main() -> None:
             }
         )
 
+    # 이름만 맞은 항목(링크 없음·QID 없음): 이미 넣거나 있는 수상이 아니면 후보로만
+    for m in load(miss_path):
+        if m["year"] is None:
+            continue
+        ys = [y for yy, _, _ in have.get((m["artist_id"], m["key"]), []) for y in yy]
+        if any(abs(y - m["year"]) <= (1 if m["key"] == "grammy" else 0) for y in ys):
+            continue
+        candidates.append(
+            {
+                "artist_id": m["artist_id"],
+                "artist": artists[m["artist_id"]]["name"],
+                "key": m["key"],
+                "year": m["year"],
+                "category": CATEGORY_KO.get(m["category"] or "", m["category"]),
+                "ranking": m["ranking"],
+                "evidence_url": m["url"],
+                "page": m["page"],
+                "quote": m["quote"],
+                "why": m["why"]
+                + ("" if artists[m["artist_id"]]["wikidata"] else ", 연주자 QID 없음"),
+            }
+        )
+
     # 지울 줄마다: 같은 연주자·묶음·해의 새 줄이 들어오는지
     new_idx = {(r["artist_id"], r["key"], int(r["year"])) for r in inserts}
     cand_idx = {(c["artist_id"], c["key"], c["year"]) for c in candidates}
@@ -292,6 +323,8 @@ def main() -> None:
             state = "다시 들어옴"
         elif k and any((r["artist_id"], k, y) in cand_idx for y in ys):
             state = "후보"
+        elif k and any(a == r["artist_id"] and kk == k for a, kk, _ in cand_idx):
+            state = "후보(해 다름)"
         deletes.append(
             {
                 **{

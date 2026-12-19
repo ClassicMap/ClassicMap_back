@@ -16,10 +16,11 @@ from typing import Any
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from links import Link, extract
-from resolve import title_index
+from resolve import NOT_SAME, title_index
+from resolve import load_jsonl as load_artists_file
 from specs import SPECS, Spec, rank_text
 from table import Table, parse_tables, split_top
-from units import YEAR, plain, split_units
+from units import YEAR, fold, plain, split_units
 from wiki import safe_name
 
 # 링크 바로 뒤가 이런 역할이면 수상자가 아니다(그래미 프로듀서·엔지니어·작곡가 등)
@@ -50,9 +51,13 @@ class Found:
 @dataclass
 class Miss:
     key: str
+    lang: str
     page: str
+    url: str
     year: int | None
-    name: str
+    artist_id: int
+    category: str | None
+    ranking: str | None
     quote: str
     why: str
 
@@ -86,6 +91,10 @@ def name_chunk(s: str) -> str:
         if len(parts) > 1:
             cut = min(cut, len(parts[0]))
     return s[:cut]
+
+
+def load_artists(root: str) -> list[dict[str, Any]]:
+    return load_artists_file(os.path.join(root, "artists.jsonl"))
 
 
 def year_of(text: str) -> int | None:
@@ -123,6 +132,15 @@ class Runner:
         self.idx, self.qid_artist = title_index(root)
         self.found: list[Found] = []
         self.misses: list[Miss] = []
+        # 후보 찾기 전용 이름 목록(이름으로는 넣지 않는다): 접어 쓴 영어·한국어 이름 → artist_id
+        self.names: list[tuple[re.Pattern[str], int]] = []
+        for a in load_artists(root):
+            if a["hidden_reason"]:
+                continue
+            for n in (a["english_name"], a["name"]):
+                if n and len(n) >= 5:
+                    rx = re.compile(r"(?<!\w)" + re.escape(fold(n)) + r"(?!\w)")
+                    self.names.append((rx, int(a["id"])))
 
     def page(self, spec: Spec) -> dict[str, Any]:
         path = os.path.join(self.root, "raw", "wiki", spec.lang, safe_name(spec.title) + ".json")
@@ -141,10 +159,15 @@ class Runner:
         quote: str,
         rule: str,
     ) -> None:
+        if spec.skip_line and re.search(spec.skip_line, plain(quote), re.I):
+            # 거절·시상 안 함 같은 칸(「Unawarded after … refused it」)은 수상이 아니다
+            return
         seen: set[int] = set()
         for link in links:
             q = self.idx.get((link.lang, link.title))
-            if not q:
+            if not q or (link.lang, link.text) in NOT_SAME:
+                # 보이는 글이 딸린 단체 이름이면 잇지 않는다
+                # (「[[보스턴 심포니|보스턴 심포니 체임버 플레이어스]]」)
                 continue
             aid = self.qid_artist[q]
             if aid in seen:
@@ -165,6 +188,24 @@ class Runner:
                     rule,
                 )
             )
+        text = fold(plain(quote))
+        for rx, aid in self.names:
+            if aid not in seen and rx.search(text):
+                seen.add(aid)
+                self.misses.append(
+                    Miss(
+                        spec.key,
+                        spec.lang,
+                        page["title"],
+                        page["url"],
+                        year,
+                        aid,
+                        category,
+                        ranking,
+                        plain(quote)[:400],
+                        "이름만 맞음(문서 링크로 못 이음)",
+                    )
+                )
 
     def run(self, spec: Spec) -> None:
         page = self.page(spec)
@@ -191,10 +232,6 @@ class Runner:
             has_gold = spec.gold and any(gold(t, i) for i in range(len(t.rows)))
             for i, row in enumerate(t.rows):
                 if has_gold and not gold(t, i):
-                    continue
-                if spec.skip_line and any(
-                    re.search(spec.skip_line, plain(c.text), re.I) for c in row.values()
-                ):
                     continue
                 year = spec.year
                 if year is None and year_cols and year_cols[0] in row:
@@ -324,6 +361,26 @@ class Runner:
                     text,
                     "unit_all",
                 )
+                continue
+            if spec.pipe:
+                # 「* 제6회 대원음악상(2011) 대상: [[서울시향]] | 신인상: [[조성진]](피아노)」
+                for seg in split_top(text, " | "):
+                    m = re.match(
+                        r"^[\s*]*(?:제\d+회[^:]*?\(\d{4}\)\s*)?([^:\[]+):\s*(.*)$", seg, re.S
+                    )
+                    if not m:
+                        continue
+                    label = m.group(1).strip()
+                    self.emit(
+                        spec,
+                        page,
+                        performer_links(spec.lang, m.group(2)),
+                        year,
+                        label,
+                        spec.ranking,
+                        seg,
+                        "unit_pipe",
+                    )
                 continue
             if spec.dash:
                 # 「* 부문 - 연주자 - 작품」(가운데 줄표): 첫 조각이 부문, 둘째 조각만 수상자

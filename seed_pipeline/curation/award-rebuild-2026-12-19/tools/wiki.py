@@ -207,7 +207,10 @@ def fetch_qids(lang: str, titles: list[str]) -> dict[str, str]:
 
 
 def fetch_redirects(lang: str, titles: list[str]) -> dict[str, list[str]]:
-    """문서 제목 → 그 문서로 오는 넘겨주기 제목들(위키백과가 정한 것). 링크 대상 해소에 쓴다."""
+    """문서 제목 → 그 문서로 오는 넘겨주기 제목들(위키백과가 정한 것). 링크 대상 해소에 쓴다.
+
+    문서의 한 절로 가는 넘겨주기(예: 악단 안의 실내악단 → 악단 문서의 절)는 다른 대상이라 뺀다.
+    """
     out: dict[str, list[str]] = {t: [] for t in titles}
     for start in range(0, len(titles), 50):
         chunk = titles[start : start + 50]
@@ -216,7 +219,7 @@ def fetch_redirects(lang: str, titles: list[str]) -> dict[str, list[str]]:
             "format": "json",
             "formatversion": "2",
             "prop": "redirects",
-            "rdprop": "title",
+            "rdprop": "title|fragment",
             "rdnamespace": "0",
             "rdlimit": "max",
             "titles": "|".join(chunk),
@@ -229,6 +232,8 @@ def fetch_redirects(lang: str, titles: list[str]) -> dict[str, list[str]]:
             data = get_json(url)
             for page in data.get("query", {}).get("pages", []):
                 for rd in page.get("redirects", []):
+                    if rd.get("fragment"):
+                        continue
                     out.setdefault(page["title"], []).append(rd["title"])
             time.sleep(PAUSE)
             if "continue" in data:

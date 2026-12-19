@@ -31,6 +31,7 @@ class Spec:
     category_from_section: bool = False
     all_links: bool = False
     dash: bool = False
+    pipe: bool = False
     year_in_line: bool = False
     year: int | None = None
     gold: bool = False
@@ -75,17 +76,8 @@ SPECS: list[Spec] = [
 
 
 def gramophone_category(label: str, row: dict[int, Cell]) -> str | None:
-    known = {
-        "Artist of the Year": "올해의 아티스트",
-        "Young Artist of the Year": "올해의 젊은 아티스트",
-        "Recording of the Year": "올해의 음반",
-        "Lifetime Achievement": "평생 공로상",
-        "Orchestra of the Year": "올해의 오케스트라",
-        "Label of the Year": None,
-    }
-    if label in known:
-        return known[label]
-    return label
+    """부문 이름은 영어 그대로 두고(build 가 한국어로 바꿈), 레이블 상은 뺀다."""
+    return None if label == "Label of the Year" else label
 
 
 SPECS.append(
@@ -485,7 +477,7 @@ SPECS += [
         "Royal Philharmonic Society Music Awards",
         "units",
         all_links=True,
-        section=r"^(Instrumentalist|Singer|Vocalist|Conductor|Young Artist|Chamber|Ensemble|Opera)",
+        section=r"^(Instrumentalist|Singer|Vocalist|Conductor|Young Artist|Ensemble|Opera)",
         category_of_text=section_category,
     ),
     Spec(
@@ -614,3 +606,20 @@ def plain_cell(row: dict[int, Cell], col: int) -> str | None:
     if col not in row:
         return None
     return re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", row[col].text).strip() or None
+
+
+# 국내 상(한국어 위키백과 수상자 목록)
+SPECS += [
+    Spec(
+        "hoam",
+        "ko",
+        "호암 예술상",
+        "units",
+        section="역대 수상자",
+        all_links=True,
+        category="예술상",
+    ),
+    Spec(
+        "daewon", "ko", "대원문화재단", "units", section="역대 수상자", pipe=True, year_in_line=True
+    ),
+]

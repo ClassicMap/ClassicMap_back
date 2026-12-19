@@ -7,6 +7,17 @@ from typing import Any
 
 from links import norm_title
 
+# 넘겨주기 가운데 같은 대상의 다른 이름이 아니라 딸린 단체·이끈 사람으로 가는 것(손으로 확인).
+# 이 제목으로 걸린 링크는 그 연주자로 잇지 않는다.
+NOT_SAME = {
+    ("en", "Cantus Cölln"),  # 앙상블 → 이끈 사람(콘라트 융헨넬)
+    ("en", "Orchestra La Scintilla"),  # 시대 악기 앙상블 → 취리히 오페라 관현악단
+    ("en", "Ambrosian Opera Chorus"),  # 다른 합창단 → 앰브로지안 싱어즈
+    ("en", "Boston Symphony Chamber Players"),  # 실내악단 → 보스턴 심포니
+    ("en", "Mark Volpe"),  # 사람 → 보스턴 심포니
+    ("en", "BSO Classics"),  # 음반 레이블 → 보스턴 심포니
+}
+
 
 def load_jsonl(path: str) -> list[dict[str, Any]]:
     with open(path, encoding="utf-8") as f:
@@ -40,7 +51,8 @@ def title_index(root: str) -> tuple[dict[tuple[str, str], str], dict[str, int]]:
             q = page_qid.get((lang, target))
             if q:
                 for s in sources:
-                    idx.setdefault((lang, norm_title(s)), q)
+                    if (lang, s) not in NOT_SAME:
+                        idx.setdefault((lang, norm_title(s)), q)
     for path in glob.glob(os.path.join(root, "raw", "wd", "qids_*.json")):
         lang = os.path.basename(path)[len("qids_") : -len(".json")]
         with open(path, encoding="utf-8") as f:

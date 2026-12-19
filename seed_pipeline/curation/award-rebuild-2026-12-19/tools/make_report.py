@@ -1,0 +1,84 @@
+"""REPORT.md 에 넣을 표와 raw/pages.tsv 를 만든다.
+
+표: 연주자별 늘고 준 수, 지우는 줄 상태, 상별 넣는 수.
+
+사용: python3 -I tools/make_report.py <rebuild 폴더>  → tables.md, raw/pages.tsv
+"""
+
+import glob
+import json
+import os
+import sys
+from collections import Counter
+from typing import Any
+
+
+def load(path: str) -> list[dict[str, Any]]:
+    with open(path, encoding="utf-8") as f:
+        return [json.loads(x) for x in f if x.strip()]
+
+
+def main() -> None:
+    root = sys.argv[1]
+    artists = {a["id"]: a for a in load(os.path.join(root, "artists.jsonl"))}
+    rows = load(os.path.join(root, "awards.jsonl"))
+    ins = load(os.path.join(root, "decisions", "insert.jsonl"))
+    dels = load(os.path.join(root, "decisions", "delete.jsonl"))
+    cands = load(os.path.join(root, "candidates.jsonl"))
+
+    with open(os.path.join(root, "raw", "pages.tsv"), "w", encoding="utf-8") as f:
+        f.write("lang\ttitle\trevid\turl\n")
+        for p in sorted(glob.glob(os.path.join(root, "raw", "wiki", "*", "*.json"))):
+            with open(p, encoding="utf-8") as g:
+                r = json.load(g)
+            lang = os.path.basename(os.path.dirname(p))
+            f.write(f"{lang}\t{r['title']}\t{r['revid']}\t{r['url']}\n")
+
+    now = Counter(r["artist_id"] for r in rows)
+    lost = Counter(d["artist_id"] for d in dels)
+    gain = Counter(r["artist_id"] for r in ins)
+    out = [
+        "### 연주자별 늘고 준 수",
+        "",
+        "| 연주자 | id | 지금 | 지움 | 넣음 | 뒤 |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    ids = sorted(set(lost) | set(gain), key=lambda i: (-(gain[i] - lost[i]), artists[i]["name"]))
+    for i in ids:
+        out.append(
+            f"| {artists[i]['name']} | {i} | {now[i]} | {lost[i]} | {gain[i]} |"
+            f" {now[i] - lost[i] + gain[i]} |"
+        )
+    zero = [i for i in now if now[i] - lost[i] + gain[i] == 0]
+    out += ["", f"수상 줄이 0이 되는 연주자: {len(zero)}명", ""]
+    for i in sorted(zero):
+        out.append(f"- {artists[i]['name']}(id {i})")
+    out += [
+        "",
+        "### 지우는 줄",
+        "",
+        "| id | 연주자 | 해 | 상 | 순위 | QID | 결과 |",
+        "|---:|---|---|---|---|---|---|",
+    ]
+    for d in sorted(dels, key=lambda x: x["id"]):
+        out.append(
+            f"| {d['id']} | {d['artist']} | {d['year']} | {d['award_name']} |"
+            f" {d['ranking'] or ''} |"
+            f" {'있음' if d['has_qid'] else '없음'} | {d['state']} |"
+        )
+    out += ["", "### 상별 넣는 줄", "", "| 상 | 줄 | 연주자 |", "|---|---:|---:|"]
+    by: dict[str, set[int]] = {}
+    for r in ins:
+        by.setdefault(r["award_name"], set()).add(r["artist_id"])
+    for name, n in Counter(r["award_name"] for r in ins).most_common():
+        out.append(f"| {name} | {n} | {len(by[name])} |")
+    out += ["", "### 후보 파일 이유별", "", "| 이유 | 줄 |", "|---|---:|"]
+    for why, n in Counter(c["why"] for c in cands).most_common():
+        out.append(f"| {why} | {n} |")
+    with open(os.path.join(root, "tables.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(out) + "\n")
+    print("artists changed", len(ids), "zero", len(zero))
+
+
+if __name__ == "__main__":
+    main()

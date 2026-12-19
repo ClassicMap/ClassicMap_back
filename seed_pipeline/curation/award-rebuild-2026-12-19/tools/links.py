@@ -62,6 +62,9 @@ def extract(lang: str, text: str) -> list[Link]:
             target = target[1:]
         if not target or SKIP.match(target):
             continue
+        if "#" in target and target.split("#", 1)[1].strip():
+            # 문서의 한 절로 가는 링크(악단 문서 안의 실내악단 절 등)는 다른 대상이다
+            continue
         out.append(Link(tl, norm_title(target), shown, m.start()))
     for m in re.finditer(r"\{\{\s*sortname\s*\|([^{}]*)\}\}", text, re.I):
         parts = [p.strip() for p in m.group(1).split("|") if "=" not in p]

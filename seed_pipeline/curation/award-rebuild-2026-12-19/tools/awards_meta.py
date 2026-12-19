@@ -213,6 +213,8 @@ AWARDS: dict[str, Award] = {
         ("인터내셔널 오페라 어워드 독자상",),
     ),
     "olivier": prize("로렌스 올리비에 상", "Laurence Olivier Award", "Society of London Theatre"),
+    "hoam": prize("호암상", "Ho-Am Prize", "호암재단", ("삼성호암상", "호암 예술상"), kind="Honor"),
+    "daewon": prize("대원음악상", "Daewon Music Award", "대원문화재단"),
 }
 
 # 기존 줄의 다른 표기(요약 줄 포함) → 묶음 키
@@ -223,6 +225,10 @@ SUMMARY_NAMES: dict[str, str] = {
 
 # 프랑스어 부문 이름 → 기존 줄 한국어 표기
 CATEGORY_KO: dict[str, str] = {
+    "Artist of the Year": "올해의 아티스트",
+    "Young Artist of the Year": "올해의 젊은 아티스트",
+    "Recording of the Year": "올해의 음반",
+    "Orchestra of the Year": "올해의 오케스트라",
     "Soliste instrumental de l'année": "올해의 기악 솔로 아티스트",
     "Artiste lyrique de l'année": "올해의 성악가",
     "Révélation, soliste instrumental": "올해의 신인상 (기악)",
@@ -237,4 +243,10 @@ CATEGORY_KO: dict[str, str] = {
     "Outstanding Contribution to Music": "음악 공로상",
     "Lifetime Achievement Award": "평생 공로상",
     "Lifetime Achievement": "평생 공로상",
+    "Lifetime Achievement in Music": "평생 공로상",
+    "Révélation soliste instrumental de l'année": "올해의 신인상 (기악)",
+    "Révélation artiste lyrique de l'année": "올해의 신인상 (성악)",
+    "Révélation internationale de l'année": "올해의 해외 신인상",
+    "International Artist of the Year": "올해의 해외 아티스트",
+    "Readers\u2019 Award": "Readers' Award",
 }
