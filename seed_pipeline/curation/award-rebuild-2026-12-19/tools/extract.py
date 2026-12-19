@@ -7,6 +7,7 @@
 사용: python3 -I tools/extract.py <rebuild 폴더> <출력 found.jsonl> <출력 misses.jsonl>
 """
 
+import html
 import json
 import os
 import re
@@ -96,10 +97,39 @@ def name_chunk(s: str) -> str:
     return s[:cut]
 
 
+MUSIC_SIGN = {"flat": "\u266d", "sharp": "\u266f", "natural": "\u266e"}
+# 화면 글자로 다시 쓰는 틀. 여기 없는 틀이 notes 에 남으면 build 가 멈춘다.
+NOTE_TEMPLATE = re.compile(r"\{\{\s*(abbr|music|ill|nowrap)\s*\|([^{}]*)\}\}", re.I)
+WRAP_QUOTES = [('"', '"'), ("\u201c", "\u201d"), ("\u201e", "\u201c"), ("\u00ab", "\u00bb")]
+
+
+def note_template(m: re.Match[str]) -> str:
+    name = m.group(1).lower()
+    args = [a.strip() for a in m.group(2).split("|")]
+    if name == "music":
+        return MUSIC_SIGN.get(args[0].lower(), m.group(0))
+    if name == "ill":
+        shown = [a[3:] for a in args if a.startswith("lt=")]
+        return shown[0] if shown else args[0]
+    return args[0]  # abbr(줄인 글자), nowrap
+
+
+def unwrap_quotes(t: str) -> str:
+    """notes 전체를 감싼 따옴표 한 쌍만 벗긴다(「"A" and "B"」 는 그대로)."""
+    for a, b in WRAP_QUOTES:
+        marks = t.count(a) if a == b else t.count(a) + t.count(b)
+        if len(t) > 2 and t.startswith(a) and t.endswith(b) and marks == 2:
+            return t[len(a) : -len(b)].strip()
+    return t
+
+
 def work_note(text: str) -> str | None:
-    """음반·작품명 글: 위키 문법을 걷어 한 줄로. 비면 None."""
-    t = re.sub(r"\s+", " ", plain(text)).strip(" ,;:\u2013-")
-    return t[:500] or None
+    """음반·작품명 글: 위키 문법·틀·HTML 글자 이름을 걷어 한 줄로. 비면 None."""
+    t = NOTE_TEMPLATE.sub(note_template, text)
+    t = re.sub(r"&nbsp;|&#160;", " ", t)
+    t = html.unescape(t)
+    t = re.sub(r"\s+", " ", plain(t)).strip(" ,;:\u2013-*#")
+    return unwrap_quotes(t)[:500] or None
 
 
 # 음반 부문 줄의 괄호 가운데 작품이 아닌 것: 시대·갈래·형식 설명(「(Musik 19. Jahrhundert)」)
@@ -187,6 +217,12 @@ def performer_links(lang: str, text: str) -> list[Link]:
             continue
         out.append(link)
     return out
+
+
+def split_rule(text: str) -> list[str]:
+    """칸 안 가로줄(「----」)로 나뉜 조각. 없으면 칸 하나."""
+    parts = [p for p in re.split(r"^\s*-{4,}\s*$", text, flags=re.M) if p.strip()]
+    return parts or [text]
 
 
 def col_index(table: Table, pattern: str) -> list[int]:
@@ -372,21 +408,30 @@ class Runner:
                     ranking = spec.rank_of_row(row)
                     if ranking is None:
                         continue
-                note = (
-                    work_note(row[work_cols[0]].text) if work_cols and work_cols[0] in row else None
-                )
+                work = row[work_cols[0]].text if work_cols and work_cols[0] in row else None
+                works = split_rule(work) if work else []
                 for c in cols:
-                    if c in row:
+                    if c not in row:
+                        continue
+                    who = split_rule(row[c].text)
+                    if len(works) > 1:
+                        # 「----」 로 나뉜 공동 수상(그래미 1984 오페라): 사람마다 자기 작품만
+                        if len(who) != len(works):
+                            raise ValueError(f"{page['title']} {year}: 수상자·작품 조각 수 다름")
+                        pairs = list(zip(who, works, strict=True))
+                    else:
+                        pairs = [(row[c].text, work or "")]
+                    for w, k in pairs:
                         self.emit(
                             spec,
                             page,
-                            performer_links(spec.lang, row[c].text),
+                            performer_links(spec.lang, w),
                             year,
                             category,
                             ranking,
-                            row[c].text,
+                            w,
                             "winner_col",
-                            note,
+                            work_note(k) if k else None,
                         )
 
     def year_header_table(self, spec: Spec, page: dict[str, Any], t: Table) -> None:
@@ -420,11 +465,19 @@ class Runner:
                 # 「연주자 (줄표) 작곡가: 작품」: 줄표 앞 링크만 수상자, 뒤는 notes
                 for e in entries(cell.text):
                     parts = split_top(e, spec.work_split)
-                    note = work_note(spec.work_split.join(parts[1:])) if len(parts) > 1 else None
+                    who = performer_links(spec.lang, parts[0])
+                    rest = parts[1:]
+                    if len(rest) >= 2 and re.fullmatch(r"solo(?:ists?)?", plain(rest[-1]), re.I):
+                        # 「지휘자 - 작품; [[독주자]] - solo」: 독주자도 수상자, notes 는 작품만
+                        pieces = split_top(spec.work_split.join(rest[:-1]), ";")
+                        if len(pieces) >= 2:
+                            who += performer_links(spec.lang, pieces[-1])
+                            rest = [";".join(pieces[:-1])]
+                    note = work_note(spec.work_split.join(rest)) if rest else None
                     self.emit(
                         spec,
                         page,
-                        performer_links(spec.lang, parts[0]),
+                        who,
                         years[c],
                         category,
                         spec.ranking,
@@ -437,6 +490,7 @@ class Runner:
         """목록 한 줄. 줄을 「;」 로 나눈 조각마다 순위 표시(1st, 2. Preis …)를 읽고,
         그 표시 바로 뒤 이름 덩어리(첫 「,」「(」 앞까지)의 링크만 수상자로 본다.
         특별상 후원 악단 같은 같은 줄의 다른 링크를 수상자로 읽지 않기 위해서다."""
+        italic: tuple[str, str | None] = ("", None)  # (제목, 부문)
         for u in split_units(page["title"], page["url"], page["content"]):
             text = "\n".join(u.lines)
             if text.lstrip().startswith(("{|", "|", "!")):
@@ -444,6 +498,16 @@ class Runner:
             sec = u.text[1 : u.text.find("]")] if u.text.startswith("[") else ""
             if spec.section and not re.search(spec.section, sec, re.I):
                 continue
+            if spec.italic_category:
+                # 「''Orgel'' (Quelle: <ref>…」 처럼 뒤에 출처가 붙기도 한다
+                m = re.match(r"\s*''([^']+)''\s*(?:$|\(Quelle|<ref)", text)
+                if m:
+                    if m.group(1) not in spec.italic_category:
+                        raise ValueError(f"{page['title']}: 대응표에 없는 부문 {m.group(1)!r}")
+                    italic = (sec, spec.italic_category[m.group(1)])
+                    continue
+                if italic[0] != sec:
+                    italic = (sec, None)
             if spec.skip_line and re.search(spec.skip_line, plain(text), re.I):
                 continue
             year = spec.year if spec.year is not None else u.year
@@ -454,6 +518,8 @@ class Runner:
             category = (
                 spec.category_of_text(sec, plain(text)) if spec.category_of_text else spec.category
             )
+            if spec.italic_category:
+                category = italic[1]
             if spec.all_links:
                 # 수상자 목록 줄(「* 1975: 페라이아, 해럴」): 해·순번 머리를 떼고 줄의 링크 전부
                 body = re.sub(

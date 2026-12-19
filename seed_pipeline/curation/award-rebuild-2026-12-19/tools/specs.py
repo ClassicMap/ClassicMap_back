@@ -42,6 +42,8 @@ class Spec:
     rank_of_row: Callable[[dict[int, Cell]], str | None] | None = None
     rank_of_text: Callable[[str], str | None] | None = None
     category_of_text: Callable[[str, str], str | None] | None = None
+    # 「''Violoncello''」 처럼 목록 앞 기울임 한 줄이 부문(제목이 바뀌면 지운다). 원문 → 저장 값
+    italic_category: dict[str, str | None] = field(default_factory=dict)
     skip_line: str | None = None
     # 음반·작품명(notes): 표의 작품 칸(머리 글 정규식) / 칸 글을 이 구분자로 나눈 뒤쪽 /
     # 줄 끝 「(…''작품''…)」 괄호
@@ -63,6 +65,12 @@ GRAMMY_PAGES: list[tuple[str, str]] = [
     # 같은 해 두 부문 수상은 notes(음반)로 갈린다.
     ("Best Instrumental Soloist Performance (without orchestra)", "최우수 기악 솔로 퍼포먼스"),
     ("Best Instrumental Soloist(s) Performance (with orchestra)", "최우수 기악 솔로 퍼포먼스"),
+    # 1967~71·1987 에는 협연 있음·없음이 한 부문이었다
+    (
+        "Best Classical Performance \u2013 Instrumental Soloist or Soloists "
+        "(with or without orchestra)",
+        "최우수 기악 솔로 퍼포먼스",
+    ),
     ("Best Opera Recording", "최우수 오페라 레코딩"),
 ]
 
@@ -110,7 +118,7 @@ def rank_text(s: str) -> str | None:
     s = s.lower()
     table = [
         (
-            r"grand prix|1st|first|gold|1\.\s*pr|1er|premier|winner|перв|1위|1등|^\W*1\W*$",
+            r"1st|first|gold|1\.\s*pr|1er|premier|winner|перв|1위|1등|^\W*1\W*$",
             "1st Prize / Winner",
         ),
         (r"2nd|second|silver|2\.\s*pr|deuxième|втор|2위|2등|^\W*2\W*$", "2nd Prize"),
@@ -118,6 +126,8 @@ def rank_text(s: str) -> str | None:
         (r"4th|fourth|4\.\s*pr|четв|4위|^\W*4\W*$", "4th Prize"),
         (r"5th|fifth|5\.\s*pr|пят|5위|^\W*5\W*$", "5th Prize"),
         (r"6th|sixth|6\.\s*pr|шест|6위|^\W*6\W*$", "6th Prize"),
+        # 서수 없는 대상은 1위로 바꾸지 않고 원문대로 둔다(비오티 1954 바렌보임)
+        (r"grand prix", "Grand Prix"),
     ]
     for rx, out in table:
         if re.search(rx, s):
@@ -383,6 +393,63 @@ for sp in SPECS:
         sp.skip_line = SKIP_REFUSED
 
 # 목록 줄로 된 콩쿠르
+# 콩쿠르 줄 글에 적힌 부문(원문 그대로, 독일어는 같은 상 영어 문서의 부문 이름으로)
+ARD_DE_CATEGORY: dict[str, str | None] = {
+    "Klavier": "Piano",
+    "Hauptpreise \u2013 Klavier": "Piano",
+    "Klavierduo": "Piano Duo",
+    "Klavier Duo": "Piano Duo",
+    "Klavier-Duo": "Piano Duo",
+    "Orgel": "Organ",
+    "Cembalo": "Harpsichord",
+    "Gesang": "Voice",
+    "Gesang / Herren": "Voice",
+    "Gesang / Damen": "Voice",
+    "Gesang / Konzert, Lied": "Voice",
+    "Gesang / Oper": "Voice",
+    "Violine": "Violin",
+    "Duo Violine und Klavier": "Violin Duo",
+    "Duo Violoncello und Klavier": "Cello Duo",
+    "Viola": "Viola",
+    "Violoncello": "Cello",
+    "Kontrabass": "Bass",
+    "Flöte": "Flute",
+    "Oboe": "Oboe",
+    "Fagott": "Bassoon",
+    "Klarinette": "Clarinet",
+    "Saxophon": "Saxophone",
+    "Trompete": "Trumpet",
+    "Horn": "Horn",
+    "Posaune": "Trombone",
+    "Streichquartett": "String quartet",
+    "Streichtrio": "String trio",
+    "Klaviertrio": "Piano trio",
+    "Bläserquintett": "Wind quintet",
+    "Schlagzeug": "Percussion",
+    "Harfe": "Harp",
+    "Gitarre": "Guitar",
+    "Blockflöte": "Recorder",
+    "Klavierspiel vom Blatt": "Piano playing from the sheet",
+    "Dirigieren": "Conducting",
+    "Coronabedingt abgesagt": None,
+}
+# 「*1957 Piano Martha Argerich」·「*1997 Clarinet: Martin Fröst」
+GENEVA_CATEGORY = re.compile(
+    r"^[\s*]*\d{4}\s+(Vocal Quartet|String Quartet|Double Bass|Piano|Voice|Clarinet|"
+    r"Composition|Cello|Viola|Flute|Oboe|Quartet|Organ|Guitar|Percussion|Trombone|Bassoon|"
+    r"Conducting|Violin|Harp|Bass|Trumpet|Tuba)\b"
+)
+# 「* 1954: Van Cliburn, piano」
+LEVENTRITT_CATEGORY = re.compile(r",\s*(piano|violin|cello)\b", re.I)
+# 「* 1980: Piano: 1st …」
+MONTREAL_CATEGORY = re.compile(r"^[\s*]*\d{4}:\s*(Piano|Violin|Voice)\s*:")
+
+
+def line_category(rx: re.Pattern[str], text: str) -> str | None:
+    m = rx.search(text)
+    return m.group(1)[0].upper() + m.group(1)[1:] if m else None
+
+
 SPECS += [
     Spec(
         "ard",
@@ -401,6 +468,7 @@ SPECS += [
         "units",
         section=r"^\d{4}$",
         rank_of_text=rank_text,
+        italic_category=ARD_DE_CATEGORY,
         skip_line=SKIP_REFUSED,
     ),
     Spec(
@@ -409,6 +477,7 @@ SPECS += [
         "Geneva International Music Competition",
         "units",
         section=r"1st prize winners",
+        category_of_text=lambda sec, t: line_category(GENEVA_CATEGORY, t),
         ranking="1st Prize / Winner",
         skip_line=SKIP_REFUSED,
     ),
@@ -429,6 +498,7 @@ SPECS += [
         "units",
         section=r"Award winners",
         ranking="Winner",
+        category_of_text=lambda sec, t: line_category(LEVENTRITT_CATEGORY, t),
         skip_line=SKIP_REFUSED,
     ),
     Spec(
@@ -438,6 +508,7 @@ SPECS += [
         "units",
         section=r"Main laureates",
         rank_of_text=rank_text,
+        category_of_text=lambda sec, t: line_category(MONTREAL_CATEGORY, t),
         skip_line=SKIP_REFUSED,
     ),
     Spec(
@@ -447,6 +518,7 @@ SPECS += [
         "units",
         section=r"^\d{4}$",
         rank_of_text=rank_text,
+        category="Piano",  # 문서 표가 「Piano Winners」 하나뿐
         skip_line=SKIP_REFUSED,
     ),
     Spec(

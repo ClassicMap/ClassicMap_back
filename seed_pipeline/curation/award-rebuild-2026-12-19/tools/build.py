@@ -52,7 +52,15 @@ GRAMMY_SUB = {
 # 12/19 사용자 결정(「다 넣고 화면에서 묶기」)으로 음반상도 부문 전부 넣는다.
 SCOPE: dict[str, re.Pattern[str] | None] = {k: None for k in AWARDS}
 
+# notes 에 남으면 안 되는 것: 위키 틀·링크·굵게, HTML 태그·글자 이름, 칸 안 가로줄·목록 머리,
+# 전체를 감싼 따옴표, 그라모폰 「; 독주자 - solo」 꼬리. 시험 스크립트 SQL 정규식과 같다.
+NOTE_JUNK = re.compile(
+    r"\{\{|\}\}|\[\[|\]\]|''|<[a-zA-Z/]|&[a-zA-Z]+;|&#\d+;|----|^\s*\*|"
+    r'^"[^"]*"$|^\u201c[^\u201c\u201d]*\u201d$|[\u2013-]\s*solo(?:ists?)?\s*$'
+)
+
 RANK_ORDER = [
+    "Grand Prix",
     "1st",
     "Gold",
     "Winner",
@@ -353,6 +361,7 @@ def main() -> None:
 
     inserts: list[dict[str, Any]] = []
     candidates: list[dict[str, Any]] = []
+    used_verdicts: set[tuple[Any, ...]] = set()
     for ident, f in sorted(best.items(), key=lambda kv: (kv[0][0], kv[0][1], kv[0][2] or 0)):
         aid, key, year, _, _ = ident
         meta = AWARDS[key]
@@ -381,10 +390,12 @@ def main() -> None:
             candidates.append({**base, "why": "요약 줄이 있는 연주자(개별 줄을 넣으면 겹침)"})
             continue
         sub = sub_of(key, f["category"])
-        override = same_year.get(
-            (aid, key, year, f["category_src"], f.get("note")),
-            same_year.get((aid, key, year, f["category_src"], None)),
-        )
+        vkey = (aid, key, year, f["category_src"], f.get("note"))
+        if vkey not in same_year:
+            vkey = (aid, key, year, f["category_src"], None)
+        override = same_year.get(vkey)
+        if override is not None:
+            used_verdicts.add(vkey)
         if key == "grammy" and override != "insert":
             if any(
                 any(abs(y - year) <= 1 for y in ys) and (s is None or s == sub) for ys, s, _ in prev
@@ -535,6 +546,20 @@ def main() -> None:
         if d["verdict"] == "null"
     }
     updates = normalize_kept(kept, single_cat, notes_drop)
+
+    # notes·category 가 바뀌어 손 판정이 아무 줄에도 안 걸리면 조용히 풀린다. 멈춘다.
+    stale = set(same_year) - used_verdicts
+    if stale:
+        raise SystemExit(
+            f"same_year.jsonl 판정 {len(stale)}건이 어느 줄에도 안 맞음: {sorted(stale)}"
+        )
+    bad = [
+        (r["artist_id"], r["year"], r["notes"])
+        for r in [*inserts, *updates]
+        if r.get("notes") and NOTE_JUNK.search(r["notes"])
+    ]
+    if bad:
+        raise SystemExit(f"notes 에 위키 문법·감싼 따옴표·독주자 꼬리가 남음: {bad}")
 
     os.makedirs(os.path.join(root, "decisions"), exist_ok=True)
     for name, data in (
