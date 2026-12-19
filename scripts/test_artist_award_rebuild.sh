@@ -3,6 +3,7 @@
 # 임시 MySQL 에 운영과 같은 artist_awards 표와 운영에서 내보낸 연주자 id·수상 줄
 # (seed_pipeline/curation/award-rebuild-2026-12-19/artists.jsonl·awards.jsonl)을 올리고
 # migration 을 문장마다 넣어 영향 행 수가 모두 1 인지, 다시 넣으면 0 인지, 불변식이 지켜지는지 본다.
+# migration 파일 하나를 통째로 넣는 시간(처음·두 번째)도 잰다(문장마다 docker exec 하는 시간이 아님).
 # 운영·홈서버 DB 에는 쓰지 않는다.
 set -euo pipefail
 
@@ -80,6 +81,8 @@ fixture = [
   verified_at date DEFAULT NULL COMMENT '근거로 확인한 날',
   PRIMARY KEY (id),
   KEY idx_artist_id (artist_id),
+  KEY idx_award_type (award_type),
+  KEY idx_year (year),
   CONSTRAINT artist_awards_ibfk_1 FOREIGN KEY (artist_id) REFERENCES artists (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;""",
     "INSERT INTO artists (id) VALUES " + ",".join(f"({a['id']})" for a in artists) + ";",
@@ -106,9 +109,24 @@ checksum="SELECT COUNT(*), BIT_XOR(CRC32(CONCAT_WS('|', id, artist_id, year, awa
   award_type, organization, category, ranking, source, notes, display_order, award_name_en,
   evidence_url, verified_at))) FROM artist_awards"
 
+now_ms() { python3 -I -c 'import time; print(int(time.time() * 1000))'; }
+
+# 시간 재기: 새로 올린 표에 migration 파일을 통째로 두 번 넣는다
+db < "$work_dir/fixture.sql"
+start=$(now_ms)
+db < "$migration"
+first_ms=$(( $(now_ms) - start ))
+start=$(now_ms)
+db < "$migration"
+second_ms=$(( $(now_ms) - start ))
+timed=$(db --execute="$checksum")
+
+# 문장마다 영향 행 수: 표를 다시 올리고 문장 사이에 ROW_COUNT 를 찍는다
+db --execute="DROP TABLE artist_awards; DROP TABLE artists;"
 db < "$work_dir/fixture.sql"
 before=$(db --execute="SELECT COUNT(*) FROM artist_awards")
 deletes=$(grep -c '^DELETE ' "$migration" || true)
+updates=$(grep -c '^UPDATE ' "$migration" || true)
 inserts=$(grep -c '^INSERT ' "$migration" || true)
 db < "$work_dir/stepwise.sql" > "$work_dir/first.tsv"
 first=$(db --execute="$checksum")
@@ -122,18 +140,29 @@ again_changed=$(awk -F'\t' '$2 != 0' "$work_dir/again.tsv" | wc -l | tr -d ' ')
 after=$(db --execute="SELECT COUNT(*) FROM artist_awards")
 no_evidence=$(db --execute="SELECT COUNT(*) FROM artist_awards WHERE evidence_url IS NULL")
 nominee=$(db --execute="SELECT COUNT(*) FROM artist_awards WHERE ranking LIKE '%Nominee%' OR ranking LIKE '%후보%'")
-dup=$(db --execute="SELECT COUNT(*) FROM (SELECT artist_id, award_name, year, category, COUNT(*) c
-  FROM artist_awards GROUP BY artist_id, award_name, year, category HAVING c > 1) d")
+dup=$(db --execute="SELECT COUNT(*) FROM (SELECT artist_id, award_name, year, category, notes, COUNT(*) c
+  FROM artist_awards GROUP BY artist_id, award_name, year, category, notes HAVING c > 1) d")
 expected=$((before - deletes + inserts))
+# 같은 상 이름이면 영어 이름·종류·주최·display_order 가 하나씩이어야 화면에서 묶인다
+mixed=$(db --execute="SELECT COUNT(*) FROM (SELECT award_name FROM artist_awards GROUP BY award_name
+  HAVING COUNT(DISTINCT COALESCE(award_name_en, '')) > 1 OR COUNT(DISTINCT COALESCE(award_type, '')) > 1
+  OR COUNT(DISTINCT COALESCE(organization, '')) > 1 OR COUNT(DISTINCT display_order) > 1) m")
+shared_order=$(db --execute="SELECT COUNT(*) FROM (SELECT display_order FROM artist_awards
+  GROUP BY display_order HAVING COUNT(DISTINCT award_name) > 1) s")
+size=$(wc -c < "$migration" | tr -d ' ')
 
-echo "문장 ${statements}개(지우기 ${deletes}, 넣기 ${inserts}), 영향 행 수가 1 이 아닌 문장 ${not_one}개"
+echo "migration 파일 ${size}바이트, 통째로 넣는 데 처음 ${first_ms}ms, 두 번째 ${second_ms}ms"
+echo "문장 ${statements}개(지우기 ${deletes}, 고치기 ${updates}, 넣기 ${inserts}), 영향 행 수가 1 이 아닌 문장 ${not_one}개"
 echo "다시 넣었을 때 바뀐 문장 ${again_changed}개"
 echo "줄 수 ${before} → ${after} (기대 ${expected}), 근거 없는 줄 ${no_evidence}, 후보 줄 ${nominee}, 겹친 줄 ${dup}"
 echo "처음 적용 뒤: ${first}"
 echo "다시 적용 뒤: ${second}"
+echo "통째로 넣은 표: ${timed}"
+echo "상 이름은 같은데 표기·순서가 갈린 상 ${mixed}개, 여러 상이 같은 display_order 를 쓰는 값 ${shared_order}개"
 
 if [[ "$not_one" != 0 || "$again_changed" != 0 || "$first" != "$second" || "$after" != "$expected" \
-  || "$no_evidence" != 0 || "$nominee" != 0 || "$dup" != 0 ]]; then
+  || "$no_evidence" != 0 || "$nominee" != 0 || "$dup" != 0 || "$timed" != "$first" \
+  || "$mixed" != 0 || "$shared_order" != 0 ]]; then
   echo "수상 기록 다시 세우기 migration 시험 실패" >&2
   exit 1
 fi
