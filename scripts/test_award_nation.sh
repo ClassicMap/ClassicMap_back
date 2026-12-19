@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 수상 부문 영어·연주자 국적 여러 개 migration(202612190007~202612190011) 시험.
+# 수상 부문 영어·연주자 국적 여러 개 migration(202612190007~202612190012) 시험.
 #
 # 운영에서 artists·artist_awards 를 읽기 전용으로 내보내 임시 MySQL 8.0 에 올린다.
 # 표는 운영 SHOW CREATE TABLE 그대로 만들고, 올리지 않은 표를 가리키는 외래 키만 뺀다.
@@ -129,7 +129,8 @@ import sys
 mig, out_dir = sys.argv[1:3]
 for name in ("202612190009_fill_artist_nationalities_from_legacy",
              "202612190010_fill_artist_award_category_en",
-             "202612190011_add_second_artist_nationalities"):
+             "202612190011_add_second_artist_nationalities",
+             "202612190012_set_primary_nationality_for_international_artists"):
     stepwise, statement, n = [], [], 0
     for line in open(f"{mig}/{name}.sql", encoding="utf-8"):
         if line.lstrip().startswith("--") or not line.strip():
@@ -167,10 +168,11 @@ check() { # 이름 기대 실제
 }
 
 artists_sum="SELECT COUNT(*), BIT_XOR(CRC32(CONCAT_WS('|', id, name, english_name, nationality, birth_year,
-  MD5(COALESCE(bio, '')), updated_at))) FROM artists"
+  MD5(COALESCE(bio, '')), updated_at))) FROM artists WHERE id NOT IN (228, 232)"
 awards_sum="SELECT COUNT(*), BIT_XOR(CRC32(CONCAT_WS('|', id, artist_id, year, award_name, award_name_en,
   award_type, organization, category, ranking, source, MD5(COALESCE(notes, '')), display_order,
   evidence_url, verified_at))) FROM artist_awards"
+artists_full_sum="SELECT COUNT(*), BIT_XOR(CRC32(CONCAT_WS('|', id, name, nationality))) FROM artists"
 category_en_sum="SELECT COUNT(category_en), BIT_XOR(CRC32(CONCAT_WS('|', id, category_en))) FROM artist_awards"
 nation_sum="SELECT COUNT(*), BIT_XOR(CRC32(CONCAT_WS('|', artist_id, country_code, display_order, source,
   COALESCE(evidence_url, '')))) FROM artist_nationalities"
@@ -232,11 +234,22 @@ check "국적 2단계 문장 수" "31" "$(wc -l < "$work_dir/n2_first.tsv" | tr 
 check "국적 2단계 영향 행 수가 1 이 아닌 문장" "0" "$(awk -F'\t' '$2 != 1' "$work_dir/n2_first.tsv" | wc -l | tr -d ' ')"
 check "국적 2단계 다시 넣었을 때 바뀐 문장" "0" "$(awk -F'\t' '$2 != 0' "$work_dir/n2_again.tsv" | wc -l | tr -d ' ')"
 check "국적 2단계 다시 넣은 뒤 상태 같음" "$n2_state" "$(db --execute="$nation_sum")"
-check "국적 줄 전체" "760" "$(db --execute="SELECT COUNT(*) FROM artist_nationalities")"
+# 대표 국적(International 이던 228·232)
+db < "$work_dir/202612190012_stepwise.sql" > "$work_dir/p_first.tsv"
+p_state=$(db --execute="$nation_sum")
+db < "$work_dir/202612190012_stepwise.sql" > "$work_dir/p_again.tsv"
+check "대표 국적 문장마다 영향 행 수" "1 1 1 1" "$(cut -f2 "$work_dir/p_first.tsv" | tr '\n' ' ' | sed 's/ $//')"
+check "대표 국적 다시 넣은 줄" "0 0 0 0" "$(cut -f2 "$work_dir/p_again.tsv" | tr '\n' ' ' | sed 's/ $//')"
+check "대표 국적 다시 넣은 뒤 상태 같음" "$p_state" "$(db --execute="$nation_sum")"
+check "228·232 nationality 칸과 국적 줄" "228 Canada CA 0 wikidata+wikipedia|232 Italy IT 0 wikidata+wikipedia" \
+  "$(db --execute="SELECT CONCAT_WS(' ', a.id, a.nationality, n.country_code, n.display_order, n.source) FROM artists a JOIN artist_nationalities n ON n.artist_id = a.id WHERE a.id IN (228, 232) ORDER BY a.id" | paste -sd '|' -)"
+check "국적 줄 없는 연주자(International 2·소련 6·유고슬라비아 1)" "International 2|소련 6|유고슬라비아 1" \
+  "$(db --execute="SELECT CONCAT(nationality, ' ', COUNT(*)) FROM artists a WHERE NOT EXISTS (SELECT 1 FROM artist_nationalities n WHERE n.artist_id = a.id) GROUP BY nationality ORDER BY nationality" | paste -sd '|' -)"
+check "국적 줄 전체" "762" "$(db --execute="SELECT COUNT(*) FROM artist_nationalities")"
 check "국적이 둘 이상인 연주자" "28" "$(db --execute="SELECT COUNT(*) FROM (SELECT artist_id FROM artist_nationalities GROUP BY artist_id HAVING COUNT(*) > 1) x")"
 check "연주자 안 display_order 겹침" "0" "$(db --execute="SELECT COUNT(*) FROM (SELECT artist_id, display_order FROM artist_nationalities GROUP BY artist_id, display_order HAVING COUNT(*) > 1) x")"
 check "대표 국적 없이 들어간 줄" "0" "$(db --execute="SELECT COUNT(*) FROM artist_nationalities n WHERE NOT EXISTS (SELECT 1 FROM artist_nationalities z WHERE z.artist_id = n.artist_id AND z.display_order = 0)")"
-check "artists 그대로" "$artists_before" "$(db --execute="$artists_sum")"
+check "artists 그대로(228·232 빼고)" "$artists_before" "$(db --execute="$artists_sum")"
 check "조성진(186)·이지윤(244)·아르헤리치(204)·키신(206)" "186:KR 204:AR,CH 206:RU,IL,GB 244:KR" \
   "$(db --execute="SELECT CONCAT(artist_id, ':', GROUP_CONCAT(country_code ORDER BY display_order)) FROM artist_nationalities WHERE artist_id IN (186, 204, 206, 244) GROUP BY artist_id ORDER BY artist_id" | tr '\n' ' ' | sed 's/ $//')"
 
@@ -283,8 +296,9 @@ sqlx_db() {
   docker exec --env MYSQL_PWD="$database_password" "$container_name" \
     mysql --default-character-set=utf8mb4 --user=root --batch --skip-column-names classicmap_sqlx "$@"
 }
-check "sqlx 가 넣은 migration" "202612190007 202612190008 202612190009 202612190010 202612190011" \
+check "sqlx 가 넣은 migration" "202612190007 202612190008 202612190009 202612190010 202612190011 202612190012" \
   "$(sqlx_db --execute="SELECT version FROM _sqlx_migrations WHERE version >= 202612190007 AND success = 1 ORDER BY version" | tr '\n' ' ' | sed 's/ $//')"
+check "sqlx 길 artists 가 mysql 길과 같음" "$(db --execute="$artists_full_sum")" "$(sqlx_db --execute="$artists_full_sum")"
 check "sqlx 길 국적 줄이 mysql 길과 같음" "$(db --execute="$nation_sum")" "$(sqlx_db --execute="$nation_sum")"
 check "sqlx 길 부문 영어가 mysql 길과 같음" "$(db --execute="$category_en_sum")" "$(sqlx_db --execute="$category_en_sum")"
 
