@@ -20,27 +20,27 @@
 {"artist_id": 199, "id": 31, "new": {"display_order": 260}, "old": {"display_order": 80}}
 {"artist_id": 199, "id": 32, "new": {"display_order": 630}, "old": {"display_order": 40}}
 {"artist_id": 200, "id": 34, "new": {"display_order": 620}, "old": {"display_order": 60}}
-{"artist_id": 201, "id": 35, "new": {"display_order": 290}, "old": {"display_order": 50}}
+{"artist_id": 201, "id": 35, "new": {"category": "올해의 신인", "display_order": 290}, "old": {"category": "올해의 젊은 아티스트", "display_order": 50}}
 {"artist_id": 201, "id": 36, "new": {"display_order": 410}, "old": {"display_order": 40}}
 {"artist_id": 202, "id": 37, "new": {"display_order": 60}, "old": {"display_order": 70}}
 {"artist_id": 202, "id": 38, "new": {"display_order": 20}, "old": {"display_order": 100}}
-{"artist_id": 202, "id": 39, "new": {"display_order": 260}, "old": {"display_order": 80}}
+{"artist_id": 202, "id": 39, "new": {"category": "최우수 클래식 기악 솔로", "display_order": 260}, "old": {"category": "최우수 기악 솔로", "display_order": 80}}
 {"artist_id": 204, "id": 40, "new": {"display_order": 10}, "old": {"display_order": 100}}
 {"artist_id": 204, "id": 41, "new": {"display_order": 260}, "old": {"display_order": 80}}
-{"artist_id": 204, "id": 42, "new": {"display_order": 260}, "old": {"display_order": 80}}
+{"artist_id": 204, "id": 42, "new": {"category": "최우수 기악 솔로 퍼포먼스", "display_order": 260}, "old": {"category": "최우수 기악 솔로", "display_order": 80}}
 {"artist_id": 205, "id": 43, "new": {"display_order": 20}, "old": {"display_order": 100}}
-{"artist_id": 206, "id": 44, "new": {"display_order": 260}, "old": {"display_order": 80}}
+{"artist_id": 206, "id": 44, "new": {"category": "최우수 기악 솔로 퍼포먼스", "display_order": 260}, "old": {"category": "최우수 기악 솔로", "display_order": 80}}
 {"artist_id": 206, "id": 45, "new": {"display_order": 710}, "old": {"display_order": 50}}
 {"artist_id": 207, "id": 46, "new": {"display_order": 10}, "old": {"display_order": 100}}
-{"artist_id": 208, "id": 47, "new": {"display_order": 260}, "old": {"display_order": 80}}
-{"artist_id": 209, "id": 49, "new": {"display_order": 280}, "old": {"display_order": 90}}
+{"artist_id": 208, "id": 47, "new": {"category": "최우수 기악 솔로 퍼포먼스", "display_order": 260}, "old": {"category": "최우수 기악 솔로", "display_order": 80}}
+{"artist_id": 209, "id": 49, "new": {"category": "올해의 음반 / 기악 부문", "display_order": 280}, "old": {"category": "올해의 음반상 / 기악 부문", "display_order": 90}}
 {"artist_id": 209, "id": 50, "new": {"display_order": 380}, "old": {"display_order": 85}}
 {"artist_id": 209, "id": 51, "new": {"display_order": 260}, "old": {"display_order": 80}}
 {"artist_id": 210, "id": 53, "new": {"display_order": 260}, "old": {"display_order": 80}}
 {"artist_id": 210, "id": 54, "new": {"display_order": 380}, "old": {"display_order": 70}}
 {"artist_id": 211, "id": 55, "new": {"display_order": 260}, "old": {"display_order": 80}}
 {"artist_id": 213, "id": 58, "new": {"display_order": 30}, "old": {"display_order": 70}}
-{"artist_id": 213, "id": 59, "new": {"display_order": 130}, "old": {"display_order": 60}}
+{"artist_id": 213, "id": 59, "new": {"category": "Violin (Senior)", "display_order": 130}, "old": {"category": "Senior Division", "display_order": 60}}
 {"artist_id": 214, "id": 60, "new": {"display_order": 230}, "old": {"display_order": 70}}
 {"artist_id": 214, "id": 61, "new": {"display_order": 260}, "old": {"display_order": 80}}
 {"artist_id": 215, "id": 62, "new": {"display_order": 380}, "old": {"display_order": 70}}
@@ -89,8 +89,8 @@
 {"artist_id": 254, "id": 114, "new": {"display_order": 280}, "old": {"display_order": 30}}
 {"artist_id": 255, "id": 115, "new": {"display_order": 680}, "old": {"display_order": 50}}
 {"artist_id": 256, "id": 116, "new": {"display_order": 280}, "old": {"display_order": 80}}
-{"artist_id": 256, "id": 117, "new": {"award_name_en": "Opus Klassik Award", "display_order": 300}, "old": {"award_name_en": "Opus Klassik", "display_order": 70}}
-{"artist_id": 260, "id": 121, "new": {"display_order": 280}, "old": {"display_order": 50}}
+{"artist_id": 256, "id": 117, "new": {"award_name_en": "Opus Klassik Award", "category": "올해의 독주 음반", "display_order": 300}, "old": {"award_name_en": "Opus Klassik", "category": "올해의 독주 음반 (피아노)", "display_order": 70}}
+{"artist_id": 260, "id": 121, "new": {"category": "올해의 음반", "display_order": 280}, "old": {"category": "올해의 레코딩", "display_order": 50}}
 {"artist_id": 260, "id": 122, "new": {"display_order": 560}, "old": {"display_order": 20}}
 {"artist_id": 261, "id": 123, "new": {"display_order": 550}, "old": {"display_order": 70}}
 {"artist_id": 261, "id": 124, "new": {"display_order": 780}, "old": {"display_order": 90}}
@@ -105,7 +105,7 @@
 {"artist_id": 268, "id": 139, "new": {"display_order": 260}, "old": {"display_order": 80}}
 {"artist_id": 269, "id": 140, "new": {"display_order": 20}, "old": {"display_order": 40}}
 {"artist_id": 269, "id": 141, "new": {"display_order": 390}, "old": {"display_order": 70}}
-{"artist_id": 270, "id": 142, "new": {"display_order": 290}, "old": {"display_order": 30}}
+{"artist_id": 270, "id": 142, "new": {"category": "올해의 신인", "display_order": 290}, "old": {"category": "올해의 젊은 아티스트", "display_order": 30}}
 {"artist_id": 271, "id": 144, "new": {"display_order": 80}, "old": {"display_order": 70}}
 {"artist_id": 272, "id": 145, "new": {"display_order": 30}, "old": {"display_order": 40}}
 {"artist_id": 273, "id": 146, "new": {"display_order": 100}, "old": {"display_order": 70}}
@@ -117,9 +117,9 @@
 {"artist_id": 279, "id": 153, "new": {"award_name_en": "Classic BRIT Award", "display_order": 310}, "old": {"award_name_en": "Classic BRIT Awards", "display_order": 30}}
 {"artist_id": 280, "id": 154, "new": {"display_order": 110}, "old": {"display_order": 60}}
 {"artist_id": 283, "id": 155, "new": {"display_order": 700}, "old": {"display_order": 50}}
-{"artist_id": 284, "id": 156, "new": {"display_order": 320}, "old": {"display_order": 30}}
+{"artist_id": 284, "id": 156, "new": {"category": "올해의 신인상 (기악)", "display_order": 320}, "old": {"category": "올해의 신인상", "display_order": 30}}
 {"artist_id": 286, "id": 160, "new": {"display_order": 420}, "old": {"display_order": 50}}
-{"artist_id": 286, "id": 161, "new": {"display_order": 260}, "old": {"display_order": 80}}
+{"artist_id": 286, "id": 161, "new": {"category": "최우수 클래식 보컬 솔로", "display_order": 260}, "old": {"category": "최우수 클래식 솔로 보컬 앨범", "display_order": 80}}
 {"artist_id": 287, "id": 162, "new": {"display_order": 420}, "old": {"display_order": 50}}
 {"artist_id": 287, "id": 163, "new": {"display_order": 280}, "old": {"display_order": 70}}
 {"artist_id": 288, "id": 164, "new": {"display_order": 260}, "old": {"display_order": 80}}
@@ -131,11 +131,11 @@
 {"artist_id": 295, "id": 176, "new": {"display_order": 260}, "old": {"display_order": 80}}
 {"artist_id": 295, "id": 177, "new": {"award_name": "미국 국가 예술 훈장", "display_order": 790}, "old": {"award_name": "미국 예술 훈장", "display_order": 90}}
 {"artist_id": 296, "id": 178, "new": {"display_order": 670}, "old": {"display_order": 50}}
-{"artist_id": 297, "id": 179, "new": {"display_order": 320}, "old": {"display_order": 50}}
+{"artist_id": 297, "id": 179, "new": {"category": "올해의 성악가", "display_order": 320}, "old": {"category": "올해의 아티스트", "display_order": 50}}
 {"artist_id": 300, "id": 183, "new": {"display_order": 280}, "old": {"display_order": 80}}
 {"artist_id": 301, "id": 184, "new": {"display_order": 450, "organization": "Society of London Theatre"}, "old": {"display_order": 70, "organization": "Laurence Olivier Award"}}
-{"artist_id": 305, "id": 188, "new": {"display_order": 290}, "old": {"display_order": 50}}
-{"artist_id": 307, "id": 190, "new": {"display_order": 290}, "old": {"display_order": 50}}
+{"artist_id": 305, "id": 188, "new": {"category": "올해의 기악 솔로", "display_order": 290}, "old": {"category": "Instrumentalist of the Year", "display_order": 50}}
+{"artist_id": 307, "id": 190, "new": {"category": "올해의 기악 솔로", "display_order": 290}, "old": {"category": "Instrumentalist of the Year", "display_order": 50}}
 {"artist_id": 308, "id": 191, "new": {"display_order": 350}, "old": {"display_order": 70}}
 {"artist_id": 313, "id": 197, "new": {"display_order": 20}, "old": {"display_order": 100}}
 {"artist_id": 314, "id": 198, "new": {"display_order": 20}, "old": {"display_order": 40}}

@@ -22,5 +22,6 @@
 {"artist_id": 366, "key": "gramophone", "year": 1999, "category_src": "20th-Century Concerto", "verdict": "dup", "why": "남는 줄 311 이 「1994, 1999」 두 해를 한 줄로 적은 요약 줄"}
 {"artist_id": 212, "key": "echo", "year": 2007, "category_src": "Konzerteinspielung des Jahres", "verdict": "insert", "why": "남는 줄 234(2006, 비발디 「사계」)와 음반이 다름(멘델스존·브루흐 협주곡)"}
 {"artist_id": 300, "key": "gramophone", "year": 2014, "category_src": "Vocal", "verdict": "insert", "why": "남는 줄 183(2013, 바그너 아리아)과 음반이 다름(슈베르트 「겨울 나그네」)"}
-{"artist_id": 267, "key": "grammy", "year": 1981, "category_src": "최우수 기악 솔로 퍼포먼스 (협연 없음)", "note": "The Spanish Album", "verdict": "insert", "why": "남는 줄 81 은 협연 부문 베르크·스트라빈스키 협주곡. 같은 해 협연 없음 부문 「The Spanish Album」은 다른 수상"}
-{"artist_id": 267, "key": "grammy", "year": 1981, "category_src": "최우수 기악 솔로 퍼포먼스 (오케스트라 협연)", "note": "Brahms: Double Concerto in A Minor, Op. 102", "verdict": "insert", "why": "남는 줄 81(베르크·스트라빈스키)과 같은 해 같은 부문의 다른 음반(로스트로포비치와 브람스 이중 협주곡, 공동 수상)"}
+{"artist_id": 267, "key": "grammy", "year": 1981, "category_src": "최우수 기악 솔로 퍼포먼스", "note": "The Spanish Album", "verdict": "insert", "why": "남는 줄 81 은 협연 부문 베르크·스트라빈스키 협주곡. 같은 해 협연 없음 부문 「The Spanish Album」은 다른 수상"}
+{"artist_id": 267, "key": "grammy", "year": 1981, "category_src": "최우수 기악 솔로 퍼포먼스", "note": "Brahms: Double Concerto in A Minor, Op. 102", "verdict": "insert", "why": "남는 줄 81(베르크·스트라빈스키)과 같은 해 같은 부문의 다른 음반(로스트로포비치와 브람스 이중 협주곡, 공동 수상)"}
+{"artist_id": 256, "key": "opus", "year": 2020, "category_src": "Solistische Einspielung des Jahres (Gesang und Instrument)", "note": "Debussy Rameau", "verdict": "insert", "why": "남는 줄 117 은 2019 「Johann Sebastian Bach」 음반. 2020 은 다른 음반 「Debussy Rameau」라 해가 1년 차이여도 다른 수상"}
