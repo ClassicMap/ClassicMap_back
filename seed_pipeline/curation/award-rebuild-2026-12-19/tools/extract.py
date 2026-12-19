@@ -46,6 +46,8 @@ class Found:
     ranking: str | None
     quote: str
     rule: str
+    link_title: str
+    link_text: str
 
 
 @dataclass
@@ -186,6 +188,8 @@ class Runner:
                     ranking,
                     plain(quote)[:400],
                     rule,
+                    link.title,
+                    link.text,
                 )
             )
         text = fold(plain(quote))

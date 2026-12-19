@@ -171,6 +171,13 @@ def main() -> None:
     for a in load(article_path) if os.path.exists(article_path) else []:
         found.append({**a, "source": "Wikipedia article"})
 
+    # 목록에서 링크로 이었지만 원문을 보면 그 연주자 수상이 아닌 것(손으로 확인, 이유 적음)
+    exclude_path = os.path.join(root, "decisions", "exclude.jsonl")
+    excluded = {
+        (e["artist_id"], e["key"], e["year"], e["page"]): e["why"]
+        for e in (load(exclude_path) if os.path.exists(exclude_path) else [])
+    }
+
     kept = [r for r in rows if r["evidence_url"]]
     doomed = [r for r in rows if not r["evidence_url"]]
 
@@ -223,6 +230,10 @@ def main() -> None:
             "page": f["page"],
             "quote": f["quote"],
         }
+        why = excluded.get((aid, key, year, f["page"]))
+        if why:
+            candidates.append({**base, "why": why})
+            continue
         if scope is not None and not scope.search(f.get("category_src") or ""):
             candidates.append({**base, "why": "범위 밖(음반 부문상)"})
             continue

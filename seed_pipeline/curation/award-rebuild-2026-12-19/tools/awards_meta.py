@@ -158,6 +158,42 @@ AWARDS: dict[str, Award] = {
         "Carl Flesch International Violin Competition",
         "Carl Flesch International Violin Competition",
     ),
+    # 아래 여섯은 목록 문서 설정이 없고, 지우는 줄을 연주자 문서 문장으로 다시 확인한 것만 넣는다
+    "avery_fisher_grant": Award(
+        "에이버리 피셔 커리어 그랜트",
+        "Avery Fisher Career Grant",
+        "Industry Award",
+        "Lincoln Center for the Performing Arts",
+        70,
+    ),
+    "cassado": comp(
+        "카사도 국제 첼로 콩쿠르",
+        "Gaspar Cassadó International Cello Competition",
+        "Gaspar Cassadó International Cello Competition",
+    ),
+    "grand_piano": comp(
+        "모스크바 국제 그랜드 피아노 콩쿠르",
+        "Grand Piano Competition",
+        "Grand Piano Competition",
+    ),
+    "morelli": comp(
+        "카를로 모렐리 성악 콩쿠르",
+        "Carlo Morelli Singing Competition",
+        "Concurso de Canto Carlo Morelli",
+        ("카를로스 모렐리 국제 성악 콩쿠르",),
+    ),
+    "beethoven_hk": comp(
+        "루트비히 판 베토벤 국제 피아노 콩쿠르",
+        "Ludwig van Beethoven International Piano Competition",
+        "Ludwig van Beethoven International Piano Competition",
+        ("루트비히 판 베토벤 국제 피아노 콩쿠르 우승",),
+    ),
+    "opernwelt": prize(
+        "오페른벨트 올해의 지휘자",
+        "Opernwelt Conductor of the Year",
+        "Opernwelt",
+        ("올해의 지휘자상",),
+    ),
     "avery_fisher": prize(
         "에이버리 피셔 상", "Avery Fisher Prize", "Lincoln Center for the Performing Arts"
     ),

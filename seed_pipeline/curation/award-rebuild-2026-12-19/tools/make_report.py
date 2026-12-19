@@ -57,14 +57,17 @@ def main() -> None:
         "",
         "### 지우는 줄",
         "",
-        "| id | 연주자 | 해 | 상 | 순위 | QID | 결과 |",
-        "|---:|---|---|---|---|---|---|",
+        "| id | 연주자 | 해 | 상 | 순위 | QID | 결과 | 이유 |",
+        "|---:|---|---|---|---|---|---|---|",
     ]
+    reason = {
+        r["id"]: r["reason"] for r in load(os.path.join(root, "decisions", "delete_reason.jsonl"))
+    }
     for d in sorted(dels, key=lambda x: x["id"]):
         out.append(
             f"| {d['id']} | {d['artist']} | {d['year']} | {d['award_name']} |"
             f" {d['ranking'] or ''} |"
-            f" {'있음' if d['has_qid'] else '없음'} | {d['state']} |"
+            f" {'있음' if d['has_qid'] else '없음'} | {d['state']} | {reason[d['id']]} |"
         )
     out += ["", "### 상별 넣는 줄", "", "| 상 | 줄 | 연주자 |", "|---|---:|---:|"]
     by: dict[str, set[int]] = {}
