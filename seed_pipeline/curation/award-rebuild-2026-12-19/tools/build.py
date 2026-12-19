@@ -173,12 +173,19 @@ UPDATE_COLS = (
     "category",
     "ranking",
     "display_order",
+    "notes",
 )
 # 이름에 부문을 붙여 적은 기존 줄: 이름을 맞추면서 부문을 부문 칸으로 옮긴다
 NAME_CATEGORY = {"인터내셔널 오페라 어워드 독자상": "Readers' Award"}
 
 
-def normalize_kept(kept: list[dict[str, Any]]) -> list[dict[str, Any]]:
+# 출처 없는 일반 문구(수상 내용이 아닌 꾸밈말)는 notes 에서 비운다
+GENERIC_NOTES = {"다수 수상 경력 보유", "북유럽 최고 음악상", "Gilmore Young Artist Award"}
+
+
+def normalize_kept(
+    kept: list[dict[str, Any]], single_cat: dict[str, str | None]
+) -> list[dict[str, Any]]:
     """남는 줄의 상 표기를 맞춘다(화면에서 상별로 묶으려고).
 
     바꾸는 칸: 상 이름·영어 이름·종류·주최·display_order, 이름에 순위가 붙어 있고 순위 칸이
@@ -247,9 +254,13 @@ def normalize_kept(kept: list[dict[str, Any]]) -> list[dict[str, Any]]:
             "category": NAME_CATEGORY.get(
                 r["award_name"], kept_category(canon_key.get(r["id"]), r["year"], r["category"])
             ),
+            "notes": None if r["notes"] in GENERIC_NOTES else r["notes"],
             "ranking": ranking,
             "display_order": order,
         }
+        k = canon_key.get(r["id"])
+        if k in single_cat:
+            new["category"] = single_cat[k]
         changed = {c: new[c] for c in UPDATE_COLS if new[c] != r[c]}
         if changed:
             out.append(
@@ -281,7 +292,12 @@ def main() -> None:
         for e in (load(exclude_path) if os.path.exists(exclude_path) else [])
     }
 
-    kept = [r for r in rows if r["evidence_url"]]
+    # 근거는 있지만 지우기로 한 줄(후보 줄로 확인된 것, 여러 해를 한 줄에 적은 요약 줄)
+    kept_del_path = os.path.join(root, "decisions", "delete_kept.jsonl")
+    kept_del = {
+        d["id"]: d["why"] for d in (load(kept_del_path) if os.path.exists(kept_del_path) else [])
+    }
+    kept = [r for r in rows if r["evidence_url"] and r["id"] not in kept_del]
     kept_rows: dict[tuple[int, str], list[dict[str, Any]]] = defaultdict(list)
     for r in kept:
         k = key_of_name(r["award_name"])
@@ -297,7 +313,7 @@ def main() -> None:
         (d["artist_id"], d["key"], d["year"], d["category_src"], d.get("note")): d["verdict"]
         for d in (load(same_path) if os.path.exists(same_path) else [])
     }
-    doomed = [r for r in rows if not r["evidence_url"]]
+    doomed = [r for r in rows if not r["evidence_url"] or r["id"] in kept_del]
 
     # 기존 근거 있는 줄의 (연주자, 묶음) → [(해들, 부문 묶음, 요약 줄인지)]
     have: dict[tuple[int, str], list[tuple[list[int], str | None, bool]]] = defaultdict(list)
@@ -492,6 +508,8 @@ def main() -> None:
                     c: r[c]
                     for c in ("id", "artist_id", "year", "award_name", "category", "ranking")
                 },
+                "evidence_url": r["evidence_url"],
+                "why": kept_del.get(r["id"]),
                 "artist": artists[r["artist_id"]]["name"],
                 "has_qid": bool(artists[r["artist_id"]]["wikidata"]),
                 "key": k,
@@ -499,7 +517,15 @@ def main() -> None:
             }
         )
 
-    updates = normalize_kept(kept)
+    # 한 부문뿐인 상: 남는 줄의 부문 글도 새 줄과 같은 값(대개 비움)으로
+    single_cat: dict[str, str | None] = {}
+    by_key: dict[str, set[str | None]] = defaultdict(set)
+    for r in inserts:
+        by_key[r["key"]].add(r["category"])
+    for k, cats in by_key.items():
+        if k not in MULTI_CATEGORY and AWARDS[k].award_type != "Competition" and len(cats) == 1:
+            single_cat[k] = next(iter(cats))
+    updates = normalize_kept(kept, single_cat)
 
     os.makedirs(os.path.join(root, "decisions"), exist_ok=True)
     for name, data in (

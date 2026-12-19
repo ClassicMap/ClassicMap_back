@@ -40,7 +40,10 @@ def scope_table(ins: list[dict[str, Any]]) -> list[str]:
     keys = [k for k in AWARDS if k in pages] + [k for k in AWARDS if k not in pages and n[k]]
     for k in sorted(keys, key=lambda k: GROUP_ORDER[k]):
         a = AWARDS[k]
-        if k not in pages:
+        if k == "opernwelt":
+            scope = "지운 줄의 연주자(페트렌코) 문서에 적힌 해 전부"
+            src = "연주자 문서"
+        elif k not in pages:
             scope = "지운 줄을 연주자 문서로 다시 확인한 것만"
             src = "연주자 문서"
         elif a.award_type == "Competition":
@@ -106,10 +109,11 @@ def main() -> None:
         r["id"]: r["reason"] for r in load(os.path.join(root, "decisions", "delete_reason.jsonl"))
     }
     for d in sorted(dels, key=lambda x: x["id"]):
+        why = d.get("why") or reason[d["id"]]
         out.append(
             f"| {d['id']} | {d['artist']} | {d['year']} | {d['award_name']} |"
             f" {d['ranking'] or ''} |"
-            f" {'있음' if d['has_qid'] else '없음'} | {d['state']} | {reason[d['id']]} |"
+            f" {'있음' if d['has_qid'] else '없음'} | {d['state']} | {why} |"
         )
     ups = load(os.path.join(root, "decisions", "update.jsonl"))
     only_order = [u for u in ups if set(u["new"]) == {"display_order"}]
