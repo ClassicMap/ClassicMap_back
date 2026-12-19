@@ -34,6 +34,7 @@ STRONG = {
     "P213": "isni",
     "P244": "lccn",
     "P434": "musicbrainz_artist",
+    "P5504": "rism",
 }
 
 

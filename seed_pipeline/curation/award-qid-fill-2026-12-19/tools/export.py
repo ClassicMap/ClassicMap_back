@@ -29,13 +29,12 @@ SELECT JSON_OBJECT(
   'verified_at', DATE_FORMAT(w.verified_at, '%Y-%m-%d'))
 FROM artist_awards w ORDER BY w.id
 """
-# 연주자에 이어진 엔티티와 위키데이터 식별자(시험 표에 올림).
-# 새로 넣을 식별자가 운영에 있는지는 check_prod.py 가 따로 묻는다.
+# 모든 엔티티와 그 외부 식별자 전부(시험 표에 올려 유일 키 충돌까지 본다).
 ENTITIES = """
 SELECT JSON_OBJECT('id', e.id, 'entity_kind', e.entity_kind,
-  'wikidata', (SELECT JSON_ARRAYAGG(ei.external_id) FROM external_identifiers ei
-               WHERE ei.authority_entity_id = e.id AND ei.namespace = 'wikidata'))
-FROM authority_entities e WHERE e.id IN (SELECT authority_entity_id FROM artists) ORDER BY e.id
+  'identifiers', (SELECT JSON_ARRAYAGG(JSON_ARRAY(ei.namespace, ei.external_id))
+                  FROM external_identifiers ei WHERE ei.authority_entity_id = e.id))
+FROM authority_entities e ORDER BY e.id
 """
 ESC = {"\\\\": "\\", "\\n": "\n", "\\t": "\t", "\\0": "\0"}
 

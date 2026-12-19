@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # QID 채우기(202612190002)와 그 연주자 수상 줄(202612190003) migration 시험.
-# 임시 MySQL 에 운영과 같은 칸의 authority_entities·entity_names·external_identifiers·artist_awards 와
-# 운영에서 내보낸 연주자·엔티티·위키데이터 식별자·수상 줄
+# 임시 MySQL 에 운영과 같은 칸·유일 키의 authority_entities·entity_names·external_identifiers·artist_awards 와
+# 운영에서 내보낸 연주자·엔티티 전부·외부 식별자 전부·수상 줄
 # (seed_pipeline/curation/award-qid-fill-2026-12-19/artists.jsonl·entities.jsonl·awards.jsonl)을 올리고
 # 두 migration 을 문장마다 넣어 영향 행 수가 모두 1 인지, 다시 넣으면 0 인지, 불변식이 지켜지는지 본다.
 # 운영·홈서버 DB 에는 쓰지 않는다.
@@ -141,7 +141,9 @@ fixture = [
     "INSERT INTO authority_entities (id, entity_kind) VALUES\n"
     + ",\n".join(f"({lit(e['id'])}, {lit(e['entity_kind'])})" for e in entities) + ";",
     "INSERT INTO external_identifiers (authority_entity_id, namespace, external_id) VALUES\n"
-    + ",\n".join(f"({lit(e['id'])}, 'wikidata', {lit(q)})" for e in entities for q in e["wikidata"] or [])
+    + ",\n".join(
+        f"({lit(e['id'])}, {lit(ns)}, {lit(v)})" for e in entities for ns, v in e["identifiers"] or []
+    )
     + ";",
     "INSERT INTO artists (id, name, english_name, authority_entity_id, origin) VALUES\n"
     + ",\n".join(
