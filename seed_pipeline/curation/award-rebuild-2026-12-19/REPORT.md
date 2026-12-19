@@ -2,6 +2,65 @@
 
 기존 수상 기록은 AI 가 채웠을 수 있어서, 출처로 확인되는 줄만 남기고 새로 모았습니다(사용자 결정 12/19).
 
+## 넣는 상 (범위)
+
+목록 문서를 설정한 46가지(콩쿠르 25, 상 21)와, 지운 줄을 연주자 문서로 다시 확인한 6가지입니다. 「넣는 줄」이 0인 상은 우리 연주자의 수상이 이미 근거 있는 기존 줄로 있거나, 목록에 우리 연주자가 없는 경우입니다.
+
+| 상 | 영어 이름 | 종류 | 넣는 범위 | 근거 문서 | 넣는 줄 | 연주자 |
+|---|---|---|---|---|---:|---:|
+| 쇼팽 국제 피아노 콩쿠르 | International Chopin Piano Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: International Chopin Piano Competition<br>en: VI International Chopin Piano Competition<br>en: VII International Chopin Piano Competition<br>en: IX International Chopin Piano Competition<br>en: XV International Chopin Piano Competition<br>en: XVII International Chopin Piano Competition<br>en: XVIII International Chopin Piano Competition | 7 | 6 |
+| 차이콥스키 국제 콩쿠르 | International Tchaikovsky Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | ru: Международный конкурс имени П. И. Чайковского | 10 | 10 |
+| 반 클라이번 국제 피아노 콩쿠르 | Van Cliburn International Piano Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Van Cliburn International Piano Competition<br>en: Thirteenth Van Cliburn International Piano Competition<br>en: Fourteenth Van Cliburn International Piano Competition | 1 | 1 |
+| 퀸 엘리자베스 콩쿠르 | Queen Elisabeth Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Queen Elisabeth Competition | 12 | 12 |
+| 리즈 국제 피아노 콩쿠르 | Leeds International Piano Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Leeds International Piano Competition | 8 | 8 |
+| 파가니니 국제 바이올린 콩쿠르 | Paganini International Violin Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Paganini Competition | 2 | 2 |
+| 시벨리우스 국제 바이올린 콩쿠르 | Sibelius International Violin Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: International Jean Sibelius Violin Competition | 2 | 2 |
+| 인디애나폴리스 국제 바이올린 콩쿠르 | Indianapolis International Violin Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: International Violin Competition of Indianapolis | 4 | 4 |
+| 루빈슈타인 국제 피아노 마스터 콩쿠르 | Arthur Rubinstein International Piano Master Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Arthur Rubinstein International Piano Master Competition | 5 | 5 |
+| 클리블랜드 국제 피아노 콩쿠르 | Cleveland International Piano Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Cleveland International Piano Competition | 3 | 3 |
+| 부소니 국제 피아노 콩쿠르 | Ferruccio Busoni International Piano Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Ferruccio Busoni International Piano Competition | 6 | 6 |
+| 에네스쿠 국제 콩쿠르 | George Enescu International Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: George Enescu International Competition | 3 | 3 |
+| 구스타프 말러 지휘 콩쿠르 | Gustav Mahler Conducting Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Gustav Mahler Conducting Competition | 0 | 0 |
+| 예후디 메뉴인 국제 바이올린 콩쿠르 | Yehudi Menuhin International Violin Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Yehudi Menuhin International Competition for Young Violinists | 5 | 5 |
+| 클라라 하스킬 국제 피아노 콩쿠르 | Clara Haskil International Piano Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Clara Haskil International Piano Competition | 2 | 2 |
+| 시드니 국제 피아노 콩쿠르 | Sydney International Piano Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Sydney International Piano Competition | 0 | 0 |
+| 오페랄리아 국제 성악 콩쿠르 | Operalia, The World Opera Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Operalia | 2 | 2 |
+| BBC 영 뮤지션 오브 더 이어 | BBC Young Musician of the Year | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: BBC Young Musician | 0 | 0 |
+| 뮌헨 ARD 국제 음악 콩쿠르 | Munich ARD International Music Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: ARD International Music Competition<br>de: Internationaler Musikwettbewerb der ARD | 18 | 18 |
+| 제네바 국제 음악 콩쿠르 | Geneva International Music Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Geneva International Music Competition | 4 | 4 |
+| 하마마쓰 국제 피아노 콩쿠르 | Hamamatsu International Piano Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Hamamatsu International Piano Competition | 0 | 0 |
+| 레번트릿 국제 콩쿠르 | Leventritt International Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Leventritt Competition | 1 | 1 |
+| 몬트리올 국제 음악 콩쿠르 | Montreal International Music Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Montreal International Music Competition | 1 | 1 |
+| 비오티 국제 콩쿠르 | Viotti International Music Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Viotti International Music Competition | 1 | 1 |
+| 칼 플레시 국제 바이올린 콩쿠르 | Carl Flesch International Violin Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Carl Flesch International Violin Competition | 0 | 0 |
+| 그래미상 | Grammy Award | 상 | 수상(부문 전부) | en: Grammy Award for Best Orchestral Performance<br>en: Grammy Award for Best Chamber Music Performance<br>en: Grammy Award for Best Chamber Music/Small Ensemble Performance<br>en: Grammy Award for Best Choral Performance<br>en: Grammy Award for Best Classical Album<br>en: Grammy Award for Best Classical Instrumental Solo<br>en: Grammy Award for Best Classical Solo Vocal Album<br>en: Grammy Award for Best Instrumental Soloist Performance (without orchestra)<br>en: Grammy Award for Best Instrumental Soloist(s) Performance (with orchestra)<br>en: Grammy Award for Best Opera Recording | 364 | 113 |
+| 그래미 평생 공로상 | Grammy Lifetime Achievement Award | 상 | 수상 | en: Grammy Lifetime Achievement Award | 9 | 9 |
+| 그라모폰 어워드 | Gramophone Award | 상 | 사람 부문만(음반 부문은 후보) | en: Gramophone Classical Music Awards | 57 | 50 |
+| 에이버리 피셔 상 | Avery Fisher Prize | 상 | 수상 | en: Avery Fisher Prize | 9 | 9 |
+| 헤르베르트 폰 카라얀 음악상 | Herbert von Karajan Music Prize | 상 | 수상 | de: Herbert-von-Karajan-Musikpreis | 14 | 14 |
+| 로열 필하모닉 협회 상 | Royal Philharmonic Society Award | 상 | 수상 | en: Royal Philharmonic Society Music Awards | 44 | 41 |
+| 에디슨 어워드 | Edison Award | 상 | 수상 | en: Edison Award | 10 | 10 |
+| 비크투아르 드 라 뮤지크 클래식 | Victoires de la Musique Classique | 상 | 수상 | fr: Victoires de la musique classique | 29 | 19 |
+| 프랑크푸르트 음악상 | Frankfurt Music Prize | 상 | 수상 | de: Frankfurter Musikpreis | 8 | 8 |
+| 길모어 아티스트 상 | Gilmore Artist Award | 상 | 수상 | en: Gilmore Artist Award | 1 | 1 |
+| 길모어 영 아티스트 상 | Gilmore Young Artist Award | 상 | 수상 | en: Gilmore Artist Award | 1 | 1 |
+| 오페라 뉴스상 | Opera News Award | 상 | 수상 | en: Opera News | 21 | 21 |
+| 클래식 브리트 어워드 | Classic BRIT Award | 상 | 사람 부문만(음반 부문은 후보) | en: Classic Brit Awards | 25 | 18 |
+| 레오니 소닝 음악상 | Léonie Sonning Music Prize | 상 | 수상 | en: Léonie Sonning Music Prize | 20 | 20 |
+| 프리미엄 임페리알 | Praemium Imperiale | 상 | 수상 | en: Praemium Imperiale | 18 | 18 |
+| 케네디 센터 명예상 | Kennedy Center Honors | 상 | 수상 | en: Kennedy Center Honors | 14 | 14 |
+| 산토리 음악상 | Suntory Music Award | 상 | 수상 | en: Suntory Music Award | 3 | 3 |
+| 인터내셔널 오페라 어워드 | International Opera Awards | 상 | 수상 | en: International Opera Awards | 18 | 16 |
+| 로렌스 올리비에 상 | Laurence Olivier Award | 상 | 수상 | en: Laurence Olivier Award for Outstanding Achievement in Opera | 7 | 5 |
+| 호암상 | Ho-Am Prize | 상 | 수상 | ko: 호암 예술상 | 6 | 6 |
+| 대원음악상 | Daewon Music Award | 상 | 수상 | ko: 대원문화재단 | 12 | 11 |
+| 카사도 국제 첼로 콩쿠르 | Gaspar Cassadó International Cello Competition | 콩쿠르 | 지운 줄을 연주자 문서로 다시 확인한 것만 | 연주자 문서 | 1 | 1 |
+| 모스크바 국제 그랜드 피아노 콩쿠르 | Grand Piano Competition | 콩쿠르 | 지운 줄을 연주자 문서로 다시 확인한 것만 | 연주자 문서 | 1 | 1 |
+| 카를로 모렐리 성악 콩쿠르 | Carlo Morelli Singing Competition | 콩쿠르 | 지운 줄을 연주자 문서로 다시 확인한 것만 | 연주자 문서 | 1 | 1 |
+| 루트비히 판 베토벤 국제 피아노 콩쿠르 | Ludwig van Beethoven International Piano Competition | 콩쿠르 | 지운 줄을 연주자 문서로 다시 확인한 것만 | 연주자 문서 | 1 | 1 |
+| 에이버리 피셔 커리어 그랜트 | Avery Fisher Career Grant | 상 | 지운 줄을 연주자 문서로 다시 확인한 것만 | 연주자 문서 | 1 | 1 |
+| 오페른벨트 올해의 지휘자 | Opernwelt Conductor of the Year | 상 | 지운 줄을 연주자 문서로 다시 확인한 것만 | 연주자 문서 | 1 | 1 |
+
 ## 요약
 
 | | 줄 | 연주자 |
@@ -92,23 +151,31 @@
   - 그래미·그라모폰·클래식 브리트·빅투아르: 기존 줄의 한국어 표기
   - RPS·인터내셔널 오페라 어워드: 기존 줄처럼 영어
 
-## 범위 (리드 답 대기, 추천안으로 만듦)
+## 범위 규칙 (12/19 리드 확정)
 
-`tools/build.py` 의 `SCOPE` 와 `tools/specs.py` 목록이 범위입니다. 바꾸면 `extract → build → make_migration` 을 다시 돌리면 됩니다.
+맨 앞 「넣는 상」 표가 범위입니다. 표는 `tools/make_report.py` 가 `tools/specs.py`·`tools/awards_meta.py`·`tools/build.py` 의 `SCOPE` 에서 만듭니다.
 
-- 훈장·작위·아카데미 회원·명예 박사·칭호(궁정가수·인민 예술가)는 넣지 않았습니다.
+- Q1: 훈장·작위·아카데미 회원·명예 박사·칭호(궁정가수·인민 예술가)는 새로 넣지 않습니다.
   기존 근거 있는 줄에 있는 것은 그대로 둡니다.
-- 목록 문서로 모은 상은 41가지입니다.
-  - 여기에 지운 줄을 연주자 문서로 다시 확인해 넣은 6가지가 더해집니다(에이버리 피셔 커리어 그랜트, 카사도·그랜드 피아노·카를로 모렐리·베토벤 콩쿠르, 오페른벨트 올해의 지휘자).
-  - 이 6가지는 그 연주자의 지운 줄만 다시 넣었고, 다른 연주자 몫은 모으지 않았습니다.
-  - 국제 콩쿠르 입상(1~6위)
-  - 음반상: 그래미 부문상, 그라모폰·클래식 브리트의 사람 부문
-  - 사람 상: RPS, 빅투아르, 소닝, 카라얀, 에이버리 피셔, 프레미엄 임페리알, 케네디 센터, 오페라 뉴스 등
-  - 국내 상: 호암상(예술상), 대원음악상
-- 콩쿠르 특별상, 순위 없는 결선 진출, 퀸 엘리자베스의 순위 없는 laureate 는 넣지 않았습니다.
-- 그라모폰·클래식 브리트의 음반 부문상(Concerto·Orchestral·Album of the Year 등)은 후보로만 보냈습니다(634줄).
-- 그래미는 부문별 수상을 다 넣었습니다(364줄). 한 연주자에 많게는 21줄입니다(시카고 심포니).
-- 공식 역대 입상자 표에는 위키 링크·QID 가 없어 이름 없이 이을 수 없습니다. 그래서 넣는 근거로는 쓰지 않았습니다.
+- Q2: 굵직한 음악상·콩쿠르로 범위를 고정했습니다(목록 문서를 설정한 46가지).
+  - 지운 줄을 연주자 문서로 다시 확인한 6가지가 더해집니다. 이 6가지는 그 연주자의 지운 줄만 다시 넣었고, 다른 연주자 몫은 모으지 않았습니다.
+- Q3: 콩쿠르는 순위 있는 입상(1~6위)만 넣습니다.
+  - 공동 입상도 넣습니다. 예: 리즈 1975 공동 3위 쉬프·드부아용, 제네바 1957 아르헤리치(ex aequo), 레번트릿 1967 정경화·주커만 공동 수상
+  - 특별상, 순위 없는 결선 진출, 퀸 엘리자베스의 순위 없는 laureate 는 넣지 않습니다.
+- Q4: 그래미는 수상 칸에 링크된 우리 연주자를 모두 넣습니다(지휘자·독주자·악단·합창단).
+  - 작곡가·프로듀서·엔지니어는 뺍니다.
+  - 그래미는 부문별 수상을 다 넣어 364줄입니다. 한 연주자에 많게는 21줄입니다(시카고 심포니).
+- Q5(음반상 범위): 그라모폰·클래식 브리트는 사람 부문(올해의 아티스트·젊은 아티스트·평생 공로 등)만 넣었습니다.
+  - 음반 부문상(Concerto·Orchestral·Album of the Year 등)은 후보로만 보냈습니다(634줄).
+  - 이 부분은 리드 확정 전입니다.
+
+### 공식 역대 입상자 표를 넣는 근거로 쓰지 않은 이유
+
+- 콩쿠르·재단의 공식 역대 입상자 표에는 이름 글자만 있고, 위키 문서 링크나 위키데이터 QID 가 없습니다.
+- 그 표의 줄을 우리 연주자에 이으려면 이름을 비교해야 합니다. 이름만으로 인물을 잇지 않는다는 저장소 규칙에 어긋납니다. 동명이인·표기 차이(Ashkenazy/Ashkenazi 등)로 다른 사람에게 붙을 위험도 있습니다.
+- 그래서 넣는 근거는 링크로 이어지는 위키백과 목록·연주자 문서만 썼습니다. 공식 표는 교차 확인용입니다.
+  - #207 감사 때 공식 표로 해·순위를 확인했습니다.
+  - 이번에 새로 넣는 793줄은 공식 표와 한 줄씩 대조하지 않았습니다.
 
 ## 지우는 줄에서 볼 것
 
@@ -185,6 +252,7 @@ python3 -I $D/tools/extract.py $D $D/found.jsonl $D/name_only.jsonl
 python3 -I $D/tools/build.py $D $D/found.jsonl $D/name_only.jsonl
 python3 -I $D/tools/make_migration.py $D migrations/202612190001_rebuild_artist_awards.sql
 python3 -I $D/tools/make_report.py $D
+# REPORT.md = 손으로 쓴 글 + scope.md(맨 앞 「넣는 상」 표) + tables.md(뒤쪽 표)
 bash scripts/test_artist_award_rebuild.sh
 ```
 
