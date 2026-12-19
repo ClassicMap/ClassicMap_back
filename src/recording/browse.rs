@@ -90,7 +90,7 @@ const LIST_SELECT: &str = "SELECT r.id, r.title, r.year,
 
 /// LIMIT/OFFSET 자리표시자로 끝나는 SQL과 그 앞까지의 바인딩.
 pub fn browse_sql(filter: &BrowseFilter<'_>) -> (String, Vec<BrowseBind>) {
-    let mut sql = format!("{} WHERE 1=1", LIST_SELECT);
+    let mut sql = format!("{} WHERE {}", LIST_SELECT, super::not_duplicate("r"));
     let mut binds = Vec::new();
     if let Some(artist) = filter.artist {
         sql.push_str(
@@ -176,16 +176,18 @@ pub async fn find_browse(
 }
 
 pub async fn find_labels(pool: &DbPool, limit: i64) -> Result<Vec<RecordingLabel>, sqlx::Error> {
-    sqlx::query_as::<_, RecordingLabel>(
-        "SELECT label, COUNT(*) AS album_count FROM recordings
-         WHERE label IS NOT NULL AND TRIM(label) <> ''
-         GROUP BY label
-         ORDER BY album_count DESC, label ASC
+    let sql = format!(
+        "SELECT r.label, COUNT(*) AS album_count FROM recordings r
+         WHERE r.label IS NOT NULL AND TRIM(r.label) <> '' AND {}
+         GROUP BY r.label
+         ORDER BY album_count DESC, r.label ASC
          LIMIT ?",
-    )
-    .bind(limit)
-    .fetch_all(pool)
-    .await
+        super::not_duplicate("r")
+    );
+    sqlx::query_as::<_, RecordingLabel>(&sql)
+        .bind(limit)
+        .fetch_all(pool)
+        .await
 }
 
 /// 레퍼토리에 담은 연주자가 참여한 앨범 중 최근 `days` 일 안에 나왔거나 나올 앨범. 최근 순.
@@ -198,6 +200,7 @@ pub async fn find_new_for_user(
 ) -> Result<Vec<RecordingListItem>, sqlx::Error> {
     let sql = format!(
         "{} WHERE r.release_date >= DATE_SUB(CURDATE(), INTERVAL ? DAY)
+           AND {}
            AND EXISTS (
              SELECT 1 FROM recording_contributors rc
              JOIN user_favorite_artists f ON f.artist_id = rc.artist_id
@@ -205,7 +208,8 @@ pub async fn find_new_for_user(
            )
          ORDER BY r.release_date DESC, r.id DESC
          LIMIT ? OFFSET ?",
-        LIST_SELECT
+        LIST_SELECT,
+        super::not_duplicate("r")
     );
     sqlx::query_as::<_, RecordingListItem>(&sql)
         .bind(days)
@@ -293,6 +297,7 @@ mod tests {
     fn empty_filter_sorts_by_release_without_conditions() {
         let (sql, binds) = browse_sql(&BrowseFilter::default());
         assert!(!sql.contains(" AND "));
+        assert!(sql.contains(&super::super::not_duplicate("r")));
         assert!(sql.contains("ORDER BY r.release_date DESC"));
         assert!(sql.ends_with("LIMIT ? OFFSET ?"));
         assert!(binds.is_empty());
@@ -314,6 +319,30 @@ mod tests {
         assert_eq!(binds[2], BrowseBind::Text("2025".into()));
         assert_eq!(binds[3], BrowseBind::Text("%ravel\\_50\\%%".into()));
         assert!(sql.contains("ORDER BY r.title ASC"));
+    }
+
+    #[test]
+    fn every_filter_keeps_duplicates_out() {
+        let hidden = super::super::not_duplicate("r");
+        for filter in [
+            BrowseFilter {
+                artist: Some(189),
+                ..BrowseFilter::default()
+            },
+            BrowseFilter {
+                query: Some("requiem"),
+                sort: Some(BrowseSort::Title),
+                ..BrowseFilter::default()
+            },
+            BrowseFilter {
+                label: Some("Warner Classics"),
+                year: Some("2011"),
+                ..BrowseFilter::default()
+            },
+        ] {
+            let (sql, _) = browse_sql(&filter);
+            assert!(sql.contains(&format!("WHERE {hidden}")), "{sql}");
+        }
     }
 
     #[test]
