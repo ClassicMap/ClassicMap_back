@@ -184,7 +184,9 @@ GENERIC_NOTES = {"다수 수상 경력 보유", "북유럽 최고 음악상", "G
 
 
 def normalize_kept(
-    kept: list[dict[str, Any]], single_cat: dict[str, str | None]
+    kept: list[dict[str, Any]],
+    single_cat: dict[str, str | None],
+    notes_drop: set[int],
 ) -> list[dict[str, Any]]:
     """남는 줄의 상 표기를 맞춘다(화면에서 상별로 묶으려고).
 
@@ -254,7 +256,7 @@ def normalize_kept(
             "category": NAME_CATEGORY.get(
                 r["award_name"], kept_category(canon_key.get(r["id"]), r["year"], r["category"])
             ),
-            "notes": None if r["notes"] in GENERIC_NOTES else r["notes"],
+            "notes": None if r["notes"] in GENERIC_NOTES or r["id"] in notes_drop else r["notes"],
             "ranking": ranking,
             "display_order": order,
         }
@@ -525,7 +527,14 @@ def main() -> None:
     for k, cats in by_key.items():
         if k not in MULTI_CATEGORY and AWARDS[k].award_type != "Competition" and len(cats) == 1:
             single_cat[k] = next(iter(cats))
-    updates = normalize_kept(kept, single_cat)
+    # 남는 줄 notes 의 사실 주장: 근거 문서에서 같은 사실을 못 찾은 줄은 비운다
+    check_path = os.path.join(root, "decisions", "notes_check.jsonl")
+    notes_drop = {
+        d["id"]
+        for d in (load(check_path) if os.path.exists(check_path) else [])
+        if d["verdict"] == "null"
+    }
+    updates = normalize_kept(kept, single_cat, notes_drop)
 
     os.makedirs(os.path.join(root, "decisions"), exist_ok=True)
     for name, data in (
