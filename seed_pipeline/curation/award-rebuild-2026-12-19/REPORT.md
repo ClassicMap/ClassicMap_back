@@ -1,86 +1,125 @@
 # 수상 기록 다시 세우기 (2026-12-19)
 
 기존 수상 기록은 AI 가 채웠을 수 있어서, 출처로 확인되는 줄만 남기고 새로 모았습니다(사용자 결정 12/19).
+범위는 리드가 확정한 Q1~Q5 를 따릅니다(아래 「범위 규칙」). 맨 앞 표가 넣는 상과 그 순서입니다.
 
-## 넣는 상 (범위)
+## 넣는 상 (범위와 묶음 순서)
 
-목록 문서를 설정한 46가지(콩쿠르 25, 상 21)와, 지운 줄을 연주자 문서로 다시 확인한 6가지입니다. 「넣는 줄」이 0인 상은 우리 연주자의 수상이 이미 근거 있는 기존 줄로 있거나, 목록에 우리 연주자가 없는 경우입니다.
+목록 문서를 설정한 48가지(콩쿠르 25, 상 23)와, 지운 줄을 연주자 문서로 다시 확인한 6가지입니다. 「순서」는 그 상 줄의 `display_order` 입니다. 「넣는 줄」이 0인 상은 우리 연주자의 수상이 이미 근거 있는 기존 줄로 있거나, 목록에 우리 연주자가 없는 경우입니다. BBC 뮤직 매거진 어워드는 위키백과 수상자 목록이 없어 넣지 못했습니다.
 
-| 상 | 영어 이름 | 종류 | 넣는 범위 | 근거 문서 | 넣는 줄 | 연주자 |
-|---|---|---|---|---|---:|---:|
-| 쇼팽 국제 피아노 콩쿠르 | International Chopin Piano Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: International Chopin Piano Competition<br>en: VI International Chopin Piano Competition<br>en: VII International Chopin Piano Competition<br>en: IX International Chopin Piano Competition<br>en: XV International Chopin Piano Competition<br>en: XVII International Chopin Piano Competition<br>en: XVIII International Chopin Piano Competition | 7 | 6 |
-| 차이콥스키 국제 콩쿠르 | International Tchaikovsky Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | ru: Международный конкурс имени П. И. Чайковского | 10 | 10 |
-| 반 클라이번 국제 피아노 콩쿠르 | Van Cliburn International Piano Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Van Cliburn International Piano Competition<br>en: Thirteenth Van Cliburn International Piano Competition<br>en: Fourteenth Van Cliburn International Piano Competition | 1 | 1 |
-| 퀸 엘리자베스 콩쿠르 | Queen Elisabeth Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Queen Elisabeth Competition | 12 | 12 |
-| 리즈 국제 피아노 콩쿠르 | Leeds International Piano Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Leeds International Piano Competition | 8 | 8 |
-| 파가니니 국제 바이올린 콩쿠르 | Paganini International Violin Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Paganini Competition | 2 | 2 |
-| 시벨리우스 국제 바이올린 콩쿠르 | Sibelius International Violin Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: International Jean Sibelius Violin Competition | 2 | 2 |
-| 인디애나폴리스 국제 바이올린 콩쿠르 | Indianapolis International Violin Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: International Violin Competition of Indianapolis | 4 | 4 |
-| 루빈슈타인 국제 피아노 마스터 콩쿠르 | Arthur Rubinstein International Piano Master Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Arthur Rubinstein International Piano Master Competition | 5 | 5 |
-| 클리블랜드 국제 피아노 콩쿠르 | Cleveland International Piano Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Cleveland International Piano Competition | 3 | 3 |
-| 부소니 국제 피아노 콩쿠르 | Ferruccio Busoni International Piano Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Ferruccio Busoni International Piano Competition | 6 | 6 |
-| 에네스쿠 국제 콩쿠르 | George Enescu International Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: George Enescu International Competition | 3 | 3 |
-| 구스타프 말러 지휘 콩쿠르 | Gustav Mahler Conducting Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Gustav Mahler Conducting Competition | 0 | 0 |
-| 예후디 메뉴인 국제 바이올린 콩쿠르 | Yehudi Menuhin International Violin Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Yehudi Menuhin International Competition for Young Violinists | 5 | 5 |
-| 클라라 하스킬 국제 피아노 콩쿠르 | Clara Haskil International Piano Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Clara Haskil International Piano Competition | 2 | 2 |
-| 시드니 국제 피아노 콩쿠르 | Sydney International Piano Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Sydney International Piano Competition | 0 | 0 |
-| 오페랄리아 국제 성악 콩쿠르 | Operalia, The World Opera Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Operalia | 2 | 2 |
-| BBC 영 뮤지션 오브 더 이어 | BBC Young Musician of the Year | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: BBC Young Musician | 0 | 0 |
-| 뮌헨 ARD 국제 음악 콩쿠르 | Munich ARD International Music Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: ARD International Music Competition<br>de: Internationaler Musikwettbewerb der ARD | 18 | 18 |
-| 제네바 국제 음악 콩쿠르 | Geneva International Music Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Geneva International Music Competition | 4 | 4 |
-| 하마마쓰 국제 피아노 콩쿠르 | Hamamatsu International Piano Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Hamamatsu International Piano Competition | 0 | 0 |
-| 레번트릿 국제 콩쿠르 | Leventritt International Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Leventritt Competition | 1 | 1 |
-| 몬트리올 국제 음악 콩쿠르 | Montreal International Music Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Montreal International Music Competition | 1 | 1 |
-| 비오티 국제 콩쿠르 | Viotti International Music Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Viotti International Music Competition | 1 | 1 |
-| 칼 플레시 국제 바이올린 콩쿠르 | Carl Flesch International Violin Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Carl Flesch International Violin Competition | 0 | 0 |
-| 그래미상 | Grammy Award | 상 | 수상(부문 전부) | en: Grammy Award for Best Orchestral Performance<br>en: Grammy Award for Best Chamber Music Performance<br>en: Grammy Award for Best Chamber Music/Small Ensemble Performance<br>en: Grammy Award for Best Choral Performance<br>en: Grammy Award for Best Classical Album<br>en: Grammy Award for Best Classical Instrumental Solo<br>en: Grammy Award for Best Classical Solo Vocal Album<br>en: Grammy Award for Best Instrumental Soloist Performance (without orchestra)<br>en: Grammy Award for Best Instrumental Soloist(s) Performance (with orchestra)<br>en: Grammy Award for Best Opera Recording | 364 | 113 |
-| 그래미 평생 공로상 | Grammy Lifetime Achievement Award | 상 | 수상 | en: Grammy Lifetime Achievement Award | 9 | 9 |
-| 그라모폰 어워드 | Gramophone Award | 상 | 사람 부문만(음반 부문은 후보) | en: Gramophone Classical Music Awards | 57 | 50 |
-| 에이버리 피셔 상 | Avery Fisher Prize | 상 | 수상 | en: Avery Fisher Prize | 9 | 9 |
-| 헤르베르트 폰 카라얀 음악상 | Herbert von Karajan Music Prize | 상 | 수상 | de: Herbert-von-Karajan-Musikpreis | 14 | 14 |
-| 로열 필하모닉 협회 상 | Royal Philharmonic Society Award | 상 | 수상 | en: Royal Philharmonic Society Music Awards | 44 | 41 |
-| 에디슨 어워드 | Edison Award | 상 | 수상 | en: Edison Award | 10 | 10 |
-| 비크투아르 드 라 뮤지크 클래식 | Victoires de la Musique Classique | 상 | 수상 | fr: Victoires de la musique classique | 29 | 19 |
-| 프랑크푸르트 음악상 | Frankfurt Music Prize | 상 | 수상 | de: Frankfurter Musikpreis | 8 | 8 |
-| 길모어 아티스트 상 | Gilmore Artist Award | 상 | 수상 | en: Gilmore Artist Award | 1 | 1 |
-| 길모어 영 아티스트 상 | Gilmore Young Artist Award | 상 | 수상 | en: Gilmore Artist Award | 1 | 1 |
-| 오페라 뉴스상 | Opera News Award | 상 | 수상 | en: Opera News | 21 | 21 |
-| 클래식 브리트 어워드 | Classic BRIT Award | 상 | 사람 부문만(음반 부문은 후보) | en: Classic Brit Awards | 25 | 18 |
-| 레오니 소닝 음악상 | Léonie Sonning Music Prize | 상 | 수상 | en: Léonie Sonning Music Prize | 20 | 20 |
-| 프리미엄 임페리알 | Praemium Imperiale | 상 | 수상 | en: Praemium Imperiale | 18 | 18 |
-| 케네디 센터 명예상 | Kennedy Center Honors | 상 | 수상 | en: Kennedy Center Honors | 14 | 14 |
-| 산토리 음악상 | Suntory Music Award | 상 | 수상 | en: Suntory Music Award | 3 | 3 |
-| 인터내셔널 오페라 어워드 | International Opera Awards | 상 | 수상 | en: International Opera Awards | 18 | 16 |
-| 로렌스 올리비에 상 | Laurence Olivier Award | 상 | 수상 | en: Laurence Olivier Award for Outstanding Achievement in Opera | 7 | 5 |
-| 호암상 | Ho-Am Prize | 상 | 수상 | ko: 호암 예술상 | 6 | 6 |
-| 대원음악상 | Daewon Music Award | 상 | 수상 | ko: 대원문화재단 | 12 | 11 |
-| 카사도 국제 첼로 콩쿠르 | Gaspar Cassadó International Cello Competition | 콩쿠르 | 지운 줄을 연주자 문서로 다시 확인한 것만 | 연주자 문서 | 1 | 1 |
-| 모스크바 국제 그랜드 피아노 콩쿠르 | Grand Piano Competition | 콩쿠르 | 지운 줄을 연주자 문서로 다시 확인한 것만 | 연주자 문서 | 1 | 1 |
-| 카를로 모렐리 성악 콩쿠르 | Carlo Morelli Singing Competition | 콩쿠르 | 지운 줄을 연주자 문서로 다시 확인한 것만 | 연주자 문서 | 1 | 1 |
-| 루트비히 판 베토벤 국제 피아노 콩쿠르 | Ludwig van Beethoven International Piano Competition | 콩쿠르 | 지운 줄을 연주자 문서로 다시 확인한 것만 | 연주자 문서 | 1 | 1 |
-| 에이버리 피셔 커리어 그랜트 | Avery Fisher Career Grant | 상 | 지운 줄을 연주자 문서로 다시 확인한 것만 | 연주자 문서 | 1 | 1 |
-| 오페른벨트 올해의 지휘자 | Opernwelt Conductor of the Year | 상 | 지운 줄을 연주자 문서로 다시 확인한 것만 | 연주자 문서 | 1 | 1 |
+| 순서 | 상 | 영어 이름 | 종류 | 넣는 범위 | 근거 문서 | 넣는 줄 | 연주자 |
+|---:|---|---|---|---|---|---:|---:|
+| 10 | 쇼팽 국제 피아노 콩쿠르 | International Chopin Piano Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: International Chopin Piano Competition<br>en: VI International Chopin Piano Competition<br>en: VII International Chopin Piano Competition<br>en: IX International Chopin Piano Competition<br>en: XV International Chopin Piano Competition<br>en: XVII International Chopin Piano Competition<br>en: XVIII International Chopin Piano Competition | 7 | 6 |
+| 20 | 차이콥스키 국제 콩쿠르 | International Tchaikovsky Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | ru: Международный конкурс имени П. И. Чайковского | 10 | 10 |
+| 30 | 퀸 엘리자베스 콩쿠르 | Queen Elisabeth Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Queen Elisabeth Competition | 12 | 12 |
+| 40 | 반 클라이번 국제 피아노 콩쿠르 | Van Cliburn International Piano Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Van Cliburn International Piano Competition<br>en: Thirteenth Van Cliburn International Piano Competition<br>en: Fourteenth Van Cliburn International Piano Competition | 1 | 1 |
+| 50 | 리즈 국제 피아노 콩쿠르 | Leeds International Piano Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Leeds International Piano Competition | 8 | 8 |
+| 60 | 루빈슈타인 국제 피아노 마스터 콩쿠르 | Arthur Rubinstein International Piano Master Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Arthur Rubinstein International Piano Master Competition | 5 | 5 |
+| 70 | 부소니 국제 피아노 콩쿠르 | Ferruccio Busoni International Piano Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Ferruccio Busoni International Piano Competition | 6 | 6 |
+| 80 | 파가니니 국제 바이올린 콩쿠르 | Paganini International Violin Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Paganini Competition | 2 | 2 |
+| 90 | 시벨리우스 국제 바이올린 콩쿠르 | Sibelius International Violin Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: International Jean Sibelius Violin Competition | 2 | 2 |
+| 100 | 인디애나폴리스 국제 바이올린 콩쿠르 | Indianapolis International Violin Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: International Violin Competition of Indianapolis | 4 | 4 |
+| 110 | 뮌헨 ARD 국제 음악 콩쿠르 | Munich ARD International Music Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: ARD International Music Competition<br>de: Internationaler Musikwettbewerb der ARD | 18 | 18 |
+| 120 | 제네바 국제 음악 콩쿠르 | Geneva International Music Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Geneva International Music Competition | 4 | 4 |
+| 130 | 예후디 메뉴인 국제 바이올린 콩쿠르 | Yehudi Menuhin International Violin Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Yehudi Menuhin International Competition for Young Violinists | 5 | 5 |
+| 140 | 오페랄리아 국제 성악 콩쿠르 | Operalia, The World Opera Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Operalia | 2 | 2 |
+| 150 | 클리블랜드 국제 피아노 콩쿠르 | Cleveland International Piano Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Cleveland International Piano Competition | 3 | 3 |
+| 160 | 에네스쿠 국제 콩쿠르 | George Enescu International Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: George Enescu International Competition | 3 | 3 |
+| 170 | 하마마쓰 국제 피아노 콩쿠르 | Hamamatsu International Piano Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Hamamatsu International Piano Competition | 0 | 0 |
+| 180 | 시드니 국제 피아노 콩쿠르 | Sydney International Piano Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Sydney International Piano Competition | 0 | 0 |
+| 190 | 클라라 하스킬 국제 피아노 콩쿠르 | Clara Haskil International Piano Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Clara Haskil International Piano Competition | 2 | 2 |
+| 200 | 몬트리올 국제 음악 콩쿠르 | Montreal International Music Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Montreal International Music Competition | 1 | 1 |
+| 210 | 레번트릿 국제 콩쿠르 | Leventritt International Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Leventritt Competition | 1 | 1 |
+| 220 | 비오티 국제 콩쿠르 | Viotti International Music Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Viotti International Music Competition | 1 | 1 |
+| 230 | 칼 플레시 국제 바이올린 콩쿠르 | Carl Flesch International Violin Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Carl Flesch International Violin Competition | 0 | 0 |
+| 240 | 구스타프 말러 지휘 콩쿠르 | Gustav Mahler Conducting Competition | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: Gustav Mahler Conducting Competition | 0 | 0 |
+| 250 | BBC 영 뮤지션 오브 더 이어 | BBC Young Musician of the Year | 콩쿠르 | 순위 있는 입상 1~6위(공동 포함) | en: BBC Young Musician | 0 | 0 |
+| 260 | 그래미상 | Grammy Award | 상 | 부문 전부(작곡가·프로듀서·엔지니어·레이블 몫 제외) | en: Grammy Award for Best Orchestral Performance<br>en: Grammy Award for Best Chamber Music Performance<br>en: Grammy Award for Best Chamber Music/Small Ensemble Performance<br>en: Grammy Award for Best Choral Performance<br>en: Grammy Award for Best Classical Album<br>en: Grammy Award for Best Classical Instrumental Solo<br>en: Grammy Award for Best Classical Solo Vocal Album<br>en: Grammy Award for Best Instrumental Soloist Performance (without orchestra)<br>en: Grammy Award for Best Instrumental Soloist(s) Performance (with orchestra)<br>en: Grammy Award for Best Opera Recording | 452 | 114 |
+| 270 | 그래미 평생 공로상 | Grammy Lifetime Achievement Award | 상 | 수상 | en: Grammy Lifetime Achievement Award | 9 | 9 |
+| 280 | 그라모폰 어워드 | Gramophone Award | 상 | 부문 전부(작곡가·프로듀서·엔지니어·레이블 몫 제외) | en: Gramophone Classical Music Awards | 616 | 212 |
+| 290 | 에코 클래식 어워드 | Echo Klassik Award | 상 | 부문 전부(작곡가·프로듀서·엔지니어·레이블 몫 제외) | de: Liste der Echo-Klassik-Preisträger | 470 | 184 |
+| 300 | 오푸스 클래식 어워드 | Opus Klassik Award | 상 | 부문 전부(작곡가·프로듀서·엔지니어·레이블 몫 제외) | de: Liste der Opus-Klassik-Preisträger | 115 | 76 |
+| 310 | 클래식 브리트 어워드 | Classic BRIT Award | 상 | 부문 전부(작곡가·프로듀서·엔지니어·레이블 몫 제외) | en: Classic Brit Awards | 57 | 34 |
+| 320 | 비크투아르 드 라 뮤지크 클래식 | Victoires de la Musique Classique | 상 | 부문 전부(작곡가·프로듀서·엔지니어·레이블 몫 제외) | fr: Victoires de la musique classique | 29 | 19 |
+| 330 | 에디슨 어워드 | Edison Award | 상 | 수상 | en: Edison Award | 10 | 10 |
+| 340 | 프리미엄 임페리알 | Praemium Imperiale | 상 | 수상 | en: Praemium Imperiale | 18 | 18 |
+| 350 | 레오니 소닝 음악상 | Léonie Sonning Music Prize | 상 | 수상 | en: Léonie Sonning Music Prize | 20 | 20 |
+| 360 | 헤르베르트 폰 카라얀 음악상 | Herbert von Karajan Music Prize | 상 | 수상 | de: Herbert-von-Karajan-Musikpreis | 14 | 14 |
+| 370 | 케네디 센터 명예상 | Kennedy Center Honors | 상 | 수상 | en: Kennedy Center Honors | 14 | 14 |
+| 380 | 에이버리 피셔 상 | Avery Fisher Prize | 상 | 수상 | en: Avery Fisher Prize | 9 | 9 |
+| 390 | 에이버리 피셔 커리어 그랜트 | Avery Fisher Career Grant | 상 | 지운 줄을 연주자 문서로 다시 확인한 것만 | 연주자 문서 | 1 | 1 |
+| 400 | 길모어 아티스트 상 | Gilmore Artist Award | 상 | 수상 | en: Gilmore Artist Award | 1 | 1 |
+| 410 | 길모어 영 아티스트 상 | Gilmore Young Artist Award | 상 | 수상 | en: Gilmore Artist Award | 1 | 1 |
+| 420 | 로열 필하모닉 협회 상 | Royal Philharmonic Society Award | 상 | 부문 전부(작곡가·프로듀서·엔지니어·레이블 몫 제외) | en: Royal Philharmonic Society Music Awards | 44 | 41 |
+| 430 | 오페라 뉴스상 | Opera News Award | 상 | 수상 | en: Opera News | 21 | 21 |
+| 440 | 인터내셔널 오페라 어워드 | International Opera Awards | 상 | 부문 전부(작곡가·프로듀서·엔지니어·레이블 몫 제외) | en: International Opera Awards | 18 | 16 |
+| 450 | 로렌스 올리비에 상 | Laurence Olivier Award | 상 | 수상 | en: Laurence Olivier Award for Outstanding Achievement in Opera | 7 | 5 |
+| 460 | 오페른벨트 올해의 지휘자 | Opernwelt Conductor of the Year | 상 | 지운 줄을 연주자 문서로 다시 확인한 것만 | 연주자 문서 | 1 | 1 |
+| 470 | 프랑크푸르트 음악상 | Frankfurt Music Prize | 상 | 수상 | de: Frankfurter Musikpreis | 8 | 8 |
+| 480 | 산토리 음악상 | Suntory Music Award | 상 | 수상 | en: Suntory Music Award | 3 | 3 |
+| 490 | 호암상 | Ho-Am Prize | 상 | 수상 | ko: 호암 예술상 | 6 | 6 |
+| 500 | 대원음악상 | Daewon Music Award | 상 | 부문 전부(작곡가·프로듀서·엔지니어·레이블 몫 제외) | ko: 대원문화재단 | 12 | 11 |
+| 510 | 카사도 국제 첼로 콩쿠르 | Gaspar Cassadó International Cello Competition | 콩쿠르 | 지운 줄을 연주자 문서로 다시 확인한 것만 | 연주자 문서 | 1 | 1 |
+| 520 | 모스크바 국제 그랜드 피아노 콩쿠르 | Grand Piano Competition | 콩쿠르 | 지운 줄을 연주자 문서로 다시 확인한 것만 | 연주자 문서 | 1 | 1 |
+| 530 | 카를로 모렐리 성악 콩쿠르 | Carlo Morelli Singing Competition | 콩쿠르 | 지운 줄을 연주자 문서로 다시 확인한 것만 | 연주자 문서 | 1 | 1 |
+| 540 | 루트비히 판 베토벤 국제 피아노 콩쿠르 | Ludwig van Beethoven International Piano Competition | 콩쿠르 | 지운 줄을 연주자 문서로 다시 확인한 것만 | 연주자 문서 | 1 | 1 |
 
 ## 요약
 
 | | 줄 | 연주자 |
 |---|---:|---:|
 | 지금 운영(12/19 읽기 전용으로 내보냄) | 262 | 155 |
-| 근거(evidence_url) 있는 줄: 그대로 둠 | 213 | |
+| 근거(evidence_url) 있는 줄: 남김 | 213 | |
+| 그 가운데 표기·순서만 고치는 줄 | 206 | |
 | 근거 없는 줄: 지움 | 49 | |
-| 출처에서 새로 모아 넣는 줄 | 793 | |
-| 적용 뒤 | 1,006 | 309 |
+| 출처에서 새로 모아 넣는 줄 | 2,057 | |
+| 적용 뒤 | 2,270 | 410 |
 
-- 넣는 793줄 가운데 786줄은 위키백과 수상자 목록에서, 7줄은 연주자 본인 문서에서 왔습니다.
+- 넣는 2,057줄 가운데 2,050줄은 위키백과 수상자 목록에서, 7줄은 연주자 본인 문서에서 왔습니다.
 - 모든 새 줄에 `evidence_url`(고정 판 주소)과 `verified_at = 2026-12-19` 를 넣었습니다.
   `source` 에는 `Wikipedia list` 또는 `Wikipedia article` 을 넣었습니다.
-- 지우는 49줄 가운데 7줄은 출처와 함께 다시 들어옵니다.
-  - QID 가 있는 연주자의 줄 30개는 연주자 본인 문서(en·ko·de·fr)에서 해와 상 이름이 함께 적힌 문장을 찾아 대조했습니다.
-  - 나머지 42줄이 사라집니다. 줄마다 이유는 아래 「지우는 줄」 표의 「이유」 칸에 적었습니다.
-    - 16줄: QID 없음(그중 1줄은 숨긴 연주자 권헤이든)
-    - 8줄: 범위 밖(훈장·칭호·선정·평가 순위)
-    - 18줄: 연주자 문서에 해와 상 이름이 함께 적힌 문장이 없거나 다른 상으로 적힘
-- 후보 파일(`candidates.jsonl`)에는 803줄이 있습니다. migration 에는 넣지 않았습니다.
+- 음반상이 대부분입니다. 그라모폰 616, 에코 클래식 470, 그래미 452, 오푸스 클래식 115, 클래식 브리트 57줄입니다.
+- 지우는 49줄 가운데 7줄은 출처와 함께 다시 들어오고, 42줄은 사라집니다(아래 「지우는 줄에서 볼 것」).
+- 후보 파일(`candidates.jsonl`)에는 188줄이 있습니다. migration 에는 넣지 않았습니다.
+- migration 파일은 1,626,861바이트(약 1.6MB), 문장 2,312개입니다(지우기 49, 고치기 206, 넣기 2,057).
+  운영 DDL 사본(MySQL 8.0, docker)에 통째로 넣는 데 처음 약 1.8초, 두 번째 약 0.3초 걸렸습니다.
+
+## 화면 묶기를 위한 데이터 규칙 (Q5)
+
+화면에서 「그래미상 12회」처럼 묶고 누르면 연도·부문을 펼치는 일은 프론트 몫입니다. 이번 PR 은 데이터만 맞춥니다.
+
+- **같은 상은 같은 표기**: 한 `award_name` 에는 `award_name_en`·`award_type`·`organization`·`display_order` 가 하나씩입니다.
+  남는 줄과 새 줄을 합친 2,270줄 전체에서 시험으로 확인합니다(갈린 상 0개).
+- **부문은 `category`**: 그래미·그라모폰·에코·오푸스·클래식 브리트·빅투아르는 한국어 부문 이름(예: 「최우수 오케스트라 퍼포먼스」 「협주곡 부문」 「올해의 기악 솔로」), RPS·인터내셔널 오페라 어워드는 기존 줄처럼 영어, 콩쿠르는 기존 줄처럼 악기 영어(Piano·Violin…)입니다.
+- **음반·작품명은 `notes`**: 새 줄에만 넣었고 남는 줄의 `notes` 는 건드리지 않았습니다(새 줄 1,337줄에 있음).
+  - 그래미: 표의 Title·Work·Recording 칸
+  - 그라모폰: 「연주자 – 작품」에서 줄표 뒤
+  - 에코: 수상자 뒤 첫 괄호 가운데 작품명(「작곡가: 작품」 꼴)인 것. 악기·역할 괄호(「(Klavier)」 「(Dirigat)」)는 notes 로 쓰지 않습니다
+  - 오푸스: 표의 Werk 칸
+  - 출처에 작품이 없으면 비워 둡니다. 에코 277·그라모폰 68·클래식 브리트 35줄이 비어 있습니다.
+- **`display_order` 는 상 묶음 순서**: 맨 앞 표의 「순서」 칸입니다. 콩쿠르(10~250) → 음반상(260~330) → 사람에게 주는 상(340~480) → 국내 상(490·500) → 연주자 문서로 되살린 상(510~540) → 범위 밖 기존 상(훈장 등, 550 부터 이름순) 입니다.
+  - 같은 상 안 연도 순은 API 의 `ORDER BY display_order, year DESC` 가 맡습니다.
+  - 「그래미 총 25회」 같은 요약 줄은 그 상 묶음 바로 뒤(예: 그래미 261)에 둡니다.
+  - 지금 앱 상세 화면은 `displayOrder` 를 쓰지 않고 연도 내림차순으로만 정렬합니다. 관리 화면은 저장할 때 `displayOrder` 를 목록 순번으로 다시 씁니다. 그래서 기존 값을 덮어써도 지금 화면은 바뀌지 않습니다.
+- **같은 해 같은 부문에서 음반이 둘이면 두 줄**입니다. 예: 펄만 1981 그래미 협연 부문의 베르크·스트라빈스키(남는 줄 81)와 브람스 이중 협주곡(새 줄), 베를린 방송 합창단 2009 에코 합창 음반 두 장.
+  그래서 겹침 검사 열쇠는 (연주자, 상, 해, 부문, notes)입니다.
+
+### 남는 줄 고치기 206줄
+
+남는 근거 있는 줄도 같은 상끼리 묶이게 표기와 순서를 맞춥니다. migration 의 `UPDATE` 는 id·연주자와 바꾸는 칸의 옛 값을 모두 조건으로 겁니다. 그새 누가 고친 줄은 건드리지 않고, 두 번째에는 0줄입니다.
+
+- 180줄은 `display_order` 만 바뀝니다.
+- 26줄은 이름·종류·주최도 바뀝니다. 줄마다 옛 값과 새 값은 아래 「남는 줄 표기 맞추기」 표에 있습니다. 주요한 것:
+  - 그라모폰: 「그라모폰 클래식 뮤직 어워드」 「그라모폰 상」 → 「그라모폰 어워드」
+  - 오푸스·클래식 브리트 영어 이름: 「OPUS KLASSIK Award」 「Opus Klassik」 → 「Opus Klassik Award」, 「Classic BRIT Awards」 → 「Classic BRIT Award」
+  - 「카라얀 상」(Karajan Academy) → 「헤르베르트 폰 카라얀 음악상」(Festspielhaus Baden-Baden). 줄의 근거 문서가 바덴바덴 음악상 문서입니다
+  - 「에드거 레번트릿 콩쿠르」 → 「레번트릿 국제 콩쿠르」, 「케네디 센터 공로상」 → 「케네디 센터 명예상」
+  - 137 펄만 2008: 이름이 「그래미상」이고 부문이 「평생 공로상」 → 「그래미 평생 공로상」
+  - 325 쿠르자크: 「인터내셔널 오페라 어워드 독자상」(부문 Voice) → 「인터내셔널 오페라 어워드」(부문 Readers' Award)
+  - 이름에 순위가 붙은 콩쿠르 줄 5개(「차이콥스키 국제 콩쿠르 4위」 「제9회 쇼팽 국제 피아노 콩쿠르 우승」 등): 이름에서 순위를 떼어 `ranking` 으로 옮김
+  - 훈장 표기: 「프랑스 레지옹 도뇌르 훈장」 → 「레지옹 도뇌르 훈장」, 「대영 제국 기사단 (CBE)」 → 「대영 제국 훈장 (CBE)」, 「미국 예술 훈장」 → 「미국 국가 예술 훈장」
+  - 184 플로레스 올리비에 상: 주최를 「Laurence Olivier Award」 → 「Society of London Theatre」(다른 올리비에 줄과 같게)
+- `category`·`ranking`·`notes`·`evidence_url` 은 위 예외 말고는 건드리지 않았습니다.
 
 ## 방법
 
@@ -93,32 +132,32 @@
   - 그 밖의 언어(ru 등)는 `pageprops.wikibase_item` 을 씁니다.
 - QID 를 `external_identifiers`(namespace `wikidata`) 를 거쳐 `artists.id` 로 잇습니다.
   숨긴 연주자는 뺐습니다.
-- 다음 넘겨주기는 같은 대상이 아니라서 잇지 않습니다. 손으로 확인해 `tools/resolve.py` 의 `NOT_SAME` 에 적었습니다.
+- 다음 링크는 같은 대상이 아니라서 잇지 않습니다. 손으로 확인해 `tools/resolve.py` 의 `NOT_SAME` 에 적었습니다.
   - 문서의 한 절로 가는 링크
   - 딸린 단체·이끈 사람으로 가는 넘겨주기. 예: Cantus Cölln → 콘라트 융헨넬, Boston Symphony Chamber Players → 보스턴 심포니
-- 링크 대상과 보이는 글이 다른 링크 32종을 전부 눈으로 확인했습니다. 예: `[[Berlin Philharmonic Orchestra|Berliner Philharmonic]]`.
+  - 에코 「Bläserensemble Sabine Meyer」 → 자비네 마이어(앙상블 수상이지 본인 독주 수상이 아님)
+- 링크 대상과 보이는 글이 다른 링크를 전부 눈으로 확인했습니다. 예: `[[Berlin Philharmonic Orchestra|Berliner Philharmonic]]`.
   - 같은 대상의 다른 표기·옛 이름(New Philharmonia 등)만 남겼습니다.
   - 1995 그래미 실내악의 「Berlin Philharmonic」은 단원 소속 표시라 뺐습니다(`decisions/exclude.jsonl`).
-- 이름만 맞고 링크로 못 이은 항목은 후보로만 보냈습니다(`name_only.jsonl`, 70건).
-  - QID 가 없는 우리 연주자 5건(소리타 교헤이, 마르틴 가르시아 가르시아, 김대진, 임효선)이 여기 걸렸습니다.
+- 이름만 맞고 링크로 못 이은 항목은 후보로만 보냈습니다(`name_only.jsonl` 124건, 후보 파일에는 겹침을 빼고 111줄).
   - 이름만으로 넣으면 안 되는 예도 나왔습니다. 케네디 센터 2004 「John Williams」는 작곡가인데, 우리 연주자는 기타리스트 존 윌리엄스입니다.
 
 ### 2. 문서마다 수상 칸을 정함
 
 - `tools/specs.py` 에 문서마다 다음을 적었습니다. 설정이 없는 문서·표·칸에서는 줄을 만들지 않습니다.
-  - 어느 절·표·칸이 수상자인지
+  - 어느 절·표·칸이 수상자인지, 어느 칸이 작품(notes)인지
   - 해·순위·부문을 어디서 읽는지
 - 순위는 이렇게 읽습니다.
   - 해-순위 표(1st/2nd…, Gold/Silver, Первая премия…)는 **머리 칸 글**에서 읽습니다.
   - 회차 문서(쇼팽 XVIII 등)는 줄 첫 칸(금·은·동 아이콘, 4th…)에서 읽습니다.
   - 목록 줄(ARD 의 「1. Preis: …」 등)은 순위 표시 바로 뒤 이름 덩어리만 수상자로 봅니다.
-    같은 줄에 링크된 특별상 후원 악단이 수상자로 잡히지 않게 하려는 것입니다.
 - 다음 칸·줄은 뺐습니다.
-  - 심사위원 칸, 후보 칸, 작품 칸
+  - 심사위원 칸, 후보 칸, 작품 칸의 링크(작곡가·작품 문서)
   - 프로듀서·엔지니어·작곡가 링크. 링크 뒤가 「(producer)」「, engineer」「:」 같은 경우입니다.
+    음반상 새 줄 전체를 다시 훑어 링크 바로 뒤에 이런 표시가 붙은 줄이 0개임을 확인했습니다.
+  - 그라모폰의 사람이 받지 않는 부문: Engineering, Label of the Year, Retailer
   - 「refused/not awarded」 줄. 예: 임동혁 퀸 엘리자베스 2003 3위 거절
 - 표 칸을 풀 때 rowspan·colspan 을 반영했습니다(`tools/table.py`).
-  감사 때 시드니 표에서 해를 1928 로 읽던 문제가 없어졌습니다.
 
 ### 3. 그래미
 
@@ -127,47 +166,39 @@
   - 「Performing ensembles」 같은 별도 칸은 넣지 않았습니다.
 - 해는 표에 적힌 시상식 해입니다.
 - 기존 줄과 겹치는지는 (연주자, 부문 묶음, 해 ±1)로 봅니다. 기존 줄 가운데 시상식 전해로 적은 줄이 있어서입니다.
+- 1981 이전 「기악 솔로」 부문은 협연 있음·없음 두 부문이라 부문 이름을 「최우수 기악 솔로 퍼포먼스 (협연 없음)」「(오케스트라 협연)」으로 나눴습니다. 같은 해 두 부문을 다 받은 펄만 1981 이 한 줄로 합쳐지지 않게 하려는 것입니다(호로비츠 1979 도 같지만 요약 줄이 있어 후보로 갑니다).
+- 같은 부문을 해마다 받은 경우(시카고 심포니 등 50쌍)는 해마다 한 줄씩 넣습니다. 새 줄끼리는 겹침으로 보지 않습니다.
 
 ### 4. 겹침 판정
 
-- 근거 있는 기존 213줄과 (연주자, 상 묶음, 해)가 같으면 넣지 않습니다.
-  - 상 묶음은 `tools/awards_meta.py` 의 이름·별칭으로 정합니다. 예: 그라모폰 4가지 표기.
-  - 그래미는 위 3과 같이 부문 묶음을 함께 봅니다.
-- 해가 1년만 다르면 같은 수상일 수 있어 넣지 않고 후보로 보냈습니다(52줄).
-- 상 묶음이 없는 기존 줄(에코 클래식·훈장 등 38종)과도 대조했습니다.
-  - 넣는 줄과 연주자·해(±1)가 같은 기존 줄 39쌍을 전부 봤고, 모두 다른 상이었습니다.
-  - 예: 조성진 2011 대원음악상 신인상과 기존 줄 2011 차이콥스키 3위.
-- 「그래미 총 25회」 같은 요약 줄이 있는 연주자(호로비츠·루빈스타인)에게는 개별 그래미를 넣지 않고 후보로 보냈습니다(30줄).
+새 줄은 근거 있는 기존 213줄하고만 비교합니다.
+
+- 상 묶음은 `tools/awards_meta.py` 의 이름·별칭으로 정합니다. 예: 그라모폰 4가지 표기.
+- 같은 해:
+  - 부문이 하나뿐인 상(카라얀·케네디·에이버리 피셔 등)이면 겹침입니다.
+  - 부문이 여럿인 상(그래미·그라모폰·에코·오푸스·브리트·빅투아르·RPS·인터내셔널 오페라·대원)은 부문이 같으면 겹침입니다.
+    기존 줄의 부문 표기가 달라 자동으로 못 가린 26건은 원문을 읽고 손으로 정했습니다(`decisions/same_year.jsonl`, 겹침 18·넣기 8). 예: 그라모폰 2014 래틀 「Orchestral」과 「Record of the Year」는 기존 줄 둘과 같은 수상이라 겹침, 카우프만 그라모폰 2014 「Vocal」은 기존 줄(올해의 아티스트)과 다른 수상이라 넣기.
+- 해가 1년만 다르면(그래미 말고) 같은 수상일 수 있어 후보로 보냅니다. 이번에는 0줄입니다.
+- 「그래미 총 25회」 같은 요약 줄이 있는 연주자(호로비츠·루빈스타인·짐머만)에게는 그 상의 개별 줄을 넣지 않고 후보로 보냈습니다(31줄).
 - 위키데이터 「수상(P166)」에만 있고 목록 문서에서 못 찾은 수상은 후보로만 보냈습니다(45줄).
-  P166 은 후보를 찾는 데만 썼습니다.
-
-### 5. 이름 표기
-
-- `award_name` 한국어는 기존 줄 표기를 따랐습니다. 기존 줄이 없는 상은 같은 종류의 기존 표기 방식으로 적었습니다.
-  - 새로 적은 이름: 부소니 국제 피아노 콩쿠르, 오페랄리아 국제 성악 콩쿠르, 헤르베르트 폰 카라얀 음악상, 프랑크푸르트 음악상, 대원음악상, 호암상
-- `award_name_en`·`award_type`·`organization` 은 기존 줄 값을 따랐고, `display_order` 는 콩쿠르 40, 상 50 입니다.
-- 부문(category) 표기는 이렇게 했습니다.
-  - 콩쿠르: 기존 줄처럼 악기 영어(Piano·Violin…)
-  - 그래미·그라모폰·클래식 브리트·빅투아르: 기존 줄의 한국어 표기
-  - RPS·인터내셔널 오페라 어워드: 기존 줄처럼 영어
 
 ## 범위 규칙 (12/19 리드 확정)
 
-맨 앞 「넣는 상」 표가 범위입니다. 표는 `tools/make_report.py` 가 `tools/specs.py`·`tools/awards_meta.py`·`tools/build.py` 의 `SCOPE` 에서 만듭니다.
+맨 앞 「넣는 상」 표가 범위입니다. 표는 `tools/make_report.py` 가 `tools/specs.py`·`tools/awards_meta.py` 에서 만듭니다.
 
 - Q1: 훈장·작위·아카데미 회원·명예 박사·칭호(궁정가수·인민 예술가)는 새로 넣지 않습니다.
-  기존 근거 있는 줄에 있는 것은 그대로 둡니다.
-- Q2: 굵직한 음악상·콩쿠르로 범위를 고정했습니다(목록 문서를 설정한 46가지).
+  기존 근거 있는 줄에 있는 것은 그대로 둡니다(표기만 맞춤).
+- Q2: 굵직한 음악상·콩쿠르로 범위를 고정했습니다(목록 문서를 설정한 48가지).
   - 지운 줄을 연주자 문서로 다시 확인한 6가지가 더해집니다. 이 6가지는 그 연주자의 지운 줄만 다시 넣었고, 다른 연주자 몫은 모으지 않았습니다.
 - Q3: 콩쿠르는 순위 있는 입상(1~6위)만 넣습니다.
   - 공동 입상도 넣습니다. 예: 리즈 1975 공동 3위 쉬프·드부아용, 제네바 1957 아르헤리치(ex aequo), 레번트릿 1967 정경화·주커만 공동 수상
   - 특별상, 순위 없는 결선 진출, 퀸 엘리자베스의 순위 없는 laureate 는 넣지 않습니다.
-- Q4: 그래미는 수상 칸에 링크된 우리 연주자를 모두 넣습니다(지휘자·독주자·악단·합창단).
-  - 작곡가·프로듀서·엔지니어는 뺍니다.
-  - 그래미는 부문별 수상을 다 넣어 364줄입니다. 한 연주자에 많게는 21줄입니다(시카고 심포니).
-- Q5(음반상 범위): 그라모폰·클래식 브리트는 사람 부문(올해의 아티스트·젊은 아티스트·평생 공로 등)만 넣었습니다.
-  - 음반 부문상(Concerto·Orchestral·Album of the Year 등)은 후보로만 보냈습니다(634줄).
-  - 이 부분은 리드 확정 전입니다.
+- Q4: 수상 칸에 링크된 우리 연주자를 모두 넣습니다(지휘자·독주자·악단·합창단). 작곡가·프로듀서·엔지니어는 뺍니다.
+- Q5: 음반상은 부문 전부 넣고 화면에서 묶습니다(사용자 답 「다 넣고 화면에서 묶기」).
+  - 그래미·그라모폰·클래식 브리트·빅투아르는 이제 음반 부문(Concerto·Orchestral·Album of the Year 등)도 넣습니다.
+  - **에코 클래식·오푸스 클래식을 새로 더했습니다.** 근거는 독일어 위키백과 「Liste der Echo-Klassik-Preisträger」 「Liste der Opus-Klassik-Preisträger」입니다. 영어 문서에는 부문 셋만 있어 쓰지 않았습니다.
+  - **BBC 뮤직 매거진 어워드는 넣지 못했습니다.** 위키백과(en)에 수상자 목록 문서가 없고, 잡지 문서에도 목록이 없습니다. 공식 사이트 표는 이름 글자뿐이라 아래 이유로 넣는 근거로 쓰지 않습니다.
+  - 한 연주자에 많게는 43줄입니다(솔티·불레즈·런던 심포니). 그래미는 시카고 심포니 34줄, 그라모폰은 런던 심포니 23줄, 에코는 래틀·바르톨리 11줄이 가장 많습니다.
 
 ### 공식 역대 입상자 표를 넣는 근거로 쓰지 않은 이유
 
@@ -175,7 +206,7 @@
 - 그 표의 줄을 우리 연주자에 이으려면 이름을 비교해야 합니다. 이름만으로 인물을 잇지 않는다는 저장소 규칙에 어긋납니다. 동명이인·표기 차이(Ashkenazy/Ashkenazi 등)로 다른 사람에게 붙을 위험도 있습니다.
 - 그래서 넣는 근거는 링크로 이어지는 위키백과 목록·연주자 문서만 썼습니다. 공식 표는 교차 확인용입니다.
   - #207 감사 때 공식 표로 해·순위를 확인했습니다.
-  - 이번에 새로 넣는 793줄은 공식 표와 한 줄씩 대조하지 않았습니다.
+  - 이번에 새로 넣는 2,057줄은 공식 표와 한 줄씩 대조하지 않았습니다.
 
 ## 지우는 줄에서 볼 것
 
@@ -201,9 +232,9 @@
   - 베차와 궁정가수 2014: 독일어 문서에는 2019년 오스트리아 궁정가수로 적혀 있고, 칭호라 범위 밖입니다.
 - **호로비츠 RPS 금메달 1972**: 문서에 1972 문장이 없습니다. 위키데이터에는 1974 로 있어 후보에만 남겼습니다.
 - **훈장·칭호**(게르기예프 인민 예술가, 루빈스타인 레지옹 도뇌르, 틸레만 바그너 훈장, 빈 필·상트페테르부르크 필 훈장)는 범위 밖입니다.
-- 수상 줄이 0이 되는 연주자는 27명입니다(아래 목록).
+- 수상 줄이 0이 되는 연주자는 23명입니다(아래 목록). Q4·Q5 전에는 27명이었고, 틸레만·베잘리·프랑스 국립 오케스트라·상트페테르부르크 필은 음반상으로 줄이 다시 생겼습니다.
   - 16명은 QID 없는 연주자입니다(숨긴 권헤이든, 이탈리아 성악가 아그레스타 포함).
-  - 11명은 위 이유입니다: 콜레스니코프, 틸레만, 파비아노, 베잘리, KBS 교향악단, 코리안 심포니, 프랑스 국립 오케스트라, 상트페테르부르크 필, NHK 교향악단, 도쿄 도립 교향악단, 토론토 심포니.
+  - 7명은 위 이유입니다: 콜레스니코프, 파비아노, KBS 교향악단, 코리안 심포니, NHK 교향악단, 도쿄 도립 교향악단, 토론토 심포니.
 
 ## QID 가 없는 보이는 연주자 24명
 
@@ -216,6 +247,8 @@
 
 ## 채점(감사 결과와 대조)
 
+Q1~Q4 판에서 잰 값입니다. Q5 는 음반상 부문을 넓혔을 뿐 콩쿠르·사람 상 쪽 뽑기는 바꾸지 않았습니다(이전 판과 비교해 그 상들의 뽑은 줄이 하나도 줄지 않음).
+
 근거 있는 기존 213줄 가운데 이번에 설정한 목록 문서가 근거인 줄은 139줄입니다.
 
 - 124줄: 같은 연주자·묶음·해(1줄은 ±1)로 다시 찾았습니다.
@@ -224,20 +257,20 @@
   - 3줄: 목록에 링크 없이 이름만 있음(김봄소리 ARD 2013, 쇼팽 2021 6위, 요요 마 2026 그래미)
   - 1줄: 설정하지 않은 표(BBC 영 뮤지션 2004 부문 결선 표)
   - 2줄: 그래미 「Performing ensembles」 칸의 악단(메트 오페라 오케스트라 1992, BBC 심포니 1973). 이번 규칙으로는 넣지 않는 칸입니다.
-  - 1줄: **기존 줄이 틀렸을 수 있음**. 184 플로레스 올리비에 상 2014 는 목록 문서에서 후보 줄(굵지 않음)이고, 수상은 English Touring Opera 입니다. 남겨 둔 근거 있는 줄이라 이번 migration 에서는 건드리지 않았습니다.
+  - 1줄: **기존 줄이 틀렸을 수 있음**. 184 플로레스 올리비에 상 2014 는 목록 문서에서 후보 줄(굵지 않음)이고, 수상은 English Touring Opera 입니다. 남겨 둔 근거 있는 줄이라 이번 migration 에서는 지우지 않았습니다(주최 표기만 맞춤).
 - #207 에서 반대 근거·후보·상 아닌 기록으로 지운 줄은 한 줄도 다시 나오지 않았습니다.
-  중복으로 지운 7줄은 다시 뽑혔지만, 남은 원래 줄과 겹쳐 넣지 않습니다.
 
 ## 파일
 
 - `artists.jsonl`·`awards.jsonl`: 12/19 운영에서 읽기 전용으로 내보낸 연주자(QID 포함)와 수상 줄
-- `found.jsonl`: 목록 문서에서 링크로 이은 수상 전부(범위·겹침 판정 전, 1,687건). 링크 대상(`link_title`)과 보이는 글(`link_text`)도 함께 적었습니다
+- `found.jsonl`: 목록 문서에서 링크로 이은 수상 전부(겹침 판정 전, 2,252건). 링크 대상(`link_title`)·보이는 글(`link_text`)·작품(`note`)도 함께 적었습니다
 - `name_only.jsonl`: 이름만 맞은 항목(후보 전용)
-- `decisions/insert.jsonl`·`delete.jsonl`: 넣을 줄·지울 줄
+- `decisions/insert.jsonl`·`delete.jsonl`·`update.jsonl`: 넣을 줄·지울 줄·남는 줄 고치기(옛 값과 새 값)
+- `decisions/same_year.jsonl`: 같은 해 기존 줄과 겹치는지 손으로 정한 26건(이유 포함)
 - `decisions/article.jsonl`: 연주자 문서 근거 7줄(인용문·고정 판 주소)
 - `decisions/delete_reason.jsonl`: 지울 줄마다 대조 결과
 - `decisions/exclude.jsonl`: 링크로 이었지만 원문상 그 연주자 수상이 아니라 뺀 줄
-- `candidates.jsonl`: 후보 803줄(이유별 표 아래)
+- `candidates.jsonl`: 후보 188줄(이유별 표 아래)
 - `raw/pages.tsv`: 근거로 쓴 문서와 고정 판. `raw/manifest.tsv`: 받은 파일 SHA-256
   - `raw/article/manifest.tsv`: 대조에 쓴 연주자 문서의 SHA-256
   - `raw/wiki`·`raw/wd`·`raw/article/wiki` 는 커밋하지 않습니다
@@ -252,293 +285,415 @@ python3 -I $D/tools/extract.py $D $D/found.jsonl $D/name_only.jsonl
 python3 -I $D/tools/build.py $D $D/found.jsonl $D/name_only.jsonl
 python3 -I $D/tools/make_migration.py $D migrations/202612190001_rebuild_artist_awards.sql
 python3 -I $D/tools/make_report.py $D
-# REPORT.md = 손으로 쓴 글 + scope.md(맨 앞 「넣는 상」 표) + tables.md(뒤쪽 표)
 bash scripts/test_artist_award_rebuild.sh
 ```
 
 ## 시험
 
-- `scripts/test_artist_award_rebuild.sh` 를 돌렸습니다.
-  - 운영에서 내보낸 741명·262줄을 임시 MySQL 8.0 에 올렸습니다.
-  - 문장 842개(지우기 49, 넣기 793)가 모두 영향 행 수 1 이었습니다.
-  - 다시 넣었을 때 바뀐 문장은 0개였습니다.
-  - 적용 뒤 1,006줄, 근거 없는 줄 0, 후보 줄 0, 겹친 줄 0 이었습니다.
-- 운영 `artists`(실제 DDL)·`artist_awards` 사본에도 넣어 봤습니다(scratchpad).
-  - 262줄이 1,006줄이 됐고, 다시 넣어도 1,006줄 그대로였습니다.
-  - 근거 없는 줄은 0, 수상 줄이 있는 연주자는 309명이었습니다.
-  - (연주자, 상, 부문, 해)가 겹치는 줄은 없었습니다.
+- `scripts/test_artist_award_rebuild.sh` 를 돌렸습니다. 운영에서 내보낸 741명·262줄을 임시 MySQL 8.0 에 올렸습니다.
+  - 문장 2,312개(지우기 49, 고치기 206, 넣기 2,057)가 모두 영향 행 수 1 이었습니다.
+  - 다시 넣었을 때 바뀐 문장은 0개였고, 표 체크섬이 같았습니다.
+  - 적용 뒤 2,270줄, 근거 없는 줄 0, 후보 줄 0, (연주자, 상, 해, 부문, notes) 겹친 줄 0 이었습니다.
+  - 같은 상 이름인데 영어 이름·종류·주최·순서가 갈린 상 0개, 여러 상이 같은 `display_order` 를 쓰는 값 0개였습니다.
+  - 파일을 통째로 넣는 데 처음 약 1.7초, 두 번째 약 0.3초였습니다.
+- 운영 `artists`(실제 DDL)·`artist_awards`(실제 DDL·인덱스) 사본에도 넣어 봤습니다(scratchpad).
+  - 262줄이 2,270줄이 됐고, 다시 넣어도 그대로였습니다. 처음 약 1.8초, 두 번째 약 0.3초.
+  - 근거 없는 줄 0, 수상 줄이 있는 연주자 410명, 상 이름 88가지였습니다.
+- 시간은 이 맥의 docker MySQL 에서 잰 값입니다. 운영 MySQL 에서는 재지 않았습니다.
+
+## 표
 
 ### 연주자별 늘고 준 수
 
 | 연주자 | id | 지금 | 지움 | 넣음 | 뒤 |
 |---|---:|---:|---:|---:|---:|
-| 피에르 불레즈 | 799 | 0 | 0 | 24 | 24 |
-| 게오르그 솔티 | 664 | 0 | 0 | 22 | 22 |
-| 시카고 심포니 오케스트라 | 323 | 2 | 0 | 21 | 23 |
-| 다니엘 바렌보임 | 632 | 0 | 0 | 16 | 16 |
-| 마이클 틸슨 토머스 | 630 | 0 | 0 | 13 | 13 |
-| 런던 심포니 오케스트라 | 320 | 1 | 0 | 11 | 12 |
-| 레너드 번스타인 | 605 | 0 | 0 | 11 | 11 |
-| 요요 마 | 215 | 4 | 0 | 11 | 15 |
-| 디트리히 피셔디스카우 | 649 | 0 | 0 | 10 | 10 |
-| 보스턴 심포니 오케스트라 | 324 | 1 | 0 | 10 | 11 |
-| 이츠하크 펄만 | 267 | 5 | 0 | 10 | 15 |
-| 제임스 러바인 | 782 | 0 | 0 | 10 | 10 |
-| 체칠리아 바르톨리 | 863 | 0 | 0 | 10 | 10 |
-| 콜린 데이비스 | 629 | 0 | 0 | 10 | 10 |
-| 플라시도 도밍고 | 674 | 0 | 0 | 10 | 10 |
-| 므스티슬라프 로스트로포비치 | 734 | 0 | 0 | 9 | 9 |
-| 베르나르트 하이팅크 | 408 | 0 | 0 | 9 | 9 |
-| 블라디미르 아슈케나지 | 370 | 0 | 0 | 9 | 9 |
-| 안네 소피 폰 오터 | 861 | 0 | 0 | 9 | 9 |
-| 앙드레 프레빈 | 634 | 0 | 0 | 9 | 9 |
-| 에머슨 현악 4중주단 | 607 | 0 | 0 | 9 | 9 |
-| 뉴욕 필하모닉 | 322 | 1 | 0 | 8 | 9 |
-| 르네 플레밍 | 295 | 3 | 0 | 8 | 11 |
-| 브린 터펠 | 651 | 0 | 0 | 8 | 8 |
-| 레너드 슬래트킨 | 775 | 0 | 0 | 7 | 7 |
-| 샌프란시스코 심포니 | 359 | 1 | 0 | 7 | 8 |
-| 구스타보 두다멜 | 218 | 2 | 0 | 6 | 8 |
-| 기돈 크레메르 | 824 | 0 | 0 | 6 | 6 |
-| 마르타 아르헤리치 | 204 | 3 | 0 | 6 | 9 |
-| 사이먼 래틀 | 220 | 3 | 0 | 6 | 9 |
-| 오자와 세이지 | 575 | 0 | 0 | 6 | 6 |
-| 클라우디오 아바도 | 594 | 0 | 0 | 6 | 6 |
+| 게오르그 솔티 | 664 | 0 | 0 | 43 | 43 |
+| 피에르 불레즈 | 799 | 0 | 0 | 43 | 43 |
+| 런던 심포니 오케스트라 | 320 | 1 | 0 | 42 | 43 |
+| 시카고 심포니 오케스트라 | 323 | 2 | 0 | 36 | 38 |
+| 사이먼 래틀 | 220 | 3 | 0 | 33 | 36 |
+| 베를린 필하모닉 오케스트라 | 318 | 3 | 0 | 32 | 35 |
+| 체칠리아 바르톨리 | 863 | 0 | 0 | 27 | 27 |
+| 안토니오 파파노 | 286 | 3 | 0 | 26 | 29 |
+| 다니엘 바렌보임 | 632 | 0 | 0 | 24 | 24 |
+| 런던 필하모닉 오케스트라 | 780 | 0 | 0 | 23 | 23 |
+| 존 엘리엇 가디너 | 603 | 0 | 0 | 23 | 23 |
+| 클라우디오 아바도 | 594 | 0 | 0 | 23 | 23 |
+| 머레이 페라이아 | 250 | 3 | 0 | 21 | 24 |
+| 요나스 카우프만 | 300 | 2 | 0 | 21 | 23 |
+| 마이클 틸슨 토머스 | 630 | 0 | 0 | 19 | 19 |
+| 브린 터펠 | 651 | 0 | 0 | 19 | 19 |
+| 빈 필하모닉 오케스트라 | 319 | 1 | 1 | 20 | 20 |
+| 안네 소피 폰 오터 | 861 | 0 | 0 | 19 | 19 |
+| 요요 마 | 215 | 4 | 0 | 19 | 23 |
+| 플라시도 도밍고 | 674 | 0 | 0 | 19 | 19 |
+| 니콜라우스 아르농쿠르 | 665 | 0 | 0 | 17 | 17 |
+| 레너드 번스타인 | 605 | 0 | 0 | 17 | 17 |
+| 보스턴 심포니 오케스트라 | 324 | 1 | 0 | 17 | 18 |
+| 르네 플레밍 | 295 | 3 | 0 | 16 | 19 |
+| 마르타 아르헤리치 | 204 | 3 | 0 | 16 | 19 |
+| 제임스 러바인 | 782 | 0 | 0 | 16 | 16 |
+| 콜린 데이비스 | 629 | 0 | 0 | 16 | 16 |
+| 필하모니아 오케스트라 | 338 | 0 | 0 | 16 | 16 |
+| BBC 심포니 오케스트라 | 339 | 1 | 0 | 15 | 16 |
+| 베르나르트 하이팅크 | 408 | 0 | 0 | 15 | 15 |
+| 안네 소피 무터 | 211 | 2 | 1 | 16 | 17 |
+| 이츠하크 펄만 | 267 | 5 | 0 | 15 | 20 |
+| 크리스티안 게르하허 | 681 | 0 | 0 | 15 | 15 |
+| 레이프 오베 안스네스 | 371 | 0 | 0 | 14 | 14 |
+| 몬테베르디 합창단 | 741 | 0 | 0 | 14 | 14 |
+| 버밍엄 시립교향악단 | 795 | 0 | 0 | 14 | 14 |
+| 에머슨 현악 4중주단 | 607 | 0 | 0 | 14 | 14 |
+| 디트리히 피셔디스카우 | 649 | 0 | 0 | 13 | 13 |
+| 리카르도 샤이 | 290 | 1 | 0 | 13 | 14 |
+| 므스티슬라프 로스트로포비치 | 734 | 0 | 0 | 13 | 13 |
+| 에벤 4중주단 | 820 | 0 | 0 | 13 | 13 |
+| 마리스 얀손스 | 288 | 2 | 0 | 12 | 14 |
+| 마우리치오 폴리니 | 207 | 1 | 0 | 12 | 13 |
+| 앙드레 프레빈 | 634 | 0 | 0 | 12 | 12 |
+| 에사페카 살로넨 | 849 | 0 | 0 | 12 | 12 |
+| 뉴욕 필하모닉 | 322 | 1 | 0 | 11 | 12 |
+| 랑랑 | 200 | 1 | 0 | 11 | 12 |
+| 바이에른 방송 교향악단 | 325 | 1 | 0 | 11 | 12 |
+| 블라디미르 아슈케나지 | 370 | 0 | 0 | 11 | 11 |
+| 샌프란시스코 심포니 | 359 | 1 | 0 | 11 | 12 |
+| 솔 가베타 | 276 | 2 | 0 | 11 | 13 |
+| 피에르로랑 에마르 | 786 | 0 | 0 | 11 | 11 |
+| 힐러리 한 | 209 | 4 | 1 | 12 | 15 |
+| 구스타보 두다멜 | 218 | 2 | 0 | 10 | 12 |
+| 로린 마젤 | 736 | 0 | 0 | 10 | 10 |
+| 스티븐 허프 | 261 | 3 | 0 | 10 | 13 |
+| 기돈 크레메르 | 824 | 0 | 0 | 9 | 9 |
+| 다닐 트리포노프 | 202 | 3 | 0 | 9 | 12 |
+| 데이비드 진먼 | 636 | 0 | 0 | 9 | 9 |
+| 로스앤젤레스 필하모닉 | 360 | 1 | 0 | 9 | 10 |
+| 베르트랑 샤마유 | 263 | 1 | 0 | 9 | 10 |
+| 베를린 방송합창단 | 747 | 0 | 0 | 9 | 9 |
+| 엠마누엘 파위 | 305 | 2 | 0 | 9 | 11 |
+| 크리스타 루트비히 | 860 | 0 | 0 | 9 | 9 |
+| 라이프치히 게반트하우스 오케스트라 | 327 | 1 | 0 | 8 | 9 |
+| 레너드 슬래트킨 | 775 | 0 | 0 | 8 | 8 |
+| 빌데 프랑 | 275 | 1 | 0 | 8 | 9 |
+| 사이먼 킨리사이드 | 487 | 0 | 0 | 8 | 8 |
+| 안젤라 게오르기우 | 678 | 0 | 0 | 8 | 8 |
+| 앨리슨 발솜 | 819 | 0 | 0 | 8 | 8 |
+| 잉글리시 바로크 솔로이스츠 | 835 | 0 | 0 | 8 | 8 |
+| 키릴 페트렌코 | 291 | 1 | 1 | 9 | 9 |
+| 헤르베르트 폰 카라얀 | 422 | 0 | 0 | 8 | 8 |
+| 호세 카레라스 | 825 | 0 | 0 | 8 | 8 |
+| RIAS 실내합창단 | 705 | 0 | 0 | 7 | 7 |
+| Sakari Oramo | 384 | 0 | 0 | 7 | 7 |
+| 다니엘 하딩 | 619 | 0 | 0 | 7 | 7 |
+| 르노 카퓌송 | 648 | 0 | 0 | 7 | 7 |
+| 막심 벤게로프 | 214 | 2 | 0 | 7 | 9 |
+| 바실리 페트렌코 | 913 | 0 | 0 | 7 | 7 |
+| 안드라시 쉬프 | 208 | 2 | 0 | 7 | 9 |
+| 안드리스 넬손스 | 293 | 2 | 0 | 7 | 9 |
+| 알렉상드르 타로 | 754 | 0 | 0 | 7 | 7 |
+| 야닉 네제 세갱 | 219 | 2 | 0 | 7 | 9 |
+| 오자와 세이지 | 575 | 0 | 0 | 7 | 7 |
+| 이고르 레비트 | 249 | 3 | 0 | 7 | 10 |
+| 주빈 메타 | 574 | 0 | 0 | 7 | 7 |
+| 크리스티안 차하리아스 | 620 | 0 | 0 | 7 | 7 |
+| 타카치 4중주단 | 641 | 0 | 0 | 7 | 7 |
+| 파보 예르비 | 583 | 0 | 0 | 7 | 7 |
+| 표트르 안데르셰프스키 | 251 | 2 | 0 | 7 | 9 |
+| 후안 디에고 플로레스 | 301 | 2 | 0 | 7 | 9 |
+| 고티에 카푸송 | 277 | 1 | 1 | 7 | 7 |
+| 디아나 담라우 | 294 | 1 | 0 | 6 | 7 |
+| 레오니다스 카바코스 | 264 | 2 | 0 | 6 | 8 |
+| 마티아스 괴르네 | 653 | 0 | 0 | 6 | 6 |
+| 밴 클라이번 | 910 | 0 | 0 | 6 | 6 |
+| 사비네 드비엘헤 | 297 | 1 | 0 | 6 | 7 |
+| 새뮤얼 레이미 | 855 | 0 | 0 | 6 | 6 |
+| 아카데미 오브 에인션트 뮤직 | 704 | 0 | 0 | 6 | 6 |
+| 알반 베르크 4중주단 | 642 | 0 | 0 | 6 | 6 |
+| 유럽 체임버 오케스트라 | 621 | 0 | 0 | 6 | 6 |
+| 줄리아드 현악 4중주단 | 802 | 0 | 0 | 6 | 6 |
+| 카를로 마리아 줄리니 | 871 | 0 | 0 | 6 | 6 |
+| 크리스티안 짐머만 | 366 | 8 | 1 | 7 | 14 |
+| 클리블랜드 오케스트라 | 358 | 1 | 0 | 6 | 7 |
 | 키리 테 카나와 | 749 | 0 | 0 | 6 | 6 |
+| 토마스 헹엘브로크 | 626 | 0 | 0 | 6 | 6 |
+| 프랑크푸르트 방송 교향악단 | 923 | 0 | 0 | 6 | 6 |
 | 필라델피아 오케스트라 | 357 | 1 | 0 | 6 | 7 |
-| 니콜라우스 아르농쿠르 | 665 | 0 | 0 | 5 | 5 |
-| 로린 마젤 | 736 | 0 | 0 | 5 | 5 |
-| 밴 클라이번 | 910 | 0 | 0 | 5 | 5 |
-| 사이먼 킨리사이드 | 487 | 0 | 0 | 5 | 5 |
-| 안토니오 파파노 | 286 | 3 | 0 | 5 | 8 |
+| WDR 교향악단 | 341 | 0 | 0 | 5 | 5 |
+| 그레이엄 존슨 | 683 | 0 | 0 | 5 | 5 |
+| 네마냐 라둘로비치 | 724 | 0 | 0 | 5 | 5 |
+| 네빌 마리너 | 577 | 0 | 0 | 5 | 5 |
+| 데이비드 가렛 | 407 | 0 | 0 | 5 | 5 |
+| 드레스덴 슈타츠카펠레 | 326 | 0 | 0 | 5 | 5 |
+| 로베르토 알라냐 | 676 | 0 | 0 | 5 | 5 |
+| 마린 올솝 | 585 | 0 | 0 | 5 | 5 |
+| 발레리 게르기예프 | 289 | 1 | 1 | 6 | 6 |
+| 빅토리아 물로바 | 645 | 0 | 0 | 5 | 5 |
+| 슈투트가르트 방송 교향악단 | 882 | 0 | 0 | 5 | 5 |
+| 야닌 얀센 | 212 | 2 | 0 | 5 | 7 |
+| 예브게니 키신 | 206 | 2 | 0 | 5 | 7 |
+| 왕립 스코틀랜드 국립 관현악단 | 814 | 0 | 0 | 5 | 5 |
+| 유자 왕 | 201 | 2 | 0 | 5 | 7 |
 | 유진 오르만디 | 752 | 0 | 0 | 5 | 5 |
+| 자비네 마이어 | 309 | 1 | 0 | 5 | 6 |
+| 장 기앙 케라스 | 280 | 1 | 0 | 5 | 6 |
+| 장이브 티보데 | 573 | 0 | 0 | 5 | 5 |
 | 정명훈 | 235 | 2 | 0 | 5 | 7 |
-| 줄리아드 현악 4중주단 | 802 | 0 | 0 | 5 | 5 |
-| 크리스타 루트비히 | 860 | 0 | 0 | 5 | 5 |
-| 다닐 트리포노프 | 202 | 3 | 0 | 4 | 7 |
-| 데이비드 진먼 | 636 | 0 | 0 | 4 | 4 |
+| 제임스 콘론 | 628 | 0 | 0 | 5 | 5 |
+| 조성진 | 186 | 3 | 0 | 5 | 8 |
+| 체코 필하모닉 | 348 | 0 | 0 | 5 | 5 |
+| 캐슬린 배틀 | 402 | 0 | 0 | 5 | 5 |
+| 쿠르트 마주어 | 602 | 0 | 0 | 5 | 5 |
+| 트레버 피노크 | 710 | 0 | 0 | 5 | 5 |
+| 페테르 외트뵈시 | 895 | 0 | 0 | 5 | 5 |
+| Sharon Isbin | 444 | 0 | 0 | 4 | 4 |
+| 글렌 굴드 | 372 | 0 | 0 | 4 | 4 |
+| 네메 예르비 | 817 | 0 | 0 | 4 | 4 |
+| 니콜라이 루간스키 | 565 | 0 | 0 | 4 | 4 |
 | 드미트리 시시킨 | 562 | 0 | 0 | 4 | 4 |
-| 런던 필하모닉 오케스트라 | 780 | 0 | 0 | 4 | 4 |
+| 로열 리버풀 필하모닉 | 762 | 0 | 0 | 4 | 4 |
+| 로열 콘세르트허바우 오케스트라 | 321 | 0 | 0 | 4 | 4 |
+| 로열 필하모닉 오케스트라 | 337 | 0 | 0 | 4 | 4 |
+| 로저 노링턴 | 841 | 0 | 0 | 4 | 4 |
+| 리사 바티아슈빌리 | 773 | 0 | 0 | 4 | 4 |
 | 리카르도 무티 | 427 | 0 | 0 | 4 | 4 |
-| 마우리치오 폴리니 | 207 | 1 | 0 | 4 | 5 |
-| 바실리 페트렌코 | 913 | 0 | 0 | 4 | 4 |
-| 솔 가베타 | 276 | 2 | 0 | 4 | 6 |
-| 안네 소피 무터 | 211 | 2 | 1 | 5 | 6 |
-| 안드라시 쉬프 | 208 | 2 | 0 | 4 | 6 |
-| 에사페카 살로넨 | 849 | 0 | 0 | 4 | 4 |
-| 제임스 콘론 | 628 | 0 | 0 | 4 | 4 |
-| 조성진 | 186 | 3 | 0 | 4 | 7 |
-| 존 엘리엇 가디너 | 603 | 0 | 0 | 4 | 4 |
-| 주빈 메타 | 574 | 0 | 0 | 4 | 4 |
-| 카를로 마리아 줄리니 | 871 | 0 | 0 | 4 | 4 |
-| 클리블랜드 오케스트라 | 358 | 1 | 0 | 4 | 5 |
-| 힐러리 한 | 209 | 4 | 1 | 5 | 8 |
+| 린 하렐 | 644 | 0 | 0 | 4 | 4 |
+| 말러 체임버 오케스트라 | 617 | 0 | 0 | 4 | 4 |
+| 맬컴 마티노 | 652 | 0 | 0 | 4 | 4 |
+| 미샤 마이스키 | 216 | 2 | 1 | 5 | 6 |
+| 볼티모어 심포니 오케스트라 | 637 | 0 | 0 | 4 | 4 |
+| 비킹구르 올라프손 | 256 | 2 | 0 | 4 | 6 |
+| 아르디티 4중주단 | 801 | 0 | 0 | 4 | 4 |
+| 아카데미 오브 세인트 마틴 인 더 필즈 | 578 | 0 | 0 | 4 | 4 |
+| 알렉산드르 멜니코프 | 255 | 1 | 0 | 4 | 5 |
+| 야샤 하이페츠 | 428 | 0 | 0 | 4 | 4 |
+| 임윤찬 | 187 | 3 | 0 | 4 | 7 |
+| 잉글리시 체임버 오케스트라 | 633 | 0 | 0 | 4 | 4 |
+| 정경화 | 234 | 1 | 0 | 4 | 5 |
+| 제리 해들리 | 377 | 0 | 0 | 4 | 4 |
+| 제임스 에인스 | 268 | 2 | 0 | 4 | 6 |
+| 컬럼비아 심포니 오케스트라 | 624 | 0 | 0 | 4 | 4 |
+| 크리스토프 에셴바흐 | 684 | 0 | 0 | 4 | 4 |
+| 토머스 앨런 | 853 | 0 | 0 | 4 | 4 |
+| 파리 오케스트라 | 343 | 0 | 0 | 4 | 4 |
+| 프랑스 국립 오케스트라 | 344 | 1 | 1 | 5 | 5 |
+| 프랑크 붕가르텐 | 463 | 0 | 0 | 4 | 4 |
+| Danjūrō Ishizaka | 507 | 0 | 0 | 3 | 3 |
 | Karine Deshayes | 501 | 0 | 0 | 3 | 3 |
-| Sharon Isbin | 444 | 0 | 0 | 3 | 3 |
-| 글렌 굴드 | 372 | 0 | 0 | 3 | 3 |
-| 네마냐 라둘로비치 | 724 | 0 | 0 | 3 | 3 |
-| 네빌 마리너 | 577 | 0 | 0 | 3 | 3 |
-| 레오니다스 카바코스 | 264 | 2 | 0 | 3 | 5 |
-| 레이프 오베 안스네스 | 371 | 0 | 0 | 3 | 3 |
-| 로베르토 알라냐 | 676 | 0 | 0 | 3 | 3 |
-| 로스앤젤레스 필하모닉 | 360 | 1 | 0 | 3 | 4 |
-| 린 하렐 | 644 | 0 | 0 | 3 | 3 |
-| 마리스 얀손스 | 288 | 2 | 0 | 3 | 5 |
-| 마린 올솝 | 585 | 0 | 0 | 3 | 3 |
-| 머레이 페라이아 | 250 | 3 | 0 | 3 | 6 |
-| 베르트랑 샤마유 | 263 | 1 | 0 | 3 | 4 |
-| 베를린 필하모닉 오케스트라 | 318 | 3 | 0 | 3 | 6 |
-| 사비네 드비엘헤 | 297 | 1 | 0 | 3 | 4 |
-| 새뮤얼 레이미 | 855 | 0 | 0 | 3 | 3 |
+| Kenneth Tarver | 435 | 0 | 0 | 3 | 3 |
+| Peter Donohoe | 378 | 0 | 0 | 3 | 3 |
+| SWR 보컬앙상블 | 881 | 0 | 0 | 3 | 3 |
+| 게롤트 후버 | 682 | 0 | 0 | 3 | 3 |
+| 다비드 프레 | 566 | 0 | 0 | 3 | 3 |
+| 런던 보이시스 | 891 | 0 | 0 | 3 | 3 |
+| 로저 비뇰스 | 831 | 0 | 0 | 3 | 3 |
+| 마르크 앙드레 아멜린 | 253 | 0 | 0 | 3 | 3 |
+| 마르틴 프뢰스트 | 308 | 1 | 0 | 3 | 4 |
+| 뮌헨 방송관현악단 | 669 | 0 | 0 | 3 | 3 |
+| 미셸 달베르토 | 755 | 0 | 0 | 3 | 3 |
+| 밀라노 주세페 베르디 교향악단 | 671 | 0 | 0 | 3 | 3 |
+| 바버라 보니 | 609 | 0 | 0 | 3 | 3 |
+| 바이에른 국립관현악단 | 672 | 0 | 0 | 3 | 3 |
+| 바이에른 방송합창단 | 794 | 0 | 0 | 3 | 3 |
+| 베를린 고음악 아카데미 | 697 | 0 | 0 | 3 | 3 |
+| 베셀리나 카사로바 | 720 | 0 | 0 | 3 | 3 |
+| 벤자민 그로스브너 | 254 | 2 | 0 | 3 | 5 |
+| 볼프강 자발리슈 | 473 | 0 | 0 | 3 | 3 |
+| 산타 체칠리아 국립음악원 관현악단 | 680 | 0 | 0 | 3 | 3 |
+| 샤를 뒤투아 | 581 | 0 | 0 | 3 | 3 |
 | 세인트루이스 교향악단 | 796 | 0 | 0 | 3 | 3 |
-| 안드리스 넬손스 | 293 | 2 | 0 | 3 | 5 |
-| 알렉상드르 타로 | 754 | 0 | 0 | 3 | 3 |
-| 앨리슨 발솜 | 819 | 0 | 0 | 3 | 3 |
-| 야샤 하이페츠 | 428 | 0 | 0 | 3 | 3 |
-| 요나스 카우프만 | 300 | 2 | 0 | 3 | 5 |
-| 제리 해들리 | 377 | 0 | 0 | 3 | 3 |
-| 크리스티안 게르하허 | 681 | 0 | 0 | 3 | 3 |
-| 키릴 페트렌코 | 291 | 1 | 1 | 4 | 4 |
-| 토머스 앨런 | 853 | 0 | 0 | 3 | 3 |
+| 셰릴 스튜더 | 686 | 0 | 0 | 3 | 3 |
+| 스미노 하야토 | 584 | 0 | 0 | 3 | 3 |
+| 스티븐 이설리스 | 217 | 2 | 0 | 3 | 5 |
+| 실비아 맥네어 | 687 | 0 | 0 | 3 | 3 |
+| 아그네스 발차 | 865 | 0 | 0 | 3 | 3 |
+| 알리나 이브라기모바 | 274 | 2 | 1 | 4 | 5 |
+| 알반 게르하르트 | 278 | 2 | 0 | 3 | 5 |
+| 알브레히트 마이어 | 307 | 1 | 0 | 3 | 4 |
+| 야쿠프 흐루샤 | 914 | 0 | 0 | 3 | 3 |
+| 에디타 그루베로바 | 663 | 0 | 0 | 3 | 3 |
+| 윈턴 마샐리스 | 590 | 0 | 0 | 3 | 3 |
+| 장영주 | 929 | 0 | 0 | 3 | 3 |
+| 장한나 | 911 | 0 | 0 | 3 | 3 |
+| 조수미 | 199 | 3 | 1 | 4 | 6 |
+| 카티아 부니아티슈빌리 | 564 | 0 | 0 | 3 | 3 |
+| 트룰스 뫼르크 | 282 | 2 | 1 | 4 | 5 |
 | 파스칼 드부아용 | 756 | 0 | 0 | 3 | 3 |
-| 피에르로랑 에마르 | 786 | 0 | 0 | 3 | 3 |
-| 필하모니아 오케스트라 | 338 | 0 | 0 | 3 | 3 |
-| 헤르베르트 폰 카라얀 | 422 | 0 | 0 | 3 | 3 |
+| 포츠담 실내악 아카데미 | 713 | 0 | 0 | 3 | 3 |
+| 프리티 옌데 | 296 | 1 | 0 | 3 | 4 |
+| 피오트르 베차와 | 302 | 1 | 1 | 4 | 4 |
 | Christopher O'Riley | 557 | 0 | 0 | 2 | 2 |
 | Cécile Ousset | 529 | 0 | 0 | 2 | 2 |
 | Hu Nai-yuan | 484 | 0 | 0 | 2 | 2 |
-| Kenneth Tarver | 435 | 0 | 0 | 2 | 2 |
-| Peter Donohoe | 378 | 0 | 0 | 2 | 2 |
+| Lynne Dawson | 431 | 0 | 0 | 2 | 2 |
+| NDR 엘프필하모닉 오케스트라 | 342 | 0 | 0 | 2 | 2 |
 | Sirena Huang | 466 | 0 | 0 | 2 | 2 |
+| WDR 방송 합창단 | 896 | 0 | 0 | 2 | 2 |
 | 강주미 | 191 | 2 | 0 | 2 | 4 |
+| 그리고리 소콜로프 | 205 | 1 | 0 | 2 | 3 |
 | 길 샤함 | 804 | 0 | 0 | 2 | 2 |
+| 니컬러스 맥기건 | 886 | 0 | 0 | 2 | 2 |
 | 닝 펑 | 271 | 1 | 0 | 2 | 3 |
-| 다니엘 하딩 | 619 | 0 | 0 | 2 | 2 |
 | 다비드 오이스트라흐 | 495 | 0 | 0 | 2 | 2 |
-| 디아나 담라우 | 294 | 1 | 0 | 2 | 3 |
+| 라그나 시르머 | 758 | 0 | 0 | 2 | 2 |
+| 라두 루푸 | 252 | 3 | 0 | 2 | 5 |
+| 런던 심포니 합창단 | 792 | 0 | 0 | 2 | 2 |
 | 레나타 테발디 | 376 | 0 | 0 | 2 | 2 |
-| 르노 카퓌송 | 648 | 0 | 0 | 2 | 2 |
+| 레이 첸 | 213 | 2 | 0 | 2 | 4 |
+| 레이먼드 레파드 | 593 | 0 | 0 | 2 | 2 |
+| 로런스 포스터 | 777 | 0 | 0 | 2 | 2 |
+| 루치아 포프 | 751 | 0 | 0 | 2 | 2 |
+| 마리아 조앙 피레스 | 399 | 0 | 0 | 2 | 2 |
 | 마티 살미넨 | 857 | 0 | 0 | 2 | 2 |
-| 막심 벤게로프 | 214 | 2 | 0 | 2 | 4 |
-| 말러 체임버 오케스트라 | 617 | 0 | 0 | 2 | 2 |
 | 모리스 앙드레 | 592 | 0 | 0 | 2 | 2 |
+| 몬트리올 심포니 | 364 | 0 | 0 | 2 | 2 |
+| 뮌헨 체임버 오케스트라 | 597 | 0 | 0 | 2 | 2 |
 | 미도리 | 266 | 2 | 0 | 2 | 4 |
-| 미셸 달베르토 | 755 | 0 | 0 | 2 | 2 |
+| 미하엘 길렌 | 785 | 0 | 0 | 2 | 2 |
+| 바이바 스크리데 | 272 | 1 | 0 | 2 | 3 |
 | 백건우 | 576 | 0 | 0 | 2 | 2 |
-| 볼티모어 심포니 오케스트라 | 637 | 0 | 0 | 2 | 2 |
-| 빅토리아 물로바 | 645 | 0 | 0 | 2 | 2 |
-| 빈 필하모닉 오케스트라 | 319 | 1 | 1 | 3 | 3 |
-| 샤를 뒤투아 | 581 | 0 | 0 | 2 | 2 |
-| 셰릴 스튜더 | 686 | 0 | 0 | 2 | 2 |
+| 버밍엄 시립교향악단 합창단 | 793 | 0 | 0 | 2 | 2 |
+| 베를린 슈타츠카펠레 | 858 | 0 | 0 | 2 | 2 |
+| 베아트리체 라나 | 311 | 2 | 0 | 2 | 4 |
+| 보로딘 콰르텟 | 606 | 0 | 0 | 2 | 2 |
+| 보리스 길트부르그 | 223 | 2 | 0 | 2 | 4 |
+| 보자르 삼중주단 | 767 | 0 | 0 | 2 | 2 |
+| 비토리오 그리골로 | 546 | 0 | 0 | 2 | 2 |
+| 빈 방송 교향악단 | 638 | 0 | 0 | 2 | 2 |
+| 빈 악우협회 합창단 | 834 | 0 | 0 | 2 | 2 |
+| 샤를로테 마르히오노 | 688 | 0 | 0 | 2 | 2 |
+| 셰쿠 카네 메이슨 | 279 | 2 | 0 | 2 | 4 |
 | 손열음 | 189 | 3 | 0 | 2 | 5 |
-| 실비아 맥네어 | 687 | 0 | 0 | 2 | 2 |
-| 아그네스 발차 | 865 | 0 | 0 | 2 | 2 |
-| 아카데미 오브 세인트 마틴 인 더 필즈 | 578 | 0 | 0 | 2 | 2 |
-| 안젤라 게오르기우 | 678 | 0 | 0 | 2 | 2 |
+| 스티븐 레이턴 | 744 | 0 | 0 | 2 | 2 |
+| 아라벨라 슈타인바허 | 828 | 0 | 0 | 2 | 2 |
+| 아우구스틴 하델리히 | 273 | 2 | 0 | 2 | 4 |
+| 안드레아스 오텐잠머 | 726 | 0 | 0 | 2 | 2 |
 | 안젤라 휴이트 | 541 | 0 | 0 | 2 | 2 |
-| 알리나 이브라기모바 | 274 | 2 | 1 | 3 | 4 |
-| 야닉 네제 세갱 | 219 | 2 | 0 | 2 | 4 |
+| 앤드루 리턴 | 622 | 0 | 0 | 2 | 2 |
+| 얀 리시에츠키 | 257 | 0 | 0 | 2 | 2 |
 | 에릭 루 | 316 | 1 | 0 | 2 | 3 |
-| 에벤 4중주단 | 820 | 0 | 0 | 2 | 2 |
-| 엠마누엘 파위 | 305 | 2 | 0 | 2 | 4 |
-| 예브게니 키신 | 206 | 2 | 0 | 2 | 4 |
-| 윈턴 마샐리스 | 590 | 0 | 0 | 2 | 2 |
-| 유자 왕 | 201 | 2 | 0 | 2 | 4 |
+| 에밀 길렐스 | 373 | 0 | 0 | 2 | 2 |
+| 엘리자베트 레온스카야 | 614 | 0 | 0 | 2 | 2 |
+| 윤디 리 | 568 | 0 | 0 | 2 | 2 |
+| 이스라엘 필하모닉 오케스트라 | 604 | 0 | 0 | 2 | 2 |
 | 일레아나 코트루바슈 | 673 | 0 | 0 | 2 | 2 |
-| 임윤찬 | 187 | 3 | 0 | 2 | 5 |
-| 장영주 | 929 | 0 | 0 | 2 | 2 |
-| 장이브 티보데 | 573 | 0 | 0 | 2 | 2 |
-| 정경화 | 234 | 1 | 0 | 2 | 3 |
+| 잉글리시 콘서트 | 902 | 0 | 0 | 2 | 2 |
+| 잔안드레아 노세다 | 627 | 0 | 0 | 2 | 2 |
 | 제니퍼 코 | 269 | 2 | 0 | 2 | 4 |
 | 제임스 골웨이 | 708 | 0 | 0 | 2 | 2 |
-| 제임스 에인스 | 268 | 2 | 0 | 2 | 4 |
+| 제프리 파슨스 | 610 | 0 | 0 | 2 | 2 |
+| 조지 리 | 314 | 1 | 0 | 2 | 3 |
 | 존 윌리엄스 | 822 | 0 | 0 | 2 | 2 |
-| 체코 필하모닉 | 348 | 0 | 0 | 2 | 2 |
-| 캐슬린 배틀 | 402 | 0 | 0 | 2 | 2 |
-| 컬럼비아 심포니 오케스트라 | 624 | 0 | 0 | 2 | 2 |
-| 크리스토프 에셴바흐 | 684 | 0 | 0 | 2 | 2 |
-| 파보 예르비 | 583 | 0 | 0 | 2 | 2 |
+| 콘라트 융해넬 | 846 | 0 | 0 | 2 | 2 |
+| 콜레기움 보칼레 겐트 | 838 | 0 | 0 | 2 | 2 |
+| 크리스티안 틸레만 | 285 | 1 | 1 | 3 | 3 |
+| 테오도르 쿠렌치스 | 615 | 0 | 0 | 2 | 2 |
+| 퇼츠 소년합창단 | 836 | 0 | 0 | 2 | 2 |
+| 티안와 양 | 317 | 1 | 0 | 2 | 3 |
+| 파스칼 로제 | 563 | 0 | 0 | 2 | 2 |
 | 프레데리카 폰 슈타데 | 721 | 0 | 0 | 2 | 2 |
-| 프리티 옌데 | 296 | 1 | 0 | 2 | 3 |
-| 호세 카레라스 | 825 | 0 | 0 | 2 | 2 |
-| 후안 디에고 플로레스 | 301 | 2 | 0 | 2 | 4 |
+| 피츠버그 심포니 | 362 | 1 | 0 | 2 | 3 |
+| 하노 뮐러브라흐만 | 843 | 0 | 0 | 2 | 2 |
+| 한스크리스토프 라데만 | 689 | 0 | 0 | 2 | 2 |
 | Adriana Maliponte | 390 | 0 | 0 | 1 | 1 |
-| BBC 심포니 오케스트라 | 339 | 1 | 0 | 1 | 2 |
-| Danjūrō Ishizaka | 507 | 0 | 0 | 1 | 1 |
+| Augustin Dumay | 493 | 0 | 0 | 1 | 1 |
 | Dolora Zajick | 544 | 0 | 0 | 1 | 1 |
 | Ferruccio Furlanetto | 499 | 0 | 0 | 1 | 1 |
 | Gilad Karni | 530 | 0 | 0 | 1 | 1 |
+| Ginette Neveu | 527 | 0 | 0 | 1 | 1 |
 | Julian Sitkovetsky | 472 | 0 | 0 | 1 | 1 |
 | Konstantin Soukhovetski | 513 | 0 | 0 | 1 | 1 |
+| Krzysztof Urbański | 477 | 0 | 0 | 1 | 1 |
 | Kyoko Takezawa | 509 | 0 | 0 | 1 | 1 |
+| NDR 방송교향악단 | 779 | 0 | 0 | 1 | 1 |
 | Rafael Orozco | 391 | 0 | 0 | 1 | 1 |
-| Sakari Oramo | 384 | 0 | 0 | 1 | 1 |
+| SWR 바덴바덴·프라이부르크 교향악단 | 787 | 0 | 0 | 1 | 1 |
+| Tim Mead | 503 | 0 | 0 | 1 | 1 |
 | 갈리나 고르차코바 | 732 | 0 | 0 | 1 | 1 |
+| 겐나디 로즈데스트벤스키 | 809 | 0 | 0 | 1 | 1 |
 | 고바야시 아이미 | 533 | 0 | 0 | 1 | 1 |
 | 구스타프 레온하르트 | 844 | 0 | 0 | 1 | 1 |
-| 그레이엄 존슨 | 683 | 0 | 0 | 1 | 1 |
 | 김봄소리 | 190 | 3 | 0 | 1 | 4 |
 | 김선욱 | 188 | 2 | 0 | 1 | 3 |
 | 내셔널 필하모닉 오케스트라 | 596 | 0 | 0 | 1 | 1 |
-| 네메 예르비 | 817 | 0 | 0 | 1 | 1 |
-| 니콜라이 루간스키 | 565 | 0 | 0 | 1 | 1 |
-| 다비드 프레 | 566 | 0 | 0 | 1 | 1 |
-| 데이비드 가렛 | 407 | 0 | 0 | 1 | 1 |
-| 드레스덴 슈타츠카펠레 | 326 | 0 | 0 | 1 | 1 |
-| 라두 루푸 | 252 | 3 | 0 | 1 | 4 |
+| 다니엘 로이스 | 903 | 0 | 0 | 1 | 1 |
+| 댈러스 심포니 오케스트라 | 788 | 0 | 0 | 1 | 1 |
+| 델핀 갈루 | 892 | 0 | 0 | 1 | 1 |
 | 라파엘 프뤼베크 데 부르고스 | 655 | 0 | 0 | 1 | 1 |
-| 랑랑 | 200 | 1 | 0 | 1 | 2 |
 | 램버트 오키스 | 639 | 0 | 0 | 1 | 1 |
+| 레오 누치 | 489 | 0 | 0 | 1 | 1 |
 | 레오폴드 스토코프스키 | 862 | 0 | 0 | 1 | 1 |
 | 레온하르트 콘소트 | 845 | 0 | 0 | 1 | 1 |
-| 레이 첸 | 213 | 2 | 0 | 1 | 3 |
-| 레이먼드 레파드 | 593 | 0 | 0 | 1 | 1 |
-| 로열 리버풀 필하모닉 | 762 | 0 | 0 | 1 | 1 |
-| 로열 콘세르트허바우 오케스트라 | 321 | 0 | 0 | 1 | 1 |
-| 로저 노링턴 | 841 | 0 | 0 | 1 | 1 |
-| 루치아 포프 | 751 | 0 | 0 | 1 | 1 |
-| 리사 바티아슈빌리 | 773 | 0 | 0 | 1 | 1 |
+| 루카스 드바르그 | 226 | 1 | 0 | 1 | 2 |
+| 리디아 모르드코비치 | 816 | 0 | 0 | 1 | 1 |
 | 리사 새퍼 | 885 | 0 | 0 | 1 | 1 |
-| 리카르도 샤이 | 290 | 1 | 0 | 1 | 2 |
-| 마르틴 프뢰스트 | 308 | 1 | 0 | 1 | 2 |
-| 마리아 조앙 피레스 | 399 | 0 | 0 | 1 | 1 |
+| 마거릿 프라이스 | 685 | 0 | 0 | 1 | 1 |
 | 마티아스 라츠 | 873 | 0 | 0 | 1 | 1 |
+| 메나헴 프레슬러 | 571 | 0 | 0 | 1 | 1 |
 | 모라 림파니 | 740 | 0 | 0 | 1 | 1 |
-| 몬트리올 심포니 | 364 | 0 | 0 | 1 | 1 |
-| 미하엘 길렌 | 785 | 0 | 0 | 1 | 1 |
+| 뮌헨 필하모닉 | 340 | 0 | 0 | 1 | 1 |
 | 미하엘 슈나이더 | 691 | 0 | 0 | 1 | 1 |
 | 바버라 헨드릭스 | 753 | 0 | 0 | 1 | 1 |
 | 바이로이트 축제 관현악단 | 660 | 0 | 0 | 1 | 1 |
-| 바이에른 국립관현악단 | 672 | 0 | 0 | 1 | 1 |
-| 발레리 게르기예프 | 289 | 1 | 1 | 2 | 2 |
-| 버밍엄 시립교향악단 | 795 | 0 | 0 | 1 | 1 |
-| 베아트리체 라나 | 311 | 2 | 0 | 1 | 3 |
-| 보리스 길트부르그 | 223 | 2 | 0 | 1 | 3 |
-| 보자르 삼중주단 | 767 | 0 | 0 | 1 | 1 |
-| 볼프강 자발리슈 | 473 | 0 | 0 | 1 | 1 |
-| 비킹구르 올라프손 | 256 | 2 | 0 | 1 | 3 |
-| 비토리오 그리골로 | 546 | 0 | 0 | 1 | 1 |
-| 빈 악우협회 합창단 | 834 | 0 | 0 | 1 | 1 |
+| 베르트랑 드 비이 | 635 | 0 | 0 | 1 | 1 |
+| 브루스 리우 | 228 | 1 | 0 | 1 | 2 |
+| 빈 교향악단 | 778 | 0 | 0 | 1 | 1 |
+| 사이먼 스탠디지 | 696 | 0 | 0 | 1 | 1 |
 | 살바토레 아카르도 | 770 | 0 | 0 | 1 | 1 |
 | 서울시향 | 328 | 0 | 0 | 1 | 1 |
 | 서정학 | 436 | 0 | 0 | 1 | 1 |
+| 세바스티앵 도세 | 866 | 0 | 0 | 1 | 1 |
 | 세인트폴 체임버 오케스트라 | 618 | 0 | 0 | 1 | 1 |
 | 슈무엘 아슈케나시 | 771 | 0 | 0 | 1 | 1 |
-| 스티븐 허프 | 261 | 3 | 0 | 1 | 4 |
+| 시모네 케르메스 | 897 | 0 | 0 | 1 | 1 |
 | 시몬 영 | 433 | 0 | 0 | 1 | 1 |
 | 시카고 심포니 합창단 | 783 | 0 | 0 | 1 | 1 |
+| 실라 암스트롱 | 750 | 0 | 0 | 1 | 1 |
+| 아르칸젤로 | 884 | 0 | 0 | 1 | 1 |
 | 아이오나 브라운 | 728 | 0 | 0 | 1 | 1 |
 | 알랭 알티노글루 | 917 | 0 | 0 | 1 | 1 |
-| 알렉산드르 멜니코프 | 255 | 1 | 0 | 1 | 2 |
-| 알반 게르하르트 | 278 | 2 | 0 | 1 | 3 |
-| 앤드루 리턴 | 622 | 0 | 0 | 1 | 1 |
+| 알리스 사라 오트 | 569 | 0 | 0 | 1 | 1 |
+| 암브로시안 싱어스 | 656 | 0 | 0 | 1 | 1 |
 | 앨런 와이스 | 876 | 0 | 0 | 1 | 1 |
-| 야닌 얀센 | 212 | 2 | 0 | 1 | 3 |
-| 얀 리시에츠키 | 257 | 0 | 0 | 1 | 1 |
-| 에디타 그루베로바 | 663 | 0 | 0 | 1 | 1 |
-| 에밀 길렐스 | 373 | 0 | 0 | 1 | 1 |
-| 엘리자베트 레온스카야 | 614 | 0 | 0 | 1 | 1 |
 | 예핌 브론프만 | 203 | 1 | 0 | 1 | 2 |
-| 윤디 리 | 568 | 0 | 0 | 1 | 1 |
+| 오타비오 단토네 | 893 | 0 | 0 | 1 | 1 |
+| 올가 셰프스 | 572 | 0 | 0 | 1 | 1 |
 | 율리아 숙마노바 | 733 | 0 | 0 | 1 | 1 |
-| 이고르 레비트 | 249 | 3 | 0 | 1 | 4 |
-| 이스라엘 필하모닉 오케스트라 | 604 | 0 | 0 | 1 | 1 |
+| 이반 피셔 | 287 | 2 | 0 | 1 | 3 |
+| 이사타 카네메이슨 | 759 | 0 | 0 | 1 | 1 |
+| 일 콤플레소 바로코 | 899 | 0 | 0 | 1 | 1 |
 | 임동민 | 197 | 1 | 0 | 1 | 2 |
-| 잉글리시 체임버 오케스트라 | 633 | 0 | 0 | 1 | 1 |
-| 잔안드레아 노세다 | 627 | 0 | 0 | 1 | 1 |
-| 장 기앙 케라스 | 280 | 1 | 0 | 1 | 2 |
+| 장 에플람 바부제 | 262 | 2 | 1 | 2 | 3 |
+| 제라르 레스네 | 888 | 0 | 0 | 1 | 1 |
 | 제러미 뎅크 | 647 | 0 | 0 | 1 | 1 |
-| 제프리 파슨스 | 610 | 0 | 0 | 1 | 1 |
+| 조너선 코언 | 883 | 0 | 0 | 1 | 1 |
 | 조르주 프레트르 | 737 | 0 | 0 | 1 | 1 |
-| 조수미 | 199 | 3 | 1 | 2 | 4 |
-| 조지 리 | 314 | 1 | 0 | 1 | 2 |
+| 조슈아 벨 | 210 | 2 | 0 | 1 | 3 |
+| 취리히 오페라 관현악단 | 666 | 0 | 0 | 1 | 1 |
 | 카를 뵘 | 601 | 0 | 0 | 1 | 1 |
-| 카티아 부니아티슈빌리 | 564 | 0 | 0 | 1 | 1 |
+| 카를로 리치 | 670 | 0 | 0 | 1 | 1 |
+| 카를로스 클라이버 | 561 | 0 | 0 | 1 | 1 |
+| 카메라타 잘츠부르크 | 842 | 0 | 0 | 1 | 1 |
+| 카미유 토마 | 284 | 1 | 0 | 1 | 2 |
 | 캐스린 스톳 | 757 | 0 | 0 | 1 | 1 |
 | 크리스토프 바라티 | 772 | 0 | 0 | 1 | 1 |
-| 크리스티안 차하리아스 | 620 | 0 | 0 | 1 | 1 |
 | 클라우스 투네만 | 877 | 0 | 0 | 1 | 1 |
-| 타카치 4중주단 | 641 | 0 | 0 | 1 | 1 |
+| 탱글우드 페스티벌 합창단 | 791 | 0 | 0 | 1 | 1 |
 | 테레사 베르간사 | 719 | 0 | 0 | 1 | 1 |
-| 토마스 헹엘브로크 | 626 | 0 | 0 | 1 | 1 |
-| 파리 오케스트라 | 343 | 0 | 0 | 1 | 1 |
-| 페테르 외트뵈시 | 895 | 0 | 0 | 1 | 1 |
+| 톤할레 오케스트라 취리히 | 924 | 0 | 0 | 1 | 1 |
+| 파아타 부르출라제 | 856 | 0 | 0 | 1 | 1 |
 | 폴 루이스 | 260 | 2 | 0 | 1 | 3 |
+| 폴리포니 | 742 | 0 | 0 | 1 | 1 |
+| 프라하 필하모니아 | 921 | 0 | 0 | 1 | 1 |
 | 프란스 헬메르손 | 440 | 0 | 0 | 1 | 1 |
 | 프랑수아 자비에 로트 | 292 | 1 | 0 | 1 | 2 |
 | 프리츠 라이너 | 738 | 0 | 0 | 1 | 1 |
-| 피오트르 베차와 | 302 | 1 | 1 | 2 | 2 |
-| 피츠버그 심포니 | 362 | 1 | 0 | 1 | 2 |
-| 하노 뮐러브라흐만 | 843 | 0 | 0 | 1 | 1 |
+| 필하모니아 바로크 오케스트라 | 887 | 0 | 0 | 1 | 1 |
 | 하비에르 카마레나 | 304 | 2 | 1 | 2 | 3 |
-| 고티에 카푸송 | 277 | 1 | 1 | 1 | 1 |
-| 미샤 마이스키 | 216 | 2 | 1 | 1 | 2 |
 | 부천필하모닉오케스트라 | 331 | 1 | 1 | 1 | 1 |
+| 상트페테르부르크 필하모닉 | 345 | 1 | 1 | 1 | 1 |
+| 샤론 베잘리 | 306 | 1 | 1 | 1 | 1 |
 | 세르게이 타라소프 | 365 | 6 | 2 | 2 | 6 |
 | 아르투르 루빈스타인 | 368 | 6 | 2 | 2 | 6 |
 | 알렉산드라 도브간 | 225 | 1 | 1 | 1 | 1 |
-| 크리스티안 짐머만 | 366 | 8 | 1 | 1 | 8 |
-| 트룰스 뫼르크 | 282 | 2 | 1 | 1 | 2 |
 | KBS 교향악단 | 329 | 1 | 1 | 0 | 0 |
 | NHK 교향악단 | 350 | 1 | 1 | 0 | 0 |
 | 권헤이든 | 236 | 1 | 1 | 0 | 0 |
@@ -555,21 +710,16 @@ bash scripts/test_artist_award_rebuild.sh
 | 배희철 | 245 | 1 | 1 | 0 | 0 |
 | 백민경 | 237 | 1 | 1 | 0 | 0 |
 | 블라디미르 호로비츠 | 367 | 6 | 1 | 0 | 5 |
-| 상트페테르부르크 필하모닉 | 345 | 1 | 1 | 0 | 0 |
-| 샤론 베잘리 | 306 | 1 | 1 | 0 | 0 |
 | 송현아 | 242 | 1 | 1 | 0 | 0 |
 | 이지윤 | 244 | 1 | 1 | 0 | 0 |
 | 이택기 | 247 | 1 | 1 | 0 | 0 |
 | 임효선 | 198 | 1 | 1 | 0 | 0 |
-| 장 에플람 바부제 | 262 | 2 | 1 | 0 | 1 |
 | 코리안 심포니 오케스트라 | 330 | 1 | 1 | 0 | 0 |
-| 크리스티안 틸레만 | 285 | 1 | 1 | 0 | 0 |
 | 토론토 심포니 | 363 | 1 | 1 | 0 | 0 |
-| 프랑스 국립 오케스트라 | 344 | 1 | 1 | 0 | 0 |
 | 황준호 | 240 | 1 | 1 | 0 | 0 |
 | 파벨 콜레스니코프 | 224 | 2 | 2 | 0 | 0 |
 
-수상 줄이 0이 되는 연주자: 27명
+수상 줄이 0이 되는 연주자: 23명
 
 - 권형준(id 194)
 - 대니구(id 195)
@@ -587,14 +737,10 @@ bash scripts/test_artist_award_rebuild.sh
 - 김진희(id 246)
 - 이택기(id 247)
 - 김문성(id 248)
-- 크리스티안 틸레만(id 285)
 - 마리아 아그레스타(id 299)
 - 마이클 파비아노(id 303)
-- 샤론 베잘리(id 306)
 - KBS 교향악단(id 329)
 - 코리안 심포니 오케스트라(id 330)
-- 프랑스 국립 오케스트라(id 344)
-- 상트페테르부르크 필하모닉(id 345)
 - NHK 교향악단(id 350)
 - 도쿄 도립 교향악단(id 351)
 - 토론토 심포니(id 363)
@@ -653,15 +799,50 @@ bash scripts/test_artist_award_rebuild.sh
 | 315 | 아르투르 루빈스타인 | 1971 | 프랑스 레지옹 도뇌르 훈장 |  | 있음 | 사라짐 | 훈장이라 범위 밖 |
 | 323 | 블라디미르 호로비츠 | 1972 | 영국 왕립 필하모닉 협회 금메달 |  | 있음 | 사라짐 | 문서 확인: 1972년 문장 없음. 위키데이터에는 1974년으로 있어 후보로만 둠 |
 
+### 남는 줄 표기 맞추기
+
+고치는 줄 206개 가운데 180개는 display_order 만 바뀝니다. 나머지는 아래 표와 같습니다.
+
+| id | 연주자 | 바뀌는 칸 | 옛 값 | 새 값 |
+|---:|---|---|---|---|
+| 70 | 보리스 길트부르그 | award_name_en, organization | OPUS KLASSIK Award / OPUS KLASSIK | Opus Klassik Award / Opus Klassik |
+| 75 | 정경화 | award_name, award_name_en | 에드거 레번트릿 콩쿠르 / Edgar Leventritt Competition | 레번트릿 국제 콩쿠르 / Leventritt International Competition |
+| 117 | 비킹구르 올라프손 | award_name_en | Opus Klassik | Opus Klassik Award |
+| 125 | 스티븐 허프 | award_name | 대영 제국 기사단 (CBE) | 대영 제국 훈장 (CBE) |
+| 137 | 이츠하크 펄만 | award_name, award_name_en | 그래미상 / Grammy Award | 그래미 평생 공로상 / Grammy Lifetime Achievement Award |
+| 153 | 셰쿠 카네 메이슨 | award_name_en | Classic BRIT Awards | Classic BRIT Award |
+| 177 | 르네 플레밍 | award_name | 미국 예술 훈장 | 미국 국가 예술 훈장 |
+| 184 | 후안 디에고 플로레스 | organization | Laurence Olivier Award | Society of London Theatre |
+| 204 | 베를린 필하모닉 오케스트라 | award_name, award_name_en, award_type, organization | 카라얀 상 / Karajan Prize / Honor / Karajan Academy | 헤르베르트 폰 카라얀 음악상 / Herbert von Karajan Music Prize / Industry Award / Festspielhaus Baden-Baden |
+| 291 | 홍콩 필하모닉 | award_name, award_name_en | 그라모폰 클래식 뮤직 어워드 / Gramophone Classical Music Award | 그라모폰 어워드 / Gramophone Award |
+| 297 | 세르게이 타라소프 | award_name, award_name_en, award_type, organization, ranking | 프라하의 봄 국제 음악 콩쿠르 1위 / Prague Spring International Music Competition, 1st prize / None / None / None | 프라하의 봄 국제 음악 콩쿠르 / Prague Spring International Music Competition / Competition / Prague Spring International Music Competition / 1st Prize / Winner |
+| 299 | 세르게이 타라소프 | award_name, award_name_en, award_type, organization, ranking | 시드니 국제 피아노 콩쿠르 1위 / Sydney International Piano Competition, 1st prize / None / None / None | 시드니 국제 피아노 콩쿠르 / Sydney International Piano Competition / Competition / Sydney International Piano Competition / 1st Prize / Winner |
+| 301 | 세르게이 타라소프 | award_name, award_name_en, award_type, organization, ranking | 차이콥스키 국제 콩쿠르 4위 / International Tchaikovsky Competition, 4th prize / None / None / None | 차이콥스키 국제 콩쿠르 / International Tchaikovsky Competition / Competition / International Tchaikovsky Competition / 4th Prize |
+| 302 | 세르게이 타라소프 | award_name, award_name_en, award_type, organization, ranking | 스페인 하엔 국제 피아노 콩쿠르 1위 / Jaén (Spain) International Piano Competition, 1st prize / None / None / None | 하엔 국제 피아노 콩쿠르 / Jaén International Piano Competition / Competition / Jaén International Piano Competition / 1st Prize / Winner |
+| 305 | 크리스티안 짐머만 | award_name, award_name_en, award_type, organization, ranking | 제9회 쇼팽 국제 피아노 콩쿠르 우승 / 9th International Chopin Piano Competition, winner / None / None / None | 쇼팽 국제 피아노 콩쿠르 / International Chopin Piano Competition / Competition / Fryderyk Chopin Institute / 1st Prize / Winner |
+| 306 | 크리스티안 짐머만 | award_type, organization | None / None | Honor / Léonie Sonning Music Foundation |
+| 307 | 크리스티안 짐머만 | award_name, award_name_en, award_type, organization | 프랑스 레지옹 도뇌르 훈장 / French Legion of Honour / None / None | 레지옹 도뇌르 훈장 / Legion of Honour / Honor / 프랑스 정부 |
+| 310 | 크리스티안 짐머만 | award_type, organization | None / None | Honor / Japan Art Association |
+| 311 | 크리스티안 짐머만 | award_name, award_type, organization | 그라모폰 상 / None / None | 그라모폰 어워드 / Industry Award / Gramophone |
+| 313 | 아르투르 루빈스타인 | award_type, organization | None / None | Honor / 백악관 |
+| 316 | 아르투르 루빈스타인 | award_name, award_type, organization | 케네디 센터 공로상 / None / None | 케네디 센터 명예상 / Honor / Kennedy Center |
+| 319 | 블라디미르 호로비츠 | award_type, organization | None / None | Industry Award / Recording Academy |
+| 320 | 블라디미르 호로비츠 | award_type, organization | None / None | Honor / 백악관 |
+| 321 | 블라디미르 호로비츠 | award_type, organization | None / None | Honor / 백악관 |
+| 322 | 블라디미르 호로비츠 | award_name, award_name_en, award_type, organization | 프랑스 레지옹 도뇌르 훈장 / French Legion of Honour / None / None | 레지옹 도뇌르 훈장 / Legion of Honour / Honor / 프랑스 정부 |
+| 325 | 알렉산드라 쿠르작 | award_name, award_name_en, award_type, category | 인터내셔널 오페라 어워드 독자상 / International Opera Awards, Readers' Award / Award / Voice | 인터내셔널 오페라 어워드 / International Opera Awards / Industry Award / Readers' Award |
+
 ### 상별 넣는 줄
 
 | 상 | 줄 | 연주자 |
 |---|---:|---:|
-| 그래미상 | 364 | 113 |
-| 그라모폰 어워드 | 57 | 50 |
+| 그라모폰 어워드 | 616 | 212 |
+| 에코 클래식 어워드 | 470 | 184 |
+| 그래미상 | 452 | 114 |
+| 오푸스 클래식 어워드 | 115 | 76 |
+| 클래식 브리트 어워드 | 57 | 34 |
 | 로열 필하모닉 협회 상 | 44 | 41 |
 | 비크투아르 드 라 뮤지크 클래식 | 29 | 19 |
-| 클래식 브리트 어워드 | 25 | 18 |
 | 오페라 뉴스상 | 21 | 21 |
 | 레오니 소닝 음악상 | 20 | 20 |
 | 프리미엄 임페리알 | 18 | 18 |
@@ -709,10 +890,8 @@ bash scripts/test_artist_award_rebuild.sh
 
 | 이유 | 줄 |
 |---|---:|
-| 범위 밖(음반 부문상) | 634 |
-| 기존 줄과 해가 1년 차이(같은 수상일 수 있음) | 52 |
+| 이름만 맞음(문서 링크로 못 이음) | 105 |
 | 위키데이터에만 있음(목록 문서에서 링크로 못 찾음) | 45 |
-| 이름만 맞음(문서 링크로 못 이음) | 36 |
-| 요약 줄이 있는 연주자(개별 줄을 넣으면 겹침) | 30 |
-| 이름만 맞음(문서 링크로 못 이음), 연주자 QID 없음 | 5 |
+| 요약 줄이 있는 연주자(개별 줄을 넣으면 겹침) | 31 |
+| 이름만 맞음(문서 링크로 못 이음), 연주자 QID 없음 | 6 |
 | 손으로 뺌: 수상은 바렌보임과 시카고·베를린 관악 단원 다섯 명의 실내악(앨범 Quintets (Chicago-Berlin))이고, 칸의 「Berlin Philharmonic」 링크는 단원 소속 표시임 | 1 |
