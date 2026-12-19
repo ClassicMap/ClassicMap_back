@@ -67,7 +67,8 @@ impl ArtistRepository {
             return Ok(());
         }
         let query = format!(
-            "SELECT artist_id, country_code FROM artist_nationalities
+            // country_code 는 ascii_bin 이라 그대로 읽으면 BINARY 로 온다
+            "SELECT artist_id, CAST(country_code AS CHAR CHARACTER SET utf8mb4) FROM artist_nationalities
              WHERE artist_id IN ({})
              ORDER BY artist_id, display_order, country_code",
             vec!["?"; artists.len()].join(", ")
