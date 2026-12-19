@@ -11,6 +11,7 @@
 #   - 부문 영어 값이 decisions/category_en.jsonl 과 같고, 수상 줄의 다른 칸·artists 는 그대로.
 #   - 국적 줄 수·대표 국적 없는 연주자 수, 연주자마다 display_order 가 겹치지 않음.
 #   - 저장소(목록·상세·검색) 통합 테스트: tests/artist_nationalities_integration.rs
+#   - 서버가 쓰는 sqlx MIGRATOR 로 넣어도(두 번) 같은 결과.
 # 기대값은 12/19 운영 상태로 박혀 있어 운영에 넣은 뒤에는 그대로 다시 돌릴 수 없다.
 #
 # 사용: QP=<qp.sh 경로> bash scripts/test_award_nation.sh
@@ -227,12 +228,12 @@ check "부문 영어에 한글 없음" "0" "$(db --execute="SELECT COUNT(*) FROM
 db < "$work_dir/202612190011_stepwise.sql" > "$work_dir/n2_first.tsv"
 n2_state=$(db --execute="$nation_sum")
 db < "$work_dir/202612190011_stepwise.sql" > "$work_dir/n2_again.tsv"
-check "국적 2단계 문장 수" "32" "$(wc -l < "$work_dir/n2_first.tsv" | tr -d ' ')"
+check "국적 2단계 문장 수" "31" "$(wc -l < "$work_dir/n2_first.tsv" | tr -d ' ')"
 check "국적 2단계 영향 행 수가 1 이 아닌 문장" "0" "$(awk -F'\t' '$2 != 1' "$work_dir/n2_first.tsv" | wc -l | tr -d ' ')"
 check "국적 2단계 다시 넣었을 때 바뀐 문장" "0" "$(awk -F'\t' '$2 != 0' "$work_dir/n2_again.tsv" | wc -l | tr -d ' ')"
 check "국적 2단계 다시 넣은 뒤 상태 같음" "$n2_state" "$(db --execute="$nation_sum")"
-check "국적 줄 전체" "761" "$(db --execute="SELECT COUNT(*) FROM artist_nationalities")"
-check "국적이 둘 이상인 연주자" "29" "$(db --execute="SELECT COUNT(*) FROM (SELECT artist_id FROM artist_nationalities GROUP BY artist_id HAVING COUNT(*) > 1) x")"
+check "국적 줄 전체" "760" "$(db --execute="SELECT COUNT(*) FROM artist_nationalities")"
+check "국적이 둘 이상인 연주자" "28" "$(db --execute="SELECT COUNT(*) FROM (SELECT artist_id FROM artist_nationalities GROUP BY artist_id HAVING COUNT(*) > 1) x")"
 check "연주자 안 display_order 겹침" "0" "$(db --execute="SELECT COUNT(*) FROM (SELECT artist_id, display_order FROM artist_nationalities GROUP BY artist_id, display_order HAVING COUNT(*) > 1) x")"
 check "대표 국적 없이 들어간 줄" "0" "$(db --execute="SELECT COUNT(*) FROM artist_nationalities n WHERE NOT EXISTS (SELECT 1 FROM artist_nationalities z WHERE z.artist_id = n.artist_id AND z.display_order = 0)")"
 check "artists 그대로" "$artists_before" "$(db --execute="$artists_sum")"
@@ -247,6 +248,45 @@ if ! cargo test --quiet --manifest-path "$repo_root/Cargo.toml" \
   echo "실패: 저장소 통합 테스트" >&2
   fail=1
 fi
+
+# 서버가 넣는 길(sqlx MIGRATOR)로도 넣어 본다. 같은 사본을 새 DB 에 올리고, 0006 까지는 이미 들어간 것으로 적는다.
+db --execute="CREATE DATABASE classicmap_sqlx"
+docker exec --interactive --env MYSQL_PWD="$database_password" "$container_name" \
+  mysql --default-character-set=utf8mb4 --user=root classicmap_sqlx < "$work_dir/fixture.sql"
+python3 -I - "$repo_root/migrations" > "$work_dir/sqlx_applied.sql" <<'PY'
+import hashlib
+import os
+import sys
+
+mig = sys.argv[1]
+print("CREATE TABLE _sqlx_migrations (version BIGINT PRIMARY KEY, description TEXT NOT NULL,"
+      " installed_on TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, success BOOLEAN NOT NULL,"
+      " checksum BLOB NOT NULL, execution_time BIGINT NOT NULL);")
+for name in sorted(os.listdir(mig)):
+    version, _, rest = name.partition("_")
+    if not name.endswith(".sql") or int(version) >= 202612190007:
+        continue
+    digest = hashlib.sha384(open(os.path.join(mig, name), "rb").read()).hexdigest()
+    description = rest[: -len(".sql")].replace("_", " ")
+    print(f"INSERT INTO _sqlx_migrations VALUES ({version}, '{description}', NOW(), 1, X'{digest}', 0);")
+PY
+docker exec --interactive --env MYSQL_PWD="$database_password" "$container_name" \
+  mysql --user=root classicmap_sqlx < "$work_dir/sqlx_applied.sql"
+sqlx_url="mysql://root:${database_password}@127.0.0.1:${host_port}/classicmap_sqlx"
+for round in 1 2; do
+  if ! DATABASE_URL="$sqlx_url" cargo run --quiet --manifest-path "$repo_root/Cargo.toml" --bin migrate; then
+    echo "실패: sqlx migrate ${round}번째" >&2
+    fail=1
+  fi
+done
+sqlx_db() {
+  docker exec --env MYSQL_PWD="$database_password" "$container_name" \
+    mysql --default-character-set=utf8mb4 --user=root --batch --skip-column-names classicmap_sqlx "$@"
+}
+check "sqlx 가 넣은 migration" "202612190007 202612190008 202612190009 202612190010 202612190011" \
+  "$(sqlx_db --execute="SELECT version FROM _sqlx_migrations WHERE version >= 202612190007 AND success = 1 ORDER BY version" | tr '\n' ' ' | sed 's/ $//')"
+check "sqlx 길 국적 줄이 mysql 길과 같음" "$(db --execute="$nation_sum")" "$(sqlx_db --execute="$nation_sum")"
+check "sqlx 길 부문 영어가 mysql 길과 같음" "$(db --execute="$category_en_sum")" "$(sqlx_db --execute="$category_en_sum")"
 
 if [[ "$fail" != 0 ]]; then
   echo "수상 부문 영어·국적 시험 실패" >&2
