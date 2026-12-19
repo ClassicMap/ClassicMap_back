@@ -6,6 +6,7 @@ use super::model::{
 use crate::db::DbPool;
 use crate::search::SearchText;
 use sqlx::Error;
+use std::collections::HashMap;
 
 pub struct ArtistRepository;
 
@@ -43,18 +44,57 @@ impl ArtistRepository {
             featured_seq_column(),
             featured_order()
         );
-        sqlx::query_as::<_, Artist>(&query)
+        let mut artists = sqlx::query_as::<_, Artist>(&query)
             .bind(limit)
             .bind(offset)
             .fetch_all(pool)
-            .await
+            .await?;
+        Self::attach_nationalities(pool, &mut artists).await?;
+        Ok(artists)
     }
 
     pub async fn find_by_id(pool: &DbPool, id: i32) -> Result<Option<Artist>, Error> {
-        sqlx::query_as::<_, Artist>("SELECT * FROM v_artists_full WHERE id = ?")
+        let artist = sqlx::query_as::<_, Artist>("SELECT * FROM v_artists_full WHERE id = ?")
             .bind(id)
             .fetch_optional(pool)
-            .await
+            .await?;
+        Self::with_nationalities(pool, artist).await
+    }
+
+    /// 국적 코드(`artist_nationalities`)를 한 번의 질의로 채운다. 줄이 없는 연주자는 빈 배열이다.
+    pub async fn attach_nationalities(pool: &DbPool, artists: &mut [Artist]) -> Result<(), Error> {
+        if artists.is_empty() {
+            return Ok(());
+        }
+        let query = format!(
+            "SELECT artist_id, country_code FROM artist_nationalities
+             WHERE artist_id IN ({})
+             ORDER BY artist_id, display_order, country_code",
+            vec!["?"; artists.len()].join(", ")
+        );
+        let mut rows = sqlx::query_as::<_, (i32, String)>(&query);
+        for artist in artists.iter() {
+            rows = rows.bind(artist.id);
+        }
+        let mut codes: HashMap<i32, Vec<String>> = HashMap::new();
+        for (artist_id, code) in rows.fetch_all(pool).await? {
+            codes.entry(artist_id).or_default().push(code);
+        }
+        for artist in artists.iter_mut() {
+            artist.nationalities = codes.remove(&artist.id).unwrap_or_default();
+        }
+        Ok(())
+    }
+
+    async fn with_nationalities(
+        pool: &DbPool,
+        artist: Option<Artist>,
+    ) -> Result<Option<Artist>, Error> {
+        let Some(mut artist) = artist else {
+            return Ok(None);
+        };
+        Self::attach_nationalities(pool, std::slice::from_mut(&mut artist)).await?;
+        Ok(Some(artist))
     }
     pub async fn create(pool: &DbPool, artist: CreateArtist) -> Result<i32, Error> {
         let result = sqlx::query(
@@ -342,13 +382,15 @@ impl ArtistRepository {
         // Bind pagination
         sql_query = sql_query.bind(limit).bind(offset);
 
-        sql_query.fetch_all(pool).await
+        let mut artists = sql_query.fetch_all(pool).await?;
+        Self::attach_nationalities(pool, &mut artists).await?;
+        Ok(artists)
     }
 
     /// 아티스트 이름으로 검색 (한국어 이름 또는 영어 이름)
     /// cast 필드에서 추출한 이름으로 매칭할 때 사용
     pub async fn find_by_name(pool: &DbPool, name: &str) -> Result<Option<Artist>, Error> {
-        sqlx::query_as::<_, Artist>(
+        let artist = sqlx::query_as::<_, Artist>(
             "SELECT * FROM v_artists_full
              WHERE name = ? OR english_name = ?
              LIMIT 1",
@@ -356,6 +398,7 @@ impl ArtistRepository {
         .bind(name)
         .bind(name)
         .fetch_optional(pool)
-        .await
+        .await?;
+        Self::with_nationalities(pool, artist).await
     }
 }
