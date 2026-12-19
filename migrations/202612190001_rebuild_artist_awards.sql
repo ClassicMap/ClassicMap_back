@@ -7,7 +7,7 @@
 -- 3) 남는 줄의 상 표기(이름·영어 이름·종류·주최·부문)와 display_order 를 상별로 맞추고,
 --    출처 없는 꾸밈말 notes 를 비운다.
 --    옛 값을 조건으로 걸어 그새 바뀐 줄은 건드리지 않는다.
--- 지우기 53줄, 고치기 202줄, 넣기 2153줄. 근거·후보는 seed_pipeline/curation/award-rebuild-2026-12-19/ 에 있다.
+-- 지우기 55줄, 고치기 200줄, 넣기 2153줄. 근거·후보는 seed_pipeline/curation/award-rebuild-2026-12-19/ 에 있다.
 
 DELETE FROM artist_awards WHERE id = 30 AND artist_id = 199 AND year <=> '1993' AND award_name <=> '황금 기사상 (Golden Knight Award)' AND evidence_url <=> NULL;
 DELETE FROM artist_awards WHERE id = 52 AND artist_id = 209 AND year <=> '1995' AND award_name <=> '에이버리 피셔 커리어 그랜트' AND evidence_url <=> NULL;
@@ -27,6 +27,7 @@ DELETE FROM artist_awards WHERE id = 186 AND artist_id = 302 AND year <=> '2014'
 DELETE FROM artist_awards WHERE id = 189 AND artist_id = 306 AND year <=> '2003' AND award_name <=> 'BBC 뮤직 매거진 어워드' AND evidence_url <=> NULL;
 DELETE FROM artist_awards WHERE id = 206 AND artist_id = 319 AND year <=> '2002' AND award_name <=> '빈 황금 훈장' AND evidence_url <=> NULL;
 DELETE FROM artist_awards WHERE id = 222 AND artist_id = 345 AND year <=> '1990' AND award_name <=> '명예 훈장' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 227 AND artist_id = 361 AND year <=> '1992' AND award_name <=> '그래미상' AND evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1391645397';
 DELETE FROM artist_awards WHERE id = 229 AND artist_id = 194 AND year <=> '2019' AND award_name <=> '중앙 음악 콩쿠르' AND evidence_url <=> NULL;
 DELETE FROM artist_awards WHERE id = 230 AND artist_id = 195 AND year <=> '2023' AND award_name <=> '예술의전당 예술대상' AND evidence_url <=> NULL;
 DELETE FROM artist_awards WHERE id = 231 AND artist_id = 198 AND year <=> '2001' AND award_name <=> '에네스쿠 국제 콩쿠르' AND evidence_url <=> NULL;
@@ -49,6 +50,7 @@ DELETE FROM artist_awards WHERE id = 273 AND artist_id = 304 AND year <=> '2004'
 DELETE FROM artist_awards WHERE id = 275 AND artist_id = 329 AND year <=> '2006' AND award_name <=> '한국음악상' AND evidence_url <=> NULL;
 DELETE FROM artist_awards WHERE id = 276 AND artist_id = 330 AND year <=> '2012' AND award_name <=> '한국평론가협회 올해의 음악가상' AND evidence_url <=> NULL;
 DELETE FROM artist_awards WHERE id = 277 AND artist_id = 331 AND year <=> '2006' AND award_name <=> '한국의 10대 연주단체 선정' AND evidence_url <=> NULL;
+DELETE FROM artist_awards WHERE id = 280 AND artist_id = 339 AND year <=> '1973' AND award_name <=> '그래미상' AND evidence_url <=> 'https://en.wikipedia.org/w/index.php?oldid=1391645397';
 DELETE FROM artist_awards WHERE id = 283 AND artist_id = 344 AND year <=> '2016' AND award_name <=> '비크투아르 드 라 뮤지크 클래식' AND evidence_url <=> NULL;
 DELETE FROM artist_awards WHERE id = 287 AND artist_id = 350 AND year <=> '2016' AND award_name <=> '일본 레코드 아카데미상' AND evidence_url <=> NULL;
 DELETE FROM artist_awards WHERE id = 288 AND artist_id = 351 AND year <=> '2012' AND award_name <=> '교향악단 연주 평가 1위' AND evidence_url <=> NULL;
@@ -73,12 +75,12 @@ UPDATE artist_awards SET display_order = 50 WHERE id = 14 AND artist_id = 188 AN
 UPDATE artist_awards SET display_order = 190 WHERE id = 15 AND artist_id = 188 AND display_order <=> 20;
 UPDATE artist_awards SET display_order = 20 WHERE id = 16 AND artist_id = 189 AND display_order <=> 40;
 UPDATE artist_awards SET display_order = 220 WHERE id = 18 AND artist_id = 189 AND display_order <=> 30;
-UPDATE artist_awards SET display_order = 590 WHERE id = 19 AND artist_id = 190 AND display_order <=> 40;
+UPDATE artist_awards SET display_order = 590, notes = NULL WHERE id = 19 AND artist_id = 190 AND display_order <=> 40 AND notes <=> '5개 부문 특별상 수상';
 UPDATE artist_awards SET display_order = 110 WHERE id = 21 AND artist_id = 190 AND display_order <=> 30;
 UPDATE artist_awards SET display_order = 100 WHERE id = 22 AND artist_id = 191 AND display_order <=> 70;
 UPDATE artist_awards SET display_order = 600 WHERE id = 23 AND artist_id = 191 AND display_order <=> 60;
 UPDATE artist_awards SET display_order = 90 WHERE id = 24 AND artist_id = 192 AND display_order <=> 70;
-UPDATE artist_awards SET display_order = 80 WHERE id = 25 AND artist_id = 192 AND display_order <=> 70;
+UPDATE artist_awards SET display_order = 80, notes = NULL WHERE id = 25 AND artist_id = 192 AND display_order <=> 70 AND notes <=> '최초의 한국인 우승';
 UPDATE artist_awards SET display_order = 150 WHERE id = 26 AND artist_id = 193 AND display_order <=> 60;
 UPDATE artist_awards SET display_order = 10 WHERE id = 28 AND artist_id = 196 AND display_order <=> 40;
 UPDATE artist_awards SET display_order = 10 WHERE id = 29 AND artist_id = 197 AND display_order <=> 40;
@@ -139,7 +141,7 @@ UPDATE artist_awards SET display_order = 290, notes = NULL WHERE id = 90 AND art
 UPDATE artist_awards SET display_order = 40 WHERE id = 91 AND artist_id = 310 AND display_order <=> 70;
 UPDATE artist_awards SET display_order = 200 WHERE id = 93 AND artist_id = 311 AND display_order <=> 60;
 UPDATE artist_awards SET display_order = 40 WHERE id = 94 AND artist_id = 312 AND display_order <=> 70;
-UPDATE artist_awards SET display_order = 60 WHERE id = 99 AND artist_id = 249 AND display_order <=> 40;
+UPDATE artist_awards SET display_order = 60, notes = NULL WHERE id = 99 AND artist_id = 249 AND display_order <=> 40 AND notes <=> '특별상 3개 수상';
 UPDATE artist_awards SET display_order = 280 WHERE id = 100 AND artist_id = 249 AND display_order <=> 85;
 UPDATE artist_awards SET category = NULL, display_order = 400 WHERE id = 101 AND artist_id = 249 AND category <=> 'Piano' AND display_order <=> 90;
 UPDATE artist_awards SET display_order = 50 WHERE id = 102 AND artist_id = 250 AND display_order <=> 100;
@@ -150,7 +152,7 @@ UPDATE artist_awards SET display_order = 420 WHERE id = 107 AND artist_id = 251 
 UPDATE artist_awards SET display_order = 40 WHERE id = 108 AND artist_id = 252 AND display_order <=> 100;
 UPDATE artist_awards SET display_order = 50 WHERE id = 109 AND artist_id = 252 AND display_order <=> 100;
 UPDATE artist_awards SET display_order = 260 WHERE id = 110 AND artist_id = 252 AND display_order <=> 80;
-UPDATE artist_awards SET display_order = 250 WHERE id = 113 AND artist_id = 254 AND display_order <=> 40;
+UPDATE artist_awards SET display_order = 250, notes = NULL WHERE id = 113 AND artist_id = 254 AND display_order <=> 40 AND notes <=> '역대 최연소 우승';
 UPDATE artist_awards SET display_order = 280 WHERE id = 114 AND artist_id = 254 AND display_order <=> 30;
 UPDATE artist_awards SET display_order = 680 WHERE id = 115 AND artist_id = 255 AND display_order <=> 50;
 UPDATE artist_awards SET display_order = 280 WHERE id = 116 AND artist_id = 256 AND display_order <=> 80;
@@ -219,7 +221,6 @@ UPDATE artist_awards SET display_order = 280 WHERE id = 217 AND artist_id = 327 
 UPDATE artist_awards SET display_order = 260 WHERE id = 224 AND artist_id = 357 AND display_order <=> 90;
 UPDATE artist_awards SET display_order = 260 WHERE id = 225 AND artist_id = 358 AND display_order <=> 90;
 UPDATE artist_awards SET display_order = 260 WHERE id = 226 AND artist_id = 360 AND display_order <=> 90;
-UPDATE artist_awards SET display_order = 260 WHERE id = 227 AND artist_id = 361 AND display_order <=> 80;
 UPDATE artist_awards SET display_order = 260 WHERE id = 232 AND artist_id = 203 AND display_order <=> 80;
 UPDATE artist_awards SET display_order = 290 WHERE id = 234 AND artist_id = 212 AND display_order <=> 40;
 UPDATE artist_awards SET display_order = 420 WHERE id = 235 AND artist_id = 212 AND display_order <=> 50;
@@ -232,16 +233,15 @@ UPDATE artist_awards SET display_order = 260 WHERE id = 242 AND artist_id = 219 
 UPDATE artist_awards SET display_order = 420 WHERE id = 243 AND artist_id = 219 AND display_order <=> 50;
 UPDATE artist_awards SET display_order = 170 WHERE id = 244 AND artist_id = 221 AND display_order <=> 60;
 UPDATE artist_awards SET display_order = 20 WHERE id = 250 AND artist_id = 226 AND display_order <=> 40;
-UPDATE artist_awards SET display_order = 10 WHERE id = 251 AND artist_id = 231 AND display_order <=> 20;
+UPDATE artist_awards SET display_order = 10, notes = NULL WHERE id = 251 AND artist_id = 231 AND display_order <=> 20 AND notes <=> '최연소 참가자';
 UPDATE artist_awards SET display_order = 10 WHERE id = 252 AND artist_id = 232 AND display_order <=> 30;
-UPDATE artist_awards SET display_order = 10 WHERE id = 253 AND artist_id = 233 AND display_order <=> 30;
+UPDATE artist_awards SET display_order = 10, notes = NULL WHERE id = 253 AND artist_id = 233 AND display_order <=> 30 AND notes <=> '최연소 입상';
 UPDATE artist_awards SET display_order = 310 WHERE id = 263 AND artist_id = 274 AND display_order <=> 40;
 UPDATE artist_awards SET display_order = 570 WHERE id = 265 AND artist_id = 278 AND display_order <=> 60;
 UPDATE artist_awards SET display_order = 290 WHERE id = 266 AND artist_id = 278 AND display_order <=> 50;
 UPDATE artist_awards SET display_order = 20 WHERE id = 267 AND artist_id = 281 AND display_order <=> 40;
 UPDATE artist_awards SET display_order = 20 WHERE id = 269 AND artist_id = 282 AND display_order <=> 30;
 UPDATE artist_awards SET category = NULL, display_order = 430 WHERE id = 274 AND artist_id = 304 AND category <=> 'Distinguished Achievement' AND display_order <=> 50;
-UPDATE artist_awards SET display_order = 260 WHERE id = 280 AND artist_id = 339 AND display_order <=> 80;
 UPDATE artist_awards SET category = NULL, display_order = 480 WHERE id = 289 AND artist_id = 352 AND category <=> 'Orchestra' AND display_order <=> 50;
 UPDATE artist_awards SET award_name = '그라모폰 어워드', award_name_en = 'Gramophone Award', display_order = 280 WHERE id = 291 AND artist_id = 354 AND award_name <=> '그라모폰 클래식 뮤직 어워드' AND award_name_en <=> 'Gramophone Classical Music Award' AND display_order <=> 40;
 UPDATE artist_awards SET display_order = 260 WHERE id = 294 AND artist_id = 359 AND display_order <=> 90;
