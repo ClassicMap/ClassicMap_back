@@ -6,7 +6,7 @@
 - `202612190008_add_artist_nationalities.sql`: `artist_nationalities` 표(DDL)
 - `202612190009_fill_artist_nationalities_from_legacy.sql`: 국적 1단계, 729명
 - `202612190010_fill_artist_award_category_en.sql`: 부문 영어, 1,638줄
-- `202612190011_add_second_artist_nationalities.sql`: 두 번째 국적, 29명 32줄
+- `202612190011_add_second_artist_nationalities.sql`: 두 번째 국적, 28명 31줄
 
 DDL 과 데이터는 파일을 나눴습니다. MySQL 은 DDL 을 되돌리지 못하기 때문입니다.
 
@@ -19,6 +19,7 @@ DDL 과 데이터는 파일을 나눴습니다. MySQL 은 DDL 을 되돌리지 �
   - 한 번의 `artist_id IN (…)` 질의로 채웁니다(목록에서 연주자마다 묻지 않음).
   - 표에 줄이 없으면 빈 배열입니다. 기존 `nationality` 는 그대로 나갑니다.
   - 앞으로 API(`POST /artists`)로 만든 연주자는 국적 줄이 없어 빈 배열입니다. 화면은 이때 `nationality` 를 쓰면 됩니다.
+  - `PUT /artists/{id}` 로 `nationality` 를 바꿔도 새 표는 따라가지 않습니다.
 
 응답 예(운영 사본에 migration 을 넣은 뒤):
 
@@ -57,6 +58,7 @@ DDL 과 데이터는 파일을 나눴습니다. MySQL 은 DDL 을 되돌리지 �
   - 운영 줄과 (연주자, 상 이름, 해, 부문, notes, 근거 URL)이 정확히 1:1 로 맞았습니다(2,167줄 전부).
 - 그 밖의 줄(재구축 전부터 남은 207줄): 아래 규칙으로만 채웠습니다.
   - 부문에 한글이 없으면 같은 값(103줄). 원문이 영어가 아닌 상과 「Kammersängerin」은 뺐습니다.
+    이 103줄은 원문에서 뽑은 게 아니라 재구축 전부터 있던 영어 표기(콩쿠르 Piano·Violin, 「Knight Bachelor」 「Genius Grant」 「Star Recipient」 등)를 복사한 것입니다. 표기는 이미 화면에 나가던 값입니다.
   - 같은 연주자·상·해·한국어 부문으로 뽑힌 원문 줄(겹침이라 넣지 않은 것)의 영어가 하나로 정해지면 그 값(52줄)
   - 그래미 한국어 부문이 원문 문서 하나에서만 나오면 그 문서 제목(4줄). 실내악(문서 둘)·기악 솔로 퍼포먼스(문서 셋)는 정하지 않았습니다.
 
@@ -85,6 +87,7 @@ DDL 과 데이터는 파일을 나눴습니다. MySQL 은 DDL 을 되돌리지 �
 - `award-rebuild-2026-12-19/tools/category_en.py` 를 새로 만들고 `build.py` 가 넣는 줄에 `category_en` 을 내게 했습니다.
 - `make_migration.py` 의 INSERT 칸에도 `category_en` 을 더했습니다. QID 채우기 도구도 이 칸 목록을 가져다 씁니다.
 - 이미 적용된 `202612190001`·`202612190003` 은 다시 만들지 마세요(sqlx 체크섬). 다시 돌릴 때는 새 번호로 만듭니다.
+- 두 migration 생성기는 `category_en` 이 없는 옛 `insert.jsonl` 도 읽게 `r.get` 으로 꺼냅니다(그때는 NULL).
 
 ## 3. 연주자 국적 여러 개
 
@@ -118,7 +121,7 @@ DDL 과 데이터는 파일을 나눴습니다. MySQL 은 DDL 을 되돌리지 �
 | 소련 | 에밀 길렐스(373), Bulbul(374), Mark Reizen(425), Julian Sitkovetsky(472), Valery Agafonov(483), 다비드 오이스트라흐(495) |
 | 유고슬라비아 | Tugomir Franc(375) |
 
-### 2단계: 두 번째 국적(29명 32줄)
+### 2단계: 두 번째 국적(28명 31줄)
 
 규칙(리드 지시):
 
@@ -129,12 +132,12 @@ DDL 과 데이터는 파일을 나눴습니다. MySQL 은 DDL 을 되돌리지 �
   - 인정한 글: 시민권·국적·귀화 문장, 정보 상자의 국적·시민권 칸, 「…로 귀화한 사람」 분류
   - 인정하지 않은 글: 첫 문장 꾸밈말(「Taiwanese-Australian」)뿐인 것, 「~계」, 출생지(「German-born」)
 
-후보는 67명 77쌍이었습니다. 넣기 32쌍, 후보 17쌍, 넣지 않음 28쌍입니다.
+후보는 67명 77쌍이었습니다. 넣기 31쌍, 후보 18쌍, 넣지 않음 28쌍입니다.
 
 - 문서는 2026-12-19 판을 받았고, `evidence_url` 은 그 판 주소(oldid)입니다.
 - `display_order` 는 대표 국적(0) 다음에 빗금 값 뒤 나라를 1, 나머지는 나라 코드 순입니다.
 
-넣은 32쌍:
+넣은 31쌍:
 
 | id | 이름 | 지금 값 | 더한 나라 | 근거 | 인용 |
 |---:|---|---|---|---|---|
@@ -144,7 +147,6 @@ DDL 과 데이터는 파일을 나눴습니다. MySQL 은 DDL 을 되돌리지 �
 | 205 | 그리고리 소콜로프 | 러시아 | ES | en 본문 국적 취득(2022) | 「he was granted Spanish nationality」 |
 | 206 | 예브게니 키신 | 러시아/이스라엘 | GB | en 본문 시민권, ko 「러시아, 영국, 이스라엘 국적」 | 「He became a British citizen in 2002」 |
 | 206 | 예브게니 키신 | 러시아/이스라엘 | IL | en 본문 시민권, ko 「러시아, 영국, 이스라엘 국적」 | 「an Israeli citizen in 2013」 |
-| 208 | 안드라시 쉬프 | 영국/헝가리 | HU | ko 정보 상자 국적(en 첫 문장도 Hungarian and British) | 「국적 = 헝가리, 오스트리아, 영국」 |
 | 216 | 미샤 마이스키 | 라트비아/이스라엘 | IL | en 본문 시민권, ko 「이스라엘로 이민 후 거기서 시민권을 얻었다」 | 「where he holds citizenship」 |
 | 249 | 이고르 레비트 | Russia | DE | ko 정보 상자 국적(en 첫 문장 Russian-German) | 「국적 = 독일」 |
 | 252 | 라두 루푸 | Romania | GB | en·ko 「영국으로 귀화한 사람」 분류 | 「Category:Naturalised citizens of the United Kingdom」 |
@@ -171,11 +173,12 @@ DDL 과 데이터는 파일을 나눴습니다. MySQL 은 DDL 을 되돌리지 �
 | 862 | 레오폴드 스토코프스키 | United States | GB | ko 정보 상자 국적(en 첫 문장 British conductor) | 「국적 = 영국」 |
 | 913 | 바실리 페트렌코 | Russia | GB | en 본문 시민권 | 「He became a British citizen in 2015」 |
 
-후보로 남긴 17쌍(`decisions/second_nationality.jsonl` verdict=candidate):
+후보로 남긴 18쌍(`decisions/second_nationality.jsonl` verdict=candidate):
 
 | id | 이름 | 지금 값 | 나라 | 까닭 | 인용 |
 |---:|---|---|---|---|---|
 | 191 | 강주미 | South Korea | DE | 첫 문장 꾸밈말뿐, ko 는 「한국계 독일의」 | 「is a South Korean and German classical violinist」 |
+| 208 | 안드라시 쉬프 | 영국/헝가리 | HU | ko 정보 상자뿐이고 같은 칸의 오스트리아는 en 이 버렸다고 적음(솔티 664 와 같게 후보) | 「국적 = 헝가리, 오스트리아, 영국」 |
 | 213 | 레이 첸 | 대만/호주 | AU | 첫 문장 꾸밈말뿐, ko 문서 없음 | 「is a Taiwanese-Australian violinist」 |
 | 215 | 요요 마 | 프랑스/미국 | US | ko 정보 상자 국적이 「중국계 미국인」, en 은 첫 문장 「American cellist」뿐 | 「국적 = 중국계 미국인」 |
 | 228 | 브루스 리우 | International | CA | 지금 값 International(대표 국적 없음). 첫 문장 꾸밈말뿐 | 「is a Canadian pianist」 |
@@ -198,6 +201,7 @@ DDL 과 데이터는 파일을 나눴습니다. MySQL 은 DDL 을 되돌리지 �
 - 이지윤(244): P27 이 대한민국·일본이지만 en 문서가 없고, ko 문서는 「대한민국의 바이올리니스트」만 적어 일본을 넣지 않았습니다.
 - 대니구(195): P27 이 없어 이번 대상이 아닙니다.
 - 쉬프(208) 오스트리아: P27 에 있지만 en 문서가 「gave up his Austrian citizenship」이라 넣지 않았습니다.
+- 쉬프(208) 헝가리: 근거가 ko 정보 상자 「국적 = 헝가리, 오스트리아, 영국」 하나뿐이고, 같은 칸의 오스트리아는 en 이 버렸다고 적어 솔티와 같게 후보로 남겼습니다. 지금 값 「영국/헝가리」의 뒤 나라입니다.
 - 메타(574) 미국: en 문서가 「A permanent resident of the United States, Mehta retains his Indian citizenship」이라 넣지 않았습니다.
 - 바렌보임(632) 팔레스타인: 「holds citizenship in … Palestine」과 「honorary Palestinian citizenship」이 함께 있어 후보로 남겼습니다.
 - 솔티(664) 헝가리: ko 정보 상자에는 있지만 en 은 망명 뒤 사실상 무국적이었다고 적어 후보로 남겼습니다.
@@ -208,7 +212,7 @@ DDL 과 데이터는 파일을 나눴습니다. MySQL 은 DDL 을 되돌리지 �
 |---:|---|---|---|---|
 | 201 | 유자 왕 | 중국/미국 | US | 넣음 |
 | 206 | 예브게니 키신 | 러시아/이스라엘 | IL | 넣음 |
-| 208 | 안드라시 쉬프 | 영국/헝가리 | HU | 넣음 |
+| 208 | 안드라시 쉬프 | 영국/헝가리 | HU | 후보(ko 정보 상자뿐) |
 | 213 | 레이 첸 | 대만/호주 | AU | 후보(첫 문장 꾸밈말뿐) |
 | 214 | 막심 벤게로프 | 이스라엘/러시아 | RU | P27 에 러시아 없음 |
 | 215 | 요요 마 | 프랑스/미국 | US | 후보(ko 정보 상자 「중국계 미국인」) |
@@ -217,12 +221,19 @@ DDL 과 데이터는 파일을 나눴습니다. MySQL 은 DDL 을 되돌리지 �
 
 ### 대표 국적(지금 값)이 P27 과 어긋나는 사람
 
-이번에는 고치지 않았습니다. 지금 값은 호환용 칸에서 옮긴 것이라 그대로 두었습니다.
+이번에는 고치지 않았습니다. 지금 값은 호환용 칸에서 옮긴 것이라 그대로 두었습니다. 대표 국적(display_order 0)이라 화면에 맨 앞으로 나갑니다.
+특히 호프(270)는 `["GB","DE","IE"]` 가 되는데, GB 는 P27·문서 어디에도 없습니다.
 
 - 강주미(191) KR / P27 DE, 유자 왕(201) CN / P27 US, 레이 첸(213) TW / P27 AU, 레비트(249) RU / P27 DE
 - 호프(270) GB / P27 DE·IE(en 문서 「He holds Irish and German nationality」), 토마(284) FR / P27 BE, 페트렌코(291) RU / P27 AT·DE
 - 베잘리(306) IL / P27 SE, 호로비츠(367) UA / P27 US(UA 는 deprecated), 클라이버(561) AT / P27 DE, 리시차(567) UA / P27 RU·US
 - 올솝(585) US / P27 GB, 피르쿠슈니(739) CZ / P27 US, 스토코프스키(862) US / P27 GB
+
+## 다음 일
+
+- 브루스 리우(228, P27 캐나다·en 「a Canadian pianist」)·아르멜리니(232, P27 이탈리아·en 「an Italian pianist」)는 #210 의 소리타·가르시아처럼 `nationality` 칸(International)을 고칠 수 있는 경우입니다. 이번 범위(두 번째 국적)가 아니라 후보로만 남겼습니다.
+- 에코·오푸스·빅투아르의 영어는 수상자 대조가 아니라 부문 이름끼리 맞춘 것입니다. 빅투아르 en 목록은 표기가 거칩니다(「Revelation opera singer」). 그대로 둘지 NULL 로 돌릴지 정해야 합니다.
+- 위 「대표 국적이 P27 과 어긋나는 사람」 14명의 대표 국적.
 
 ## 시험
 
@@ -232,7 +243,7 @@ DDL 과 데이터는 파일을 나눴습니다. MySQL 은 DDL 을 되돌리지 �
 
 - 국적 1단계: 729줄, 다시 넣으면 0. 줄 없는 연주자 11명(값별 수까지), 값이 대응표와 같음
 - 부문 영어: 1,638문장이 모두 1줄, 다시 넣으면 0. 값이 `decisions/category_en.jsonl` 과 같고, 수상 줄의 다른 칸은 그대로. 부문 없는 줄·한글 값 0
-- 국적 2단계: 32문장이 모두 1줄, 다시 넣으면 0. 전체 761줄, 두 나라 이상 29명, 연주자 안 순서 겹침 0
+- 국적 2단계: 31문장이 모두 1줄, 다시 넣으면 0. 전체 760줄, 두 나라 이상 28명, 연주자 안 순서 겹침 0
 - artists 는 그대로
 - 저장소 통합 테스트(`tests/artist_nationalities_integration.rs`): 상세(204·186·244·206·495), 목록 100명, 검색 「아르헤리치」의 `nationalities` 와 수상 줄 JSON 칸
   - 이 시험으로 `country_code`(ascii_bin)가 BINARY 로 읽혀 디코드가 실패하는 것을 찾아 고쳤습니다.
