@@ -150,6 +150,23 @@ mixed=$(db --execute="SELECT COUNT(*) FROM (SELECT award_name FROM artist_awards
 shared_order=$(db --execute="SELECT COUNT(*) FROM (SELECT display_order FROM artist_awards
   GROUP BY display_order HAVING COUNT(DISTINCT award_name) > 1) s")
 size=$(wc -c < "$migration" | tr -d ' ')
+# notes 에 위키 문법·HTML 글자 이름·칸 안 가로줄·목록 머리·감싼 따옴표·「– solo」 꼬리가 없어야 한다
+# (tools/build.py NOTE_JUNK 와 같은 규칙)
+read -r -d '' note_junk <<'SQL' || true
+'\\{\\{|\\}\\}|\\[\\[|\\]\\]|''''|<[a-zA-Z/]|&[a-zA-Z]+;|&#[0-9]+;|----|^[[:space:]]*\\*|^"[^"]*"$|^“[^“”]*”$|[–-][[:space:]]*solo(ists?)?[[:space:]]*$'
+SQL
+junk_notes=$(db --execute="SELECT COUNT(*) FROM artist_awards WHERE notes REGEXP $note_junk")
+# 규칙 자체 확인: 걸러야 할 예 9개는 걸리고, 깨끗한 예 3개는 안 걸린다
+junk_rule=$(db --execute="SELECT SUM(t REGEXP $note_junk) = 9 AND SUM(c REGEXP $note_junk) = 0 FROM (
+  SELECT 'Rhapsodies {{abbr|Nos.|Numbers}} 1' t, 'Brahms: Symphony No. 4' c
+  UNION ALL SELECT 'L.&nbsp;v. Beethoven', 'Beethoven: String Quartets (\"Razumovsky\"; \"Harp\")'
+  UNION ALL SELECT '* Verdi: La traviata ---- * Mozart', 'Mahler: Symphony No. 10 in F♯ major'
+  UNION ALL SELECT 'Brahms: Piano Quintet; Quartetto Italiano – solo', NULL
+  UNION ALL SELECT '\"Transcendental\"', NULL
+  UNION ALL SELECT '“Für Elise”', NULL
+  UNION ALL SELECT '[[Mozart]]: Requiem', NULL
+  UNION ALL SELECT '''''Requiem''''', NULL
+  UNION ALL SELECT 'Requiem<br>Mass', NULL) x")
 # notes 를 빼고 묶었을 때 겹치는 줄: 같은 해 같은 부문의 다른 음반(REPORT 에 적은 세 묶음)만 나와야 한다
 same_cat=$(db --execute="SELECT COUNT(*) FROM (SELECT artist_id, award_name, year, category, COUNT(*) c
   FROM artist_awards GROUP BY artist_id, award_name, year, category HAVING c > 1) d")
@@ -163,10 +180,12 @@ echo "다시 적용 뒤: ${second}"
 echo "통째로 넣은 표: ${timed}"
 echo "notes 를 빼면 겹치는 묶음 ${same_cat}개(기대 3: 펄만 1981·호로비츠 1979 그래미, 베를린 방송 합창단 2009 에코)"
 echo "상 이름은 같은데 표기·순서가 갈린 상 ${mixed}개, 여러 상이 같은 display_order 를 쓰는 값 ${shared_order}개"
+echo "notes 찌꺼기 ${junk_notes}줄, 찌꺼기 규칙 자체 확인 ${junk_rule}(1 이어야 함)"
 
 if [[ "$not_one" != 0 || "$again_changed" != 0 || "$first" != "$second" || "$after" != "$expected" \
   || "$no_evidence" != 0 || "$nominee" != 0 || "$dup" != 0 || "$timed" != "$first" \
-  || "$mixed" != 0 || "$shared_order" != 0 || "$same_cat" != 3 ]]; then
+  || "$mixed" != 0 || "$shared_order" != 0 || "$same_cat" != 3 \
+  || "$junk_notes" != 0 || "$junk_rule" != 1 ]]; then
   echo "수상 기록 다시 세우기 migration 시험 실패" >&2
   exit 1
 fi
