@@ -43,6 +43,11 @@ class Spec:
     rank_of_text: Callable[[str], str | None] | None = None
     category_of_text: Callable[[str, str], str | None] | None = None
     skip_line: str | None = None
+    # 음반·작품명(notes): 표의 작품 칸(머리 글 정규식) / 칸 글을 이 구분자로 나눈 뒤쪽 /
+    # 줄 끝 「(…''작품''…)」 괄호
+    work_col: str | None = None
+    work_split: str | None = None
+    paren_work: bool = False
 
 
 GRAMMY = "Grammy Award for "
@@ -54,8 +59,14 @@ GRAMMY_PAGES: list[tuple[str, str]] = [
     ("Best Classical Album", "최우수 클래식 앨범"),
     ("Best Classical Instrumental Solo", "최우수 클래식 기악 솔로"),
     ("Best Classical Solo Vocal Album", "최우수 클래식 보컬 솔로"),
-    ("Best Instrumental Soloist Performance (without orchestra)", "최우수 기악 솔로 퍼포먼스"),
-    ("Best Instrumental Soloist(s) Performance (with orchestra)", "최우수 기악 솔로 퍼포먼스"),
+    (
+        "Best Instrumental Soloist Performance (without orchestra)",
+        "최우수 기악 솔로 퍼포먼스 (협연 없음)",
+    ),
+    (
+        "Best Instrumental Soloist(s) Performance (with orchestra)",
+        "최우수 기악 솔로 퍼포먼스 (오케스트라 협연)",
+    ),
     ("Best Opera Recording", "최우수 오페라 레코딩"),
 ]
 
@@ -68,6 +79,7 @@ SPECS: list[Spec] = [
         header=r"^Year",
         winner_col=r"^(Winner|Recipient|Artist)",
         year_col=r"^Year",
+        work_col=r"^(Title|Work|Recording)",
         gold=True,
         category=ko,
     )
@@ -75,9 +87,13 @@ SPECS: list[Spec] = [
 ]
 
 
+# 사람이 아니라 엔지니어·레이블·판매점에 주는 부문(프로듀서를 빼는 것과 같은 이유)
+GRAMOPHONE_NOT_PERFORMER = re.compile(r"engineering|label of the year|retailer", re.I)
+
+
 def gramophone_category(label: str, row: dict[int, Cell]) -> str | None:
-    """부문 이름은 영어 그대로 두고(build 가 한국어로 바꿈), 레이블 상은 뺀다."""
-    return None if label == "Label of the Year" else label
+    """부문 이름은 영어 그대로 두고(build 가 한국어로 바꿈), 사람이 아닌 부문은 뺀다."""
+    return None if GRAMOPHONE_NOT_PERFORMER.search(label) else label
 
 
 SPECS.append(
@@ -89,6 +105,7 @@ SPECS.append(
         header=r"^Category",
         year_header=True,
         category_of=gramophone_category,
+        work_split=" \u2013 ",
     )
 )
 
@@ -621,5 +638,44 @@ SPECS += [
     ),
     Spec(
         "daewon", "ko", "대원문화재단", "units", section="역대 수상자", pipe=True, year_in_line=True
+    ),
+]
+
+
+# 독일 음반상(독일어 위키백과 수상자 목록). 작곡가·제작·엔지니어·교육 사업에 주는 부문은 뺀다.
+ECHO_OPUS_SECTIONS = (
+    r"^(Sänger|Sängerin|Instrumentalist|Dirigent|Ensemble|Nachwuchskünstler|Würdigung"
+    r"|Konzerteinspielung|Kammermusik|Sinfonische|Operneinspielung|Chorwerk|Solistische"
+    r"|Liedeinspielung|Welt-?ersteinspielung|Einspielung des Jahres|Operetten|Bestseller"
+    r"|Klassik ohne Grenzen|Live-Performance|Welt am Sonntag)"
+)
+
+
+def section_of_table(sec: str, row: dict[int, Cell]) -> str | None:
+    return sec or None
+
+
+SPECS += [
+    Spec(
+        "opus",
+        "de",
+        "Liste der Opus-Klassik-Preisträger",
+        "grid",
+        section=ECHO_OPUS_SECTIONS,
+        header=r"Jahr",
+        year_col=r"^Jahr",
+        winner_col=r"^Preisträger",
+        work_col=r"^Werk",
+        category_of=section_of_table,
+    ),
+    Spec(
+        "echo",
+        "de",
+        "Liste der Echo-Klassik-Preisträger",
+        "units",
+        section=ECHO_OPUS_SECTIONS,
+        all_links=True,
+        paren_work=True,
+        category_of_text=section_category,
     ),
 ]

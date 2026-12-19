@@ -48,6 +48,7 @@ class Found:
     rule: str
     link_title: str
     link_text: str
+    note: str | None
 
 
 @dataclass
@@ -93,6 +94,52 @@ def name_chunk(s: str) -> str:
         if len(parts) > 1:
             cut = min(cut, len(parts[0]))
     return s[:cut]
+
+
+def work_note(text: str) -> str | None:
+    """음반·작품명 글: 위키 문법을 걷어 한 줄로. 비면 None."""
+    t = re.sub(r"\s+", " ", plain(text)).strip(" ,;:\u2013-")
+    return t[:500] or None
+
+
+def split_paren_work(text: str) -> tuple[str, str | None]:
+    """「연주자, 연주자 (작곡가: ''작품'') (설명)」을 (연주자 부분, 작품 글)로 나눈다.
+
+    연주자는 맨 위 단계의 첫 괄호 앞까지만 본다(괄호 안 작곡가 링크가 수상자로 잡히지 않게).
+    줄이 괄호로 시작하면(「([[삼테너]]) …」) 그 괄호는 건너뛴다.
+    작품 글은 「''」나 「:」가 든 첫 괄호. 「(Cello)」 같은 악기 괄호는 작품이 아니다.
+    """
+    groups: list[tuple[int, int]] = []
+    depth = 0
+    start = -1
+    for i, ch in enumerate(text):
+        if ch == "(":
+            if depth == 0:
+                start = i
+            depth += 1
+        elif ch == ")" and depth > 0:
+            depth -= 1
+            if depth == 0:
+                groups.append((start, i))
+    lead = re.match(r"^[\s*#:]*", text)
+    head = lead.end() if lead else 0
+    cut = len(text)
+    for a, _b in groups:
+        if a > head and text[head:a].strip():
+            cut = a
+            break
+    note = None
+    for a, b in groups:
+        inner = text[a + 1 : b]
+        if "''" in inner or ":" in plain(inner):
+            note = work_note(inner)
+            break
+    return text[:cut], note
+
+
+def entries(cell: str) -> list[str]:
+    """한 칸에 수상이 여러 개면(<br>, 줄바꿈) 나눈다."""
+    return [e for e in re.split(r"<br\s*/?>|\n", cell, flags=re.I) if e.strip()]
 
 
 def load_artists(root: str) -> list[dict[str, Any]]:
@@ -160,6 +207,7 @@ class Runner:
         ranking: str | None,
         quote: str,
         rule: str,
+        note: str | None = None,
     ) -> None:
         if spec.skip_line and re.search(spec.skip_line, plain(quote), re.I):
             # 거절·시상 안 함 같은 칸(「Unawarded after … refused it」)은 수상이 아니다
@@ -190,6 +238,7 @@ class Runner:
                     rule,
                     link.title,
                     link.text,
+                    note,
                 )
             )
         text = fold(plain(quote))
@@ -230,6 +279,7 @@ class Runner:
                 continue
             win_cols = col_index(t, spec.winner_col) if spec.winner_col else []
             year_cols = col_index(t, spec.year_col) if spec.year_col else []
+            work_cols = col_index(t, spec.work_col) if spec.work_col else []
             if spec.year_header:
                 self.year_header_table(spec, page, t)
                 continue
@@ -296,6 +346,9 @@ class Runner:
                     ranking = spec.rank_of_row(row)
                     if ranking is None:
                         continue
+                note = (
+                    work_note(row[work_cols[0]].text) if work_cols and work_cols[0] in row else None
+                )
                 for c in cols:
                     if c in row:
                         self.emit(
@@ -307,6 +360,7 @@ class Runner:
                             ranking,
                             row[c].text,
                             "winner_col",
+                            note,
                         )
 
     def year_header_table(self, spec: Spec, page: dict[str, Any], t: Table) -> None:
@@ -317,15 +371,41 @@ class Runner:
                 continue
             label = plain(row[0].text)
             category = spec.category_of(label, row) if spec.category_of else label
+            if category is None:
+                continue  # 사람이 아닌 부문(엔지니어·레이블 등)
             for c, cell in row.items():
                 if c == 0 or c >= len(years) or years[c] is None:
                     continue
                 if spec.skip_line and re.search(spec.skip_line, plain(cell.text), re.I):
                     continue
-                links = performer_links(spec.lang, cell.text)
-                self.emit(
-                    spec, page, links, years[c], category, spec.ranking, cell.text, "year_header"
-                )
+                if not spec.work_split:
+                    links = performer_links(spec.lang, cell.text)
+                    self.emit(
+                        spec,
+                        page,
+                        links,
+                        years[c],
+                        category,
+                        spec.ranking,
+                        cell.text,
+                        "year_header",
+                    )
+                    continue
+                # 「연주자 (줄표) 작곡가: 작품」: 줄표 앞 링크만 수상자, 뒤는 notes
+                for e in entries(cell.text):
+                    parts = split_top(e, spec.work_split)
+                    note = work_note(spec.work_split.join(parts[1:])) if len(parts) > 1 else None
+                    self.emit(
+                        spec,
+                        page,
+                        performer_links(spec.lang, parts[0]),
+                        years[c],
+                        category,
+                        spec.ranking,
+                        e,
+                        "year_header",
+                        note,
+                    )
 
     def units(self, spec: Spec, page: dict[str, Any]) -> None:
         """목록 한 줄. 줄을 「;」 로 나눈 조각마다 순위 표시(1st, 2. Preis …)를 읽고,
@@ -355,16 +435,31 @@ class Runner:
                     "",
                     text,
                 )
-                self.emit(
-                    spec,
-                    page,
-                    performer_links(spec.lang, body),
-                    year,
-                    category,
-                    spec.ranking,
-                    text,
-                    "unit_all",
-                )
+                if not spec.paren_work:
+                    self.emit(
+                        spec,
+                        page,
+                        performer_links(spec.lang, body),
+                        year,
+                        category,
+                        spec.ranking,
+                        text,
+                        "unit_all",
+                    )
+                    continue
+                for e in entries(body):
+                    who, note = split_paren_work(e)
+                    self.emit(
+                        spec,
+                        page,
+                        performer_links(spec.lang, who),
+                        year,
+                        category,
+                        spec.ranking,
+                        e,
+                        "unit_all",
+                        note,
+                    )
                 continue
             if spec.pipe:
                 # 「* 제6회 대원음악상(2011) 대상: [[서울시향]] | 신인상: [[조성진]](피아노)」
@@ -405,6 +500,7 @@ class Runner:
                     spec.ranking,
                     text,
                     "unit_dash",
+                    work_note(" \u2013 ".join(parts[2:])) if len(parts) > 2 else None,
                 )
                 continue
             for seg in split_top(text, ";"):

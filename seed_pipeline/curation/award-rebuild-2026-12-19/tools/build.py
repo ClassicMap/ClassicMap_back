@@ -17,7 +17,16 @@ from collections import defaultdict
 from typing import Any
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from awards_meta import AWARDS, CATEGORY_KO, SUMMARY_NAMES
+from awards_meta import (
+    AWARDS,
+    GROUP_ORDER,
+    MULTI_CATEGORY,
+    OTHER_CANON,
+    OTHER_ORDER_START,
+    RANK_IN_NAME,
+    SUMMARY_NAMES,
+    category_ko,
+)
 from specs import SPECS
 
 VERIFIED_AT = "2026-12-19"
@@ -27,6 +36,8 @@ SOURCE = "Wikipedia list"
 GRAMMY_SUB = {
     "최우수 기악 솔로": "solo",
     "최우수 기악 솔로 퍼포먼스": "solo",
+    "최우수 기악 솔로 퍼포먼스 (협연 없음)": "solo",
+    "최우수 기악 솔로 퍼포먼스 (오케스트라 협연)": "solo",
     "최우수 클래식 기악 솔로": "solo",
     "최우수 실내악 퍼포먼스": "chamber",
     "최우수 오케스트라 퍼포먼스": "orchestral",
@@ -38,14 +49,8 @@ GRAMMY_SUB = {
 }
 
 # 범위: 묶음 키 → 넣을 부문 판정. None 이면 그 묶음 전부.
-RECORDING_PERSON = re.compile(
-    r"artist of the year|young artist|lifetime|orchestra of the year|special achievement|"
-    r"female artist|male artist|young british|outstanding contribution",
-    re.I,
-)
+# 12/19 사용자 결정(「다 넣고 화면에서 묶기」)으로 음반상도 부문 전부 넣는다.
 SCOPE: dict[str, re.Pattern[str] | None] = {k: None for k in AWARDS}
-SCOPE["gramophone"] = RECORDING_PERSON
-SCOPE["classic_brit"] = RECORDING_PERSON
 
 RANK_ORDER = [
     "1st",
@@ -160,6 +165,99 @@ def wikidata_awards(root: str) -> list[tuple[int, str, int | None, str]]:
     return out
 
 
+UPDATE_COLS = (
+    "award_name",
+    "award_name_en",
+    "award_type",
+    "organization",
+    "category",
+    "ranking",
+    "display_order",
+)
+# 이름에 부문을 붙여 적은 기존 줄: 이름을 맞추면서 부문을 부문 칸으로 옮긴다
+NAME_CATEGORY = {"인터내셔널 오페라 어워드 독자상": "Readers' Award"}
+
+
+def normalize_kept(kept: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """남는 줄의 상 표기를 맞춘다(화면에서 상별로 묶으려고).
+
+    바꾸는 칸: 상 이름·영어 이름·종류·주최·display_order, 그리고 이름에 순위가 붙어 있고 순위 칸이
+    빈 줄의 순위. 해·부문·근거·notes 는 건드리지 않는다. 요약 줄(「그래미 총 25회」)은 이름을
+    그대로 두고 묶음 순서만 맞춘다.
+    """
+    other_names: set[str] = set()
+    canon_of: dict[int, tuple[str, str | None, str | None, str | None, int | None]] = {}
+    for r in kept:
+        k = key_of_name(r["award_name"])
+        if k == "grammy" and "평생" in (r["category"] or ""):
+            k = "grammy_lifetime"
+        if k and r["award_name"] in SUMMARY_NAMES:
+            canon_of[r["id"]] = (
+                r["award_name"],
+                r["award_name_en"],
+                r["award_type"],
+                r["organization"],
+                # 요약 줄은 그 상 묶음 바로 뒤, 요약 문구마다 하나씩
+                GROUP_ORDER[k] + 1 + sorted(SUMMARY_NAMES).index(r["award_name"]),
+            )
+        elif k:
+            a = AWARDS[k]
+            canon_of[r["id"]] = (a.name, a.name_en, a.award_type, a.organization, GROUP_ORDER[k])
+        elif r["award_name"] in OTHER_CANON:
+            other_names.add(OTHER_CANON[r["award_name"]][0])
+        else:
+            other_names.add(r["award_name"])
+    # 묶음 키 없는 상: 콩쿠르 → 상 → 훈장, 같은 종류 안에서는 이름순
+    kind_rank = {"Competition": 0, "Honor": 2}
+
+    def kind_of(name: str) -> int:
+        for r in kept:
+            canon = OTHER_CANON.get(r["award_name"], (r["award_name"], "", r["award_type"], ""))
+            if canon[0] == name:
+                return kind_rank.get(canon[2] or "", 1)
+        return 1
+
+    other_order = {
+        name: OTHER_ORDER_START + i * 10
+        for i, name in enumerate(sorted(other_names, key=lambda n: (kind_of(n), n)))
+    }
+    out: list[dict[str, Any]] = []
+    for r in kept:
+        if r["id"] in canon_of:
+            name, en, kind, org, order = canon_of[r["id"]]
+        else:
+            name, en, kind, org = OTHER_CANON.get(
+                r["award_name"],
+                (r["award_name"], r["award_name_en"], r["award_type"], r["organization"]),
+            )
+            order = other_order[name]
+        ranking = r["ranking"]
+        if ranking is None:
+            for rx, rank in RANK_IN_NAME:
+                if re.search(rx, r["award_name"]):
+                    ranking = rank
+        new = {
+            "award_name": name,
+            "award_name_en": en,
+            "award_type": kind,
+            "organization": org,
+            "category": NAME_CATEGORY.get(r["award_name"], r["category"]),
+            "ranking": ranking,
+            "display_order": order,
+        }
+        changed = {c: new[c] for c in UPDATE_COLS if new[c] != r[c]}
+        if changed:
+            out.append(
+                {
+                    "id": r["id"],
+                    "artist_id": r["artist_id"],
+                    "old": {c: r[c] for c in changed},
+                    "new": changed,
+                }
+            )
+    return out
+
+
 def main() -> None:
     root, found_path, miss_path = sys.argv[1], sys.argv[2], sys.argv[3]
     artists = {a["id"]: a for a in load(os.path.join(root, "artists.jsonl"))}
@@ -179,6 +277,19 @@ def main() -> None:
     }
 
     kept = [r for r in rows if r["evidence_url"]]
+    kept_rows: dict[tuple[int, str], list[dict[str, Any]]] = defaultdict(list)
+    for r in kept:
+        k = key_of_name(r["award_name"])
+        if k == "grammy" and "평생" in (r["category"] or ""):
+            k = "grammy_lifetime"
+        if k:
+            kept_rows[(r["artist_id"], k)].append(r)
+    # 남는 줄과 같은 해인데 부문 표기가 다른 새 줄: 손으로 대조한 판정(insert | dup)
+    same_path = os.path.join(root, "decisions", "same_year.jsonl")
+    same_year = {
+        (d["artist_id"], d["key"], d["year"], d["category_src"], d.get("note")): d["verdict"]
+        for d in (load(same_path) if os.path.exists(same_path) else [])
+    }
     doomed = [r for r in rows if not r["evidence_url"]]
 
     # 기존 근거 있는 줄의 (연주자, 묶음) → [(해들, 부문 묶음, 요약 줄인지)]
@@ -193,19 +304,21 @@ def main() -> None:
             )
 
     # 같은 수상을 여러 문서에서 뽑았으면 하나로(순위가 더 높은 것, 먼저 나온 근거)
-    best: dict[tuple[int, str, int, str | None], dict[str, Any]] = {}
+    best: dict[tuple[int, str, int, str | None, str | None], dict[str, Any]] = {}
     for f in found:
         if f["year"] is None:
             continue
         f["category_src"] = f["category"]
-        cat = CATEGORY_KO.get(f["category"] or "", f["category"])
+        cat = category_ko(f["key"], f["category"])
         f["category"] = cat
+        # 같은 해 같은 상이라도 부문이 다르면 다른 수상이다. 음반상은 같은 부문이라도
+        # 음반이 다르면(같은 해 두 음반 수상) 다른 수상이다.
         ident = (
             f["artist_id"],
             f["key"],
             f["year"],
-            sub_of(f["key"], cat)
-            or (cat if f["key"] != "grammy" and SCOPE.get(f["key"]) else None),
+            f["category_src"],
+            f.get("note") if f["key"] in MULTI_CATEGORY else None,
         )
         old = best.get(ident)
         if old is None or rank_pos(f["ranking"]) < rank_pos(old["ranking"]):
@@ -216,7 +329,7 @@ def main() -> None:
     inserts: list[dict[str, Any]] = []
     candidates: list[dict[str, Any]] = []
     for ident, f in sorted(best.items(), key=lambda kv: (kv[0][0], kv[0][1], kv[0][2] or 0)):
-        aid, key, year, _ = ident
+        aid, key, year, _, _ = ident
         meta = AWARDS[key]
         scope = SCOPE.get(key)
         base = {
@@ -237,20 +350,51 @@ def main() -> None:
         if scope is not None and not scope.search(f.get("category_src") or ""):
             candidates.append({**base, "why": "범위 밖(음반 부문상)"})
             continue
+        # 겹침은 남는(근거 있는) 기존 줄하고만 본다. 새 줄끼리는 위 ident 로 이미 하나씩이다.
         prev = have.get((aid, key), [])
         if any(summary for _, _, summary in prev):
             candidates.append({**base, "why": "요약 줄이 있는 연주자(개별 줄을 넣으면 겹침)"})
             continue
         sub = sub_of(key, f["category"])
-        tol = 1 if key == "grammy" else 0
-        dup = any(
-            any(abs(y - year) <= tol for y in ys) and (key != "grammy" or s is None or s == sub)
-            for ys, s, _ in prev
+        override = same_year.get(
+            (aid, key, year, f["category_src"], f.get("note")),
+            same_year.get((aid, key, year, f["category_src"], None)),
         )
-        if dup:
-            continue
-        near = any(any(abs(y - year) == 1 for y in ys) for ys, _, _ in prev)
-        if near:
+        if key == "grammy" and override != "insert":
+            if any(
+                any(abs(y - year) <= 1 for y in ys) and (s is None or s == sub) for ys, s, _ in prev
+            ):
+                continue
+        else:
+            same = [r for r in kept_rows.get((aid, key), []) if year in years_of(r["year"])]
+            if same:
+                if key not in MULTI_CATEGORY or any(
+                    (r["category"] or "") == (f["category"] or "") for r in same
+                ):
+                    continue
+                verdict = override
+                if verdict == "dup":
+                    continue
+                if verdict != "insert":
+                    candidates.append(
+                        {
+                            **base,
+                            "why": "남는 줄과 같은 해, 부문 표기가 달라 손으로 대조해야 함",
+                            "kept": [r["id"] for r in same],
+                        }
+                    )
+                    continue
+        near_rows = [
+            r
+            for r in kept_rows.get((aid, key), [])
+            if any(abs(y - year) == 1 for y in years_of(r["year"]))
+        ]
+        if key in MULTI_CATEGORY:
+            # 여러 부문을 주는 상은 부문까지 같을 때만 해 어긋남을 의심한다
+            near_rows = [r for r in near_rows if (r["category"] or "") in ("", f["category"] or "")]
+        if override == "insert":
+            near_rows = []
+        if near_rows and key != "grammy":
             candidates.append({**base, "why": "기존 줄과 해가 1년 차이(같은 수상일 수 있음)"})
             continue
         inserts.append(
@@ -264,14 +408,14 @@ def main() -> None:
                 "category": f["category"],
                 "ranking": f["ranking"],
                 "source": f.get("source", SOURCE),
-                "display_order": meta.display_order,
+                "display_order": GROUP_ORDER[key],
+                "notes": f.get("note"),
                 "evidence_url": f["url"],
                 "verified_at": VERIFIED_AT,
                 "key": key,
                 "quote": f["quote"],
             }
         )
-        have[(aid, key)].append(([year], sub, False))
 
     # 위키데이터에만 있는 수상: 목록 문서에서 못 찾았고 기존 줄에도 없는 것
     got: dict[tuple[int, str], list[int]] = {(f["artist_id"], f["key"]): [] for f in found}
@@ -312,7 +456,7 @@ def main() -> None:
                 "artist": artists[m["artist_id"]]["name"],
                 "key": m["key"],
                 "year": m["year"],
-                "category": CATEGORY_KO.get(m["category"] or "", m["category"]),
+                "category": category_ko(m["key"], m["category"]),
                 "ranking": m["ranking"],
                 "evidence_url": m["url"],
                 "page": m["page"],
@@ -349,16 +493,28 @@ def main() -> None:
             }
         )
 
+    updates = normalize_kept(kept)
+
     os.makedirs(os.path.join(root, "decisions"), exist_ok=True)
     for name, data in (
         ("decisions/insert.jsonl", inserts),
+        ("decisions/update.jsonl", updates),
         ("decisions/delete.jsonl", deletes),
         ("candidates.jsonl", candidates),
     ):
         with open(os.path.join(root, name), "w", encoding="utf-8") as fh:
             for x in data:
                 fh.write(json.dumps(x, ensure_ascii=False, sort_keys=True) + "\n")
-    print("insert", len(inserts), "candidates", len(candidates), "delete", len(deletes))
+    print(
+        "insert",
+        len(inserts),
+        "update",
+        len(updates),
+        "candidates",
+        len(candidates),
+        "delete",
+        len(deletes),
+    )
     assert {s.key for s in SPECS} <= set(AWARDS), {s.key for s in SPECS} - set(AWARDS)
 
 

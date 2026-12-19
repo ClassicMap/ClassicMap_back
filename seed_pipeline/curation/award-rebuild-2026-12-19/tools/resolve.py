@@ -16,6 +16,7 @@ NOT_SAME = {
     ("en", "Boston Symphony Chamber Players"),  # 실내악단 → 보스턴 심포니
     ("en", "Mark Volpe"),  # 사람 → 보스턴 심포니
     ("en", "BSO Classics"),  # 음반 레이블 → 보스턴 심포니
+    ("de", "Bläserensemble Sabine Meyer"),  # 이끄는 관악 앙상블 → 자비네 마이어
 }
 
 

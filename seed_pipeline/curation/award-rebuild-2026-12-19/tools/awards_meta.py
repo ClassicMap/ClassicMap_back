@@ -225,6 +225,8 @@ AWARDS: dict[str, Award] = {
     ),
     "opera_news": prize("오페라 뉴스상", "Opera News Award", "Opera News"),
     "classic_brit": prize("클래식 브리트 어워드", "Classic BRIT Award", "BRIT Awards"),
+    "echo": prize("에코 클래식 어워드", "Echo Klassik Award", "Echo Klassik"),
+    "opus": prize("오푸스 클래식 어워드", "Opus Klassik Award", "Opus Klassik"),
     "sonning": prize(
         "레오니 소닝 음악상",
         "Léonie Sonning Music Prize",
@@ -286,3 +288,193 @@ CATEGORY_KO: dict[str, str] = {
     "International Artist of the Year": "올해의 해외 아티스트",
     "Readers\u2019 Award": "Readers' Award",
 }
+
+# 화면에서 상별로 묶이도록 같은 상은 같은 display_order 를 쓴다(API 는 display_order, 해 내림차순).
+# 묶음 순서: 국제 콩쿠르 → 음반상 → 사람에게 주는 상 → 국내 상 → 연주자 문서로만 넣은 콩쿠르·상
+GROUP_KEYS: list[str] = [
+    "chopin",
+    "tchaikovsky",
+    "qe",
+    "cliburn",
+    "leeds",
+    "rubinstein",
+    "busoni",
+    "paganini",
+    "sibelius",
+    "indianapolis",
+    "ard",
+    "geneva",
+    "menuhin",
+    "operalia",
+    "cleveland",
+    "enescu",
+    "hamamatsu",
+    "sydney",
+    "clara_haskil",
+    "montreal",
+    "leventritt",
+    "viotti",
+    "flesch",
+    "mahler_cond",
+    "bbc_young",
+    "grammy",
+    "grammy_lifetime",
+    "gramophone",
+    "echo",
+    "opus",
+    "classic_brit",
+    "victoires",
+    "edison",
+    "praemium",
+    "sonning",
+    "karajan",
+    "kennedy",
+    "avery_fisher",
+    "avery_fisher_grant",
+    "gilmore",
+    "gilmore_young",
+    "rps",
+    "opera_news",
+    "intl_opera",
+    "olivier",
+    "opernwelt",
+    "frankfurt",
+    "suntory",
+    "hoam",
+    "daewon",
+    "cassado",
+    "grand_piano",
+    "morelli",
+    "beethoven_hk",
+]
+GROUP_ORDER: dict[str, int] = {k: (i + 1) * 10 for i, k in enumerate(GROUP_KEYS)}
+# 묶음 키가 없는 기존 줄(다른 콩쿠르·상·훈장)은 이 값부터 상 이름마다 하나씩
+OTHER_ORDER_START = (len(GROUP_KEYS) + 1) * 10
+
+# 한 해에 여러 부문을 주는 상: 남는 줄과 해가 1년 다르더라도 부문이 다르면 다른 수상이다
+MULTI_CATEGORY = {
+    "grammy",
+    "gramophone",
+    "echo",
+    "opus",
+    "classic_brit",
+    "victoires",
+    "rps",
+    "intl_opera",
+    "daewon",
+}
+
+# 묶음 키가 없는 기존 줄 가운데 같은 상을 다르게 적은 것 → (이름, 영어 이름, 종류, 주최)
+OTHER_CANON: dict[str, tuple[str, str, str, str]] = {
+    "프랑스 레지옹 도뇌르 훈장": ("레지옹 도뇌르 훈장", "Legion of Honour", "Honor", "프랑스 정부"),
+    "레지옹 도뇌르 훈장": ("레지옹 도뇌르 훈장", "Legion of Honour", "Honor", "프랑스 정부"),
+    "미국 대통령 자유 훈장": (
+        "미국 대통령 자유 훈장",
+        "Presidential Medal of Freedom",
+        "Honor",
+        "백악관",
+    ),
+    "미국 예술 훈장": ("미국 국가 예술 훈장", "National Medal of Arts", "Honor", "백악관"),
+    "미국 국가 예술 훈장": ("미국 국가 예술 훈장", "National Medal of Arts", "Honor", "백악관"),
+    "대영 제국 기사단 (CBE)": (
+        "대영 제국 훈장 (CBE)",
+        "Commander of the Order of the British Empire (CBE)",
+        "Honor",
+        "영국 왕실",
+    ),
+    "대영 제국 훈장 (CBE)": (
+        "대영 제국 훈장 (CBE)",
+        "Commander of the Order of the British Empire (CBE)",
+        "Honor",
+        "영국 왕실",
+    ),
+    "프라하의 봄 국제 음악 콩쿠르 1위": (
+        "프라하의 봄 국제 음악 콩쿠르",
+        "Prague Spring International Music Competition",
+        "Competition",
+        "Prague Spring International Music Competition",
+    ),
+    "스페인 하엔 국제 피아노 콩쿠르 1위": (
+        "하엔 국제 피아노 콩쿠르",
+        "Jaén International Piano Competition",
+        "Competition",
+        "Jaén International Piano Competition",
+    ),
+}
+
+# 이름에 순위를 붙여 적은 기존 줄(「… 1위」「… 우승」) → 순위 칸이 비었을 때 채울 값
+RANK_IN_NAME: list[tuple[str, str]] = [
+    (r"\s*(?:우승|1위)$", "1st Prize / Winner"),
+    (r"\s*2위$", "2nd Prize"),
+    (r"\s*3위$", "3rd Prize"),
+    (r"\s*4위$", "4th Prize"),
+]
+
+# 독일 음반상(에코·오푸스)·그라모폰 부문 → 한국어(기존 줄 표기를 따름). 없는 것은 원문 그대로.
+# 콩쿠르의 「Piano」 같은 같은 글자가 바뀌지 않게 상별로 둔다.
+GERMAN_CATEGORY_KO: dict[str, str] = {
+    "Sängerin des Jahres": "올해의 여성 성악가",
+    "Sänger des Jahres": "올해의 남성 성악가",
+    "Instrumentalist/Instrumentalistin des Jahres": "올해의 기악 솔로",
+    "Instrumentalist*in des Jahres": "올해의 기악 솔로",
+    "Dirigent/Dirigentin des Jahres": "올해의 지휘자",
+    "Dirigent*in des Jahres": "올해의 지휘자",
+    "Ensemble/Orchester des Jahres": "올해의 앙상블·오케스트라",
+    "Nachwuchskünstler des Jahres": "올해의 신인",
+    "Nachwuchskünstler*in des Jahres": "올해의 신인",
+    "Würdigung des Lebenswerkes": "평생 공로상",
+    "Würdigung des Lebenswerkes einer Künstlerin/eines Künstlers": "평생 공로상",
+    "Konzerteinspielung des Jahres": "올해의 협주곡 음반",
+    "Kammermusik-Einspielung des Jahres": "올해의 실내악 음반",
+    "Kammermusikeinspielung des Jahres": "올해의 실내악 음반",
+    "Sinfonische Einspielung des Jahres": "올해의 교향곡 음반",
+    "Operneinspielung des Jahres": "올해의 오페라 음반",
+    "Chorwerke-, Oratorien-, Messen-Einspielung des Jahres": "올해의 합창 음반",
+    "Chorwerkeinspielung des Jahres": "올해의 합창 음반",
+    "Solistische Einspielung des Jahres": "올해의 독주 음반",
+    "Solistische Einspielung des Jahres (Gesang und Instrument)": "올해의 독주 음반",
+    "Liedeinspielung des Jahres": "올해의 가곡 음반",
+    "Welt-Ersteinspielung des Jahres": "올해의 세계 초연 음반",
+    "Weltersteinspielung des Jahres": "올해의 세계 초연 음반",
+    "Einspielung des Jahres im Repertoirebereich Alte Musik": "올해의 고음악 음반",
+    "Einspielung des Jahres mit Musik des 20. Jahrhunderts": "올해의 20세기 음악 음반",
+    "Operetten-, Musical-, Filmmusikeinspielung des Jahres": "올해의 오페레타·뮤지컬·영화음악 음반",
+    "Bestseller des Jahres": "올해의 베스트셀러",
+    "Bestseller*in des Jahres": "올해의 베스트셀러",
+    "Klassik ohne Grenzen": "클래식 크로스오버",
+    "Klassik ohne Grenzen und Klassik ohne Grenzen live": "클래식 크로스오버",
+    "Live-Performance des Jahres (Solist*in und Ensemble/Orchester)": "올해의 라이브 공연",
+    "Welt am Sonntag Publikumspreis": "관객상",
+}
+GRAMOPHONE_CATEGORY_KO: dict[str, str] = {
+    "Chamber": "실내악 부문",
+    "Concerto": "협주곡 부문",
+    "Orchestral": "오케스트라 부문",
+    "Instrumental": "기악 부문",
+    "Solo Vocal": "보컬 부문",
+    "Vocal": "보컬 부문",
+    "Opera": "오페라 부문",
+    "Choral": "합창 부문",
+    "Early Music": "고음악 부문",
+    "Baroque Instrumental": "바로크 기악 부문",
+    "Baroque Vocal": "바로크 보컬 부문",
+    "Contemporary": "현대음악 부문",
+    "Recital": "리사이틀 부문",
+    "Piano": "피아노 부문",
+    "Song": "가곡 부문",
+    "Debut Recording": "데뷔 음반 부문",
+    "Concept Album": "콘셉트 앨범 부문",
+    "Lifetime Achievement Award": "평생 공로상",
+    "Special Achievement Award": "Special Achievement",
+}
+CATEGORY_KO_BY_KEY: dict[str, dict[str, str]] = {
+    "echo": GERMAN_CATEGORY_KO,
+    "opus": GERMAN_CATEGORY_KO,
+    "gramophone": GRAMOPHONE_CATEGORY_KO,
+}
+
+
+def category_ko(key: str, src: str | None) -> str | None:
+    if src is None:
+        return None
+    return CATEGORY_KO_BY_KEY.get(key, {}).get(src) or CATEGORY_KO.get(src, src)

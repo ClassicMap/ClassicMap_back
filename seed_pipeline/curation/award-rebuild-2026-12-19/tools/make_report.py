@@ -13,8 +13,7 @@ from collections import Counter
 from typing import Any
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from awards_meta import AWARDS
-from build import SCOPE
+from awards_meta import AWARDS, GROUP_ORDER, MULTI_CATEGORY
 from specs import SPECS
 
 
@@ -35,11 +34,11 @@ def scope_table(ins: list[dict[str, Any]]) -> list[str]:
     for r in ins:
         who.setdefault(r["key"], set()).add(r["artist_id"])
     out = [
-        "| 상 | 영어 이름 | 종류 | 넣는 범위 | 근거 문서 | 넣는 줄 | 연주자 |",
-        "|---|---|---|---|---|---:|---:|",
+        "| 순서 | 상 | 영어 이름 | 종류 | 넣는 범위 | 근거 문서 | 넣는 줄 | 연주자 |",
+        "|---:|---|---|---|---|---|---:|---:|",
     ]
     keys = [k for k in AWARDS if k in pages] + [k for k in AWARDS if k not in pages and n[k]]
-    for k in sorted(keys, key=lambda k: (k not in pages, AWARDS[k].award_type != "Competition")):
+    for k in sorted(keys, key=lambda k: GROUP_ORDER[k]):
         a = AWARDS[k]
         if k not in pages:
             scope = "지운 줄을 연주자 문서로 다시 확인한 것만"
@@ -47,15 +46,15 @@ def scope_table(ins: list[dict[str, Any]]) -> list[str]:
         elif a.award_type == "Competition":
             scope = "순위 있는 입상 1~6위(공동 포함)"
             src = "<br>".join(pages[k])
-        elif SCOPE.get(k) is not None:
-            scope = "사람 부문만(음반 부문은 후보)"
+        elif k in MULTI_CATEGORY:
+            scope = "부문 전부(작곡가·프로듀서·엔지니어·레이블 몫 제외)"
             src = "<br>".join(pages[k])
         else:
-            scope = "수상(부문 전부)" if k == "grammy" else "수상"
+            scope = "수상"
             src = "<br>".join(pages[k])
         kind = "콩쿠르" if a.award_type == "Competition" else "상"
         out.append(
-            f"| {a.name} | {a.name_en} | {kind} | {scope} | {src} | {n[k]} |"
+            f"| {GROUP_ORDER[k]} | {a.name} | {a.name_en} | {kind} | {scope} | {src} | {n[k]} |"
             f" {len(who.get(k, set()))} |"
         )
     return out
@@ -111,6 +110,27 @@ def main() -> None:
             f"| {d['id']} | {d['artist']} | {d['year']} | {d['award_name']} |"
             f" {d['ranking'] or ''} |"
             f" {'있음' if d['has_qid'] else '없음'} | {d['state']} | {reason[d['id']]} |"
+        )
+    ups = load(os.path.join(root, "decisions", "update.jsonl"))
+    only_order = [u for u in ups if set(u["new"]) == {"display_order"}]
+    out += [
+        "",
+        "### 남는 줄 표기 맞추기",
+        "",
+        f"고치는 줄 {len(ups)}개 가운데 {len(only_order)}개는 display_order 만 바뀝니다."
+        " 나머지는 아래 표와 같습니다.",
+        "",
+        "| id | 연주자 | 바뀌는 칸 | 옛 값 | 새 값 |",
+        "|---:|---|---|---|---|",
+    ]
+    for u in ups:
+        if u in only_order:
+            continue
+        cols = [c for c in u["new"] if c != "display_order"]
+        old = " / ".join(str(u["old"][c]) for c in cols)
+        new = " / ".join(str(u["new"][c]) for c in cols)
+        out.append(
+            f"| {u['id']} | {artists[u['artist_id']]['name']} | {', '.join(cols)} | {old} | {new} |"
         )
     out += ["", "### 상별 넣는 줄", "", "| 상 | 줄 | 연주자 |", "|---|---:|---:|"]
     by: dict[str, set[int]] = {}
