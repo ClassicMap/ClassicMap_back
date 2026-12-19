@@ -28,6 +28,7 @@ from awards_meta import (
     category_ko,
     kept_category,
 )
+from category_en import category_en
 from specs import SPECS
 
 VERIFIED_AT = "2026-12-19"
@@ -354,6 +355,7 @@ def main() -> None:
         if f["year"] is None:
             continue
         f["category_src"] = f["category"]
+        f["category_en"] = category_en(f["key"], f["category"], f.get("page"))
         cat = category_ko(f["key"], f["category"])
         f["category"] = cat
         # 같은 해 같은 상이라도 부문이 다르면 다른 수상이다. 음반상은 같은 부문이라도
@@ -453,6 +455,7 @@ def main() -> None:
                 "award_type": meta.award_type,
                 "organization": meta.organization,
                 "category": f["category"],
+                "category_en": f["category_en"],
                 "ranking": f["ranking"],
                 "source": f.get("source", SOURCE),
                 "display_order": GROUP_ORDER[key],
