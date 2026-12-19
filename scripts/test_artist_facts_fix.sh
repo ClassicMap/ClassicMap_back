@@ -158,12 +158,13 @@ db() {
 
 ref_tables="artist_awards artist_specialties concert_artists performance_credits performances recording_contributors recordings user_favorite_artists"
 
-# 표마다 "347 줄 수/680 줄 수/전체 줄 수/347·680 밖 줄의 체크섬"
+# 표마다 "347 줄 수/680 줄 수/전체 줄 수/347·680 밖 줄의 체크섬"(8086 은 286 으로 옮겨지므로 체크섬에서 뺀다)
 snapshot() {
   local sql="" t
   for t in $ref_tables; do
     sql+="SELECT '$t', COALESCE(SUM(artist_id = 347), 0), COALESCE(SUM(artist_id = 680), 0), COUNT(*),
-      (SELECT COALESCE(BIT_XOR(CRC32(CONCAT_WS('|', id, artist_id))), 0) FROM $t WHERE artist_id NOT IN (347, 680)) FROM $t;"
+      (SELECT COALESCE(BIT_XOR(CRC32(CONCAT_WS('|', id, artist_id))), 0) FROM $t WHERE artist_id NOT IN (347, 680)
+      AND ('$t' <> 'recordings' OR id <> 8086)) FROM $t;"
   done
   db --execute="$sql"
 }
@@ -213,8 +214,8 @@ echo "$after" | cut -f1-4
 echo "--- 문장별 영향 행 수 (처음)"
 tr '\n' ' ' < "$work_dir/merge_first.tsv"; echo
 
-# 기대: 소개 글 1, 8555 지움 1, recordings 8086 1, 마지막 artists 1, 나머지 0 (문장 17개)
-expected_merge="1 1 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1"
+# 기대: 소개 글 1, 8555 지움 1, recordings 8086→286 1, 마지막 artists 1, 나머지 0 (문장 18개)
+expected_merge="1 1 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 1"
 check "합치기 문장별 영향 행 수" "$expected_merge" "$(cut -f2 "$work_dir/merge_first.tsv" | tr '\n' ' ' | sed 's/ $//')"
 check "합치기 다시 넣었을 때 바뀐 문장" "0" "$(awk -F'\t' '$2 != 0' "$work_dir/merge_again.tsv" | wc -l | tr -d ' ')"
 check "합치기 다시 넣은 뒤 상태 같음" "$first_state" "$second_state"
@@ -228,7 +229,7 @@ check "recording_contributors 는 8555 하나만 줄어듦" \
   "$(( $(echo "$before" | awk -F'\t' '$1 == "recording_contributors" {print $4}') - 1 ))" \
   "$(echo "$after" | awk -F'\t' '$1 == "recording_contributors" {print $4}')"
 check "8555 없음" "0" "$(db --execute='SELECT COUNT(*) FROM recording_contributors WHERE id = 8555')"
-check "8086 은 680 으로" "680" "$(db --execute='SELECT artist_id FROM recordings WHERE id = 8086')"
+check "8086 은 파파노(286)로" "286" "$(db --execute='SELECT artist_id FROM recordings WHERE id = 8086')"
 for t in artist_awards artist_specialties concert_artists performance_credits performances user_favorite_artists; do
   check "$t 680 줄 수 = 347 + 680" \
     "$(echo "$before" | awk -F'\t' -v t="$t" '$1 == t {print $2 + $3}')" \
@@ -292,6 +293,9 @@ CREATE TEMPORARY TABLE synth_performance AS SELECT * FROM performances ORDER BY 
 UPDATE synth_performance SET id = (SELECT MAX(id) + 1 FROM performances), artist_id = 347,
   superseded_by_performance_id = NULL;
 INSERT INTO performances SELECT * FROM synth_performance;
+CREATE TEMPORARY TABLE synth_recording AS SELECT * FROM recordings WHERE id = 8086;
+UPDATE synth_recording SET id = (SELECT MAX(id) + 1 FROM recordings);
+INSERT INTO recordings SELECT * FROM synth_recording;
 INSERT INTO recording_contributors (recording_id, track_id, artist_id, role_code, is_primary, display_order)
   SELECT recording_id, track_id, 347, role_code, 0, 9 FROM recording_contributors WHERE artist_id = 680 ORDER BY id LIMIT 1;
 INSERT INTO recording_contributors (recording_id, track_id, artist_id, role_code, is_primary, display_order)
@@ -307,7 +311,7 @@ paste <(echo "$synth_before" | cut -f1-4) <(echo "$synth_after" | cut -f2-4)
 echo "--- 합성: 문장별 영향 행 수"
 tr '\n' ' ' < "$work_dir/synth_first.tsv"; echo
 # 겹치는 줄: awards·specialties·concert·credits·contributors·favorites 에 하나씩(지움). performances 는 겹침 개념이 없어 옮김
-check "합성: 문장별 영향 행 수" "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1" \
+check "합성: 문장별 영향 행 수" "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1" \
   "$(cut -f2 "$work_dir/synth_first.tsv" | tr '\n' ' ' | sed 's/ $//')"
 check "합성: 다시 넣었을 때 바뀐 문장" "0" "$(awk -F'\t' '$2 != 0' "$work_dir/synth_again.tsv" | wc -l | tr -d ' ')"
 check "합성: 347 참조" "0" "$(echo "$synth_after" | awk -F'\t' '{s += $2} END {print s + 0}')"
@@ -324,6 +328,10 @@ check "합성: recording_contributors 680 = 680 + 347 − 8555 − 겹침 1" \
 check "합성: performances 680 = 680 + 347" \
   "$(echo "$synth_before" | awk -F'\t' '$1 == "performances" {print $2 + $3}')" \
   "$(echo "$synth_after" | awk -F'\t' '$1 == "performances" {print $3}')"
+check "합성: recordings 680 = 680 + 347 − 8086" \
+  "$(echo "$synth_before" | awk -F'\t' '$1 == "recordings" {print $2 + $3 - 1}')" \
+  "$(echo "$synth_after" | awk -F'\t' '$1 == "recordings" {print $3}')"
+check "합성: 8086 은 파파노(286)로" "286" "$(db --execute='SELECT artist_id FROM recordings WHERE id = 8086')"
 check "합성: 347·680 밖 줄 그대로" "$(echo "$synth_before" | cut -f1,5)" "$(echo "$synth_after" | cut -f1,5)"
 
 # ---------- 3. 680 에 이미 소개 글이 있으면 덮지 않음 ----------

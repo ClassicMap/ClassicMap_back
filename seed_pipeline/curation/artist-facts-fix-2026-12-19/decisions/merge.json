@@ -32,8 +32,8 @@
  },
  "moves": [
   {"table": "recording_contributors", "id": 8555, "recording_id": 6178, "action": "delete", "why": "6178 「Berlioz: Requiem, Op. 5」(2021, ℗ Koninklijk Concertgebouworkest)는 Apple 앨범 1577799458 표기(https://itunes.apple.com/lookup?id=1577799458&entity=song, 12/19 받음, raw/apple/lookup_1577799458.json)가 「Chorus of the Accademia Nazionale di Santa Cecilia, Royal Concertgebouw Orchestra, Antonio Pappano & Javier Camarena」라 악단이 아니라 합창단의 참여다. 합창단 행이 없어 옮길 곳이 없다. 합창단 행이 생기면 그때 6178 에 다시 붙인다", "decided_by": "리드 12/19 (B안)"},
-  {"table": "recordings", "id": 8086, "action": "artist_id 347 → 680", "why": "6178 과 UPC·Apple id 가 같은 중복(loser) 행이다(review_queue 302 APPROVED). 링크·트랙·참여 0개라 연주자 상세 음반 목록에는 나오지 않는다. 다만 전체 앨범 목록(/recordings/browse)과 /recordings/8086 은 recordings.artist_id 로 연주자 이름을 붙이므로, 이름이 347 에서 680 으로 바뀌어 보인다(지금도 산타 체칠리아로 보임). 202608050011 이 loser 행을 지우지 않기로 했으므로 행은 두고 FK 만 옮긴다(리드 12/19)"},
-  {"table": "artists", "id": 680, "action": "bio·style·bio_en·style_en 을 347 에서 옮김(680 쪽이 모두 NULL 일 때만)", "why": "옮기지 않으면 지금 공개된 소개 글이 사라진다. 소개 글은 따로 다시 쓰는 중이라 그때 바뀐다"},
+  {"table": "recordings", "id": 8086, "action": "artist_id 347 → 286(파파노, 6178 의 주 연주자)", "why": "6178 과 UPC·Apple id 가 같은 중복(loser) 행이다(review_queue 302 APPROVED). 링크·트랙·참여 0개라 연주자 상세 음반 목록에는 나오지 않는다. 다만 전체 앨범 목록(/recordings/browse)과 /recordings/8086 은 recordings.artist_id 로 연주자 이름을 붙이므로, 악단(680)으로 옮기면 RCO 앨범이 악단 이름으로 보인다. 그래서 같은 앨범 6178 의 주 연주자 파파노(286)로 옮긴다. 202608050011 이 loser 행을 지우지 않기로 했으므로 행은 두고 FK 만 옮긴다(리드 12/19)"},
+  {"table": "artists", "id": 680, "action": "bio·style·bio_en·style_en 을 347 에서 옮김(680 쪽이 모두 NULL 일 때만)", "why": "옮기지 않으면 지금 공개된 소개 글이 사라진다. 소개 글은 따로 다시 쓰는 중이라 그때 바뀐다", "decided_by": "리드 12/19 승인"},
   {"table": "artists", "id": 347, "action": "옮기지 않음: image_url·cover_image_url(duckduckgo 프록시), concert_count 5000·album_count 100, tier A", "why": "680 의 Apple Music 사진이 낫고, 수치는 근거 없는 값이다"}
  ],
  "old_url": "/artists/347 은 합친 뒤 404 가 아니라 200 과 null 을 준다(ArtistService::get_artist_by_id_with_awards → Option). 앱(1.4.2 app/artist/[id].tsx)은 「아티스트 정보를 불러오지 못했어요 / 다시 시도」 빈 화면을 띄운다. /artists/347/recordings·performances·concerts 는 빈 목록이다. 코드는 바꾸지 않았다"

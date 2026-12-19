@@ -59,8 +59,18 @@ WHERE artist_id = 347
   AND EXISTS (SELECT 1 FROM artists WHERE id = 680
               AND authority_entity_id = '029bb6fe-50e3-5417-9932-b1dba6e81387');
 
--- 3) recordings.artist_id(호환용 칸). 8086 은 6178 과 같은 앨범의 중복 행이고 링크·트랙·참여가 0개다.
---    202608050011 이 중복 행을 지우지 않기로 했으므로 행은 두고 artist_id 만 680 으로 옮긴다
+-- 3) recordings.artist_id(호환용 칸). 8086 은 6178 과 같은 앨범(UPC·Apple id 같음)의 중복 행이고
+--    링크·트랙·참여가 0개다. 202608050011 이 중복 행을 지우지 않기로 했으므로 행은 두되, 앨범 목록이
+--    이 칸으로 연주자 이름을 붙이므로 악단(680)이 아니라 6178 의 주 연주자 파파노(286)로 옮긴다
+--    (12/19 리드 결정)
+UPDATE recordings SET artist_id = 286
+WHERE id = 8086 AND artist_id = 347
+  AND EXISTS (SELECT 1 FROM (SELECT id, artist_id, upc, apple_music_id FROM recordings) winner
+              WHERE winner.id = 6178 AND winner.artist_id = 286
+                AND winner.upc = '190296616884' AND winner.apple_music_id = '1577799458')
+  AND EXISTS (SELECT 1 FROM artists WHERE id = 286 AND english_name = 'Antonio Pappano');
+
+-- 그 밖의 347 음반은 680 으로 옮긴다
 UPDATE recordings SET artist_id = 680
 WHERE artist_id = 347
   AND EXISTS (SELECT 1 FROM artists WHERE id = 680
