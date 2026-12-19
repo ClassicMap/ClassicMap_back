@@ -8,6 +8,9 @@ decisions/second_nationality.jsonl 로 쓴다.
 - 후보(candidate): 첫 문장의 「Taiwanese-Australian」 같은 꾸밈말뿐이거나,
   문서끼리 어긋나 애매한 것.
 - 넣지 않음(reject): 문서에 없거나 출생지·「~계」뿐이거나, 문서가 그 국적을 버렸다·없다고 적은 것.
+- 대표 국적(primary): 지금 값이 International 이라 대표 국적이 없는 연주자. 202612190005(#210)의
+  소리타·가르시아처럼 P27 과 위키백과 문서(첫 문장 포함)가 같은 나라일 때 nationality 칸을 그 나라로
+  고치고 display_order 0 줄을 넣는다(2026-12-19 리드 결정, 202612190012).
 인용(quote)은 evidence.jsonl 의 원문 글에 그대로 들어 있어야 한다(아니면 멈춘다).
 사용: python3 -I tools/judge.py <폴더>
 """
@@ -79,18 +82,18 @@ D: dict[tuple[int, str], tuple[str, str | None, str | None, str]] = {
         "en 본문 시민권, ko 「이스라엘로 이민 후 거기서 시민권을 얻었다」",
     ),
     (228, "CA"): (
-        "candidate",
+        "primary",
         "en",
         "is a Canadian pianist",
-        "지금 값 International(대표 국적 없음). 첫 문장 꾸밈말뿐",
+        "지금 값 International. P27 캐나다와 en 첫 문장이 같아 대표 국적으로(#210 규칙)",
     ),
     (232, "IT"): (
-        "candidate",
+        "primary",
         "en",
         "is an Italian pianist",
-        "지금 값 International(대표 국적 없음). 첫 문장 꾸밈말뿐",
+        "지금 값 International. P27 이탈리아와 en 첫 문장이 같아 대표 국적으로(#210 규칙)",
     ),
-    (233, "CA"): ("reject", None, None, "지금 값 International. en·ko 문서 없음"),
+    (233, "CA"): ("reject", None, None, "지금 값 International. en·ko 문서 없어 보류"),
     (244, "JP"): (
         "reject",
         "ko",
@@ -337,7 +340,7 @@ def main() -> None:
     ) as f:
         for r in out:
             f.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n")
-    for v in ("add", "candidate", "reject"):
+    for v in ("add", "primary", "candidate", "reject"):
         rows = [r for r in out if r["verdict"] == v]
         print(v, len(rows), "people", len({r["id"] for r in rows}))
 
